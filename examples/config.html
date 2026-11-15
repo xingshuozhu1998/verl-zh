@@ -1,0 +1,855 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>配置说明 &mdash; verl  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=27552b18" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/runllm-widget.js?v=53011e60"></script>
+      <script src="../_static/js/resizable-sidebar.js?v=5610fd81"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="PPO Example Architecture" href="ppo_code_architecture.html" />
+    <link rel="prev" title="Implement Reward Function for Dataset" href="../preparation/reward_function.html" /> 
+<script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/examples/config.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../chinese-font.css"><script defer src="../offline.js"></script></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            verl
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">快速开始</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../start/install.html">安装</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">快速入门：在 GSM8K（小学数学题数据集）上进行 PPO（近端策略优化）训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/multinode.html">多节点训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/ray_debug_tutorial.html">Ray（分布式计算框架）调试教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/more_resources.html">更多资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/agentic_rl.html">Agentic RL（智能体强化学习）训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">编程指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../extend_guide.html">如何扩展 verl（大模型强化学习训练框架）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hybrid_flow.html">HybridFlow（混合流）编程指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../single_controller.html">The Design of <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">数据准备</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/prepare_data.html">准备后训练数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/reward_function.html">为数据集实现奖励函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">配置</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">配置说明</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#ppo-trainer-yaml-for-rl-fsdp-backend">RL（强化学习）FSDP（完全分片数据并行）后端的 ppo_trainer.yaml</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#data">数据</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#customized-dataset">自定义数据集</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#actor-rollout-reference-policy">Actor（策略模型）/Rollout/Reference Policy（参考策略）</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#megatron-optimizer-and-optimizer-parameter-scheduler">Megatron 优化器与优化器参数调度器</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#critic-model">Critic（价值模型）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#reward-model">奖励模型</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#customized-reward-function">自定义奖励函数</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#algorithm">算法</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#trainer">Trainer（训练器）</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#evaluation-yaml">evaluation.yaml</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id2">数据</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id3">自定义奖励函数</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#sft-trainer-yaml-for-sft-fsdp-backend">SFT FSDP 后端的 sft_trainer.yaml</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#optim">优化器</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#model">模型</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gsm8k_example.html">GSM8K 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multi_modal_example.html">多模态示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skypilot_examples.html">SkyPilot（集群任务管理工具）示例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">算法</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../algo/ppo.html">Proximal Policy Optimization（近端策略优化，PPO（近端策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/grpo.html">Group Relative Policy Optimization（组相对策略优化，GRPO（组相对策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dapo.html">实践方案：Decoupled Clip and Dynamic Sampling Policy Optimization（解耦裁剪与动态采样策略优化，DAPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/spin.html">实践方案：Self-Play Fine-Tuning（自博弈微调，SPIN）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/sppo.html">实践方案：Self-Play Preference Optimization（自博弈偏好优化，SPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/entropy.html">实践方案：熵机制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opo.html">On-Policy RL（强化学习） with Optimal Reward Baseline（使用最优奖励基线的同策略强化学习，OPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/baseline.html">算法基线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/gpg.html">GPG：Group Policy Gradient（组策略梯度）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr.html">Rollout Correction（策略采样分布修正）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr_math.html">Mathematical Formulations of Rollout Correction Methods in <code class="docutils literal notranslate"><span class="pre">verl</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/otb.html">Optimal Token Baseline（最优词元基线，OTB）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dppo.html">Divergence Proximal Policy Optimization（散度近端策略优化，DPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opd.html">On-Policy Distillation（同策略蒸馏，OPD）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dro.html">Direct Reward Optimization（直接奖励优化）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/torchtitan_workers.html">TorchTitan（PyTorch（深度学习框架） 原生大模型训练框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/sglang_worker.html">SGLang（大模型推理与服务框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/trtllm_worker.html">TensorRT-LLM（大模型推理优化框架） 后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">性能调优指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../perf/dpsk.html">训练 DeepSeek 671b</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_context_parallel.html">Dynamic Context Parallelism（动态上下文并行）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/best_practices.html">Verl LLM（大语言模型）最佳实践（DAPO（解耦裁剪与动态采样策略优化）+ Qwen3-235B（通义千问模型））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/perf_tuning.html">性能调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/rollout_kv_offload.html">通过 Mooncake-Store 卸载 Rollout KV Cache</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../README_vllm0.8.html">升级到 vLLM（大模型推理引擎）&gt;= 0.8</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/device_tuning.html">RL（强化学习）所需硬件资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/verl_profiler_system.html">verl（大模型强化学习训练框架） Profiler System（性能剖析系统）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/nsight_profiling.html">verl（大模型强化学习训练框架） 中的 NVIDIA（英伟达） Nsight Systems（系统性能剖析工具）profiling（性能剖析）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/torch_profiling.html">verl（大模型强化学习训练框架） 中的 PyTorch（深度学习框架） Profiling（性能剖析）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">添加新模型</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">低精度</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/checkpoint.html">使用 Checkpoint（检查点）支持容错训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rope.html">RoPE Scaling（旋转位置编码缩放）覆盖配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/attention_implementation.html">覆盖注意力实现</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/ppo_lora.html">支持 LoRA（低秩适配）的 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/multiturn.html">多轮 Rollout（轨迹采样）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/placement.html">Ray（分布式计算框架）API（应用编程接口）设计教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dpo_extension.html">扩展到其他 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/grafana_prometheus.html">使用 Prometheus（指标采集系统）和 Grafana（监控可视化平台）监控 Rollout（策略采样生成）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/mtp.html">在 SFT（监督微调）/RL（强化学习）训练与推理中使用 MTP（多 token 预测）的指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/determinism.html">用于可复现 RL（强化学习）训练的完全确定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_turbo_backend.html">FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">硬件支持</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../hardware/multi_chip_support.html">多芯片支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ascend_tutorial/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/data.html">数据接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/single_controller.html">Single Controller（单控制器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/trainer.html">Trainer（训练器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/utils.html">工具函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">博客</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../blog/v0.7.html">verl（大模型强化学习训练框架） 0.7 发布博客</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">常见问题</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../faq/faq.html">常见问题</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">贡献</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/editing-agent-instructions.html">编辑 Agent Instructions（智能体指令）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发笔记</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/sandbox_fusion.html">Sandbox Fusion（代码沙箱服务）工具集成</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动端导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">verl</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">配置说明</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/examples/config.rst.txt" rel="nofollow"> 查看原文源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="config-explanation">
+<span id="config-explain-page"></span><h1>配置说明<a class="headerlink" href="#config-explanation" title="Link to this heading"></a></h1>
+<p>最后更新：08/24/2026。</p>
+<section id="ppo-trainer-yaml-for-rl-fsdp-backend">
+<h2>RL（强化学习）FSDP（完全分片数据并行）后端的 ppo_trainer.yaml<a class="headerlink" href="#ppo-trainer-yaml-for-rl-fsdp-backend" title="Link to this heading"></a></h2>
+<section id="data">
+<h3>数据<a class="headerlink" href="#data" title="Link to this heading"></a></h3>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">data</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">tokenizer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">  </span><span class="nt">train_files</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">~/data/rlhf/gsm8k/train.parquet</span>
+<span class="w">  </span><span class="nt">val_files</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">~/data/rlhf/gsm8k/test.parquet</span>
+<span class="w">  </span><span class="nt">train_max_samples</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-1</span><span class="w">  </span><span class="c1"># set to -1 to use full dataset</span>
+<span class="w">  </span><span class="nt">val_max_samples</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-1</span><span class="w">  </span><span class="c1"># set to -1 to use full dataset</span>
+<span class="w">  </span><span class="nt">prompt_key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">prompt</span>
+<span class="w">  </span><span class="nt">max_prompt_length</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">512</span>
+<span class="w">  </span><span class="nt">max_response_length</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">512</span>
+<span class="w">  </span><span class="nt">train_batch_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1024</span>
+<span class="w">  </span><span class="nt">return_raw_input_ids</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span><span class="w">  </span><span class="c1"># This should be set to true when the tokenizer between policy and rm differs</span>
+<span class="w">  </span><span class="nt">return_raw_chat</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span>
+<span class="w">  </span><span class="nt">return_full_prompt</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span>
+<span class="w">  </span><span class="nt">shuffle</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+<span class="w">  </span><span class="nt">seed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">42</span>
+<span class="w">  </span><span class="nt">filter_overlong_prompts</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span>
+<span class="w">  </span><span class="nt">filter_overlong_prompts_workers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">  </span><span class="nt">truncation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">error</span>
+<span class="w">  </span><span class="nt">image_key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">images</span>
+<span class="w">  </span><span class="nt">trust_remote_code</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+<span class="w">  </span><span class="nt">custom_cls</span><span class="p">:</span>
+<span class="w">     </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">     </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">data.train_files</span></code>：训练集 parquet（列式数据格式）文件，可为文件列表或单个文件。程序会将所有文件读入内存，因此不能太大（&lt; 100GB）。路径可为本地路径或 HDFS（Hadoop 分布式文件系统）路径。我们提供工具将 HDFS 文件下载到 DRAM（动态随机存储器），并将 HDFS 路径转换为本地路径。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data.val_files</span></code>：验证集 parquet 文件，可为文件列表或单个文件。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data.train_max_samples</span></code>：训练集最多使用的样本数。设为 -1 使用完整数据集。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data.val_max_samples</span></code>：验证集最多使用的样本数。设为 -1 使用完整数据集。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data.prompt_key</span></code>：数据集中 prompt（提示词）所在字段。默认为 ‘prompt’。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data.max_prompt_length</span></code>：最大 prompt 长度。所有 prompt 均左侧填充至此长度。过长时会报错。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data.max_response_length</span></code>：最大响应长度。RL 算法（如 PPO（近端策略优化），近端策略优化）的 rollout（轨迹采样）生成长度不超过此值。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data.train_batch_size</span></code>：不同 RL 算法一次训练迭代采样的批次大小。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data.return_raw_input_ids</span></code>：是否返回未添加 chat template（对话模板）的原始 input_ids。主要用于奖励模型与策略的对话模板不同的情况：先解码，再应用 RM（奖励模型）的对话模板。若使用基于模型的 RM，且策略与 RM 的 chat_templates 不同，需设置此标志。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data.return_raw_chat</span></code>：是否返回未应用对话模板的原始对话（prompt）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data.return_full_prompt</span></code>：是否返回包含对话模板的完整 prompt。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data.shuffle</span></code>：是否在 dataloader（数据加载器）中打乱数据。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data.seed</span></code>：打乱数据时使用的整数随机种子。未设置或设为 <cite>null</cite> 时不指定种子，每次运行的数据顺序都不同。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data.filter_overlong_prompts</span></code>：默认不过滤。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data.filter_overlong_prompts_workers</span></code>：大规模数据集中过滤过长 prompt 可能耗时。可设置 <code class="docutils literal notranslate"><span class="pre">filter_overlong_prompts_workers</span></code> 使用多进程加速。默认为 1。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data.truncation</span></code>：input_ids 或 prompt 长度超过 max_prompt_length 时截断。默认为 ‘error’，不允许超出。报错时应增大 max_prompt_length。也可设为 <code class="docutils literal notranslate"><span class="pre">left</span></code>、<code class="docutils literal notranslate"><span class="pre">right</span></code> 和 <code class="docutils literal notranslate"><span class="pre">middle</span></code>。选择 <code class="docutils literal notranslate"><span class="pre">middle</span></code> 时，将允许最大长度大致分成两半，保留序列头尾并丢弃中间部分。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data.image_key</span></code>：多模态数据集中图像所在字段。默认为 ‘images’。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data.trust_remote_code</span></code>：若远程 tokenizer（分词器）带有 Python 文件，可用此字段允许使用远程 tokenizer。例如：moonshotai/Moonlight-16B-A3B-Instruct。</p></li>
+</ul>
+</section>
+<section id="customized-dataset">
+<h3>自定义数据集<a class="headerlink" href="#customized-dataset" title="Link to this heading"></a></h3>
+<p>SFT（监督微调）trainer 已实现自定义数据集扩展，通过类似改动可扩展到其他 trainer。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">custom_cls</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">data.custom_cls.path</span></code>：包含自定义数据集类的文件路径。未指定时使用预实现的数据集。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data.custom_cls.name</span></code>：指定文件内的数据集类名称。</p></li>
+</ul>
+</section>
+<section id="actor-rollout-reference-policy">
+<h3>Actor（策略模型）/Rollout/Reference Policy（参考策略）<a class="headerlink" href="#actor-rollout-reference-policy" title="Link to this heading"></a></h3>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">actor_rollout_ref</span><span class="p">:</span>
+<span class="w"> </span><span class="nt">hybrid_engine</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+<span class="w"> </span><span class="nt">model</span><span class="p">:</span>
+<span class="w">   </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">~/models/deepseek-llm-7b-chat</span>
+<span class="w">   </span><span class="nt">external_lib</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">   </span><span class="nt">override_config</span><span class="p">:</span>
+<span class="w">     </span><span class="nt">attn_implementation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">flash_attention_2</span><span class="w">  </span><span class="c1"># or eager, sdpa - attention implementation override</span>
+<span class="w">     </span><span class="nt">model_config</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span>
+<span class="w">     </span><span class="nt">moe_config</span><span class="p">:</span><span class="w">  </span><span class="c1"># Megatron only, can adjust moe configuration</span>
+<span class="w">       </span><span class="nt">freeze_moe_router</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span><span class="w">  </span><span class="c1"># Megatron only, can freeze moe router (no grad)</span>
+<span class="w">   </span><span class="nt">enable_gradient_checkpointing</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span>
+<span class="w">   </span><span class="nt">enable_activation_offload</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span>
+<span class="w">   </span><span class="nt">trust_remote_code</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span>
+<span class="w">   </span><span class="nt">use_remove_padding</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span>
+<span class="w"> </span><span class="nt">actor</span><span class="p">:</span>
+<span class="w">   </span><span class="nt">strategy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fsdp</span><span class="w">  </span><span class="c1"># This is for backward-compatibility</span>
+<span class="w">   </span><span class="nt">ppo_mini_batch_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">256</span>
+<span class="w">   </span><span class="nt">ppo_micro_batch_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w"> </span><span class="c1"># will be deprecated, use ppo_micro_batch_size_per_gpu</span>
+<span class="w">   </span><span class="nt">ppo_micro_batch_size_per_gpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8</span>
+<span class="w">   </span><span class="nt">use_dynamic_bsz</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span>
+<span class="w">   </span><span class="nt">ppo_max_token_len_per_gpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">16384</span><span class="w"> </span><span class="c1"># n * ${data.max_prompt_length} + ${data.max_response_length}</span>
+<span class="w">   </span><span class="nt">grad_clip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+<span class="w">   </span><span class="nt">clip_ratio</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.2</span>
+<span class="w">   </span><span class="nt">entropy_coeff</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
+<span class="w">   </span><span class="nt">use_kl_loss</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span><span class="w"> </span><span class="c1"># True for GRPO</span>
+<span class="w">   </span><span class="c1"># Rollout Correction (corrects distribution mismatch between rollout and training)</span>
+<span class="w">   </span><span class="nt">rollout_correction</span><span class="p">:</span>
+<span class="w">     </span><span class="nt">rollout_is</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">token</span><span class="w"> </span><span class="c1"># IS weights</span>
+<span class="w">     </span><span class="nt">rollout_is_threshold</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.0</span><span class="w"> </span><span class="c1"># TIS upper bound, or "0.5_5.0" for IcePop</span>
+<span class="w">     </span><span class="nt">rollout_rs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w"> </span><span class="c1"># Rejection sampling</span>
+<span class="w">     </span><span class="nt">rollout_rs_threshold</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w"> </span><span class="c1"># RS upper threshold</span>
+<span class="w">   </span><span class="nt">use_torch_compile</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span><span class="w"> </span><span class="c1"># False to disable torch compile</span>
+<span class="w">   </span><span class="nt">kl_loss_coef</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.001</span><span class="w"> </span><span class="c1"># for grpo</span>
+<span class="w">   </span><span class="nt">kl_loss_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">low_var_kl</span><span class="w"> </span><span class="c1"># for grpo</span>
+<span class="w">   </span><span class="nt">ppo_epochs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">   </span><span class="nt">data_loader_seed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">   </span><span class="nt">shuffle</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span>
+<span class="w">   </span><span class="nt">ulysses_sequence_parallel_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span><span class="w"> </span><span class="c1"># sp size</span>
+<span class="w">   </span><span class="nt">optim</span><span class="p">:</span>
+<span class="w">     </span><span class="nt">lr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1e-6</span>
+<span class="w">     </span><span class="nt">lr_warmup_steps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-1</span><span class="w"> </span><span class="c1"># Prioritized. Negative values mean delegating to lr_warmup_steps_ratio.</span>
+<span class="w">     </span><span class="nt">lr_warmup_steps_ratio</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.</span><span class="w">  </span><span class="c1"># the total steps will be injected during runtime</span>
+<span class="w">     </span><span class="nt">min_lr_ratio</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span><span class="w">   </span><span class="c1"># only used with cosine lr scheduler, default to 0.0</span>
+<span class="w">     </span><span class="nt">num_cycles</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.5</span><span class="w">     </span><span class="c1"># only used with cosine lr scheduler, default to 0.5</span>
+<span class="w">     </span><span class="nt">lr_scheduler_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">constant</span><span class="w">  </span><span class="c1"># select from constant/cosine</span>
+<span class="w">     </span><span class="nt">total_training_steps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-1</span><span class="w">  </span><span class="c1"># must be override by program</span>
+<span class="w">   </span><span class="nt">fsdp_config</span><span class="p">:</span>
+<span class="w">     </span><span class="nt">wrap_policy</span><span class="p">:</span>
+<span class="w">       </span><span class="c1"># transformer_layer_cls_to_wrap: None</span>
+<span class="w">       </span><span class="nt">min_num_params</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<span class="w">     </span><span class="nt">param_offload</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span>
+<span class="w">     </span><span class="nt">optimizer_offload</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span>
+<span class="w">     </span><span class="nt">fsdp_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-1</span>
+<span class="w">   </span><span class="nt">checkpoint</span><span class="p">:</span>
+<span class="w">     </span><span class="c1"># What to include in saved checkpoints</span>
+<span class="w">     </span><span class="c1"># 'hf_model' saves the full model in HuggingFace format. For Megatron this requires</span>
+<span class="w">     </span><span class="c1"># 'model' and 'hf_model' produce the same HF checkpoint by default and</span>
+<span class="w">     </span><span class="c1"># are deduplicated. With use_dist_checkpointing=True, 'model' stores</span>
+<span class="w">     </span><span class="c1"># Megatron shards and 'hf_model' requests a separate HF export.</span>
+<span class="w">     </span><span class="nt">save_contents</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'model'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'optimizer'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'extra'</span><span class="p p-Indicator">]</span>
+<span class="w">     </span><span class="c1"># For more flexibility, you can specify the contents to load from the checkpoint.</span>
+<span class="w">     </span><span class="nt">load_contents</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${actor_rollout_ref.actor.checkpoint.save_contents}</span>
+<span class="w"> </span><span class="nt">ref</span><span class="p">:</span>
+<span class="w">   </span><span class="nt">fsdp_config</span><span class="p">:</span>
+<span class="w">     </span><span class="nt">param_offload</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span>
+<span class="w">     </span><span class="nt">wrap_policy</span><span class="p">:</span>
+<span class="w">       </span><span class="c1"># transformer_layer_cls_to_wrap: None</span>
+<span class="w">       </span><span class="nt">min_num_params</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<span class="w">   </span><span class="nt">log_prob_micro_batch_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w"> </span><span class="c1"># will be deprecated, use log_prob_micro_batch_size_per_gpu</span>
+<span class="w">   </span><span class="nt">log_prob_micro_batch_size_per_gpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">16</span>
+<span class="w">   </span><span class="nt">log_prob_use_dynamic_bsz</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${actor_rollout_ref.actor.use_dynamic_bsz}</span>
+<span class="w">   </span><span class="nt">log_prob_max_token_len_per_gpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${actor_rollout_ref.actor.ppo_max_token_len_per_gpu}</span>
+<span class="w">   </span><span class="nt">ulysses_sequence_parallel_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${actor_rollout_ref.actor.ulysses_sequence_parallel_size}</span><span class="w"> </span><span class="c1"># sp size</span>
+<span class="w"> </span><span class="nt">rollout</span><span class="p">:</span>
+<span class="w">   </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">vllm</span>
+<span class="w">   </span><span class="nt">temperature</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+<span class="w">   </span><span class="nt">top_k</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-1</span><span class="w"> </span><span class="c1"># 0 for hf rollout, -1 for vllm rollout</span>
+<span class="w">   </span><span class="nt">top_p</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">   </span><span class="nt">prompt_length</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${data.max_prompt_length}</span><span class="w">  </span><span class="c1"># not use for opensource</span>
+<span class="w">   </span><span class="nt">response_length</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${data.max_response_length}</span>
+<span class="w">   </span><span class="c1"># for vllm rollout</span>
+<span class="w">   </span><span class="nt">dtype</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bfloat16</span><span class="w"> </span><span class="c1"># should align with FSDP</span>
+<span class="w">   </span><span class="nt">gpu_memory_utilization</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.5</span>
+<span class="w">   </span><span class="nt">ignore_eos</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span>
+<span class="w">   </span><span class="nt">enforce_eager</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+<span class="w">   </span><span class="nt">free_cache_engine</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+<span class="w">   </span><span class="nt">load_format</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dummy_dtensor</span>
+<span class="w">   </span><span class="nt">tensor_model_parallel_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+<span class="w">   </span><span class="nt">max_num_batched_tokens</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8192</span>
+<span class="w">   </span><span class="nt">max_num_seqs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1024</span>
+<span class="w">   </span><span class="nt">log_prob_micro_batch_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w"> </span><span class="c1"># will be deprecated, use log_prob_micro_batch_size_per_gpu</span>
+<span class="w">   </span><span class="nt">log_prob_micro_batch_size_per_gpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">16</span>
+<span class="w">   </span><span class="nt">log_prob_use_dynamic_bsz</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${actor_rollout_ref.actor.use_dynamic_bsz}</span>
+<span class="w">   </span><span class="nt">log_prob_max_token_len_per_gpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${actor_rollout_ref.actor.ppo_max_token_len_per_gpu}</span>
+<span class="w">   </span><span class="c1"># for hf rollout</span>
+<span class="w">   </span><span class="nt">do_sample</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+<span class="w">   </span><span class="nt">engine_kwargs</span><span class="p">:</span><span class="w"> </span><span class="c1"># inference engine parameters, please refer vllm/sglang official doc for detail</span>
+<span class="w">     </span><span class="nt">vllm</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span>
+<span class="w">     </span><span class="nt">sglang</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span>
+
+<span class="w">   </span><span class="nt">n</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span><span class="w"> </span><span class="c1"># for each prompt, sample n responses (i.e. num sample times). set it to values &gt; 1 for grpo, rloo</span>
+<span class="w">   </span><span class="nt">calculate_log_probs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span><span class="w"> </span><span class="c1"># set to True for computing log probs via rollouts</span>
+<span class="w">   </span><span class="nt">val_kwargs</span><span class="p">:</span>
+<span class="w">     </span><span class="c1"># sampling parameters for validation</span>
+<span class="w">     </span><span class="nt">top_k</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-1</span><span class="w"> </span><span class="c1"># 0 for hf rollout, -1 for vllm rollout</span>
+<span class="w">     </span><span class="nt">top_p</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+<span class="w">     </span><span class="nt">temperature</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<span class="w">     </span><span class="nt">n</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">     </span><span class="nt">do_sample</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span><span class="w"> </span><span class="c1"># default eager for validation</span>
+
+<span class="w">   </span><span class="nt">agent</span><span class="p">:</span>
+<span class="w">     </span><span class="nt">custom_async_server</span><span class="p">:</span><span class="w"> </span><span class="c1"># Use custom async server implementation for rollout</span>
+<span class="w">       </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">       </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+</pre></div>
+</div>
+<p><strong>actor、rollout 和参考模型的公共配置</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.hybrid_engine</span></code>：actor 和 rollout 是否同置于相同 GPU（hybrid engine，混合引擎）。仅设为 <code class="docutils literal notranslate"><span class="pre">False</span></code> 时须使用 V1 <code class="docutils literal notranslate"><span class="pre">separate_async</span></code> trainer：训练 GPU 上不创建同置 rollout 副本，rollout 完全由独立 rollout 池提供服务。其他 trainer 均要求 <code class="docutils literal notranslate"><span class="pre">True</span></code>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.path</span></code>：Huggingface 模型路径，可为本地或 HDFS 路径。我们提供工具将 HDFS 文件下载到 DRAM 并将路径转为本地路径。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.external_libs</span></code>：需导入的额外 Python 包，用于在 Huggingface 系统中注册模型或 tokenizer。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.override_config</span></code>：覆盖模型的部分原始配置。常见覆盖项包括：</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">attn_implementation</span></code>：覆盖 attention（注意力）实现。默认为 <code class="docutils literal notranslate"><span class="pre">flash_attention_2</span></code>。支持值：<code class="docutils literal notranslate"><span class="pre">flash_attention_2</span></code>、<code class="docutils literal notranslate"><span class="pre">eager</span></code>、<code class="docutils literal notranslate"><span class="pre">sdpa</span></code>。调试或处理兼容性问题时使用 <code class="docutils literal notranslate"><span class="pre">eager</span></code>。详细用法参见 <a class="reference internal" href="../advance/attention_implementation.html#attention-implementation-override"><span class="std std-ref">覆盖注意力实现</span></a>。</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.enable_gradient_checkpointing</span></code>：仅用于 FSDP，决定是否为 actor 启用 gradient checkpointing（梯度检查点）。Megatron 使用 <code class="docutils literal notranslate"><span class="pre">override_transformer_config</span></code> 中的重计算选项设置。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.enable_activation_offload</span></code>：是否为 actor 启用 activation offloading（激活卸载）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.trust_remote_code</span></code>：是否允许加载带远程代码的模型。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.use_fused_kernels</span></code>：是否在模型中使用 fused kernels（融合算子）。设为 True 时使用以下参数。</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.fused_kernel_options.impl_backend</span></code>：融合算子的实现后端，可选 “triton”、“torch” 或 “liger”。“torch” 始终使用 verl（大模型强化学习训练框架） 原生 output-head（输出头）实现；显式选择 “liger” 才使用 Liger 的融合输出头算子。默认为 “torch”。Megatron 仅支持 “triton” 实现后端，无需此选项。</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.use_remove_padding</span></code>：是否在模型中移除 padding（填充）。设为 True 会移除 input_ids 和 response_ids 中的 padding token（填充词元），大幅提高运行效率。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.tiled_mlp</span></code>：用于节省显存的 MLP 计算的 TiledMLP 配置，通过分块处理 MLP 前向/反向降低峰值显存。仅兼容 FSDP2（要求 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.strategy=fsdp2</span></code>）。</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.tiled_mlp.enabled</span></code>：是否启用 TiledMLP。默认为 False。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.tiled_mlp.num_shards</span></code>：输入拆分的分片数。值越大峰值显存越低，但可能略微影响性能。默认为 4。</p></li>
+</ul>
+</li>
+</ul>
+<p><strong>Actor 模型</strong></p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.strategy</span></code>：fsdp 或 megatron。本例使用 fsdp 后端。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.ppo_mini_batch_size</span></code>：一次采样的数据拆成多个 batch_size=ppo_mini_batch_size 子批次进行 PPO 更新。ppo_mini_batch_size 是所有 Worker/GPU 上的全局数量。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.ppo_micro_batch_size</span></code>：[即将弃用，请使用 ppo_micro_batch_size_per_gpu] 类似梯度累积，表示一次前向的 micro_batch_size_per_gpu，以速度换显存。此值为全局数量。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.ppo_micro_batch_size_per_gpu</span></code>：类似梯度累积，表示一次前向的 micro_batch_size_per_gpu，以速度换显存。此值为每张 GPU 的本地数量。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.grad_clip</span></code>：actor 更新时的 gradient clipping（梯度裁剪）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.use_kl_loss</span></code>：在 actor 中使用 KL（Kullback–Leibler 散度） loss（KL 损失）；启用时不在奖励函数中应用 KL。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.clip_ratio</span></code>：PPO 裁剪比率。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.use_torch_compile</span></code>：是否在 actor 中使用 torch compile。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.entropy_coeff</span></code>：计算 PPO 损失时的熵权重。从 v0.3.x 起默认值改为 0.0。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.ppo_epochs</span></code>：对一组采样数据进行 PPO 更新的 epoch（训练轮次）数。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.data_loader_seed</span></code>：从 torch 2.6.0 起，Megatron 后端可能获得 PyTorch（深度学习框架） 在 CP（上下文并行） rank 间生成的错误种子，导致各 rank 数据错位，因此需手动设种子避免挂起。如果 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.shuffle</span></code> 不为 null，必须设置。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.shuffle</span></code>：多个 epoch 时是否打乱数据。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.optim</span></code>：actor 的优化器参数。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.fsdp_config</span></code>：actor 训练的 FSDP 配置。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">wrap_policy</span></code>：FSDP wrap policy（包装策略），默认采用 Huggingface 的策略，即按 DecoderLayer 包装。</p>
+<ul>
+<li><p>无需设置 transformer_layer_cls_to_wrap，因此将其注释。</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">*_offload</span></code>：是否启用参数、梯度和优化器卸载。</p>
+<ul>
+<li><p>以速度换取 GPU 显存。</p></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.use_kl_loss</span></code>：是否启用 KL loss。默认为 False。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.kl_loss_coef</span></code>：KL 损失系数。默认为 0.001。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.kl_loss_type</span></code>：支持 <code class="docutils literal notranslate"><span class="pre">kl</span></code>（<code class="docutils literal notranslate"><span class="pre">k1</span></code>）、<code class="docutils literal notranslate"><span class="pre">abs</span></code>、<code class="docutils literal notranslate"><span class="pre">mse</span></code>（<code class="docutils literal notranslate"><span class="pre">k2</span></code>）、<code class="docutils literal notranslate"><span class="pre">low_var_kl</span></code>（<code class="docutils literal notranslate"><span class="pre">k3</span></code>）和 <code class="docutils literal notranslate"><span class="pre">full</span></code>。末尾添加 <code class="docutils literal notranslate"><span class="pre">+</span></code>（如 <code class="docutils literal notranslate"><span class="pre">k1+</span></code> 和 <code class="docutils literal notranslate"><span class="pre">k3+</span></code>）会使用 straight-through（直通估计），无论 KL 值如何估计，均采用 <code class="docutils literal notranslate"><span class="pre">k2</span></code> 进行无偏梯度估计（详情参见 <a class="reference external" href="https://github.com/verl-project/verl/pull/2953#issuecomment-3162113848">https://github.com/verl-project/verl/pull/2953#issuecomment-3162113848</a>）。此项控制 actor 与参考策略之间 KL divergence（KL 散度）的计算方式。具体选项参见 <cite>kl_penalty()</cite>，位于 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/trainer/ppo/core_algos.py">core_algos.py</a> 中。详细分析参见博客：<a class="reference external" href="http://joschu.net/blog/kl-approx.html">http://joschu.net/blog/kl-approx.html</a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.checkpoint</span></code>：actor 中 checkpoint（检查点）功能的配置。</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">save_contents</span></code>：检查点中保存的内容，接受 <code class="docutils literal notranslate"><span class="pre">model</span></code>、<code class="docutils literal notranslate"><span class="pre">optimizer</span></code>、<code class="docutils literal notranslate"><span class="pre">extra</span></code> 和 <code class="docutils literal notranslate"><span class="pre">hf_model</span></code> 的任意子集。默认为 <code class="docutils literal notranslate"><span class="pre">['model',</span> <span class="pre">'optimizer',</span> <span class="pre">'extra']</span></code>。额外信息包括 RNG 状态（FSDP 还含学习率调度器，Megatron 还含 <code class="docutils literal notranslate"><span class="pre">opt_param_scheduler</span></code>）。Megatron 的 <code class="docutils literal notranslate"><span class="pre">model</span></code> 默认以 HuggingFace（模型与工具平台） 格式保存到 <code class="docutils literal notranslate"><span class="pre">${ckpt_path}/model/huggingface/</span></code> 下。使用 <code class="docutils literal notranslate"><span class="pre">actor.megatron.use_dist_checkpointing=True</span></code> 时改为在 <code class="docutils literal notranslate"><span class="pre">${ckpt_path}/model/dist_ckpt/</span></code> 下保存 Megatron 分片。列出 <code class="docutils literal notranslate"><span class="pre">hf_model</span></code> 还会通过 Megatron-Bridge 写出 HF 导出文件。</p>
+<p>对于 FSDP，<code class="docutils literal notranslate"><span class="pre">hf_model</span></code> 除保存分片的 <code class="docutils literal notranslate"><span class="pre">model</span></code> 外，还在 rank 0 保存完整 HF 模型。</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">load_contents</span></code>：检查点中要加载的内容，可指定不同的加载内容。默认与 <code class="docutils literal notranslate"><span class="pre">save_checkpoint</span></code> 相同。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">save_lora_only</span></code>（bool，默认 <code class="docutils literal notranslate"><span class="pre">False</span></code>）：当为 <code class="docutils literal notranslate"><span class="pre">True</span></code> 且模型有 LoRA（低秩适配）adapter（适配器）时，只保存 LoRA/adapter 权重而非完整模型 state dict（状态字典）。加载时自动检测仅含 LoRA 的检查点，并通过 <code class="docutils literal notranslate"><span class="pre">strict=False</span></code> 合并到基座模型。可大幅减小检查点大小（例如 27B 模型约 150 MiB，而完整模型约 54 GiB）。</p></li>
+</ul>
+</li>
+</ul>
+<p><strong>参考模型</strong></p>
+<p>当 <code class="docutils literal notranslate"><span class="pre">actor.use_kl_loss</span></code> 和/或 <code class="docutils literal notranslate"><span class="pre">algorithm.use_kl_in_reward</span></code> 为 True 时启用参考模型。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.ref</span></code>：FSDP 配置与 actor 相同。<strong>对于大于 7B 的模型，建议默认开启 ref 的卸载</strong>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.ref.log_prob_micro_batch_size</span></code>：[即将弃用，请使用 log_prob_micro_batch_size_per_gpu] 计算 <code class="docutils literal notranslate"><span class="pre">ref_log_prob</span></code> 时一次前向传播的批次大小。此值为全局数量。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.ref.log_prob_micro_batch_size_per_gpu</span></code>：计算 <code class="docutils literal notranslate"><span class="pre">ref_log_prob</span></code> 时一次前向传播的批次大小。此值为每张 GPU 的本地数量。</p></li>
+</ul>
+<p><strong>Rollout 模型</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.name</span></code>：hf/vllm/sglang。</p></li>
+<li><p>Rollout（自回归）参数。键应与 vLLM（大模型推理引擎） 的 <code class="docutils literal notranslate"><span class="pre">SamplingParams</span></code> 中的属性名一致。</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">temperature</span></code>、<code class="docutils literal notranslate"><span class="pre">top_k</span></code>、<code class="docutils literal notranslate"><span class="pre">top_p</span></code> 等：<code class="docutils literal notranslate"><span class="pre">SamplingParams</span></code> 中的采样参数。</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.dtype</span></code>：rollout 模型参数类型，应与 FSDP/Megatron 后端中的 actor 模型参数类型一致。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.gpu_memory_utilization</span></code>:</p>
+<ul>
+<li><p>对于 vLLM v0.7.0 及以上版本：vLLM 实例使用的 GPU <strong>总</strong>显存比例。</p></li>
+<li><p>对于 SGLang（大模型推理与服务框架）：对应 <code class="docutils literal notranslate"><span class="pre">mem_fraction_static</span></code>，用于模型权重、KV cache（键值缓存）等 <strong>静态</strong>显存的空闲 GPU 显存比例。</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.tensor_model_parallel_size</span></code>：rollout 的 TP（张量并行）规模。仅对 vllm 有效。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.log_prob_micro_batch_size</span></code>：[即将弃用，请使用 log_prob_micro_batch_size_per_gpu] 计算 <code class="docutils literal notranslate"><span class="pre">log_prob</span></code> 时一次前向传播的批次大小。此值为全局数量。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.log_prob_micro_batch_size_per_gpu</span></code>：重新计算 <code class="docutils literal notranslate"><span class="pre">log_prob</span></code> 时每张 GPU 的 micro batch（微批次）大小（一次前向传播的批次大小）。此值为每张 GPU 的本地数量。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.do_sample</span></code>：训练 rollout 时是否采样。设为 False 时，rollout 模型采用贪心采样。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.val_kwargs`</span></code>：专用于验证的采样参数。</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">top_k</span></code>：Top-k 采样参数。vLLM rollout 默认为 -1，HF rollout 默认为 0。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">top_p</span></code>：Top-p 采样参数。默认为 1.0（禁用）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">temperature</span></code>：采样温度。默认为 0（确定性贪心）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">n</span></code>：验证时生成的响应数。默认为 1。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">do_sample</span></code>：验证时是否采样。默认为 False，以产生确定性输出。设为 True 时，rollout 使用 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.val_kwargs</span></code> 参数（top_k、top_p、temperature）控制采样行为。</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.engine_kwargs.vllm</span></code>：额外 vllm 引擎参数，详情参见 vllm 官方文档。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.engine_kwargs.sglang</span></code>：额外 sglang 引擎参数，详情参见 sglang 官方文档。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.ignore_eos</span></code>：是否忽略 EOS token（序列结束词元），在生成 EOS token 后继续生成 token。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.free_cache_engine</span></code>：在 rollout 生成阶段结束后卸载 KVCache。默认为 True。设为 True 时，vllm v0.5.4 和 v0.6.3 需禁用 CUDAGraph（CUDA（NVIDIA 的并行计算平台） 图）（将 <code class="docutils literal notranslate"><span class="pre">enforce_eager</span></code> 设为 True）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.enforce_eager</span></code>：是否在 vLLM 生成中使用 CUDAGraph。默认设为 True，禁用 CUDAGraph。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.load_format</span></code>：使用哪种权重加载器将 actor 模型权重加载到 rollout 模型。</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">auto</span></code>：使用 Megatron 权重加载器。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">megatron</span></code>：使用 Megatron 权重加载器，配合 Megatron 后端部署。输入模型 <code class="docutils literal notranslate"><span class="pre">state_dict()</span></code> 已沿 TP 维分片，并沿 PP（流水线并行）维聚合。该加载器要求 rollout 和 actor 模型的参数形状及名称一致。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dtensor</span></code>：使用 Huggingface 权重加载器时的默认方案。配合 FSDP 后端部署，state_dict_type 为 <code class="docutils literal notranslate"><span class="pre">StateDictType.SHARDED_STATE_DICT</span></code>。推荐使用此加载器。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hf</span></code>：使用 Huggingface 权重加载器。配合 FSDP 后端部署，state_dict_type 为 <code class="docutils literal notranslate"><span class="pre">StateDictType.FULL_STATE_DICT</span></code>。无需为 vLLM 实现的每个模型重写加载器，但会导致更高的峰值显存占用。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dummy_hf</span></code>、<code class="docutils literal notranslate"><span class="pre">dummy_megatron</span></code>、<code class="docutils literal notranslate"><span class="pre">dummy_dtensor</span></code>：随机初始化。</p></li>
+</ul>
+</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">说明</p>
+<p><strong>注意</strong>：此配置字段只需从 <code class="docutils literal notranslate"><span class="pre">dummy_megatron</span></code>、<code class="docutils literal notranslate"><span class="pre">dummy_dtensor</span></code>、<code class="docutils literal notranslate"><span class="pre">dummy_hf</span></code> 中选择 rollout 初始化方式，hybrid engine 在 actor/rollout 权重同步时会选择相应加载器（即 <code class="docutils literal notranslate"><span class="pre">megatron</span></code>、<code class="docutils literal notranslate"><span class="pre">dtensor</span></code>、<code class="docutils literal notranslate"><span class="pre">hf</span></code>）。</p>
+</div>
+<section id="megatron-optimizer-and-optimizer-parameter-scheduler">
+<h4>Megatron 优化器与优化器参数调度器<a class="headerlink" href="#megatron-optimizer-and-optimizer-parameter-scheduler" title="Link to this heading"></a></h4>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">optim</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">optimizer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">adam</span>
+<span class="w">  </span><span class="nt">lr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1e-6</span>
+<span class="w">  </span><span class="nt">clip_grad</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+<span class="w">  </span><span class="nt">total_training_steps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-1</span><span class="w">  </span><span class="c1"># must be override by program</span>
+<span class="w">  </span><span class="nt">lr_warmup_init</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span><span class="w">  </span><span class="c1"># initial learning rate for warmup, default to 0.0</span>
+<span class="w">  </span><span class="nt">lr_warmup_steps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-1</span><span class="w"> </span><span class="c1"># Prioritized. Negative values mean delegating to lr_warmup_steps_ratio.</span>
+<span class="w">  </span><span class="nt">lr_warmup_steps_ratio</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.</span><span class="w">  </span><span class="c1"># the total steps will be injected during runtime</span>
+<span class="w">  </span><span class="nt">lr_decay_steps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">  </span><span class="nt">lr_decay_style</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">constant</span><span class="w"> </span><span class="c1"># select from constant/linear/cosine/inverse_square_root</span>
+<span class="w">  </span><span class="nt">min_lr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span><span class="w"> </span><span class="c1"># minimum learning rate, default to 0.0</span>
+<span class="w">  </span><span class="nt">weight_decay</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.01</span>
+<span class="w">  </span><span class="nt">weight_decay_incr_style</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">constant</span><span class="w"> </span><span class="c1"># select from constant/linear/cosine</span>
+<span class="w">  </span><span class="nt">lr_wsd_decay_style</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">exponential</span><span class="w"> </span><span class="c1"># select from constant/exponential/cosine</span>
+<span class="w">  </span><span class="nt">lr_wsd_decay_steps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">  </span><span class="nt">use_checkpoint_opt_param_scheduler</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span><span class="w"> </span><span class="c1"># use checkpoint optimizer parameter scheduler</span>
+</pre></div>
+</div>
+<p>注意，Megatron 优化器与 FSDP 优化器的 API（应用编程接口） 有一些差异。</p>
+<ul class="simple">
+<li><p>Megatron 优化器调度器将 lr_warmup 之后的时段称为 lr_decay_steps，因此 <code class="docutils literal notranslate"><span class="pre">lr_scheduler_type</span></code> 实际表示 warmup（预热）之后的学习率衰减方式。</p></li>
+<li><p>Megatron 优化器还支持 weight decay（权重衰减）系数的衰减机制。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">use_checkpoint_opt_param_scheduler</span></code> 决定是否使用检查点中的优化器参数调度器。设为 True 时，调度器会保存在检查点中，并在恢复训练时从检查点加载。</p></li>
+</ul>
+<p>关于学习率衰减，原始 Megatron 预训练的 <code class="docutils literal notranslate"><span class="pre">lr_decay_style</span></code> 默认为 <code class="docutils literal notranslate"><span class="pre">linear</span></code>，表示将学习率从初始值线性衰减至 <code class="docutils literal notranslate"><span class="pre">min_lr</span></code>，在 <code class="docutils literal notranslate"><span class="pre">lr_decay_steps</span></code> 内完成。verl 为与 FSDP 默认行为一致，将默认 <code class="docutils literal notranslate"><span class="pre">lr_decay_style</span></code> 设为 <code class="docutils literal notranslate"><span class="pre">constant</span></code>，即预热后保持学习率恒定。</p>
+</section>
+</section>
+<section id="critic-model">
+<h3>Critic（价值模型）<a class="headerlink" href="#critic-model" title="Link to this heading"></a></h3>
+<p>Critic 的大多数参数与 Actor 模型类似。</p>
+</section>
+<section id="reward-model">
+<h3>奖励模型<a class="headerlink" href="#reward-model" title="Link to this heading"></a></h3>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">reward_model</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">enable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span>
+<span class="w">  </span><span class="nt">model</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">input_tokenizer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${actor_rollout_ref.model.path}</span><span class="w">  </span><span class="c1"># set this to null if the chat template is identical</span>
+<span class="w">    </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">~/models/Anomy-RM-v0.1</span>
+<span class="w">    </span><span class="nt">external_lib</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${actor_rollout_ref.model.external_lib}</span>
+<span class="w">    </span><span class="nt">trust_remote_code</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span>
+<span class="w">    </span><span class="nt">fsdp_config</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">min_num_params</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<span class="w">      </span><span class="nt">param_offload</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span>
+<span class="w">  </span><span class="nt">micro_batch_size_per_gpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">16</span>
+<span class="w">  </span><span class="nt">max_length</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">  </span><span class="nt">reward_manager</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">naive</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">reward_model.enable</span></code>：是否启用奖励模型。为 False 时，只通过用户定义的奖励函数计算奖励。GSM8K 和 Math 示例禁用奖励模型；使用 full_hh_rlhf 的 RLHF（人类反馈强化学习）对齐示例采用奖励模型评估响应。为 False 时，后续参数无效。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">reward_model.model</span></code></p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">input_tokenizer</span></code>：输入 tokenizer。若奖励模型与策略的对话模板不一致，需先解码为纯文本，再应用 RM 的 chat_template，最后用 RM 评分。模板一致时可设为 null。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">path</span></code>：RM 的 HDFS 或本地路径。RM 仅支持 AutoModelForSequenceClassification。其他模型类型需定义自己的 RewardModelWorker 并从代码传入。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">trust_remote_code</span></code>：是否启用加载远程代码模型，默认为 False。</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">reward_model.reward_manager</span></code>：Reward Manager（奖励管理器），定义基于规则的奖励计算与不同奖励来源的处理机制。默认为 <code class="docutils literal notranslate"><span class="pre">naive</span></code>。如果所有验证函数都支持多进程安全，可设为 <code class="docutils literal notranslate"><span class="pre">prime</span></code> 实现并行验证。</p></li>
+</ul>
+</section>
+<section id="customized-reward-function">
+<h3>自定义奖励函数<a class="headerlink" href="#customized-reward-function" title="Link to this heading"></a></h3>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">custom_reward_function</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">compute_score</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">custom_reward_function.path</span></code>：包含自定义奖励函数的文件路径。未指定时使用预实现的奖励函数。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">custom_reward_function.name</span></code>（可选）：指定文件中的奖励函数名称。默认为 ‘compute_score’。</p></li>
+</ul>
+</section>
+<section id="algorithm">
+<h3>算法<a class="headerlink" href="#algorithm" title="Link to this heading"></a></h3>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">algorithm</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">gamma</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+<span class="w">  </span><span class="nt">lam</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+<span class="w">  </span><span class="nt">adv_estimator</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gae</span>
+<span class="w">  </span><span class="nt">use_kl_in_reward</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span>
+<span class="w">  </span><span class="nt">kl_penalty</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kl</span><span class="w">  </span><span class="c1"># how to estimate kl divergence</span>
+<span class="w">  </span><span class="nt">kl_ctrl</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fixed</span>
+<span class="w">    </span><span class="nt">kl_coef</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.005</span>
+<span class="w">    </span><span class="nt">horizon</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10000</span>
+<span class="w">    </span><span class="nt">target_kl</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.1</span>
+<span class="w">  </span><span class="c1"># Rollout Correction</span>
+<span class="w">  </span><span class="nt">rollout_correction</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">rollout_is</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># IS weights</span>
+<span class="w">    </span><span class="nt">rollout_is_threshold</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.0</span><span class="w">  </span><span class="c1"># Upper threshold for IS weights</span>
+<span class="w">    </span><span class="nt">rollout_rs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Rejection sampling</span>
+<span class="w">    </span><span class="nt">rollout_rs_threshold</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># RS upper threshold</span>
+</pre></div>
+</div>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">gamma</span></code>：折扣因子。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lam</span></code>：GAE（广义优势估计）中的偏差与方差权衡。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">adv_estimator</span></code>：支持 <code class="docutils literal notranslate"><span class="pre">gae</span></code>、<code class="docutils literal notranslate"><span class="pre">grpo</span></code>、<code class="docutils literal notranslate"><span class="pre">reinforce_plus_plus</span></code>、<code class="docutils literal notranslate"><span class="pre">reinforce_plus_plus_baseline</span></code>、<code class="docutils literal notranslate"><span class="pre">rloo</span></code>、<code class="docutils literal notranslate"><span class="pre">rloo_vectorized</span></code>、<code class="docutils literal notranslate"><span class="pre">grpo_vectorized</span></code>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">use_kl_in_reward</span></code>：是否启用奖励内 KL 惩罚。默认为 False。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">kl_penalty</span></code>：支持 <code class="docutils literal notranslate"><span class="pre">kl</span></code>、<code class="docutils literal notranslate"><span class="pre">abs</span></code>、<code class="docutils literal notranslate"><span class="pre">mse</span></code>、<code class="docutils literal notranslate"><span class="pre">low_var_kl</span></code> 和 <code class="docutils literal notranslate"><span class="pre">full</span></code>。控制 actor 与参考策略之间 KL 散度的计算方式。具体选项参见 <cite>kl_penalty()</cite>，位于 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/trainer/ppo/core_algos.py">core_algos.py</a> 中。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">kl_ctrl</span></code>：奖励内 kl_penalty 控制器配置。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">kl_coef</span></code>：奖励内 kl_penalty 的（初始）系数。默认为 0.001。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">type</span></code>：‘fixed’ 表示 FixedKLController，‘adaptive’ 表示 AdaptiveKLController。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">horizon</span></code> 和 <code class="docutils literal notranslate"><span class="pre">target_kl</span></code>：详情参见 AdaptiveKLController 源码。</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rollout_correction</span></code>：Rollout Correction（采样校正）配置（嵌套字典）。设为 <code class="docutils literal notranslate"><span class="pre">null</span></code> 时禁用。启用时包含：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">rollout_is</span></code>：IS（重要性采样）权重聚合层级，设为 <code class="docutils literal notranslate"><span class="pre">null</span></code> 禁用 IS 权重。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rollout_is_threshold</span></code>：IS 权重上限阈值（如 2.0）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rollout_rs</span></code>：rejection sampling（拒绝采样）模式，设为 <code class="docutils literal notranslate"><span class="pre">null</span></code> 禁用 RS。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rollout_rs_threshold</span></code>：RS 上限阈值。</p></li>
+</ul>
+<p>注意：Rollout Correction 要求设置 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.calculate_log_probs=True</span></code>。</p>
+</li>
+</ul>
+</section>
+<section id="trainer">
+<h3>Trainer（训练器）<a class="headerlink" href="#trainer" title="Link to this heading"></a></h3>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">trainer</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">total_epochs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">30</span>
+<span class="w">  </span><span class="nt">project_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">verl_examples</span>
+<span class="w">  </span><span class="nt">experiment_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gsm8k</span>
+<span class="w">  </span><span class="nt">logger</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'console'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'wandb'</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">log_val_generations</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<span class="w">  </span><span class="nt">nnodes</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">  </span><span class="nt">n_gpus_per_node</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8</span>
+<span class="w">  </span><span class="nt">save_freq</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-1</span>
+<span class="w">  </span><span class="nt">val_before_train</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+<span class="w">  </span><span class="nt">test_freq</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+<span class="w">  </span><span class="nt">critic_warmup</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<span class="w">  </span><span class="nt">default_hdfs_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w"> </span><span class="c1"># hdfs checkpoint path</span>
+<span class="w">  </span><span class="nt">default_local_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">checkpoints/${trainer.project_name}/${trainer.experiment_name}</span><span class="w"> </span><span class="c1"># local checkpoint path</span>
+<span class="w">  </span><span class="nt">resume_mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">auto</span><span class="w"> </span><span class="c1"># or disable or resume_path if resume_from_path is set</span>
+<span class="w">  </span><span class="nt">resume_from_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">  </span><span class="nt">checkpoint_callback_class</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">  </span><span class="nt">remove_previous_ckpt_in_save</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span>
+<span class="w">  </span><span class="nt">del_local_ckpt_after_load</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span>
+<span class="w">  </span><span class="nt">ray_wait_register_center_timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">300</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">trainer.total_epochs</span></code>：训练 epoch 数。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">trainer.project_name</span></code>：用于 wandb、swanlab、mlflow。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">trainer.experiment_name</span></code>：用于 wandb、swanlab、mlflow。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">trainer.logger</span></code>：支持 console、wandb、swanlab、mlflow、tensorboard、trackio 和 rl_insight。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">trainer.log_val_generations</span></code>：验证时记录的生成结果数（默认 <code class="docutils literal notranslate"><span class="pre">0</span></code>）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">trainer.nnodes</span></code>：训练使用的节点数。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">trainer.n_gpus_per_node</span></code>：每个节点的 GPU 数。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">trainer.save_freq</span></code>：保存 actor 和 critic 模型检查点的频率（按迭代次数）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">trainer.val_before_train</span></code>：是否在训练前运行验证。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">trainer.test_freq</span></code>：验证频率（按迭代次数）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">trainer.critic_warmup</span></code>：正式策略学习前训练 critic 模型的迭代次数。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">trainer.resume_mode</span></code>：恢复训练模式，支持 <code class="docutils literal notranslate"><span class="pre">disable</span></code>、<code class="docutils literal notranslate"><span class="pre">auto</span></code> 和 <code class="docutils literal notranslate"><span class="pre">resume_path</span></code>。设为默认 <code class="docutils literal notranslate"><span class="pre">auto</span></code> 时，自动从 <code class="docutils literal notranslate"><span class="pre">default_local_dir</span></code> 的最新检查点恢复。设为 <code class="docutils literal notranslate"><span class="pre">resume_path</span></code> 时，从 <code class="docutils literal notranslate"><span class="pre">resume_from_path</span></code> 指定的路径恢复。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">trainer.resume_from_path</span></code>：恢复训练的来源路径。仅当 <code class="docutils literal notranslate"><span class="pre">resume_mode</span></code> 设为 <code class="docutils literal notranslate"><span class="pre">resume_path</span></code> 时有效。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">trainer.checkpoint_callback_class</span></code>：用户定义的检查点 callback（回调）的完全限定类名（<code class="docutils literal notranslate"><span class="pre">CheckpointCallback</span></code> 的子类）。在 driver（驱动进程）上实例化；每次保存检查点后调用其 <code class="docutils literal notranslate"><span class="pre">on_save</span></code> hook（钩子）。接口参见 <a class="reference internal" href="../advance/checkpoint.html"><span class="doc">使用 Checkpoint（检查点）支持容错训练</span></a>。默认为 null（无回调）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">trainer.remove_previous_ckpt_in_save</span></code>：是否删除保存目录中的旧检查点。默认为 False。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">trainer.del_local_ckpt_after_load</span></code>：加载检查点后是否删除本地检查点。默认为 False。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">trainer.ray_wait_register_center_timeout</span></code>：等待 Ray（分布式计算框架） 注册中心就绪的超时时间。默认为 300 秒。</p></li>
+</ul>
+<p>此图说明配置如何影响训练。</p>
+<p><a class="reference external" href="https://excalidraw.com/#json=pfhkRmiLm1jnnRli9VFhb,Ut4E8peALlgAUpr7E5pPCA">https://excalidraw.com/#json=pfhkRmiLm1jnnRli9VFhb,Ut4E8peALlgAUpr7E5pPCA</a></p>
+<img alt="https://github.com/user-attachments/assets/16aebad1-0da6-4eb3-806d-54a74e712c2d" src="https://github.com/user-attachments/assets/16aebad1-0da6-4eb3-806d-54a74e712c2d" />
+</section>
+</section>
+<section id="evaluation-yaml">
+<h2>evaluation.yaml<a class="headerlink" href="#evaluation-yaml" title="Link to this heading"></a></h2>
+<section id="id2">
+<h3>数据<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">data</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/tmp/math_Qwen2-7B-Instruct.parquet</span>
+<span class="w">  </span><span class="nt">prompt_key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">prompt</span>
+<span class="w">  </span><span class="nt">response_key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">responses</span>
+<span class="w">  </span><span class="nt">data_source_key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data_source</span>
+<span class="w">  </span><span class="nt">reward_model_key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reward_model</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">data.path</span></code>：数据集文件路径（Parquet 格式）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data.prompt_key</span></code>：数据集中 prompt 所在字段。默认为 ‘prompt’。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data.response_key</span></code>：保存生成响应的键，应为表示响应的字符串列表。默认为 ‘responses’。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data.data_source_key</span></code>：用于分开计算不同数据来源的指标，确保独立计算各来源指标。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data.reward_model_key</span></code>：保存参考答案的键。参考答案通常作为任务的 ground truth（标准答案）或测试用例。</p></li>
+</ul>
+</section>
+<section id="id3">
+<h3>自定义奖励函数<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">custom_reward_function</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">compute_score</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">custom_reward_function.path</span></code>：包含自定义奖励函数的文件路径。未指定时使用预实现的奖励函数。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">custom_reward_function.name</span></code>（可选）：指定文件中的奖励函数名称。默认为 ‘compute_score’。</p></li>
+</ul>
+</section>
+</section>
+<section id="sft-trainer-yaml-for-sft-fsdp-backend">
+<h2>SFT FSDP 后端的 sft_trainer.yaml<a class="headerlink" href="#sft-trainer-yaml-for-sft-fsdp-backend" title="Link to this heading"></a></h2>
+<section id="optim">
+<h3>优化器<a class="headerlink" href="#optim" title="Link to this heading"></a></h3>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">optim</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">optimizer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AdamW</span>
+<span class="w">  </span><span class="nt">optimizer_impl</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">torch.optim</span>
+<span class="w">  </span><span class="nt">lr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1e-5</span>
+<span class="w">  </span><span class="nt">weight_decay</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.01</span>
+<span class="w">  </span><span class="nt">lr_warmup_steps_ratio</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.1</span>
+<span class="w">  </span><span class="nt">clip_grad</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+<span class="w">  </span><span class="nt">lr_scheduler</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cosine</span>
+<span class="w">  </span><span class="nt">override_optimizer_config</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">optimizer</span></code>：优化器类名称（如 <code class="docutils literal notranslate"><span class="pre">&quot;AdamW&quot;</span></code>、<code class="docutils literal notranslate"><span class="pre">&quot;AdamW8bit&quot;</span></code>、<code class="docutils literal notranslate"><span class="pre">&quot;_AdamW&quot;</span></code>），与模块中的类名一致。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">optimizer_impl</span></code>：导入优化器的模块路径（如 <code class="docutils literal notranslate"><span class="pre">&quot;torch.optim&quot;</span></code>、<code class="docutils literal notranslate"><span class="pre">&quot;torchao.optim&quot;</span></code>、<code class="docutils literal notranslate"><span class="pre">&quot;bitsandbytes.optim&quot;</span></code>）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">optim.lr</span></code>：优化器学习率。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">optim.weight_decay</span></code>：优化器权重衰减。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">optim.lr_warmup_steps_ratio</span></code>：预热步数与总训练步数之比。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">optim.clip_grad</span></code>：梯度裁剪值。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">optim.lr_scheduler</span></code>：学习率调度器类型。选项：</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">cosine</span></code>：带预热的余弦学习率调度器（默认）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">wsd</span></code>：Warmup-Stable-Decay（预热-稳定-衰减）调度器，在预热和衰减之间提供稳定学习率阶段。</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">override_optimizer_config</span></code>：优化器专属额外关键字参数的字典。例如使用 <code class="docutils literal notranslate"><span class="pre">torchao.optim</span></code> 的 <code class="docutils literal notranslate"><span class="pre">_AdamW</span></code> 并启用 BF16 随机舍入：<code class="docutils literal notranslate"><span class="pre">{&quot;bf16_stochastic_round&quot;:</span> <span class="pre">true}</span></code></p></li>
+</ul>
+</section>
+<section id="model">
+<h3>模型<a class="headerlink" href="#model" title="Link to this heading"></a></h3>
+<p>Model 的大多数参数与 Reward Model 类似。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">model</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">partial_pretrain</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">~/models/gemma-1.1-7b-it</span>
+<span class="w">  </span><span class="nt">fsdp_config</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">model_dtype</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fp32</span>
+<span class="w">    </span><span class="nt">wrap_policy</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">min_num_params</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<span class="w">    </span><span class="nt">cpu_offload</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span>
+<span class="w">    </span><span class="nt">offload_params</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span>
+<span class="w">  </span><span class="nt">external_lib</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">  </span><span class="nt">enable_gradient_checkpointing</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span>
+<span class="w">  </span><span class="nt">trust_remote_code</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span>
+<span class="w">  </span><span class="nt">lora_rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<span class="w">  </span><span class="nt">lora_alpha</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">16</span>
+<span class="w">  </span><span class="nt">target_modules</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">all-linear</span>
+<span class="w">  </span><span class="nt">use_liger</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">partial_pretrain</span></code>：预训练模型的 HDFS 或本地路径。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fsdp_config</span></code></p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">model_dtype</span></code>：模型参数类型，默认为 <code class="docutils literal notranslate"><span class="pre">fp32</span></code>。支持：<code class="docutils literal notranslate"><span class="pre">bf16</span></code>、<code class="docutils literal notranslate"><span class="pre">fp16</span></code>、<code class="docutils literal notranslate"><span class="pre">fp32</span></code>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cpu_offload</span></code>：是否为 FSDP 启用 CPU（中央处理器） 卸载。为 True 时以 offload_params 作为参数。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">offload_params</span></code>：不参与计算时是否将参数卸载至 CPU。为 True 时梯度也卸载至 CPU，优化器步骤在 CPU 上运行。</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lora_rank</span></code>：LoRA 模型的秩，默认为 0。若 <code class="docutils literal notranslate"><span class="pre">lora_rank</span></code>&gt;0，则训练 LoRA 模块而非微调整个模型。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lora_alpha</span></code>：LoRA 缩放的 alpha 参数，默认为 16。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">target_modules</span></code>：应用 adapter 的模块名称，默认为 <code class="docutils literal notranslate"><span class="pre">all-linear</span></code>。详情参见 <a class="reference external" href="https://huggingface.co/docs/peft/v0.15.0/en/package_reference/lora#peft.LoraConfig.target_modules">peft docs</a>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">use_liger</span></code>：是否启用 Liger kernel（Liger 算子），默认为 False。为 True 时将其应用于模型（依赖 <code class="docutils literal notranslate"><span class="pre">liger-kernel&gt;=0.8.2</span></code>）。</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../preparation/reward_function.html" class="btn btn-neutral float-left" title="Implement Reward Function for Dataset" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ppo_code_architecture.html" class="btn btn-neutral float-right" title="PPO Example Architecture" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024 ByteDance Seed Foundation MLSys Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

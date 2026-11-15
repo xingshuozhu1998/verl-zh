@@ -1,0 +1,766 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。 &mdash; verl  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=27552b18" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/runllm-widget.js?v=53011e60"></script>
+      <script src="../_static/js/resizable-sidebar.js?v=5610fd81"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Agent Loop" href="agent_loop.html" />
+    <link rel="prev" title="Use RL-Insight to Monitor Training" href="rl_insight.html" /> 
+<script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/advance/skip_manager.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../chinese-font.css"><script defer src="../offline.js"></script></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            verl
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">快速开始</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../start/install.html">安装</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">快速入门：在 GSM8K（小学数学题数据集）上进行 PPO（近端策略优化）训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/multinode.html">多节点训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/ray_debug_tutorial.html">Ray（分布式计算框架）调试教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/more_resources.html">更多资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/agentic_rl.html">Agentic RL（智能体强化学习）训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">编程指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../extend_guide.html">如何扩展 verl（大模型强化学习训练框架）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hybrid_flow.html">HybridFlow（混合流）编程指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../single_controller.html">The Design of <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">数据准备</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/prepare_data.html">准备后训练数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/reward_function.html">为数据集实现奖励函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">配置</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/config.html">配置说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/skypilot_examples.html">SkyPilot（集群任务管理工具）示例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">算法</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../algo/ppo.html">Proximal Policy Optimization（近端策略优化，PPO（近端策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/grpo.html">Group Relative Policy Optimization（组相对策略优化，GRPO（组相对策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dapo.html">实践方案：Decoupled Clip and Dynamic Sampling Policy Optimization（解耦裁剪与动态采样策略优化，DAPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/spin.html">实践方案：Self-Play Fine-Tuning（自博弈微调，SPIN）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/sppo.html">实践方案：Self-Play Preference Optimization（自博弈偏好优化，SPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/entropy.html">实践方案：熵机制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opo.html">On-Policy RL（强化学习） with Optimal Reward Baseline（使用最优奖励基线的同策略强化学习，OPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/baseline.html">算法基线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/gpg.html">GPG：Group Policy Gradient（组策略梯度）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr.html">Rollout Correction（策略采样分布修正）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr_math.html">Mathematical Formulations of Rollout Correction Methods in <code class="docutils literal notranslate"><span class="pre">verl</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/otb.html">Optimal Token Baseline（最优词元基线，OTB）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dppo.html">Divergence Proximal Policy Optimization（散度近端策略优化，DPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opd.html">On-Policy Distillation（同策略蒸馏，OPD）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dro.html">Direct Reward Optimization（直接奖励优化）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/torchtitan_workers.html">TorchTitan（PyTorch（深度学习框架） 原生大模型训练框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/sglang_worker.html">SGLang（大模型推理与服务框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/trtllm_worker.html">TensorRT-LLM（大模型推理优化框架） 后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">性能调优指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../perf/dpsk.html">训练 DeepSeek 671b</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dynamic_context_parallel.html">Dynamic Context Parallelism（动态上下文并行）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/best_practices.html">Verl LLM（大语言模型）最佳实践（DAPO（解耦裁剪与动态采样策略优化）+ Qwen3-235B（通义千问模型））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/perf_tuning.html">性能调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/rollout_kv_offload.html">通过 Mooncake-Store 卸载 Rollout KV Cache</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../README_vllm0.8.html">升级到 vLLM（大模型推理引擎）&gt;= 0.8</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/device_tuning.html">RL（强化学习）所需硬件资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/verl_profiler_system.html">verl（大模型强化学习训练框架） Profiler System（性能剖析系统）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/nsight_profiling.html">verl（大模型强化学习训练框架） 中的 NVIDIA（英伟达） Nsight Systems（系统性能剖析工具）profiling（性能剖析）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/torch_profiling.html">verl（大模型强化学习训练框架） 中的 PyTorch（深度学习框架） Profiling（性能剖析）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">添加新模型</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">低精度</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="checkpoint.html">使用 Checkpoint（检查点）支持容错训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rope.html">RoPE Scaling（旋转位置编码缩放）覆盖配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="attention_implementation.html">覆盖注意力实现</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ppo_lora.html">支持 LoRA（低秩适配）的 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/multiturn.html">多轮 Rollout（轨迹采样）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="placement.html">Ray（分布式计算框架）API（应用编程接口）设计教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dpo_extension.html">扩展到其他 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#overview">1. 概述</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#typical-use-cases">典型用例</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#supported-entry-points-today">当前支持的入口</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#configuration-skip-rollout-skip-rollout-tq-skip-async-rollout">2. Configuration (<code class="docutils literal notranslate"><span class="pre">skip.rollout</span></code> / <code class="docutils literal notranslate"><span class="pre">skip.rollout_tq</span></code> / <code class="docutils literal notranslate"><span class="pre">skip.async_rollout</span></code>)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#parameters">参数</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#repeat-step-selection"><code class="docutils literal notranslate"><span class="pre">repeat</span></code> step selection</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#rollout-async-rollout-rolloutskip-find-latest-step"><code class="docutils literal notranslate"><span class="pre">rollout</span></code> / <code class="docutils literal notranslate"><span class="pre">async_rollout</span></code> (<code class="docutils literal notranslate"><span class="pre">RolloutSkip._find_latest_step</span></code>)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#rollout-tq-rollouttqskip-resolve-load-step-v1"><code class="docutils literal notranslate"><span class="pre">rollout_tq</span></code> (<code class="docutils literal notranslate"><span class="pre">RolloutTqSkip._resolve_load_step_v1</span></code>)</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#hydra-cli-examples">Hydra CLI（命令行接口）示例</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#on-disk-layout">磁盘布局</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#minimal-workflow-cache">最小工作流（cache）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#relationship-to-legacy-rolloutskip">与旧版 RolloutSkip 的关系</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#rollout-quick-start-rollout-role">3. Rollout quick start (<code class="docutils literal notranslate"><span class="pre">rollout</span></code> role)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#trainer-v1-quick-start-rollout-tq-role">4. Trainer V1 quick start (<code class="docutils literal notranslate"><span class="pre">rollout_tq</span></code> role)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#wiring">接入方式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#method-splitting">方法拆分</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#two-phase-flow">两阶段流程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#on-disk-format-tq-batch-pt">On-disk format: <code class="docutils literal notranslate"><span class="pre">tq_batch.pt</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#why-kv-batch-get-without-select-fields">Why <code class="docutils literal notranslate"><span class="pre">kv_batch_get</span></code> without <code class="docutils literal notranslate"><span class="pre">select_fields</span></code>?</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#cache-hit-injection-key-remapping">缓存命中注入：键重映射</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#fully-async-quick-start-async-rollout-role">5. Fully async quick start (<code class="docutils literal notranslate"><span class="pre">async_rollout</span></code> role)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#step-key-from-sample-id">Step key from <code class="docutils literal notranslate"><span class="pre">sample_id</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#design-and-implementation">6. Design and implementation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#skipmanager-api">SkipManager API（编程接口）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#decorator-flow-annotate-rollout-async-rollout">Decorator flow: <code class="docutils literal notranslate"><span class="pre">annotate</span></code> (<code class="docutils literal notranslate"><span class="pre">rollout</span></code> / <code class="docutils literal notranslate"><span class="pre">async_rollout</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#decorator-flow-annotate-rollout-tq">Decorator flow: <code class="docutils literal notranslate"><span class="pre">annotate</span></code> (<code class="docutils literal notranslate"><span class="pre">rollout_tq</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#baseskip-interface">BaseSkip 接口</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#intercepted-functions">被拦截的函数</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#step-resolution-set-step-vs-support-online-step">Step resolution: <code class="docutils literal notranslate"><span class="pre">set_step</span></code> vs <code class="docutils literal notranslate"><span class="pre">support_online_step</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#extending-with-custom-skip-modules">使用自定义跳过模块扩展</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="agent_loop.html">Agent Loop（智能体运行循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reward_loop.html">Reward Loop（奖励计算循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="grafana_prometheus.html">使用 Prometheus（指标采集系统）和 Grafana（监控可视化平台）监控 Rollout（策略采样生成）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mtp.html">在 SFT（监督微调）/RL（强化学习）训练与推理中使用 MTP（多 token 预测）的指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="determinism.html">用于可复现 RL（强化学习）训练的完全确定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fsdp_turbo_backend.html">FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">硬件支持</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../hardware/multi_chip_support.html">多芯片支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ascend_tutorial/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/data.html">数据接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/single_controller.html">Single Controller（单控制器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/trainer.html">Trainer（训练器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/utils.html">工具函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">博客</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../blog/v0.7.html">verl（大模型强化学习训练框架） 0.7 发布博客</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">常见问题</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../faq/faq.html">常见问题</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">贡献</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/editing-agent-instructions.html">编辑 Agent Instructions（智能体指令）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发笔记</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/sandbox_fusion.html">Sandbox Fusion（代码沙箱服务）工具集成</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动端导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">verl</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/advance/skip_manager.rst.txt" rel="nofollow"> 查看原文源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="skipmanager-skip-everything-in-the-rl-pipeline">
+<h1>SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。<a class="headerlink" href="#skipmanager-skip-everything-in-the-rl-pipeline" title="Link to this heading"></a></h1>
+<p>最后更新：2026-07-08</p>
+<nav class="contents local" id="contents">
+<ul class="simple">
+<li><p><a class="reference internal" href="#overview" id="id3">1. 概述</a></p></li>
+<li><p><a class="reference internal" href="#configuration-skip-rollout-skip-rollout-tq-skip-async-rollout" id="id4">2. Configuration (<code class="docutils literal notranslate"><span class="pre">skip.rollout</span></code> / <code class="docutils literal notranslate"><span class="pre">skip.rollout_tq</span></code> / <code class="docutils literal notranslate"><span class="pre">skip.async_rollout</span></code>)</a></p></li>
+<li><p><a class="reference internal" href="#rollout-quick-start-rollout-role" id="id5">3. Rollout quick start (<code class="docutils literal notranslate"><span class="pre">rollout</span></code> 角色）</a></p></li>
+<li><p><a class="reference internal" href="#trainer-v1-quick-start-rollout-tq-role" id="id6">4. Trainer V1 quick start (<code class="docutils literal notranslate"><span class="pre">rollout_tq</span></code> 角色）</a></p></li>
+<li><p><a class="reference internal" href="#fully-async-quick-start-async-rollout-role" id="id7">5. Fully async quick start (<code class="docutils literal notranslate"><span class="pre">async_rollout</span></code> 角色）</a></p></li>
+<li><p><a class="reference internal" href="#design-and-implementation" id="id8">6. Design and implementation</a></p></li>
+</ul>
+</nav>
+<section id="overview">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">1. 概述</a><a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p><strong>SkipManager</strong>（<code class="docutils literal notranslate"><span class="pre">verl.utils.skip.SkipManager</span></code>）是通用框架，用于在 verl（大模型强化学习训练框架） 训练流程中<strong>跳过选定步骤</strong>。通过在配置的步骤绕过开销较大的阶段，它节省<strong>时间</strong>、<strong>内存</strong>或其他资源，提高调试与实验期间的<strong>开发迭代速度</strong>。</p>
+<p>跳过行为集中配置在顶层 Hydra（配置管理框架）键 <code class="docutils literal notranslate"><span class="pre">skip</span></code> 下。模块按<strong>角色</strong>注册（例如 <code class="docutils literal notranslate"><span class="pre">&quot;rollout&quot;</span></code>、<code class="docutils literal notranslate"><span class="pre">&quot;rollout_tq&quot;</span></code> 或 <code class="docutils literal notranslate"><span class="pre">&quot;async_rollout&quot;</span></code>），并通过 @SkipManager.annotate(role=…) 附加（V1 两阶段路径则使用 <code class="docutils literal notranslate"><span class="pre">&#64;SkipManager.annotate_tq(role=...,</span> <span class="pre">phase=...)</span></code>）。各角色声明配置中的哪些整数<strong>步骤</strong>适用跳过逻辑。<strong>目前仅实现了 rollout 相关角色</strong>；相同机制可扩展至其他流水线阶段（参见第 6 节）。</p>
+<section id="typical-use-cases">
+<h3>典型用例<a class="headerlink" href="#typical-use-cases" title="Link to this heading"></a></h3>
+<p>SkipManager 面向完整训练重复成本较高的开发工作流：</p>
+<ol class="arabic simple">
+<li><p><strong>加快迭代</strong>：在选定步骤跳过开销大的阶段（例如生成），同时执行流水线其余部分。</p></li>
+<li><p><strong>确定性回放</strong>：缓存并重新加载中间结果，在指定步骤复现先前运行。</p></li>
+<li><p><strong>节省资源</strong>：二分定位 bug（程序缺陷）或调优下游逻辑时，避免重复计算或持有大型张量。</p></li>
+</ol>
+<p>内置 <code class="docutils literal notranslate"><span class="pre">rollout</span></code> / <code class="docutils literal notranslate"><span class="pre">rollout_tq</span></code> / <code class="docutils literal notranslate"><span class="pre">async_rollout</span></code> 模块将此机制用于序列生成；新增其他角色时也可沿用相同模式。</p>
+</section>
+<section id="supported-entry-points-today">
+<h3>当前支持的入口<a class="headerlink" href="#supported-entry-points-today" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 38.0%" />
+<col style="width: 28.0%" />
+<col style="width: 34.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>训练入口</p></th>
+<th class="head"><p>跳过角色 / 配置</p></th>
+<th class="head"><p>状态</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">main_ppo.py</span></code>，使用 trainer.use_v1=False（<code class="docutils literal notranslate"><span class="pre">RayPPOTrainer</span></code>）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">skip.rollout</span></code></p></td>
+<td><p><strong>支持</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>main_ppo.py，使用 trainer.use_v1=True（V1 PPOTrainer + TransferQueue（数据传输队列））</p></td>
+<td><p><a href="#id1"><span class="problematic" id="id2">``</span></a>skip.rollout_tq</p></td>
+<td><p><strong>支持</strong>（参见第 4 节）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fully_async_main</span></code> (<code class="docutils literal notranslate"><span class="pre">FullyAsyncRollouter</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">skip.async_rollout</span></code></p></td>
+<td><p><strong>支持</strong></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="configuration-skip-rollout-skip-rollout-tq-skip-async-rollout">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">2. Configuration (<code class="docutils literal notranslate"><span class="pre">skip.rollout</span></code> / <code class="docutils literal notranslate"><span class="pre">skip.rollout_tq</span></code> / <code class="docutils literal notranslate"><span class="pre">skip.async_rollout</span></code>)</a><a class="headerlink" href="#configuration-skip-rollout-skip-rollout-tq-skip-async-rollout" title="Link to this heading"></a></h2>
+<p>三种角色均使用同一套 Hydra 字段（<code class="docutils literal notranslate"><span class="pre">RolloutSkipConfig</span></code> / <code class="docutils literal notranslate"><span class="pre">RolloutTqSkipConfig</span></code> / <code class="docutils literal notranslate"><span class="pre">AsyncRolloutSkipConfig</span></code>，位于 <code class="docutils literal notranslate"><span class="pre">verl/utils/skip/config.py</span></code> 中）。默认值位于 verl/trainer/config/ppo_trainer.yaml 的相应 skip.* 键下。</p>
+<section id="parameters">
+<h3>参数<a class="headerlink" href="#parameters" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>enable</strong>（bool）：该角色的总开关。</p></li>
+<li><p><strong>dump_dir</strong>（str）：缓存分片的根目录（会展开 <code class="docutils literal notranslate"><span class="pre">~</span></code>）。</p></li>
+<li><p><strong>steps</strong>（list[int]）：<em>适用</em>跳过逻辑的步骤。不在此列表中时，被装饰函数始终正常运行。</p>
+<ul>
+<li><p>对于 <code class="docutils literal notranslate"><span class="pre">skip.rollout</span></code>：trainer 的 <strong>global_steps</strong>（通过 <code class="docutils literal notranslate"><span class="pre">SkipManager.set_step</span></code>）。</p></li>
+<li><p>对于 <code class="docutils literal notranslate"><span class="pre">skip.rollout_tq:</span> <span class="pre">trainer</span> <span class="pre">**global_steps**</span> <span class="pre">(via</span> <span class="pre">``SkipManager.set_step</span></code>）。</p></li>
+<li><p>对于 <code class="docutils literal notranslate"><span class="pre">skip.async_rollout</span></code>：从 <code class="docutils literal notranslate"><span class="pre">sample_id</span></code> 解析出的投喂顺序索引（参见第 5 节），<strong>不是</strong> trainer 的 <code class="docutils literal notranslate"><span class="pre">global_steps</span></code>。</p></li>
+</ul>
+</li>
+<li><p><strong>action</strong>（<code class="docutils literal notranslate"><span class="pre">cache</span></code> | <code class="docutils literal notranslate"><span class="pre">repeat</span></code>）：</p>
+<ul>
+<li><p><strong>cache</strong>：当前步骤有有效 dump（数据转储）时，加载并跳过生成；否则执行生成，并写入该步骤目录。</p></li>
+<li><p><strong>repeat</strong>：存在任意有效 dump 时，从下述算法选择的<strong>替代</strong>步骤加载；否则照常生成并转储。</p></li>
+</ul>
+</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">说明</p>
+<p>目前配置只验证 cache 和 repeat，尽管 verl.utils.skip.base_skip 中的 SkipAction 为未来模块列出了更多枚举值。</p>
+</div>
+</section>
+<section id="repeat-step-selection">
+<h3><code class="docutils literal notranslate"><span class="pre">repeat</span></code> 步骤选择<a class="headerlink" href="#repeat-step-selection" title="Link to this heading"></a></h3>
+<section id="rollout-async-rollout-rolloutskip-find-latest-step">
+<h4><code class="docutils literal notranslate"><span class="pre">rollout</span></code> / <code class="docutils literal notranslate"><span class="pre">async_rollout</span></code> (<code class="docutils literal notranslate"><span class="pre">RolloutSkip._find_latest_step</span></code>)<a class="headerlink" href="#rollout-async-rollout-rolloutskip-find-latest-step" title="Link to this heading"></a></h4>
+<p>当 <code class="docutils literal notranslate"><span class="pre">action=repeat</span></code> 且当前步骤目录缺失或不完整时：</p>
+<ol class="arabic simple">
+<li><p>如果<strong>当前</strong>步骤目录有效，使用当前步骤。</p></li>
+<li><p>否则，使用<strong>最大</strong>的可用步骤，要求它<strong>严格小于</strong>当前步骤。</p></li>
+<li><p>否则，使用<strong>最小</strong>的可用步骤，要求它<strong>严格大于</strong>当前步骤。</p></li>
+<li><p>如果不存在有效 dump，则不跳过：封装函数运行，并可能在之后转储。</p></li>
+</ol>
+<p><code class="docutils literal notranslate"><span class="pre">repeat</span></code> <strong>不</strong>保证缓存批次与当前 prompt（提示）或 trainer 步骤匹配；将其用于调试与迭代，需要步骤对齐的回放时优先使用 <code class="docutils literal notranslate"><span class="pre">cache</span></code>。</p>
+</section>
+<section id="rollout-tq-rollouttqskip-resolve-load-step-v1">
+<h4><code class="docutils literal notranslate"><span class="pre">rollout_tq</span></code> (<code class="docutils literal notranslate"><span class="pre">RolloutTqSkip._resolve_load_step_v1</span></code>)<a class="headerlink" href="#rollout-tq-rollouttqskip-resolve-load-step-v1" title="Link to this heading"></a></h4>
+<p>回退策略同上，但检查 V1 格式缓存文件（tq_batch.pt，参见下方磁盘布局），而不是 gen_batch.dp。</p>
+</section>
+</section>
+<section id="hydra-cli-examples">
+<h3>Hydra CLI（命令行接口）示例<a class="headerlink" href="#hydra-cli-examples" title="Link to this heading"></a></h3>
+<p>共置 PPO（近端策略优化）（<code class="docutils literal notranslate"><span class="pre">skip.rollout</span></code>）：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>skip.rollout.enable<span class="o">=</span>True
+skip.rollout.dump_dir<span class="o">=</span>/path/to/rollout_dump
+skip.rollout.steps<span class="o">=[</span><span class="m">1</span>,2,3,10<span class="o">]</span>
+skip.rollout.action<span class="o">=</span>cache
+</pre></div>
+</div>
+<p>基于 TransferQueue 的 V1 trainer（<code class="docutils literal notranslate"><span class="pre">skip.rollout_tq</span></code>）：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>skip.rollout_tq.enable<span class="o">=</span>True
+skip.rollout_tq.dump_dir<span class="o">=</span>/path/to/rollout_dump
+skip.rollout_tq.steps<span class="o">=[</span><span class="m">1</span>,3,5<span class="o">]</span>
+skip.rollout_tq.action<span class="o">=</span>cache
+</pre></div>
+</div>
+<p>完全异步（<code class="docutils literal notranslate"><span class="pre">skip.async_rollout</span></code>）：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>skip.async_rollout.enable<span class="o">=</span>True
+skip.async_rollout.dump_dir<span class="o">=</span>/path/to/rollout_dump
+skip.async_rollout.steps<span class="o">=[</span><span class="m">1</span>,2,3,4,5<span class="o">]</span>
+skip.async_rollout.action<span class="o">=</span>cache
+</pre></div>
+</div>
+<p>仅从 <strong>bash（命令行解释器）</strong> 传入较长步骤列表的方法（不适用于静态 YAML）：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>skip.async_rollout.steps<span class="o">=</span><span class="s2">"[</span><span class="k">$(</span>seq<span class="w"> </span>-s,<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">128</span><span class="k">)</span><span class="s2">]"</span>
+</pre></div>
+</div>
+</section>
+<section id="on-disk-layout">
+<h3>磁盘布局<a class="headerlink" href="#on-disk-layout" title="Link to this heading"></a></h3>
+<p>所有角色共享项目级目录结构；只有各步骤的文件不同。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>{dump_dir}/{experiment_name}_{project_name}/
+    └── GBS{gbs}_N{n}_in{prompt_len}_out{response_len}/
+        ├── {step}/
+        │   ├── gen_batch.dp      # rollout / async_rollout
+        │   ├── tq_batch.pt       # rollout_tq
+        │   └── meta.json
+        └── ...
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>experiment_name</strong> / <strong>project_name</strong>：来自运行配置中的 <code class="docutils literal notranslate"><span class="pre">trainer.experiment_name</span></code> 与 <code class="docutils literal notranslate"><span class="pre">trainer.project_name</span></code>。</p></li>
+<li><p><strong>gbs</strong>、<strong>n</strong>、<strong>prompt_len</strong>、<strong>response_len</strong>：来自 <code class="docutils literal notranslate"><span class="pre">data.gen_batch_size</span></code>（或训练批次大小）、<code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.n</span></code>、<code class="docutils literal notranslate"><span class="pre">data.max_prompt_length</span></code> 和 <code class="docutils literal notranslate"><span class="pre">data.max_response_length</span></code>。</p></li>
+</ul>
+<p>共置 main_ppo 的缓存（<strong>GBS（全局批次大小）</strong> 较大）与完全异步流式缓存（通常为 <strong>GBS=1</strong>）一般<strong>不能</strong>互换，除非元数据匹配。rollout（gen_batch.dp）与 rollout_tq（tq_batch.pt）文件格式不同，即使项目元数据匹配也<strong>绝不能</strong>互换。</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>角色</p></th>
+<th class="head"><p>缓存文件</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>rollout / async_rollout</p></td>
+<td><p>gen_batch.dp</p></td>
+<td><p>通过 DataProto.save_to_disk 保存的 DataProto——完整 generate_sequences 输出（prompts、responses、log_probs 等）。</p></td>
+</tr>
+<tr class="row-odd"><td><p>rollout_tq</p></td>
+<td><p>tq_batch.pt</p></td>
+<td><p>torch.save 保存的数据，包含：tensordict（通过 tq.kv_batch_get 从 TQ 读取的所有轨迹字段）、tags（每条轨迹的标签列表）、keys（轨迹级 TQ 键）、global_steps（int）。详见第 4 节。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="minimal-workflow-cache">
+<h3>最小工作流（cache）<a class="headerlink" href="#minimal-workflow-cache" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p><strong>首次运行</strong>设置 <code class="docutils literal notranslate"><span class="pre">enable=True</span></code>、<code class="docutils literal notranslate"><span class="pre">action=cache</span></code>，并在 <code class="docutils literal notranslate"><span class="pre">steps</span></code> 列出关心的步骤。<code class="docutils literal notranslate"><span class="pre">dump_dir</span></code> 为空 → 执行生成，并为每步写入 <code class="docutils literal notranslate"><span class="pre">the</span> <span class="pre">cache</span> <span class="pre">file</span></code> + <code class="docutils literal notranslate"><span class="pre">meta.json</span></code>。</p></li>
+<li><p><strong>第二次运行</strong>使用相同配置与兼容的 trainer 元数据 → 列出的步骤从磁盘加载，无需重新生成。</p></li>
+<li><p><strong>部分缓存</strong>（缺少一些步骤目录）：缺失步骤在下次运行重新生成；其他步骤若存在则仍从缓存加载。</p></li>
+</ol>
+</section>
+<section id="relationship-to-legacy-rolloutskip">
+<h3>与旧版 RolloutSkip 的关系<a class="headerlink" href="#relationship-to-legacy-rolloutskip" title="Link to this heading"></a></h3>
+<p>如果<strong>同时</strong>满足 <code class="docutils literal notranslate"><span class="pre">skip.rollout.enable</span></code> 和旧版 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.skip.enable</span></code> 为 true，SkipManager 发出 <code class="docutils literal notranslate"><span class="pre">DeprecationWarning</span></code>，并<strong>强制</strong>将旧版标志设为 <code class="docutils literal notranslate"><span class="pre">False</span></code>，确保只运行一种机制。</p>
+</section>
+</section>
+<section id="rollout-quick-start-rollout-role">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">3. Rollout quick start (<code class="docutils literal notranslate"><span class="pre">rollout</span></code> 角色）</a><a class="headerlink" href="#rollout-quick-start-rollout-role" title="Link to this heading"></a></h2>
+<p>使用 <code class="docutils literal notranslate"><span class="pre">skip.rollout</span></code>：当以 main_ppo.py、trainer.use_v1=False（RayPPOTrainer）和标准 <code class="docutils literal notranslate"><span class="pre">AgentLoopManager.generate_sequences</span></code> 路径训练时。配置字段与 <code class="docutils literal notranslate"><span class="pre">cache</span></code> / <code class="docutils literal notranslate"><span class="pre">repeat</span></code> 语义见第 2 节。</p>
+<p><strong>接入方式</strong></p>
+<ul class="simple">
+<li><p>RayPPOTrainer.fit() 在每个训练步调用 SkipManager.init(self.config) 与 SkipManager.set_step(self.global_steps)。</p></li>
+<li><p>AgentLoopManager.generate_sequences 使用 @SkipManager.annotate(role=”rollout”) 装饰。</p></li>
+</ul>
+<p>被装饰函数是单一入口：接收 prompt、驱动完整批次生成（分块分发、拼接、计时），返回完整 DataProto。跳过逻辑将此整体封装为一个单元——缓存命中时返回缓存 DataProto，不调用 LLM（大语言模型）；未命中时生成并转储结果。</p>
+</section>
+<section id="trainer-v1-quick-start-rollout-tq-role">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">4. Trainer V1 quick start (<code class="docutils literal notranslate"><span class="pre">rollout_tq</span></code> 角色）</a><a class="headerlink" href="#trainer-v1-quick-start-rollout-tq-role" title="Link to this heading"></a></h2>
+<p>使用 main_ppo.py 与 trainer.use_v1=True（V1 PPOTrainer + TransferQueue）训练时，使用 skip.rollout_tq。这涵盖 V1 trainer 的全部模式：sync、colocate_async 与 separate_async。</p>
+<div class="admonition important">
+<p class="admonition-title">重要说明</p>
+<p>与 rollout（第 3 节）不同，V1 TransferQueue 路径<strong>没有</strong>单一 generate_sequences 入口。Rollout 拆为两个方法，在训练步的不同位置执行：</p>
+<ul class="simple">
+<li><p><strong>提交阶段</strong> —— PPOTrainer._add_batch_to_generate：从 dataloader（数据加载器）采样一个批次，分配 uid（唯一标识符），并将 prompt 分发至 AgentLoopManager 生成。</p></li>
+<li><p><strong>采样阶段</strong> —— ReplayBuffer.sample：等待轨迹完成，再从 TQ 收集到 KVBatchMeta。</p></li>
+</ul>
+<p>单个装饰器无法覆盖两者，因为缓存命中时的短路必须发生在提交阶段<em>内部</em>：在生成 uid（用于键映射）之后、实际 rollout 提交（需要跳过）之前。解决方法是 SkipManager.annotate_tq：通过 phase=”submit” 或 phase=”sample” 选择的两阶段装饰器。</p>
+</div>
+<section id="wiring">
+<h3>接入方式<a class="headerlink" href="#wiring" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>PPOTrainer.fit() 在每个训练步调用 SkipManager.init(self.config) 与 SkipManager.set_step(self.global_steps)。</p></li>
+<li><p>PPOTrainer._add_batch_to_generate 使用 @SkipManager.annotate_tq(role=”rollout_tq”, phase=”submit”) 装饰。</p></li>
+<li><p>ReplayBuffer.sample 使用 @SkipManager.annotate_tq(role=”rollout_tq”, phase=”sample”) 装饰。</p></li>
+</ul>
+</section>
+<section id="method-splitting">
+<h3>方法拆分<a class="headerlink" href="#method-splitting" title="Link to this heading"></a></h3>
+<p>为使提交阶段装饰器具有清晰的拦截窗口，将 _add_batch_to_generate 拆为两个子方法：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@SkipManager</span><span class="o">.</span><span class="n">annotate_tq</span><span class="p">(</span><span class="n">role</span><span class="o">=</span><span class="s2">"rollout_tq"</span><span class="p">,</span> <span class="n">phase</span><span class="o">=</span><span class="s2">"submit"</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_add_batch_to_generate</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="n">batch</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_next_train_batch</span><span class="p">()</span>      <span class="c1"># dataloader + uid assignment</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">_submit_batch_to_rollout</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span>  <span class="c1"># tag registration + generate_sequences</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_next_train_batch</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Advance the dataloader and return a batch with fresh uids."""</span>
+    <span class="o">...</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_submit_batch_to_rollout</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">batch</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Register prompt tags in TransferQueue and dispatch to AgentLoopManager."""</span>
+    <span class="o">...</span>
+</pre></div>
+</div>
+<p>跳过逻辑<strong>禁用</strong>或当前步骤不在 skip.rollout_tq.steps 中时，装饰器直接放行，函数体正常运行（先 _next_train_batch，后 _submit_batch_to_rollout）。</p>
+<p>跳过逻辑<strong>启用</strong>且步骤符合条件时，装饰器接管，函数体不执行。装饰器自行调用 _next_train_batch（缓存命中时也保持 dataloader 对齐），再根据缓存是否可用选择分支。</p>
+<div class="admonition note">
+<p class="admonition-title">说明</p>
+<p>未来如果在 _add_batch_to_generate 内的 _next_train_batch 与 _submit_batch_to_rollout 之间添加逻辑，也必须在装饰器的提交阶段分支体现该逻辑，因为跳过启用时装饰器绕过函数体。</p>
+</div>
+</section>
+<section id="two-phase-flow">
+<h3>两阶段流程<a class="headerlink" href="#two-phase-flow" title="Link to this heading"></a></h3>
+<p><strong>阶段 1 —— 缓存未命中</strong>（首次运行，磁盘无 tq_batch.pt）：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>step()
+ |
+ +- _add_batch_to_generate()          [submit decorator: skip enabled, cache-miss]
+ |    +- _next_train_batch()           -&gt; batch with fresh uids
+ |    +- maybe_load_and_inject()       -&gt; False (no cache)
+ |    +- _submit_batch_to_rollout()    -&gt; real LLM generation dispatched to TQ
+ |
+ +- replay_buffer.sample()            [sample decorator: skip enabled]
+ |    +- (original sample runs)        -&gt; waits for trajectories, returns KVBatchMeta
+ |    +- should_save()                 -&gt; True (no cache, partition="train")
+ |    +- prepare_data()                -&gt; kv_batch_get all fields -&gt; torch.save -&gt; tq_batch.pt
+ |
+ +- (downstream: reward, advantage, actor/critic update ...)
+</pre></div>
+</div>
+<p><strong>阶段 2 —— 缓存命中</strong>（后续运行，tq_batch.pt 已存在）：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>step()
+ |
+ +- _add_batch_to_generate()          [submit decorator: skip enabled, cache-hit]
+ |    +- _next_train_batch()           -&gt; batch with fresh uids
+ |    +- maybe_load_and_inject()       -&gt; True -&gt; load_dump_data()
+ |    |    +- torch.load(tq_batch.pt)  -&gt; old keys, tags, tensordict
+ |    |    +- group old trajectories by uid prefix
+ |    |    +- map new uids -&gt; cached groups (modulo cycling)
+ |    |    +- index_select_tensor_dict -&gt; select/repeat trajectory rows
+ |    |    +- kv_batch_put trajectories with new keys + updated tags
+ |    |    +- kv_batch_put prompt-level keys with status="finished"
+ |    +- return (skip _submit_batch_to_rollout -- no real LLM call)
+ |
+ +- replay_buffer.sample()            [sample decorator: skip enabled]
+ |    +- (original sample runs)        -&gt; finds finished prompts immediately, returns KVBatchMeta
+ |    +- should_save()                 -&gt; False (cache exists)
+ |    +- (no prepare_data call)
+ |
+ +- (downstream: reward, advantage, actor/critic update ...)
+</pre></div>
+</div>
+</section>
+<section id="on-disk-format-tq-batch-pt">
+<h3>磁盘格式：<code class="docutils literal notranslate"><span class="pre">tq_batch.pt</span></code><a class="headerlink" href="#on-disk-format-tq-batch-pt" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">prepare_data</span></code> 保存包含四个键的 <code class="docutils literal notranslate"><span class="pre">torch.save</span></code> 数据：</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>键</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tensordict</span></code></p></td>
+<td><p>一个 <code class="docutils literal notranslate"><span class="pre">TensorDict</span></code>，包含<strong>全部</strong>轨迹字段，通过 <code class="docutils literal notranslate"><span class="pre">tq.kv_batch_get(keys=batch.keys)</span></code> 从 TQ 读取（无 <code class="docutils literal notranslate"><span class="pre">select_fields</span></code> 过滤）。包括 <code class="docutils literal notranslate"><span class="pre">prompts</span></code>、<code class="docutils literal notranslate"><span class="pre">responses</span></code>、<code class="docutils literal notranslate"><span class="pre">response_mask</span></code>、数据集字段（<code class="docutils literal notranslate"><span class="pre">messages</span></code>、<code class="docutils literal notranslate"><span class="pre">datasource</span></code> 等）以及 agent loop 写入的任意字段。<code class="docutils literal notranslate"><span class="pre">prompts</span></code> / <code class="docutils literal notranslate"><span class="pre">responses</span></code> 为 <code class="docutils literal notranslate"><span class="pre">NestedTensor</span></code>（不规则形状）；其余是常规张量。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tags</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">list[dict]</span></code> —— 每条轨迹的标签，与 <code class="docutils literal notranslate"><span class="pre">keys</span></code> 中各项一一对应且顺序一致。每个标签包含 <code class="docutils literal notranslate"><span class="pre">global_steps</span></code>、<code class="docutils literal notranslate"><span class="pre">status</span></code>、<code class="docutils literal notranslate"><span class="pre">seq_len</span></code> 等。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">keys</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">list[str]</span></code> —— 格式为 <code class="docutils literal notranslate"><span class="pre">{uid}_{session_id}_{index}</span></code> 的轨迹级 TQ 键。uid 前缀为 UUID4（无下划线），因此 <code class="docutils literal notranslate"><span class="pre">key.split(&quot;_&quot;)[0]</span></code> 可恢复父 prompt 的 uid。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">global_steps</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int</span></code> —— 创建 dump 的步骤，用于基本合理性检查。</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">meta.json</span></code> 记录 <code class="docutils literal notranslate"><span class="pre">{&quot;global_steps&quot;:</span> <span class="pre">&lt;int&gt;,</span> <span class="pre">&quot;num_trajectories&quot;:</span> <span class="pre">&lt;int&gt;}</span></code>，由 <code class="docutils literal notranslate"><span class="pre">_check_valid_v1_step_path</span></code> 用于完整性验证。</p>
+<section id="why-kv-batch-get-without-select-fields">
+<h4>为什么使用 <code class="docutils literal notranslate"><span class="pre">kv_batch_get</span></code> 而不使用 <code class="docutils literal notranslate"><span class="pre">select_fields</span></code>？<a class="headerlink" href="#why-kv-batch-get-without-select-fields" title="Link to this heading"></a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">KVBatchMeta</span></code> 来自 <code class="docutils literal notranslate"><span class="pre">ReplayBuffer.sample</span></code>，只保存键/标签引用——轨迹数据本体位于 TQ 存储单元。TQ 在每步结束清除键（通过 <code class="docutils literal notranslate"><span class="pre">tq.kv_clear</span></code>，位于 <code class="docutils literal notranslate"><span class="pre">PPOTrainer.fit</span></code> 中），因此 <code class="docutils literal notranslate"><span class="pre">prepare_data</span></code> 必须在清理<strong>之前</strong>读取完整数据本体。不使用 <code class="docutils literal notranslate"><span class="pre">select_fields</span></code> 读取，可确保保留所有下游字段（奖励、对数概率、掩码），忠实回放。</p>
+</section>
+</section>
+<section id="cache-hit-injection-key-remapping">
+<h3>缓存命中注入：键重映射<a class="headerlink" href="#cache-hit-injection-key-remapping" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">load_dump_data</span></code> 无法直接复用旧键，因为 <code class="docutils literal notranslate"><span class="pre">_next_train_batch</span></code> 刚生成了新 uid。它将缓存轨迹重映射到新 uid：</p>
+<ol class="arabic simple">
+<li><p><strong>按 uid 分组</strong>：解析 <code class="docutils literal notranslate"><span class="pre">old_keys</span></code>，按 <code class="docutils literal notranslate"><span class="pre">key.split(&quot;_&quot;)[0]</span></code> 将轨迹索引分组。每组是一个 prompt 的 GRPO（组相对策略优化）组（通常有 <em>n</em> 条轨迹，但会话失败时可能更少）。</p></li>
+<li><p><strong>将新 uid 映射到组</strong>：对位于 prompt_idx 的每个新 uid，选择 <code class="docutils literal notranslate"><span class="pre">groups[prompt_idx</span> <span class="pre">%</span> <span class="pre">num_cached_groups]</span></code>。缓存组少于新 prompt 时，循环使用组（取模）；更多时，仅使用前 <code class="docutils literal notranslate"><span class="pre">num_prompts</span></code> 组。</p></li>
+<li><p><strong>为每个 prompt 填充 *n* 条轨迹</strong>：对 [0, n) 内的每个 session_id，选择 <code class="docutils literal notranslate"><span class="pre">group[session_id</span> <span class="pre">%</span> <span class="pre">len(group)]</span></code>。组内条目少于 <em>n</em>（部分失败）时，循环使用组内轨迹填满位置。</p></li>
+<li><p><strong>构建新键</strong>：<code class="docutils literal notranslate"><span class="pre">{new_uid}_{session_id}_0</span></code> —— 匹配标准 TQ 键格式。</p></li>
+<li><p><strong>更新标签</strong>：各轨迹标签的 <code class="docutils literal notranslate"><span class="pre">global_steps</span></code> / <code class="docutils literal notranslate"><span class="pre">min_global_steps</span></code> / <code class="docutils literal notranslate"><span class="pre">max_global_steps</span></code> 覆盖为<strong>当前</strong>步骤，使 <code class="docutils literal notranslate"><span class="pre">ReplayBuffer</span></code> 的陈旧检查（<code class="docutils literal notranslate"><span class="pre">_drop_max_off_policy_samples</span></code>）不会将其视为异策略数据而丢弃。移除轨迹标签中的 <code class="docutils literal notranslate"><span class="pre">is_prompt</span></code> 标志（它只属于 prompt 级键）。</p></li>
+<li><p><strong>选择张量行</strong>：<code class="docutils literal notranslate"><span class="pre">index_select_tensor_dict(data,</span> <span class="pre">traj_indices)</span></code> 从缓存 <code class="docutils literal notranslate"><span class="pre">tensordict</span></code> 中选择（可能复制）行。同时处理常规张量与 NestedTensor（嵌套张量）（unbind -&gt; select -&gt; nested_tensor_from_tensor_list 重建）。</p></li>
+<li><p><strong>两次 ``kv_batch_put`` 调用</strong>：</p>
+<ul class="simple">
+<li><p><strong>轨迹数据</strong>：<code class="docutils literal notranslate"><span class="pre">keys=new_keys</span></code>、<code class="docutils literal notranslate"><span class="pre">fields=new_fields</span></code>、<code class="docutils literal notranslate"><span class="pre">tags=new_tags</span></code> —— 将实际轨迹内容写入 TQ 存储。</p></li>
+<li><p><strong>Prompt 级标记</strong>：<code class="docutils literal notranslate"><span class="pre">keys=new_prompt_uids</span></code>、<code class="docutils literal notranslate"><span class="pre">tags=[{&quot;is_prompt&quot;:</span> <span class="pre">True,</span> <span class="pre">&quot;status&quot;:</span>
+<span class="pre">&quot;finished&quot;,</span> <span class="pre">...}]</span></code> —— 标记每个新 prompt 已完成，使 <code class="docutils literal notranslate"><span class="pre">ReplayBuffer.sample</span></code> 的 <code class="docutils literal notranslate"><span class="pre">_has_enough_samples</span></code> 立即通过，无需轮询。</p></li>
+</ul>
+</li>
+</ol>
+<p>注入后，TQ 结构与正常完成的 rollout 相同：每个 prompt 有 <code class="docutils literal notranslate"><span class="pre">n</span></code> 个轨迹键，另有一个带 <code class="docutils literal notranslate"><span class="pre">status=&quot;finished&quot;</span></code> 的 prompt 级键。<code class="docutils literal notranslate"><span class="pre">replay_buffer.sample</span></code> 在下一次调用取出这些数据，返回数据为所注入缓存的 KVBatchMeta。</p>
+</section>
+</section>
+<section id="fully-async-quick-start-async-rollout-role">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">5. Fully async quick start (<code class="docutils literal notranslate"><span class="pre">async_rollout</span></code> 角色）</a><a class="headerlink" href="#fully-async-quick-start-async-rollout-role" title="Link to this heading"></a></h2>
+<p>在 <span class="xref std std-doc">advance/fully_async</span> 中，Trainer 与 Rollouter（采样执行器）运行在不同进程。Rollouter 通过流式单样本分发执行 rollout 生成。使用 <code class="docutils literal notranslate"><span class="pre">skip.async_rollout</span></code>（而非 <code class="docutils literal notranslate"><span class="pre">skip.rollout</span></code>）启动 <code class="docutils literal notranslate"><span class="pre">fully_async_main</span></code>。共享 Hydra 字段与磁盘布局见第 2 节。</p>
+<div class="admonition important">
+<p class="admonition-title">重要说明</p>
+<p>在 <code class="docutils literal notranslate"><span class="pre">async_rollout</span></code> 中，步骤<strong>不是</strong> trainer 时间线，只是 Rollouter 的<strong>prompt 请求 / 投喂顺序</strong>：<code class="docutils literal notranslate"><span class="pre">sample_{epoch}_{index}</span></code> 中的单调索引，在 <code class="docutils literal notranslate"><span class="pre">FullyAsyncRollouter</span></code> 将下个 prompt 入队时确定。并发 rollout 下，完成顺序可能不同于投喂顺序；不要将这些索引视为 trainer 的 <code class="docutils literal notranslate"><span class="pre">global_steps</span></code> 或参数同步边界来配置 <code class="docutils literal notranslate"><span class="pre">skip.async_rollout.steps</span></code>。</p>
+</div>
+<section id="step-key-from-sample-id">
+<h3>步骤键来源：<code class="docutils literal notranslate"><span class="pre">sample_id</span></code><a class="headerlink" href="#step-key-from-sample-id" title="Link to this heading"></a></h3>
+<p>每个投喂样本的 id 格式为 <code class="docutils literal notranslate"><span class="pre">sample_{epoch}_{index}</span></code>（例如 <code class="docutils literal notranslate"><span class="pre">sample_0_42</span></code>）。用于匹配 <code class="docutils literal notranslate"><span class="pre">skip.async_rollout.steps</span></code> 和磁盘目录的整数取自<strong>最后一段</strong>，即入队时 Rollouter 的投喂顺序索引。</p>
+<p><strong>接入方式</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">FullyAsyncRollouter</span></code> 在 Rollouter 进程中调用 <code class="docutils literal notranslate"><span class="pre">SkipManager.init(self.config)</span></code>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">FullyAsyncAgentLoopManager.generate_sequences_single</span></code> 使用 <code class="docutils literal notranslate"><span class="pre">&#64;SkipManager.annotate(role=&quot;async_rollout&quot;)</span></code> 装饰，并接收 <code class="docutils literal notranslate"><span class="pre">sample_id</span></code>，供在线解析步骤。</p></li>
+</ul>
+</section>
+</section>
+<section id="design-and-implementation">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">6. Design and implementation</a><a class="headerlink" href="#design-and-implementation" title="Link to this heading"></a></h2>
+<section id="skipmanager-api">
+<h3>SkipManager API（编程接口）<a class="headerlink" href="#skipmanager-api" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">SkipManager</span></code>（<code class="docutils literal notranslate"><span class="pre">verl.utils.skip.skip_manager</span></code>）是类级注册表：</p>
+<ul class="simple">
+<li><p><strong>``init(config)``</strong>：将 <code class="docutils literal notranslate"><span class="pre">config.skip</span></code> 解析为 <code class="docutils literal notranslate"><span class="pre">SkipManagerConfig</span></code>，为每个已注册角色实例化一个跳过模块，存入 <code class="docutils literal notranslate"><span class="pre">SkipManager.skip_instances</span></code>。</p></li>
+<li><p><strong>``set_step(step: int)``</strong>：设置 <code class="docutils literal notranslate"><span class="pre">SkipManager.step</span></code>，针对具有 <code class="docutils literal notranslate"><span class="pre">support_online_step</span> <span class="pre">=</span>
+<span class="pre">False</span></code> 的角色（trainer 的 <code class="docutils literal notranslate"><span class="pre">global_steps</span></code>，用于 <code class="docutils literal notranslate"><span class="pre">main_ppo</span></code> 与 V1 <code class="docutils literal notranslate"><span class="pre">PPOTrainer</span></code>）。</p></li>
+<li><p><strong>``annotate(role, **kwargs)``</strong>：同步或异步函数的装饰器工厂（供 <code class="docutils literal notranslate"><span class="pre">rollout</span></code> 和 <code class="docutils literal notranslate"><span class="pre">async_rollout</span></code> 使用）。</p></li>
+<li><p><strong>``annotate_tq(role, phase)``</strong>：V1 TransferQueue 路径的两阶段装饰器工厂（供 <code class="docutils literal notranslate"><span class="pre">rollout_tq</span></code> 使用）。参见第 4 节。</p></li>
+</ul>
+</section>
+<section id="decorator-flow-annotate-rollout-async-rollout">
+<h3>装饰器流程：<code class="docutils literal notranslate"><span class="pre">annotate</span></code>（<code class="docutils literal notranslate"><span class="pre">rollout</span></code> / <code class="docutils literal notranslate"><span class="pre">async_rollout</span></code>）<a class="headerlink" href="#decorator-flow-annotate-rollout-async-rollout" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>call decorated function
+     │
+     ▼
+skip disabled or role missing? ──yes──► run original function
+     │no
+     ▼
+resolve step (set_step vs extract_step)
+     │
+     ▼
+step ∉ config.steps? ──yes──► run original function
+     │no
+     ▼
+meet_precondition (cache/repeat)? ──yes──► warp_function (load cache)
+     │no
+     ▼
+run original function → prepare_data (dump)
+</pre></div>
+</div>
+</section>
+<section id="decorator-flow-annotate-rollout-tq">
+<h3>装饰器流程：<code class="docutils literal notranslate"><span class="pre">annotate</span></code>（<code class="docutils literal notranslate"><span class="pre">rollout_tq</span></code>）<a class="headerlink" href="#decorator-flow-annotate-rollout-tq" title="Link to this heading"></a></h3>
+<a class="reference internal image-reference" href="https://raw.githubusercontent.com/mikequan0425/verl-community/main/SkipManager_for_trainer_v1.png"><img alt="SkipManager_for_trainer_v1" class="align-center" src="https://raw.githubusercontent.com/mikequan0425/verl-community/main/SkipManager_for_trainer_v1.png" style="width: 90%;" />
+</a>
+</section>
+<section id="baseskip-interface">
+<h3>BaseSkip 接口<a class="headerlink" href="#baseskip-interface" title="Link to this heading"></a></h3>
+<p>各跳过模块继承 <code class="docutils literal notranslate"><span class="pre">BaseSkip</span></code>（<code class="docutils literal notranslate"><span class="pre">verl.utils.skip.base_skip</span></code>），通过 <code class="docutils literal notranslate"><span class="pre">&#64;register_skip(&quot;role_name&quot;)</span></code> 注册。</p>
+<ul class="simple">
+<li><p><strong>``support_actions``</strong>：该模块允许的 <code class="docutils literal notranslate"><span class="pre">SkipAction</span></code> 值。</p></li>
+<li><p><strong>``support_online_step``</strong>：当 <code class="docutils literal notranslate"><span class="pre">True</span></code> 时，每次调用使用 <code class="docutils literal notranslate"><span class="pre">extract_step</span></code> 而不是 <code class="docutils literal notranslate"><span class="pre">SkipManager.step</span></code>。</p></li>
+</ul>
+<p>实例方法：<code class="docutils literal notranslate"><span class="pre">is_enabled</span></code>、<code class="docutils literal notranslate"><span class="pre">meet_precondition</span></code>、<code class="docutils literal notranslate"><span class="pre">warp_function</span></code>、<code class="docutils literal notranslate"><span class="pre">prepare_data</span></code> 和 <code class="docutils literal notranslate"><span class="pre">extract_step</span></code>（<code class="docutils literal notranslate"><span class="pre">support_online_step</span></code> 为 <code class="docutils literal notranslate"><span class="pre">True</span></code> 时必需）。</p>
+<p><code class="docutils literal notranslate"><span class="pre">RolloutSkip</span></code> / <code class="docutils literal notranslate"><span class="pre">RolloutTqSkip</span></code> / <code class="docutils literal notranslate"><span class="pre">AsyncRolloutSkip</span></code>（<code class="docutils literal notranslate"><span class="pre">verl.utils.skip.rollout_skip</span></code>）为三种角色实现生成缓存。<code class="docutils literal notranslate"><span class="pre">RolloutTqSkip</span></code> 扩展 <code class="docutils literal notranslate"><span class="pre">RolloutSkip</span></code> 并增加 V1 专用方法：<code class="docutils literal notranslate"><span class="pre">should_save</span></code>、<code class="docutils literal notranslate"><span class="pre">maybe_load_and_inject</span></code>、<code class="docutils literal notranslate"><span class="pre">load_dump_data</span></code>、<code class="docutils literal notranslate"><span class="pre">has_v1_cache</span></code>、<code class="docutils literal notranslate"><span class="pre">_resolve_load_step_v1</span></code>。</p>
+</section>
+<section id="intercepted-functions">
+<h3>被拦截的函数<a class="headerlink" href="#intercepted-functions" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 14.0%" />
+<col style="width: 36.0%" />
+<col style="width: 28.0%" />
+<col style="width: 22.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>角色</p></th>
+<th class="head"><p>被装饰的函数</p></th>
+<th class="head"><p>定义位置</p></th>
+<th class="head"><p>步骤来源</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rollout</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AgentLoopManager.generate_sequences</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">verl/experimental/agent_loop/agent_loop.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SkipManager.set_step</span></code> -&gt; trainer <code class="docutils literal notranslate"><span class="pre">global_steps</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_tq</span></code></p></td>
+<td><p>PPOTrainer._add_batch_to_generate (phase=”submit”)</p></td>
+<td><p>verl/trainer/ppo/v1/trainer_base.py</p></td>
+<td><p>SkipManager.set_step -&gt; trainer global_steps</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_tq</span></code></p></td>
+<td><p>ReplayBuffer.sample (phase=”sample”)</p></td>
+<td><p>verl/trainer/ppo/v1/replay_buffer.py</p></td>
+<td><p>SkipManager.set_step -&gt; trainer <code class="docutils literal notranslate"><span class="pre">global_steps</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">async_rollout</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FullyAsyncAgentLoopManager.generate_sequences_single</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">verl/experimental/fully_async_policy/fully_async_rollouter.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">extract_step</span></code> → <code class="docutils literal notranslate"><span class="pre">sample_id</span></code> 后缀 → <strong>prompt 投喂顺序</strong></p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>``rollout``</strong> 将完整批次 Agent Loop RPC（远程过程调用）（分块分发、拼接、计时）封装为单个跳过单元。</p>
+<p><strong>``rollout_tq``</strong> 使用同一个 <code class="docutils literal notranslate"><span class="pre">annotate_tq</span></code> 装饰器封装两个方法，通过 <code class="docutils literal notranslate"><span class="pre">phase</span></code> 选择。提交阶段在实际生成<em>之前</em>拦截；采样阶段在采样<em>之后</em>拦截，以持久保存结果。</p>
+<p><strong>``async_rollout``</strong> 封装一个流式样本的 <code class="docutils literal notranslate"><span class="pre">generate_sequences_single(self,</span> <span class="pre">prompts,</span>
+<span class="pre">sample_id)</span></code>，使并发样本独立解析步骤。</p>
+</section>
+<section id="step-resolution-set-step-vs-support-online-step">
+<h3>步骤解析：<code class="docutils literal notranslate"><span class="pre">set_step</span></code> 与 <code class="docutils literal notranslate"><span class="pre">support_online_step</span></code><a class="headerlink" href="#step-resolution-set-step-vs-support-online-step" title="Link to this heading"></a></h3>
+<p>各角色的 <code class="docutils literal notranslate"><span class="pre">steps</span></code> 语义参见第 2 节。</p>
+<ul class="simple">
+<li><p><strong>共享 ``SkipManager.step``</strong>：每个进程一个类级位置。适用于顺序 trainer 循环（<code class="docutils literal notranslate"><span class="pre">main_ppo</span></code>）：rollout 前调用 <code class="docutils literal notranslate"><span class="pre">set_step(global_steps)</span></code>。</p></li>
+<li><p><strong>在线步骤</strong>：<code class="docutils literal notranslate"><span class="pre">AsyncRolloutSkip</span></code> 设置 <code class="docutils literal notranslate"><span class="pre">support_online_step</span> <span class="pre">=</span> <span class="pre">True</span></code>，每次调用解析 <code class="docutils literal notranslate"><span class="pre">sample_id</span></code>，使正在执行的异步样本不共享单个计数器。对于 <code class="docutils literal notranslate"><span class="pre">repeat</span></code>，<code class="docutils literal notranslate"><span class="pre">RolloutSkip</span></code> 重新计算 <code class="docutils literal notranslate"><span class="pre">_find_latest_step</span></code>，在每次 <code class="docutils literal notranslate"><span class="pre">meet_precondition</span></code> 与 <code class="docutils literal notranslate"><span class="pre">warp_function</span></code> 调用时执行（跳过实例上没有共享的可变 step 字段）。</p></li>
+</ul>
+</section>
+<section id="extending-with-custom-skip-modules">
+<h3>使用自定义跳过模块扩展<a class="headerlink" href="#extending-with-custom-skip-modules" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>继承 <code class="docutils literal notranslate"><span class="pre">BaseSkip</span></code>，它来自 <code class="docutils literal notranslate"><span class="pre">verl.utils.skip.base_skip</span></code>。</p></li>
+<li><p>使用 <code class="docutils literal notranslate"><span class="pre">&#64;register_skip(&quot;your_role_name&quot;)</span></code> 装饰类。</p></li>
+<li><p>在 <code class="docutils literal notranslate"><span class="pre">SkipManagerConfig</span></code> 下添加匹配字段。</p></li>
+<li><p>附加 <code class="docutils literal notranslate"><span class="pre">&#64;SkipManager.annotate(role=&quot;your_role_name&quot;)</span></code>。并发流水线优先采用 <code class="docutils literal notranslate"><span class="pre">support_online_step</span> <span class="pre">=</span> <span class="pre">True</span></code>，通过调用参数传递步骤标识。</p></li>
+<li><p>对于架构拆分的路径（例如 V1 的提交/采样分离），使用 @SkipManager.annotate_tq(role=…, phase=…)，并拆分目标方法，让装饰器在两个子步骤之间拦截。</p></li>
+</ol>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="rl_insight.html" class="btn btn-neutral float-left" title="Use RL-Insight to Monitor Training" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="agent_loop.html" class="btn btn-neutral float-right" title="Agent Loop" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024 ByteDance Seed Foundation MLSys Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

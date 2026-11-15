@@ -1,0 +1,577 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sandbox Fusion（代码沙箱服务）工具集成 &mdash; verl  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=27552b18" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/runllm-widget.js?v=53011e60"></script>
+      <script src="../_static/js/resizable-sidebar.js?v=5610fd81"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="prev" title="Editing Agent Instructions" href="../contributing/editing-agent-instructions.html" /> 
+<script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/sglang_multiturn/sandbox_fusion.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../chinese-font.css"><script defer src="../offline.js"></script></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            verl
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">快速开始</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../start/install.html">安装</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">快速入门：在 GSM8K（小学数学题数据集）上进行 PPO（近端策略优化）训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/multinode.html">多节点训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/ray_debug_tutorial.html">Ray（分布式计算框架）调试教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/more_resources.html">更多资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/agentic_rl.html">Agentic RL（智能体强化学习）训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">编程指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../extend_guide.html">如何扩展 verl（大模型强化学习训练框架）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hybrid_flow.html">HybridFlow（混合流）编程指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../single_controller.html">The Design of <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">数据准备</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/prepare_data.html">准备后训练数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/reward_function.html">为数据集实现奖励函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">配置</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/config.html">配置说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/skypilot_examples.html">SkyPilot（集群任务管理工具）示例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">算法</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../algo/ppo.html">Proximal Policy Optimization（近端策略优化，PPO（近端策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/grpo.html">Group Relative Policy Optimization（组相对策略优化，GRPO（组相对策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dapo.html">实践方案：Decoupled Clip and Dynamic Sampling Policy Optimization（解耦裁剪与动态采样策略优化，DAPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/spin.html">实践方案：Self-Play Fine-Tuning（自博弈微调，SPIN）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/sppo.html">实践方案：Self-Play Preference Optimization（自博弈偏好优化，SPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/entropy.html">实践方案：熵机制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opo.html">On-Policy RL（强化学习） with Optimal Reward Baseline（使用最优奖励基线的同策略强化学习，OPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/baseline.html">算法基线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/gpg.html">GPG：Group Policy Gradient（组策略梯度）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr.html">Rollout Correction（策略采样分布修正）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr_math.html">Mathematical Formulations of Rollout Correction Methods in <code class="docutils literal notranslate"><span class="pre">verl</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/otb.html">Optimal Token Baseline（最优词元基线，OTB）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dppo.html">Divergence Proximal Policy Optimization（散度近端策略优化，DPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opd.html">On-Policy Distillation（同策略蒸馏，OPD）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dro.html">Direct Reward Optimization（直接奖励优化）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/torchtitan_workers.html">TorchTitan（PyTorch（深度学习框架） 原生大模型训练框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/sglang_worker.html">SGLang（大模型推理与服务框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/trtllm_worker.html">TensorRT-LLM（大模型推理优化框架） 后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">性能调优指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../perf/dpsk.html">训练 DeepSeek 671b</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_context_parallel.html">Dynamic Context Parallelism（动态上下文并行）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/best_practices.html">Verl LLM（大语言模型）最佳实践（DAPO（解耦裁剪与动态采样策略优化）+ Qwen3-235B（通义千问模型））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/perf_tuning.html">性能调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/rollout_kv_offload.html">通过 Mooncake-Store 卸载 Rollout KV Cache</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../README_vllm0.8.html">升级到 vLLM（大模型推理引擎）&gt;= 0.8</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/device_tuning.html">RL（强化学习）所需硬件资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/verl_profiler_system.html">verl（大模型强化学习训练框架） Profiler System（性能剖析系统）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/nsight_profiling.html">verl（大模型强化学习训练框架） 中的 NVIDIA（英伟达） Nsight Systems（系统性能剖析工具）profiling（性能剖析）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/torch_profiling.html">verl（大模型强化学习训练框架） 中的 PyTorch（深度学习框架） Profiling（性能剖析）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">添加新模型</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">低精度</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/checkpoint.html">使用 Checkpoint（检查点）支持容错训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rope.html">RoPE Scaling（旋转位置编码缩放）覆盖配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/attention_implementation.html">覆盖注意力实现</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/ppo_lora.html">支持 LoRA（低秩适配）的 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiturn.html">多轮 Rollout（轨迹采样）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/placement.html">Ray（分布式计算框架）API（应用编程接口）设计教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dpo_extension.html">扩展到其他 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/grafana_prometheus.html">使用 Prometheus（指标采集系统）和 Grafana（监控可视化平台）监控 Rollout（策略采样生成）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/mtp.html">在 SFT（监督微调）/RL（强化学习）训练与推理中使用 MTP（多 token 预测）的指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/determinism.html">用于可复现 RL（强化学习）训练的完全确定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_turbo_backend.html">FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">硬件支持</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../hardware/multi_chip_support.html">多芯片支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ascend_tutorial/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/data.html">数据接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/single_controller.html">Single Controller（单控制器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/trainer.html">Trainer（训练器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/utils.html">工具函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">博客</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../blog/v0.7.html">verl（大模型强化学习训练框架） 0.7 发布博客</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">常见问题</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../faq/faq.html">常见问题</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">贡献</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/editing-agent-instructions.html">编辑 Agent Instructions（智能体指令）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发笔记</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Sandbox Fusion（代码沙箱服务）工具集成</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#motivations">动机</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#reward-compute-with-sandbox-fusion-faas-integration">用 Sandbox Fusion + FaaS（函数即服务）集成计算奖励</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#goals">目标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#non-goals">非目标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#design-details">设计细节</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#tool-schema-definition">Tool Schema（工具结构）定义</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#configuration-parameters">配置参数</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#rate-limiting-design">限流设计</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tool-implementation">工具实现</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#test-plan">测试计划</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#unit-tests">单元测试</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#e2e-tests">端到端测试</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动端导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">verl</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Sandbox Fusion（代码沙箱服务）工具集成</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/sglang_multiturn/sandbox_fusion.rst.txt" rel="nofollow"> 查看原文源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="sandbox-fusion-tool-integration">
+<h1>Sandbox Fusion（代码沙箱服务）工具集成<a class="headerlink" href="#sandbox-fusion-tool-integration" title="Link to this heading"></a></h1>
+<p>最后更新： 05/09/2026.</p>
+<div class="admonition note">
+<p class="admonition-title">说明</p>
+<p>本指南讨论的仓库内 <code class="docutils literal notranslate"><span class="pre">verl.tools.sandbox_fusion_tools.SandboxFusionTool</span></code> 参考实现已移除。下述集成模式仍适用于自行实现 <code class="xref py py-class docutils literal notranslate"><span class="pre">verl.tools.base_tool.BaseTool</span></code> 子类的用户；旧实现见提交 <code class="docutils literal notranslate"><span class="pre">f5e21df6</span></code> 及更早的 Git 历史。</p>
+</div>
+<section id="motivations">
+<h2>动机<a class="headerlink" href="#motivations" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>作为 verl（大模型强化学习训练框架） 用户，我们希望模型在 Actor（策略模型）rollout 时调用工具，将结果纳入训练。</p></li>
+<li><p>字节跳动同事提出通过代码执行工具增强模型能力的论文。</p></li>
+<li><p>我们使用 <cite>sandbox-fusion</cite> 作为代码执行系统，支持推理引擎工具调用，为社区提供 <cite>retools</cite> 的重新实现。</p></li>
+</ul>
+</section>
+<section id="reward-compute-with-sandbox-fusion-faas-integration">
+<h2>用 Sandbox Fusion + FaaS（函数即服务）集成计算奖励<a class="headerlink" href="#reward-compute-with-sandbox-fusion-faas-integration" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>当前数据集与任务已有类似工作（如 Prime），用本地进程作为 runner（执行器），执行模型生成代码并计算奖励。</p></li>
+<li><p>#1429 在此基础上进一步将 FaaS 集成为奖励计算 runner。</p></li>
+</ul>
+</section>
+<section id="goals">
+<h2>目标<a class="headerlink" href="#goals" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>适配 <cite>sglang</cite> 工具调用协议，并定义 sandbox fusion 工具。</p></li>
+<li><p>集成 <cite>async-rollout（异步采样）</cite> 流程，保证工具遵循 asyncIO 约定。</p></li>
+<li><p>设计实现基本 rate limiter（限流器），防止 429 错误等问题。</p></li>
+</ul>
+</section>
+<section id="non-goals">
+<h2>非目标<a class="headerlink" href="#non-goals" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>训练效果不在范围内。</p></li>
+<li><p>不考虑可观测性指标。</p></li>
+<li><p>不涉及分布式故障转移与组件容错。</p></li>
+</ul>
+</section>
+<section id="design-details">
+<h2>设计细节<a class="headerlink" href="#design-details" title="Link to this heading"></a></h2>
+<section id="tool-schema-definition">
+<h3>Tool Schema（工具结构）定义<a class="headerlink" href="#tool-schema-definition" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>目前仅考虑代码执行，要求模型 JSON 包含 <cite>code</cite> 字段。</p></li>
+<li><p>目前仅支持 Python，故未定义 <cite>language</cite> 参数。</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">OpenAIFunctionToolSchema</span><span class="p">(</span>
+    <span class="nb">type</span><span class="o">=</span><span class="s2">"function"</span><span class="p">,</span>
+    <span class="n">function</span><span class="o">=</span><span class="n">OpenAIFunctionSchema</span><span class="p">(</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"code_interpreter"</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"A tool for executing code."</span><span class="p">,</span>
+        <span class="n">parameters</span><span class="o">=</span><span class="n">OpenAIFunctionParametersSchema</span><span class="p">(</span>
+            <span class="nb">type</span><span class="o">=</span><span class="s2">"object"</span><span class="p">,</span>
+            <span class="n">properties</span><span class="o">=</span><span class="p">{</span>
+                <span class="s2">"code"</span><span class="p">:</span> <span class="n">OpenAIFunctionPropertySchema</span><span class="p">(</span>
+                    <span class="nb">type</span><span class="o">=</span><span class="s2">"string"</span><span class="p">,</span>
+                    <span class="n">description</span><span class="o">=</span><span class="s2">"The code to execute."</span><span class="p">,</span>
+                    <span class="n">enum</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">},</span>
+            <span class="n">required</span><span class="o">=</span><span class="p">[</span><span class="s2">"code"</span><span class="p">],</span>
+        <span class="p">),</span>
+        <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="p">)</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="configuration-parameters">
+<h3>配置参数<a class="headerlink" href="#configuration-parameters" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>参数名称</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><cite>num_workers</cite></p></td>
+<td><p>每个 DP（数据并行）请求 runner 的 Worker 线程/进程数。</p></td>
+</tr>
+<tr class="row-odd"><td><p><cite>rate_limit</cite></p></td>
+<td><p>并发代码执行的全局上限。默认 10。</p></td>
+</tr>
+<tr class="row-even"><td><p><cite>default_timeout</cite></p></td>
+<td><p>每次代码执行的超时（秒）。默认 30。</p></td>
+</tr>
+<tr class="row-odd"><td><p><cite>default_language</cite></p></td>
+<td><p>默认编程语言。默认 “python”。</p></td>
+</tr>
+<tr class="row-even"><td><p><cite>enable_global_rate_limit</cite></p></td>
+<td><p>是否启用全局限流。默认 True。</p></td>
+</tr>
+<tr class="row-odd"><td><p><cite>sandbox_fusion_url</cite></p></td>
+<td><p>veFaas 沙箱执行服务 URL。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="rate-limiting-design">
+<h3>限流设计<a class="headerlink" href="#rate-limiting-design" title="Link to this heading"></a></h3>
+<p>目标：</p>
+<ul class="simple">
+<li><p>用 token bucket（令牌桶）模型限制进行中的请求数。</p></li>
+<li><p>保证向代码 runner 有序提交，避免 backoff（退避）导致饥饿。</p></li>
+</ul>
+<p>设计要点：</p>
+<ul class="simple">
+<li><p>使用 Ray（分布式计算框架）Global Actor 作为集群级单例分布式计数器。</p></li>
+<li><p>使用 Semaphore（信号量）计数，在独立线程池执行 <cite>acquire</cite> 和 <cite>release</cite> 保持顺序。</p></li>
+<li><p>使用 Ray cloud-pickle 序列化函数，以解耦 <cite>ExecutionWorker</cite>。</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@ray</span><span class="o">.</span><span class="n">remote</span><span class="p">(</span><span class="n">concurrency_groups</span><span class="o">=</span><span class="p">{</span><span class="s2">"acquire"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span><span class="s2">"release"</span><span class="p">:</span> <span class="mi">10</span><span class="p">})</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TokenBucketWorker</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rate_limit</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rate_limit</span> <span class="o">=</span> <span class="n">rate_limit</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">current_count</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_semaphore</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Semaphore</span><span class="p">(</span><span class="n">rate_limit</span><span class="p">)</span>
+
+    <span class="nd">@ray</span><span class="o">.</span><span class="n">method</span><span class="p">(</span><span class="n">concurrency_group</span><span class="o">=</span><span class="s2">"acquire"</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">acquire</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_semaphore</span><span class="o">.</span><span class="n">acquire</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">current_count</span> <span class="o">+=</span> <span class="mi">1</span>
+
+    <span class="nd">@ray</span><span class="o">.</span><span class="n">method</span><span class="p">(</span><span class="n">concurrency_group</span><span class="o">=</span><span class="s2">"release"</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">release</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_semaphore</span><span class="o">.</span><span class="n">release</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">current_count</span> <span class="o">-=</span> <span class="mi">1</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_current_count</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">current_count</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">ExecutionWorker</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">enable_global_rate_limit</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">rate_limit</span><span class="o">=</span><span class="mi">10</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rate_limit_worker</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_init_rate_limit</span><span class="p">(</span><span class="n">rate_limit</span><span class="p">)</span> <span class="k">if</span> <span class="n">enable_global_rate_limit</span> <span class="k">else</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_init_rate_limit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rate_limit</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">TokenBucketWorker</span><span class="o">.</span><span class="n">options</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"rate-limiter"</span><span class="p">,</span> <span class="n">get_if_exists</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">remote</span><span class="p">(</span><span class="n">rate_limit</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">execute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">fn</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">T</span><span class="p">],</span> <span class="o">*</span><span class="n">fn_args</span><span class="p">,</span> <span class="o">**</span><span class="n">fn_kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">T</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">ExitStack</span><span class="p">()</span> <span class="k">as</span> <span class="n">stack</span><span class="p">:</span>
+            <span class="n">stack</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rate_limit_worker</span><span class="o">.</span><span class="n">release</span><span class="o">.</span><span class="n">remote</span><span class="p">)</span>
+            <span class="n">ray</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rate_limit_worker</span><span class="o">.</span><span class="n">acquire</span><span class="o">.</span><span class="n">remote</span><span class="p">())</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">fn</span><span class="p">(</span><span class="o">*</span><span class="n">fn_args</span><span class="p">,</span> <span class="o">**</span><span class="n">fn_kwargs</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error when executing code: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">init_execution_pool</span><span class="p">(</span><span class="n">num_workers</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">enable_global_rate_limit</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">rate_limit</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">mode</span><span class="p">:</span> <span class="n">PoolMode</span><span class="o">=</span><span class="n">PoolMode</span><span class="o">.</span><span class="n">ThreadMode</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="n">PoolMode</span><span class="o">.</span><span class="n">ThreadMode</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">ray</span><span class="o">.</span><span class="n">remote</span><span class="p">(</span><span class="n">ExecutionWorker</span><span class="p">)</span><span class="o">.</span><span class="n">options</span><span class="p">(</span><span class="n">max_concurrency</span><span class="o">=</span><span class="n">num_workers</span><span class="p">)</span><span class="o">.</span><span class="n">remote</span><span class="p">(</span>
+            <span class="n">enable_global_rate_limit</span><span class="o">=</span><span class="n">enable_global_rate_limit</span><span class="p">,</span>
+            <span class="n">rate_limit</span><span class="o">=</span><span class="n">rate_limit</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"Process mode is not implemented yet"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="tool-implementation">
+<h3>工具实现<a class="headerlink" href="#tool-implementation" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>使用 <cite>instance_id</cite> 识别多轮对话请求。</p></li>
+<li><p>使用 <cite>execution_pool</cite> 实现异步调用。</p></li>
+<li><p>rollout 完成后清理状态。</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">SandboxFusionTool</span><span class="p">(</span><span class="n">BaseTool</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">tool_schema</span><span class="p">:</span> <span class="n">OpenAIFunctionToolSchema</span><span class="p">):</span>
+        <span class="o">...</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">execution_pool</span> <span class="o">=</span> <span class="n">init_execution_pool</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+        <span class="o">...</span>
+
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">create</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">instance_id</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">...</span><span class="p">):</span>
+        <span class="o">...</span>
+
+     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">execute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">instance_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">parameters</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">dict</span><span class="p">]:</span>
+         <span class="n">code</span> <span class="o">=</span> <span class="n">parameters</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"code"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+         <span class="n">timeout</span> <span class="o">=</span> <span class="n">parameters</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"timeout"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">default_timeout</span><span class="p">)</span>
+         <span class="n">language</span> <span class="o">=</span> <span class="n">parameters</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"language"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">default_language</span><span class="p">)</span>
+         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">code</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+             <span class="n">code</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">code</span><span class="p">)</span>
+
+         <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">execution_pool</span><span class="o">.</span><span class="n">execute</span><span class="o">.</span><span class="n">remote</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">execute_code</span><span class="p">,</span><span class="n">instance_id</span><span class="p">,</span><span class="n">code</span><span class="p">,</span><span class="n">timeout</span><span class="p">,</span><span class="n">language</span><span class="p">)</span>
+         <span class="bp">self</span><span class="o">.</span><span class="n">_instance_dict</span><span class="p">[</span><span class="n">instance_id</span><span class="p">][</span><span class="s2">"reward"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+
+         <span class="k">return</span> <span class="n">result</span><span class="p">,</span> <span class="n">result</span><span class="p">,</span> <span class="p">{}</span>
+
+     <span class="k">def</span><span class="w"> </span><span class="nf">execute_code</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">instance_id</span><span class="p">,</span><span class="n">code</span><span class="p">,</span><span class="n">timeout</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span><span class="n">language</span><span class="o">=</span><span class="s2">"python"</span><span class="p">):</span>
+         <span class="n">result_status</span><span class="p">,</span> <span class="n">metadata</span>  <span class="o">=</span> <span class="n">_process_single_case</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">sandbox_fusion_url</span><span class="p">,</span> <span class="n">code</span><span class="p">,</span> <span class="n">timeout</span><span class="p">,</span> <span class="n">language</span><span class="p">)</span>
+         <span class="c1"># we should always expect this since we don't have correct answer</span>
+         <span class="k">if</span> <span class="n">metadata</span><span class="p">[</span><span class="s2">"run_status"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"Finished"</span><span class="p">:</span>
+             <span class="n">actual_output</span> <span class="o">=</span> <span class="n">metadata</span><span class="p">[</span><span class="s2">"stdout"</span><span class="p">]</span> <span class="k">if</span> <span class="n">metadata</span><span class="p">[</span><span class="s2">"stdout"</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">""</span>
+             <span class="k">return</span> <span class="n">actual_output</span>
+         <span class="k">else</span><span class="p">:</span>
+             <span class="k">return</span> <span class="s2">"no stdout here"</span>
+
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">calc_reward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">instance_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">):</span>
+        <span class="o">...</span>
+
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">release</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">instance_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">):</span>
+        <span class="o">...</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="test-plan">
+<h2>测试计划<a class="headerlink" href="#test-plan" title="Link to this heading"></a></h2>
+<section id="unit-tests">
+<h3>单元测试<a class="headerlink" href="#unit-tests" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>test_tools_registration</strong>：测试工具注册和初始化。</p></li>
+<li><p><strong>test_rollout_req_creation</strong>：验证正确构建 <cite>AsyncRolloutReq</cite>。</p></li>
+<li><p><strong>test_over_size_case</strong>：保证超过 <cite>max_seq_len</cite> 时提前终止 rollout。</p></li>
+<li><p><strong>test_tool_call_basic_case</strong>：模拟 <cite>sglang</cite> 输出，验证工具调用及结果。</p></li>
+<li><p><strong>test_tool_call_batch_case</strong>：测试工具调用批处理。</p></li>
+<li><p><strong>test_basic_multi_process_init</strong>：验证 Ray global actor 为单例。</p></li>
+<li><p><strong>TestSingleNodeRateLimiterCase</strong>：验证单节点限流器。</p></li>
+<li><p><strong>test_rotten_execution</strong>：保证限流器可从函数错误恢复。</p></li>
+<li><p><strong>TestMultiNodeRateLimiterCase</strong>：验证多节点行为。</p></li>
+</ul>
+</section>
+<section id="e2e-tests">
+<h3>端到端测试<a class="headerlink" href="#e2e-tests" title="Link to this heading"></a></h3>
+<p>在 <cite>tests/special_e2e</cite> 提供端到端脚本，名为 <cite>tests/special_e2e/run_gsm8k_fsdp_sgl_multiturn_sf_tool.sh</cite>。</p>
+<p>设置 ‘trainer.rollout_data_dir’ 可将 rollout 数据导出至本地磁盘。以下是其中一个样本：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+  <span class="s2">"input"</span><span class="p">:</span> <span class="s2">"</span>
+
+  <span class="n">system</span>\<span class="n">nYou</span> <span class="n">are</span> <span class="n">a</span> <span class="n">math</span> <span class="n">expert</span><span class="o">.</span> <span class="n">You</span> <span class="n">are</span> <span class="n">given</span> <span class="n">a</span> <span class="n">question</span> <span class="ow">and</span> <span class="n">you</span> <span class="n">need</span> <span class="n">to</span> <span class="n">solve</span> <span class="n">it</span> <span class="n">step</span> <span class="n">by</span> <span class="n">step</span><span class="o">.</span> <span class="n">Reasoning</span> <span class="n">step</span> <span class="n">by</span> <span class="n">step</span> <span class="n">before</span> <span class="nb">any</span> <span class="n">tool</span> <span class="n">call</span><span class="o">.</span> <span class="n">You</span> <span class="n">should</span> <span class="n">use</span> <span class="n">the</span> <span class="err">`</span><span class="n">calc_gsm8k_reward</span><span class="err">`</span> <span class="n">tool</span> <span class="n">after</span> <span class="n">step</span> <span class="n">by</span> <span class="n">step</span> <span class="n">solving</span> <span class="n">the</span> <span class="n">question</span><span class="p">,</span> <span class="n">before</span> <span class="n">generate</span> <span class="n">final</span> <span class="n">answer</span> <span class="n">at</span> <span class="n">least</span> <span class="n">once</span> <span class="ow">and</span> <span class="n">refine</span> <span class="n">your</span> <span class="n">answer</span> <span class="k">if</span> <span class="n">necessary</span><span class="o">.</span> <span class="n">Put</span> <span class="n">your</span> <span class="n">final</span> <span class="n">answer</span> <span class="ow">in</span> <span class="n">the</span> <span class="nb">format</span> <span class="n">of</span> <span class="err">`</span><span class="c1">#### &lt;answer&gt;`.\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within &lt;tools&gt;&lt;/tools&gt; XML tags:\n&lt;tools&gt;\n{\"type\": \"function\", \"function\": {\"name\": \"code_interpreter\", \"description\": \"A tool for executing code.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"code\": {\"type\": \"string\", \"description\": \"The code to execute.\", \"enum\": null}}, \"required\": [\"code\"]}, \"strict\": false}}\n&lt;/tools&gt;\n\nFor each function call, return a json object with function name and arguments within &lt;tool_call&gt;&lt;/tool_call&gt; XML tags:\n&lt;tool_call&gt;\n{\"name\": &lt;function-name&gt;, \"arguments\": &lt;args-json-object&gt;}\n&lt;/tool_call&gt;\n</span>
+
+  <span class="n">user</span>\<span class="n">nJohn</span> <span class="n">gets</span> <span class="n">a</span> <span class="n">bonus</span> <span class="n">that</span><span class="s1">'s the same percentage every year.  Last year he made $100,000 and got a $10,000 bonus.  This year he makes $200,000.  How much will John make this year when adding both his total pay and bonus together? Let'</span><span class="n">s</span> <span class="n">think</span> <span class="n">step</span> <span class="n">by</span> <span class="n">step</span> <span class="ow">and</span> <span class="n">output</span> <span class="n">the</span> <span class="n">final</span> <span class="n">answer</span> <span class="n">after</span> <span class="err">`</span><span class="c1">####`.\n</span>
+
+  <span class="n">assistant</span>\<span class="n">n</span><span class="s2">",</span>
+  <span class="s2">"output"</span><span class="p">:</span> <span class="s2">"assistant</span><span class="se">\n</span><span class="s2">&lt;think&gt;</span><span class="se">\n</span><span class="s2">Okay, let's see. John gets a bonus that's the same percentage every year. Last year, he made $100,000 and got a $10,000 bonus. This year, he makes $200,000. The question is asking how much he'll make this year when adding both his total pay and bonus together.</span><span class="se">\n\n</span><span class="s2">First, I need to figure out the percentage bonus he gets. Since the bonus is the same percentage each year, if I can find that percentage based on last year's details, I can apply it to this year's earnings to find this year's bonus. Then, I'll add that bonus to his total pay this year.</span><span class="se">\n\n</span><span class="s2">Last year, he earned $100,000 and got a $10,000 bonus. To find the percentage, I can divide the bonus by his total earnings. So, 10,000 divided by 100,000. Let me calculate that.</span><span class="se">\n\n</span><span class="s2">10,000 / 100,000 equals 0.1, which is 10</span><span class="si">% a</span><span class="s2">s a percentage. So, his bonus is 10</span><span class="si">% o</span><span class="s2">f his pay each year.</span><span class="se">\n\n</span><span class="s2">This year, he makes $200,000. So, the bonus this year would be 10</span><span class="si">% o</span><span class="s2">f 200,000. Let me compute that using the code interpreter to ensure accuracy.</span><span class="se">\n</span>
+
+  <span class="o">&lt;</span><span class="n">tool_call</span><span class="o">&gt;</span>\<span class="n">n</span><span class="p">{</span>\<span class="s2">"name</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">code_interpreter</span><span class="se">\"</span><span class="s2">, </span><span class="se">\"</span><span class="s2">arguments</span><span class="se">\"</span><span class="s2">: {</span><span class="se">\"</span><span class="s2">code</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">total_pay_this_year = 200000</span><span class="se">\\</span><span class="s2">nbonus_percentage = 10 / 100</span><span class="se">\\</span><span class="s2">nbonus_this_year = total_pay_this_year * bonus_percentage</span><span class="se">\\</span><span class="s2">ntotal_income_this_year = total_pay_this_year + bonus_this_year</span><span class="se">\\</span><span class="s2">nprint(total_income_this_year)</span><span class="se">\"</span><span class="s2">, </span><span class="se">\"</span><span class="s2">executes</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">True</span><span class="se">\"</span><span class="s2">}}</span><span class="se">\n</span><span class="s2">&lt;/tool_call&gt;</span><span class="se">\n</span>
+
+  <span class="n">tool</span>\<span class="n">n220000</span><span class="mf">.0</span>\<span class="n">n</span>\<span class="n">n</span>
+
+  <span class="n">assistant</span>\<span class="n">n</span><span class="o">&lt;</span><span class="n">think</span><span class="o">&gt;</span>\<span class="n">nSo</span> <span class="n">the</span> <span class="n">code</span> <span class="n">shows</span> <span class="n">that</span> <span class="n">John</span><span class="s1">'s total income this year would be $220,000. This is consistent with the 10% bonus on last year'</span><span class="n">s</span> <span class="n">pay</span> <span class="n">of</span> <span class="err">$</span><span class="mi">100</span><span class="p">,</span><span class="mi">000</span><span class="p">,</span> <span class="n">which</span> <span class="n">was</span> <span class="err">$</span><span class="mi">10</span><span class="p">,</span><span class="mf">000.</span> <span class="n">Therefore</span><span class="p">,</span> <span class="n">this</span> <span class="n">year</span><span class="s1">'s bonus of $20,000 added to his total pay of $200,000 results in a total income of $220,000.</span><span class="se">\n\n</span><span class="s1">I need to verify that there are no other factors at play. The problem states it'</span><span class="n">s</span> <span class="n">a</span> <span class="n">constant</span> <span class="n">percentage</span> <span class="n">bonus</span> <span class="n">each</span> <span class="n">year</span><span class="p">,</span> <span class="n">so</span> <span class="n">there</span><span class="s1">'s no mention of changing percentages or other variables. Therefore, applying a straightforward percentage of 10</span><span class="si">% o</span><span class="s1">n this year'</span><span class="n">s</span> <span class="n">partial</span> <span class="n">salary</span> <span class="n">amount</span> <span class="n">would</span> <span class="n">result</span> <span class="ow">in</span> <span class="err">$</span><span class="mi">20</span><span class="p">,</span><span class="mf">000.</span> <span class="n">Adding</span> <span class="n">that</span> <span class="n">to</span> <span class="n">his</span> <span class="n">total</span> <span class="n">pay</span> <span class="n">gives</span> <span class="err">$</span><span class="mi">220</span><span class="p">,</span><span class="mf">000.</span> <span class="n">The</span> <span class="n">calculation</span> <span class="ow">is</span> <span class="n">correct</span> <span class="ow">and</span> <span class="n">aligns</span> <span class="k">with</span> <span class="n">the</span> <span class="n">question</span><span class="s1">'s parameters.</span><span class="se">\n</span><span class="s1">&lt;/think&gt;</span><span class="se">\n\n</span><span class="s1">#### 220000.0",</span>
+  <span class="s2">"score"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+  <span class="s2">"step"</span><span class="p">:</span> <span class="mi">1</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>以下是可读格式版本：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">system</span><span class="p">]</span>
+
+<span class="n">You</span> <span class="n">are</span> <span class="n">a</span> <span class="n">math</span> <span class="n">expert</span><span class="o">.</span> <span class="n">You</span> <span class="n">are</span> <span class="n">given</span> <span class="n">a</span> <span class="n">question</span> <span class="ow">and</span> <span class="n">you</span> <span class="n">need</span> <span class="n">to</span> <span class="n">solve</span> <span class="n">it</span> <span class="n">step</span> <span class="n">by</span> <span class="n">step</span><span class="o">.</span> <span class="n">Reasoning</span> <span class="n">step</span> <span class="n">by</span> <span class="n">step</span> <span class="n">before</span> <span class="nb">any</span> <span class="n">tool</span> <span class="n">call</span><span class="o">.</span> <span class="n">You</span> <span class="n">should</span> <span class="n">use</span> <span class="n">the</span> <span class="err">`</span><span class="n">calc_gsm8k_reward</span><span class="err">`</span> <span class="n">tool</span> <span class="n">after</span> <span class="n">step</span> <span class="n">by</span> <span class="n">step</span> <span class="n">solving</span> <span class="n">the</span> <span class="n">question</span><span class="p">,</span> <span class="n">before</span> <span class="n">generate</span> <span class="n">final</span> <span class="n">answer</span> <span class="n">at</span> <span class="n">least</span> <span class="n">once</span> <span class="ow">and</span> <span class="n">refine</span> <span class="n">your</span> <span class="n">answer</span> <span class="k">if</span> <span class="n">necessary</span><span class="o">.</span> <span class="n">Put</span> <span class="n">your</span> <span class="n">final</span> <span class="n">answer</span> <span class="ow">in</span> <span class="n">the</span> <span class="nb">format</span> <span class="n">of</span> <span class="err">`</span><span class="c1">#### &lt;answer&gt;`.</span>
+
+<span class="c1"># Tools</span>
+
+<span class="n">You</span> <span class="n">may</span> <span class="n">call</span> <span class="n">one</span> <span class="ow">or</span> <span class="n">more</span> <span class="n">functions</span> <span class="n">to</span> <span class="n">assist</span> <span class="k">with</span> <span class="n">the</span> <span class="n">user</span> <span class="n">query</span><span class="o">.</span>
+
+<span class="n">You</span> <span class="n">are</span> <span class="n">provided</span> <span class="k">with</span> <span class="n">function</span> <span class="n">signatures</span> <span class="n">within</span> <span class="o">&lt;</span><span class="n">tools</span><span class="o">&gt;&lt;/</span><span class="n">tools</span><span class="o">&gt;</span> <span class="n">XML</span> <span class="n">tags</span><span class="p">:</span>
+<span class="o">&lt;</span><span class="n">tools</span><span class="o">&gt;</span>
+<span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"function"</span><span class="p">,</span> <span class="s2">"function"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"code_interpreter"</span><span class="p">,</span> <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"A tool for executing code."</span><span class="p">,</span> <span class="s2">"parameters"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"object"</span><span class="p">,</span> <span class="s2">"properties"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"code"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"string"</span><span class="p">,</span> <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"The code to execute."</span><span class="p">,</span> <span class="s2">"enum"</span><span class="p">:</span> <span class="n">null</span><span class="p">}},</span> <span class="s2">"required"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"code"</span><span class="p">]},</span> <span class="s2">"strict"</span><span class="p">:</span> <span class="n">false</span><span class="p">}}</span>
+<span class="o">&lt;/</span><span class="n">tools</span><span class="o">&gt;</span>
+
+<span class="n">For</span> <span class="n">each</span> <span class="n">function</span> <span class="n">call</span><span class="p">,</span> <span class="k">return</span> <span class="n">a</span> <span class="n">json</span> <span class="nb">object</span> <span class="k">with</span> <span class="n">function</span> <span class="n">name</span> <span class="ow">and</span> <span class="n">arguments</span> <span class="n">within</span> <span class="o">&lt;</span><span class="n">tool_call</span><span class="o">&gt;&lt;/</span><span class="n">tool_call</span><span class="o">&gt;</span> <span class="n">XML</span> <span class="n">tags</span><span class="p">:</span>
+<span class="o">&lt;</span><span class="n">tool_call</span><span class="o">&gt;</span>
+<span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="o">&lt;</span><span class="n">function</span><span class="o">-</span><span class="n">name</span><span class="o">&gt;</span><span class="p">,</span> <span class="s2">"arguments"</span><span class="p">:</span> <span class="o">&lt;</span><span class="n">args</span><span class="o">-</span><span class="n">json</span><span class="o">-</span><span class="nb">object</span><span class="o">&gt;</span><span class="p">}</span>
+<span class="o">&lt;/</span><span class="n">tool_call</span><span class="o">&gt;</span>
+
+<span class="p">[</span><span class="n">user</span><span class="p">]</span>
+
+<span class="n">John</span> <span class="n">gets</span> <span class="n">a</span> <span class="n">bonus</span> <span class="n">that</span><span class="s1">'s the same percentage every year.  Last year he made $100,000 and got a $10,000 bonus.  This year he makes $200,000.  How much will John make this year when adding both his total pay and bonus together? Let'</span><span class="n">s</span> <span class="n">think</span> <span class="n">step</span> <span class="n">by</span> <span class="n">step</span> <span class="ow">and</span> <span class="n">output</span> <span class="n">the</span> <span class="n">final</span> <span class="n">answer</span> <span class="n">after</span> <span class="err">`</span><span class="c1">####`.</span>
+
+<span class="p">[</span><span class="n">assistant</span><span class="p">]</span>
+
+<span class="o">&lt;</span><span class="n">think</span><span class="o">&gt;</span>
+<span class="n">Okay</span><span class="p">,</span> <span class="n">let</span><span class="s1">'s see. John gets a bonus that'</span><span class="n">s</span> <span class="n">the</span> <span class="n">same</span> <span class="n">percentage</span> <span class="n">every</span> <span class="n">year</span><span class="o">.</span> <span class="n">Last</span> <span class="n">year</span><span class="p">,</span> <span class="n">he</span> <span class="n">made</span> <span class="err">$</span><span class="mi">100</span><span class="p">,</span><span class="mi">000</span> <span class="ow">and</span> <span class="n">got</span> <span class="n">a</span> <span class="err">$</span><span class="mi">10</span><span class="p">,</span><span class="mi">000</span> <span class="n">bonus</span><span class="o">.</span> <span class="n">This</span> <span class="n">year</span><span class="p">,</span> <span class="n">he</span> <span class="n">makes</span> <span class="err">$</span><span class="mi">200</span><span class="p">,</span><span class="mf">000.</span> <span class="n">The</span> <span class="n">question</span> <span class="ow">is</span> <span class="n">asking</span> <span class="n">how</span> <span class="n">much</span> <span class="n">he</span><span class="s1">'ll make this year when adding both his total pay and bonus together.</span>
+
+<span class="n">First</span><span class="p">,</span> <span class="n">I</span> <span class="n">need</span> <span class="n">to</span> <span class="n">figure</span> <span class="n">out</span> <span class="n">the</span> <span class="n">percentage</span> <span class="n">bonus</span> <span class="n">he</span> <span class="n">gets</span><span class="o">.</span> <span class="n">Since</span> <span class="n">the</span> <span class="n">bonus</span> <span class="ow">is</span> <span class="n">the</span> <span class="n">same</span> <span class="n">percentage</span> <span class="n">each</span> <span class="n">year</span><span class="p">,</span> <span class="k">if</span> <span class="n">I</span> <span class="n">can</span> <span class="n">find</span> <span class="n">that</span> <span class="n">percentage</span> <span class="n">based</span> <span class="n">on</span> <span class="n">last</span> <span class="n">year</span><span class="s1">'s details, I can apply it to this year'</span><span class="n">s</span> <span class="n">earnings</span> <span class="n">to</span> <span class="n">find</span> <span class="n">this</span> <span class="n">year</span><span class="s1">'s bonus. Then, I'</span><span class="n">ll</span> <span class="n">add</span> <span class="n">that</span> <span class="n">bonus</span> <span class="n">to</span> <span class="n">his</span> <span class="n">total</span> <span class="n">pay</span> <span class="n">this</span> <span class="n">year</span><span class="o">.</span>
+
+<span class="n">Last</span> <span class="n">year</span><span class="p">,</span> <span class="n">he</span> <span class="n">earned</span> <span class="err">$</span><span class="mi">100</span><span class="p">,</span><span class="mi">000</span> <span class="ow">and</span> <span class="n">got</span> <span class="n">a</span> <span class="err">$</span><span class="mi">10</span><span class="p">,</span><span class="mi">000</span> <span class="n">bonus</span><span class="o">.</span> <span class="n">To</span> <span class="n">find</span> <span class="n">the</span> <span class="n">percentage</span><span class="p">,</span> <span class="n">I</span> <span class="n">can</span> <span class="n">divide</span> <span class="n">the</span> <span class="n">bonus</span> <span class="n">by</span> <span class="n">his</span> <span class="n">total</span> <span class="n">earnings</span><span class="o">.</span> <span class="n">So</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span><span class="mi">000</span> <span class="n">divided</span> <span class="n">by</span> <span class="mi">100</span><span class="p">,</span><span class="mf">000.</span> <span class="n">Let</span> <span class="n">me</span> <span class="n">calculate</span> <span class="n">that</span><span class="o">.</span>
+
+<span class="mi">10</span><span class="p">,</span><span class="mi">000</span> <span class="o">/</span> <span class="mi">100</span><span class="p">,</span><span class="mi">000</span> <span class="n">equals</span> <span class="mf">0.1</span><span class="p">,</span> <span class="n">which</span> <span class="ow">is</span> <span class="mi">10</span><span class="o">%</span> <span class="k">as</span> <span class="n">a</span> <span class="n">percentage</span><span class="o">.</span> <span class="n">So</span><span class="p">,</span> <span class="n">his</span> <span class="n">bonus</span> <span class="ow">is</span> <span class="mi">10</span><span class="o">%</span> <span class="n">of</span> <span class="n">his</span> <span class="n">pay</span> <span class="n">each</span> <span class="n">year</span><span class="o">.</span>
+
+<span class="n">This</span> <span class="n">year</span><span class="p">,</span> <span class="n">he</span> <span class="n">makes</span> <span class="err">$</span><span class="mi">200</span><span class="p">,</span><span class="mf">000.</span> <span class="n">So</span><span class="p">,</span> <span class="n">the</span> <span class="n">bonus</span> <span class="n">this</span> <span class="n">year</span> <span class="n">would</span> <span class="n">be</span> <span class="mi">10</span><span class="o">%</span> <span class="n">of</span> <span class="mi">200</span><span class="p">,</span><span class="mf">000.</span> <span class="n">Let</span> <span class="n">me</span> <span class="n">compute</span> <span class="n">that</span> <span class="n">using</span> <span class="n">the</span> <span class="n">code</span> <span class="n">interpreter</span> <span class="n">to</span> <span class="n">ensure</span> <span class="n">accuracy</span><span class="o">.</span>
+<span class="o">&lt;</span><span class="n">tool_call</span><span class="o">&gt;</span>
+<span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"code_interpreter"</span><span class="p">,</span> <span class="s2">"arguments"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"code"</span><span class="p">:</span> <span class="s2">"total_pay_this_year = 200000</span><span class="se">\n</span><span class="s2">bonus_percentage = 10 / 100</span><span class="se">\n</span><span class="s2">bonus_this_year = total_pay_this_year * bonus_percentage</span><span class="se">\n</span><span class="s2">total_income_this_year = total_pay_this_year + bonus_this_year</span><span class="se">\n</span><span class="s2">print(total_income_this_year)"</span><span class="p">,</span> <span class="s2">"executes"</span><span class="p">:</span> <span class="s2">"True"</span><span class="p">}}</span>
+<span class="o">&lt;/</span><span class="n">tool_call</span><span class="o">&gt;</span>
+
+<span class="p">[</span><span class="n">tool</span><span class="p">]</span>
+
+<span class="mf">220000.0</span>
+
+<span class="p">[</span><span class="n">assistant</span><span class="p">]</span>
+
+<span class="o">&lt;</span><span class="n">think</span><span class="o">&gt;</span>
+<span class="n">So</span> <span class="n">the</span> <span class="n">code</span> <span class="n">shows</span> <span class="n">that</span> <span class="n">John</span><span class="s1">'s total income this year would be $220,000. This is consistent with the 10% bonus on last year'</span><span class="n">s</span> <span class="n">pay</span> <span class="n">of</span> <span class="err">$</span><span class="mi">100</span><span class="p">,</span><span class="mi">000</span><span class="p">,</span> <span class="n">which</span> <span class="n">was</span> <span class="err">$</span><span class="mi">10</span><span class="p">,</span><span class="mf">000.</span> <span class="n">Therefore</span><span class="p">,</span> <span class="n">this</span> <span class="n">year</span><span class="s1">'s bonus of $20,000 added to his total pay of $200,000 results in a total income of $220,000.</span>
+
+<span class="n">I</span> <span class="n">need</span> <span class="n">to</span> <span class="n">verify</span> <span class="n">that</span> <span class="n">there</span> <span class="n">are</span> <span class="n">no</span> <span class="n">other</span> <span class="n">factors</span> <span class="n">at</span> <span class="n">play</span><span class="o">.</span> <span class="n">The</span> <span class="n">problem</span> <span class="n">states</span> <span class="n">it</span><span class="s1">'s a constant percentage bonus each year, so there'</span><span class="n">s</span> <span class="n">no</span> <span class="n">mention</span> <span class="n">of</span> <span class="n">changing</span> <span class="n">percentages</span> <span class="ow">or</span> <span class="n">other</span> <span class="n">variables</span><span class="o">.</span> <span class="n">Therefore</span><span class="p">,</span> <span class="n">applying</span> <span class="n">a</span> <span class="n">straightforward</span> <span class="n">percentage</span> <span class="n">of</span> <span class="mi">10</span><span class="o">%</span> <span class="n">on</span> <span class="n">this</span> <span class="n">year</span><span class="s1">'s partial salary amount would result in $20,000. Adding that to his total pay gives $220,000. The calculation is correct and aligns with the question'</span><span class="n">s</span> <span class="n">parameters</span><span class="o">.</span>
+<span class="o">&lt;/</span><span class="n">think</span><span class="o">&gt;</span>
+
+<span class="c1">#### 220000.0</span>
+</pre></div>
+</div>
+<p>也可用 <cite>RolloutViewer</cite> TUI（终端界面）工具查看导出的数据：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts/rollout_viewer.py<span class="w"> </span><span class="si">${</span><span class="nv">trainer</span><span class="p">.rollout_data_dir</span><span class="si">}</span>
+</pre></div>
+</div>
+<img alt="RolloutViewer screenshot" src="https://github.com/user-attachments/assets/e34e5157-2880-4a21-afb2-73885d0dfb11" />
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../contributing/editing-agent-instructions.html" class="btn btn-neutral float-left" title="Editing Agent Instructions" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024 ByteDance Seed Foundation MLSys Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,483 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>verl.single_controller 的设计 &mdash; verl  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=27552b18" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/js/runllm-widget.js?v=53011e60"></script>
+      <script src="_static/js/resizable-sidebar.js?v=5610fd81"></script>
+    <script src="_static/js/theme.js"></script>
+    <script src="_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Prepare Data for Post-Training" href="preparation/prepare_data.html" />
+    <link rel="prev" title="HybridFlow Programming Guide" href="hybrid_flow.html" /> 
+<script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/single_controller.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="chinese-font.css"><script defer src="offline.js"></script></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            verl
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">快速开始</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="start/install.html">安装</a></li>
+<li class="toctree-l1"><a class="reference internal" href="start/quickstart.html">快速入门：在 GSM8K（小学数学题数据集）上进行 PPO（近端策略优化）训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="start/multinode.html">多节点训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="start/ray_debug_tutorial.html">Ray（分布式计算框架）调试教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="start/more_resources.html">更多资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="start/agentic_rl.html">Agentic RL（智能体强化学习）训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">编程指南</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="extend_guide.html">如何扩展 verl（大模型强化学习训练框架）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hybrid_flow.html">HybridFlow（混合流）编程指南</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">The Design of <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#preface">前言</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#origin">起源</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#a-running-example-generate-sequences">A Running Example: <code class="docutils literal notranslate"><span class="pre">generate_sequences</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#step-1-register-with-a-decorator">步骤 1：用装饰器注册</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#step-2-binding-during-initialization">步骤 2：初始化时绑定</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#one-to-all-v-s-dp-compute-proto">ONE_TO_ALL 与 DP_COMPUTE_PROTO</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#step-3-call-chain">步骤 3：调用链</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#beyond-rl-post-training-generalizing-verl-single-controller">Beyond RL Post-Training: Generalizing <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code></a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">数据准备</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="preparation/prepare_data.html">准备后训练数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preparation/reward_function.html">为数据集实现奖励函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">配置</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="examples/config.html">配置说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/gsm8k_example.html">GSM8K 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/multi_modal_example.html">多模态示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/skypilot_examples.html">SkyPilot（集群任务管理工具）示例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">算法</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="algo/ppo.html">Proximal Policy Optimization（近端策略优化，PPO（近端策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algo/grpo.html">Group Relative Policy Optimization（组相对策略优化，GRPO（组相对策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algo/dapo.html">实践方案：Decoupled Clip and Dynamic Sampling Policy Optimization（解耦裁剪与动态采样策略优化，DAPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algo/spin.html">实践方案：Self-Play Fine-Tuning（自博弈微调，SPIN）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algo/sppo.html">实践方案：Self-Play Preference Optimization（自博弈偏好优化，SPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algo/entropy.html">实践方案：熵机制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algo/opo.html">On-Policy RL（强化学习） with Optimal Reward Baseline（使用最优奖励基线的同策略强化学习，OPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algo/baseline.html">算法基线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algo/gpg.html">GPG：Group Policy Gradient（组策略梯度）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algo/rollout_corr.html">Rollout Correction（策略采样分布修正）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algo/rollout_corr_math.html">Mathematical Formulations of Rollout Correction Methods in <code class="docutils literal notranslate"><span class="pre">verl</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="algo/otb.html">Optimal Token Baseline（最优词元基线，OTB）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algo/dppo.html">Divergence Proximal Policy Optimization（散度近端策略优化，DPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algo/opd.html">On-Policy Distillation（同策略蒸馏，OPD）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algo/dro.html">Direct Reward Optimization（直接奖励优化）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="workers/model_engine.html">Model Engine（模型引擎）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="workers/torchtitan_workers.html">TorchTitan（PyTorch（深度学习框架） 原生大模型训练框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="workers/sglang_worker.html">SGLang（大模型推理与服务框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="workers/trtllm_worker.html">TensorRT-LLM（大模型推理优化框架） 后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">性能调优指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="perf/dpsk.html">训练 DeepSeek 671b</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/dynamic_context_parallel.html">Dynamic Context Parallelism（动态上下文并行）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="perf/best_practices.html">Verl LLM（大语言模型）最佳实践（DAPO（解耦裁剪与动态采样策略优化）+ Qwen3-235B（通义千问模型））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="perf/perf_tuning.html">性能调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="perf/rollout_kv_offload.html">通过 Mooncake-Store 卸载 Rollout KV Cache</a></li>
+<li class="toctree-l1"><a class="reference internal" href="README_vllm0.8.html">升级到 vLLM（大模型推理引擎）&gt;= 0.8</a></li>
+<li class="toctree-l1"><a class="reference internal" href="perf/device_tuning.html">RL（强化学习）所需硬件资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="perf/verl_profiler_system.html">verl（大模型强化学习训练框架） Profiler System（性能剖析系统）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="perf/nsight_profiling.html">verl（大模型强化学习训练框架） 中的 NVIDIA（英伟达） Nsight Systems（系统性能剖析工具）profiling（性能剖析）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="perf/torch_profiling.html">verl（大模型强化学习训练框架） 中的 PyTorch（深度学习框架） Profiling（性能剖析）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">添加新模型</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">低精度</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="advance/checkpoint.html">使用 Checkpoint（检查点）支持容错训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/rope.html">RoPE Scaling（旋转位置编码缩放）覆盖配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/attention_implementation.html">覆盖注意力实现</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/ppo_lora.html">支持 LoRA（低秩适配）的 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sglang_multiturn/multiturn.html">多轮 Rollout（轨迹采样）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/placement.html">Ray（分布式计算框架）API（应用编程接口）设计教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/dpo_extension.html">扩展到其他 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/grafana_prometheus.html">使用 Prometheus（指标采集系统）和 Grafana（监控可视化平台）监控 Rollout（策略采样生成）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/mtp.html">在 SFT（监督微调）/RL（强化学习）训练与推理中使用 MTP（多 token 预测）的指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/determinism.html">用于可复现 RL（强化学习）训练的完全确定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/fsdp_turbo_backend.html">FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">硬件支持</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="hardware/multi_chip_support.html">多芯片支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ascend_tutorial/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api/data.html">数据接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/single_controller.html">Single Controller（单控制器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/trainer.html">Trainer（训练器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/utils.html">工具函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">博客</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="blog/v0.7.html">verl（大模型强化学习训练框架） 0.7 发布博客</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">常见问题</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="faq/faq.html">常见问题</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">贡献</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="contributing/editing-agent-instructions.html">编辑 Agent Instructions（智能体指令）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发笔记</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="sglang_multiturn/sandbox_fusion.html">Sandbox Fusion（代码沙箱服务）工具集成</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动端导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">verl</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">The Design of <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code></li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/single_controller.rst.txt" rel="nofollow"> 查看原文源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="the-design-of-verl-single-controller">
+<h1><code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code> 的设计<a class="headerlink" href="#the-design-of-verl-single-controller" title="Link to this heading"></a></h1>
+<p>最后更新：05/21/2025。</p>
+<p><strong>作者：</strong> <a class="reference external" href="https://github.com/zw0610">Wang Zhang</a></p>
+<section id="preface">
+<h2>前言<a class="headerlink" href="#preface" title="Link to this heading"></a></h2>
+<p>本文面向 <code class="docutils literal notranslate"><span class="pre">verl</span></code> 开发者，尤其希望理解或贡献 <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code> 模块的人。面向希望了解架构原理和内部机制的贡献者，而非最终用户。</p>
+</section>
+<hr class="docutils" />
+<section id="origin">
+<h2>起源<a class="headerlink" href="#origin" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">single_controller</span></code> 源于一个需求：尽量少改动，将简单单进程 RLHF（人类反馈强化学习）脚本改为分布式系统，同时保持易调试。</p>
+<p>通常做法如 PyTorch（深度学习框架） Distributed Data Parallel（DDP，分布式数据并行）是包装 <code class="docutils literal notranslate"><span class="pre">nn.Module</span></code>，启动不同 rank（分布式进程编号）执行相同函数。但分布式 RLHF 中有两个主要限制：难表示 PPO（近端策略优化） 所需的多个 DAG（有向无环图）；难在训练中检查中间张量。</p>
+<p>为保持可调试性，我们将训练循环拆为 <code class="docutils literal notranslate"><span class="pre">generate_sequences</span></code>、<code class="docutils literal notranslate"><span class="pre">compute_advantages</span></code> 等定义清晰的阶段。</p>
+<p>选择 <a class="reference external" href="https://www.ray.io/">Ray</a> 为 <code class="docutils literal notranslate"><span class="pre">verl</span></code> 初始后端，因为它可将 Python 类方法暴露为 RPC（远程过程调用）端点。但 Ray（分布式计算框架） 默认只支持 <strong>一次方法调用、一次 RPC</strong>，而 LLM（大型语言模型） 训练通常需多进程协调。</p>
+<p>为向用户隐藏单个方法调用多个 Ray actor 的细节，引入以下组件：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">WorkerGroup</span></code>：管理远程 Worker 组，提供多进程分布式计算统一接口。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ResourcePool</span></code>：将计算资源绑定至 Worker 进程。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ClassWithArgs</span></code>：支持以指定初始化参数延迟远程实例化。</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="a-running-example-generate-sequences">
+<h2>贯穿示例：<code class="docutils literal notranslate"><span class="pre">generate_sequences</span></code><a class="headerlink" href="#a-running-example-generate-sequences" title="Link to this heading"></a></h2>
+<p>通过 <code class="docutils literal notranslate"><span class="pre">generate_sequences</span></code> 方法的注册与跨分布式 Worker 调用说明设计，此方法位于 <code class="docutils literal notranslate"><span class="pre">ActorRolloutRefWorker</span></code> 类。</p>
+<hr class="docutils" />
+<section id="step-1-register-with-a-decorator">
+<h3>步骤 1：用装饰器注册<a class="headerlink" href="#step-1-register-with-a-decorator" title="Link to this heading"></a></h3>
+<p>首先定义 <code class="docutils literal notranslate"><span class="pre">generate_sequences</span></code>，用 <code class="docutils literal notranslate"><span class="pre">&#64;register</span></code> 装饰，因为 driver（驱动）脚本会调用它。</p>
+<p><strong>来源：</strong> <a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/workers/engine_workers.py">engine_workers.py</a></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">ActorRolloutRefWorker</span><span class="p">(</span><span class="n">Worker</span><span class="p">):</span>
+    <span class="o">...</span>
+    <span class="nd">@register</span><span class="p">(</span><span class="n">dispatch_mode</span><span class="o">=</span><span class="n">Dispatch</span><span class="o">.</span><span class="n">DP_COMPUTE_PROTO</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">generate_sequences</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">prompts</span><span class="p">:</span> <span class="n">DataProto</span><span class="p">):</span>
+        <span class="n">prompts</span> <span class="o">=</span> <span class="n">prompts</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">current_device</span><span class="p">())</span>
+        <span class="o">...</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">&#64;register</span></code> 装饰器为 <code class="docutils literal notranslate"><span class="pre">generate_sequences</span></code> 方法添加元数据，目前不改变功能，仅通过 magic key（特殊键，<code class="docutils literal notranslate"><span class="pre">MAGIC_ATTR</span></code>）附加属性：</p>
+<p><strong>来源：</strong> <a class="reference external" href="https://github.com/verl-project/verl/blob/c59ab2f4788f9a910836a9f2f53dcdb62dfa314e/verl/single_controller/base/decorator.py#L411">decorator.py</a></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">(</span><span class="n">dispatch_mode</span><span class="o">=</span><span class="n">Dispatch</span><span class="o">.</span><span class="n">ALL_TO_ALL</span><span class="p">,</span> <span class="n">execute_mode</span><span class="o">=</span><span class="n">Execute</span><span class="o">.</span><span class="n">ALL</span><span class="p">,</span> <span class="n">blocking</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">materialize_futures</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="o">...</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">decorator</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
+        <span class="nd">@wraps</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">inner</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">materialize_futures</span><span class="p">:</span>
+                <span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span> <span class="o">=</span> <span class="n">_materialize_futures</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+
+        <span class="n">attrs</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"dispatch_mode"</span><span class="p">:</span> <span class="n">dispatch_mode</span><span class="p">,</span> <span class="s2">"execute_mode"</span><span class="p">:</span> <span class="n">execute_mode</span><span class="p">,</span> <span class="s2">"blocking"</span><span class="p">:</span> <span class="n">blocking</span><span class="p">}</span>
+        <span class="nb">setattr</span><span class="p">(</span><span class="n">inner</span><span class="p">,</span> <span class="n">MAGIC_ATTR</span><span class="p">,</span> <span class="n">attrs</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">inner</span>
+
+    <span class="k">return</span> <span class="n">decorator</span>
+</pre></div>
+</div>
+<p>如代码所示，<code class="docutils literal notranslate"><span class="pre">dispatch_mode</span></code>、<code class="docutils literal notranslate"><span class="pre">execute_mode</span></code>、<code class="docutils literal notranslate"><span class="pre">blocking</span></code> 的值附加到 <code class="docutils literal notranslate"><span class="pre">generate_sequences</span></code> 方法。</p>
+</section>
+<hr class="docutils" />
+<section id="step-2-binding-during-initialization">
+<h3>步骤 2：初始化时绑定<a class="headerlink" href="#step-2-binding-during-initialization" title="Link to this heading"></a></h3>
+<p>当 <code class="docutils literal notranslate"><span class="pre">ActorRolloutRefWorker</span></code> 包装在 <code class="docutils literal notranslate"><span class="pre">RayClassWithArgs</span></code> 中传入 <code class="docutils literal notranslate"><span class="pre">RayWorkerGroup</span></code> 时，提取并使用附加属性。</p>
+<p><strong>来源：</strong> <a class="reference external" href="https://github.com/verl-project/verl/blob/4ae9a0fdab229f75f080e9478807783ed4c97154/verl/trainer/main_generation.py#L82">main_generation.py</a></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ray_cls_with_init</span> <span class="o">=</span> <span class="n">RayClassWithInitArgs</span><span class="p">(</span><span class="bp">cls</span><span class="o">=</span><span class="n">ray</span><span class="o">.</span><span class="n">remote</span><span class="p">(</span><span class="n">ActorRolloutRefWorker</span><span class="p">),</span> <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">,</span> <span class="n">role</span><span class="o">=</span><span class="s2">"rollout"</span><span class="p">)</span>
+<span class="n">resource_pool</span> <span class="o">=</span> <span class="n">RayResourcePool</span><span class="p">(</span><span class="n">process_on_nodes</span><span class="o">=</span><span class="p">[</span><span class="n">config</span><span class="o">.</span><span class="n">trainer</span><span class="o">.</span><span class="n">n_gpus_per_node</span><span class="p">]</span> <span class="o">*</span> <span class="n">config</span><span class="o">.</span><span class="n">trainer</span><span class="o">.</span><span class="n">nnodes</span><span class="p">)</span>
+<span class="n">wg</span> <span class="o">=</span> <span class="n">RayWorkerGroup</span><span class="p">(</span><span class="n">resource_pool</span><span class="o">=</span><span class="n">resource_pool</span><span class="p">,</span> <span class="n">ray_cls_with_init</span><span class="o">=</span><span class="n">ray_cls_with_init</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><a class="reference external" href="https://github.com/verl-project/verl/blob/c59ab2f4788f9a910836a9f2f53dcdb62dfa314e/verl/single_controller/ray/base.py#L184">initialization</a> 过程中（属于 <code class="docutils literal notranslate"><span class="pre">RayWorkerGroup</span></code>）发生两个关键步骤：</p>
+<ol class="arabic simple">
+<li><p>创建 Worker 实例（Ray actor）：<a class="reference external" href="https://github.com/verl-project/verl/blob/c59ab2f4788f9a910836a9f2f53dcdb62dfa314e/verl/single_controller/ray/base.py#L211">RayWorkerGroup._init_with_resource_pool</a></p></li>
+<li><p>将 <code class="docutils literal notranslate"><span class="pre">&#64;register</span></code> 装饰的方法绑定到 <code class="docutils literal notranslate"><span class="pre">RayWorkerGroup</span></code>：<a class="reference external" href="https://github.com/verl-project/verl/blob/c59ab2f4788f9a910836a9f2f53dcdb62dfa314e/verl/single_controller/ray/base.py#L214">RayWorkerGroup._bind_worker_method</a></p></li>
+</ol>
+<figure class="align-default" id="id1">
+<img alt="initialization_and_binding_of_worker_group" src="https://github.com/eric-haibin-lin/verl-community/blob/main/docs/worker_group_init.png?raw=true" />
+<figcaption>
+<p><span class="caption-text">initialization_and_binding_of_worker_group</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>绑定过程是 <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code> 的核心。</p>
+<p><strong>关键函数：</strong> <a class="reference external" href="https://github.com/verl-project/verl/blob/c59ab2f4788f9a910836a9f2f53dcdb62dfa314e/verl/single_controller/base/worker_group.py#L143">WorkerGroup._bind_worker_method</a></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">_bind_worker_method</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">user_defined_cls</span><span class="p">,</span> <span class="n">func_generator</span><span class="p">):</span>
+    <span class="o">...</span>
+    <span class="k">for</span> <span class="n">method_name</span> <span class="ow">in</span> <span class="nb">dir</span><span class="p">(</span><span class="n">user_defined_cls</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">method</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">user_defined_cls</span><span class="p">,</span> <span class="n">method_name</span><span class="p">)</span>
+            <span class="k">assert</span> <span class="nb">callable</span><span class="p">(</span><span class="n">method</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="k">continue</span>  <span class="c1"># Skip properties</span>
+        <span class="o">&lt;&lt;&lt;</span><span class="n">to</span> <span class="n">be</span> <span class="k">continue</span> <span class="mi">1</span><span class="o">&gt;&gt;&gt;</span>
+</pre></div>
+</div>
+<p>方法具有 <code class="docutils literal notranslate"><span class="pre">MAGIC_ATTR</span></code> 时，提取 <code class="docutils literal notranslate"><span class="pre">&#64;register</span></code> 设置的属性：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;&lt;&lt;</span><span class="k">continue</span> <span class="mi">1</span><span class="o">&gt;&gt;&gt;</span>
+<span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="n">MAGIC_ATTR</span><span class="p">):</span>
+    <span class="n">attribute</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="n">MAGIC_ATTR</span><span class="p">)</span>
+    <span class="n">dispatch_mode</span> <span class="o">=</span> <span class="n">attribute</span><span class="p">[</span><span class="s2">"dispatch_mode"</span><span class="p">]</span>
+    <span class="n">execute_mode</span> <span class="o">=</span> <span class="n">attribute</span><span class="p">[</span><span class="s2">"execute_mode"</span><span class="p">]</span>
+    <span class="n">blocking</span> <span class="o">=</span> <span class="n">attribute</span><span class="p">[</span><span class="s2">"blocking"</span><span class="p">]</span>
+
+    <span class="o">&lt;&lt;&lt;</span><span class="n">to</span> <span class="n">be</span> <span class="k">continue</span> <span class="mi">2</span><span class="o">&gt;&gt;&gt;</span>
+</pre></div>
+</div>
+<p>如上图，属性传给 <code class="docutils literal notranslate"><span class="pre">func_generator</span></code>。但 <code class="docutils literal notranslate"><span class="pre">func_generator</span></code> 接受 <code class="docutils literal notranslate"><span class="pre">method_name</span></code>、<code class="docutils literal notranslate"><span class="pre">dispatch_fn</span></code>、<code class="docutils literal notranslate"><span class="pre">collect_fn</span></code>、<code class="docutils literal notranslate"><span class="pre">execute_fn</span></code>、<code class="docutils literal notranslate"><span class="pre">blocking</span></code>，需找到对应的 <code class="docutils literal notranslate"><span class="pre">dispatch_fn</span></code> 和 <code class="docutils literal notranslate"><span class="pre">collect_fn</span></code>，与 <code class="docutils literal notranslate"><span class="pre">dispatch_mode</span></code>（<code class="docutils literal notranslate"><span class="pre">DP_COMPUTE_PROTO</span></code>）关联，来源为 <a class="reference external" href="https://github.com/verl-project/verl/blob/c59ab2f4788f9a910836a9f2f53dcdb62dfa314e/verl/single_controller/base/decorator.py#L387">DISPATCH_MODE_FN_REGISTRY</a>：</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">DISPATCH_MODE_FN_REGISTRY</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="n">Dispatch</span><span class="o">.</span><span class="n">ONE_TO_ALL</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"dispatch_fn"</span><span class="p">:</span> <span class="n">dispatch_one_to_all</span><span class="p">,</span>
+        <span class="s2">"collect_fn"</span><span class="p">:</span> <span class="n">collect_all_to_all</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="o">...</span>
+    <span class="n">Dispatch</span><span class="o">.</span><span class="n">DP_COMPUTE_PROTO</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"dispatch_fn"</span><span class="p">:</span> <span class="n">dispatch_dp_compute_data_proto</span><span class="p">,</span>
+        <span class="s2">"collect_fn"</span><span class="p">:</span> <span class="n">collect_dp_compute_data_proto</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="o">...</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>同样，<code class="docutils literal notranslate"><span class="pre">execute_fn</span></code> 由 <code class="docutils literal notranslate"><span class="pre">execute_mode</span></code> 选择，提取方式：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;&lt;&lt;</span><span class="k">continue</span> <span class="mi">2</span><span class="o">&gt;&gt;&gt;</span>
+<span class="c1"># get execute_fn_name</span>
+<span class="n">execute_mode</span> <span class="o">=</span> <span class="n">get_predefined_execute_fn</span><span class="p">(</span><span class="n">execute_mode</span><span class="o">=</span><span class="n">execute_mode</span><span class="p">)</span>
+<span class="n">wg_execute_fn_name</span> <span class="o">=</span> <span class="n">execute_mode</span><span class="p">[</span><span class="s2">"execute_fn_name"</span><span class="p">]</span>
+
+<span class="c1"># get execute_fn from string</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">execute_fn</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">wg_execute_fn_name</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="nb">callable</span><span class="p">(</span><span class="n">execute_fn</span><span class="p">),</span> <span class="s2">"execute_fn must be callable"</span>
+<span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"execute_fn </span><span class="si">{</span><span class="n">wg_execute_fn_name</span><span class="si">}</span><span class="s2"> is invalid"</span><span class="p">)</span>
+    <span class="k">raise</span>
+<span class="o">&lt;&lt;&lt;</span><span class="n">to</span> <span class="n">be</span> <span class="k">continue</span> <span class="mi">3</span><span class="o">&gt;&gt;&gt;</span>
+</pre></div>
+</div>
+<p>此 <code class="docutils literal notranslate"><span class="pre">generate_sequences</span></code> 情况：- <code class="docutils literal notranslate"><span class="pre">dispatch_mode</span> <span class="pre">=</span> <span class="pre">Dispatch.DP_COMPUTE_PROTO</span></code> - <code class="docutils literal notranslate"><span class="pre">dispatch_fn</span> <span class="pre">=</span> <span class="pre">dispatch_dp_compute_data_proto</span></code> - <code class="docutils literal notranslate"><span class="pre">collect_fn</span> <span class="pre">=</span> <span class="pre">collect_dp_compute_data_proto</span></code> - <code class="docutils literal notranslate"><span class="pre">execute_fn</span> <span class="pre">=</span> <span class="pre">RayWorkerGroup.execute_all</span></code></p>
+<section id="one-to-all-v-s-dp-compute-proto">
+<h4>ONE_TO_ALL 与 DP_COMPUTE_PROTO<a class="headerlink" href="#one-to-all-v-s-dp-compute-proto" title="Link to this heading"></a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">dispatch_mode</span></code> 关联 <code class="docutils literal notranslate"><span class="pre">dispatch_fn</span></code> 和 <code class="docutils literal notranslate"><span class="pre">collect_fn</span></code>。顾名思义，<code class="docutils literal notranslate"><span class="pre">dispatch_fn</span></code> 处理 <code class="docutils literal notranslate"><span class="pre">WorkerGroup</span></code> 的输入参数，生成一批（列表）参数，各项传给属于 <code class="docutils literal notranslate"><span class="pre">WorkerGroup</span></code> 的一个 Worker。</p>
+<p><code class="docutils literal notranslate"><span class="pre">dispatch_fn</span></code>（属于 <code class="docutils literal notranslate"><span class="pre">ONE_TO_ALL</span></code>）是 <a class="reference external" href="https://github.com/verl-project/verl/blob/c59ab2f4788f9a910836a9f2f53dcdb62dfa314e/verl/single_controller/base/decorator.py#L119">dispatch_one_to_all</a>，将全部输入复制为 N 份，N 等于属于 <code class="docutils literal notranslate"><span class="pre">worker_group</span></code> 的 Worker 数：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">dispatch_one_to_all</span><span class="p">(</span><span class="n">worker_group</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+    <span class="n">args</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">([</span><span class="n">arg</span><span class="p">]</span> <span class="o">*</span> <span class="n">worker_group</span><span class="o">.</span><span class="n">world_size</span> <span class="k">for</span> <span class="n">arg</span> <span class="ow">in</span> <span class="n">args</span><span class="p">)</span>
+    <span class="n">kwargs</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">*</span> <span class="n">worker_group</span><span class="o">.</span><span class="n">world_size</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+    <span class="k">return</span> <span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">dispatch_fn</span></code>（属于 <code class="docutils literal notranslate"><span class="pre">DP_COMPUTE_PROTO</span></code>）是 <a class="reference external" href="https://github.com/verl-project/verl/blob/c59ab2f4788f9a910836a9f2f53dcdb62dfa314e/verl/single_controller/base/decorator.py#L350">dispatch_dp_compute_data_proto</a>，用 <code class="docutils literal notranslate"><span class="pre">DataProto.chunk</span></code> 将大 <code class="docutils literal notranslate"><span class="pre">DataProto</span></code> 拆为 N 个小 <code class="docutils literal notranslate"><span class="pre">DataProto</span></code>，N 为 <code class="docutils literal notranslate"><span class="pre">worker_group</span></code> 的 world_size（Worker 数）：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">dispatch_dp_compute_data_proto</span><span class="p">(</span><span class="n">worker_group</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">verl.single_controller.base.worker_group</span><span class="w"> </span><span class="kn">import</span> <span class="n">WorkerGroup</span>
+
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">worker_group</span><span class="p">,</span> <span class="n">WorkerGroup</span><span class="p">)</span>
+    <span class="c1"># Note: enable auto padding for dp compute DatapProto</span>
+    <span class="n">splitted_args</span><span class="p">,</span> <span class="n">splitted_kwargs</span> <span class="o">=</span> <span class="n">_split_args_kwargs_data_proto_with_auto_padding</span><span class="p">(</span>
+        <span class="n">worker_group</span><span class="o">.</span><span class="n">world_size</span><span class="p">,</span>
+        <span class="o">*</span><span class="n">args</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">splitted_args</span><span class="p">,</span> <span class="n">splitted_kwargs</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">collect_fn</span></code> 采用相同模式，处理 <code class="docutils literal notranslate"><span class="pre">WorkerGroup</span></code> 全部 Worker 返回值批次（列表），如 <code class="docutils literal notranslate"><span class="pre">collect_all_to_all</span></code> 合并为列表，或合并为大 <code class="docutils literal notranslate"><span class="pre">DataProto</span></code>，如 <code class="docutils literal notranslate"><span class="pre">collect_dp_compute_data_proto</span></code> 所做。</p>
+<p>最后用 <code class="docutils literal notranslate"><span class="pre">func_generator</span></code> 动态生成新方法，加入 <code class="docutils literal notranslate"><span class="pre">WorkerGroup</span></code> 实例：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;&lt;&lt;</span><span class="k">continue</span> <span class="mi">3</span><span class="o">&gt;&gt;&gt;</span>
+<span class="c1"># bind a new method to the RayWorkerGroup</span>
+<span class="n">func</span> <span class="o">=</span> <span class="n">func_generator</span><span class="p">(</span>
+    <span class="bp">self</span><span class="p">,</span>
+    <span class="n">method_name</span><span class="p">,</span>
+    <span class="n">dispatch_fn</span><span class="o">=</span><span class="n">dispatch_fn</span><span class="p">,</span>
+    <span class="n">collect_fn</span><span class="o">=</span><span class="n">collect_fn</span><span class="p">,</span>
+    <span class="n">execute_fn</span><span class="o">=</span><span class="n">execute_fn</span><span class="p">,</span>
+    <span class="n">blocking</span><span class="o">=</span><span class="n">blocking</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="nb">setattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">method_name</span><span class="p">,</span> <span class="n">func</span><span class="p">)</span>
+    <span class="n">method_names</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">method_name</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Fail to set method_name </span><span class="si">{</span><span class="n">method_name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>
+</pre></div>
+</div>
+<p>可通过 <code class="docutils literal notranslate"><span class="pre">WorkerGroup</span></code> 接口调用此方法。</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="step-3-call-chain">
+<h3>步骤 3：调用链<a class="headerlink" href="#step-3-call-chain" title="Link to this heading"></a></h3>
+<p>上述机制使分布式调用与单进程调用体验相同。原单进程脚本如下：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">rollout</span> <span class="o">=</span> <span class="n">Rollout</span><span class="p">()</span>
+<span class="n">rollout</span><span class="o">.</span><span class="n">generate_sequences</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>使用 <code class="docutils literal notranslate"><span class="pre">verl</span></code> 后，多进程程序如下：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">rollout</span> <span class="o">=</span> <span class="n">RayWorkerGroup</span><span class="p">(</span><span class="n">resource_pool</span><span class="o">=</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span> <span class="n">RayClassWithArgs</span><span class="p">(</span><span class="n">Rollout</span><span class="p">))</span>
+<span class="n">rollout</span><span class="o">.</span><span class="n">generate_sequences</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="align-default" id="id2">
+<img alt="call_chain_of_generate_sequences" src="https://github.com/eric-haibin-lin/verl-community/blob/main/docs/call_generate_sequences.png?raw=true" />
+<figcaption>
+<p><span class="caption-text">call_chain_of_generate_sequences</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>简单调用背后：- <code class="docutils literal notranslate"><span class="pre">dispatch_fn</span></code> 将输入拆分至 Worker - <code class="docutils literal notranslate"><span class="pre">execute_fn</span></code> 执行实际远程调用 - <code class="docutils literal notranslate"><span class="pre">collect_fn</span></code> 收集结果。</p>
+<p>所有细节均被抽象，开发者只需少量修改现有逻辑即可编写分布式代码。</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="beyond-rl-post-training-generalizing-verl-single-controller">
+<h2>超越 RL（强化学习） 后训练：泛化 <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code><a class="headerlink" href="#beyond-rl-post-training-generalizing-verl-single-controller" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code> 可用于强化学习以外的场景，提供清晰抽象，批处理远程方法调用并自动处理输入输出。</p>
+<p>缩小单进程与多进程脚本差距，让 <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code> 支持更广领域的分布式计算，不限于 RL 后训练。</p>
+<p>希望此设计启发社区更多示例和扩展。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="hybrid_flow.html" class="btn btn-neutral float-left" title="HybridFlow Programming Guide" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="preparation/prepare_data.html" class="btn btn-neutral float-right" title="Prepare Data for Post-Training" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024 ByteDance Seed Foundation MLSys Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

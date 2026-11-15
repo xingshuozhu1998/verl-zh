@@ -1,0 +1,401 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>verl（大模型强化学习训练框架） 中的 NVIDIA（英伟达） Nsight Systems（系统性能剖析工具）profiling（性能剖析） &mdash; verl  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=27552b18" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/runllm-widget.js?v=53011e60"></script>
+      <script src="../_static/js/resizable-sidebar.js?v=5610fd81"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="PyTorch Profiling in verl" href="torch_profiling.html" />
+    <link rel="prev" title="verl Profiler System" href="verl_profiler_system.html" /> 
+<script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/perf/nsight_profiling.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../chinese-font.css"><script defer src="../offline.js"></script></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            verl
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">快速开始</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../start/install.html">安装</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">快速入门：在 GSM8K（小学数学题数据集）上进行 PPO（近端策略优化）训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/multinode.html">多节点训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/ray_debug_tutorial.html">Ray（分布式计算框架）调试教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/more_resources.html">更多资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/agentic_rl.html">Agentic RL（智能体强化学习）训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">编程指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../extend_guide.html">如何扩展 verl（大模型强化学习训练框架）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hybrid_flow.html">HybridFlow（混合流）编程指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../single_controller.html">The Design of <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">数据准备</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/prepare_data.html">准备后训练数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/reward_function.html">为数据集实现奖励函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">配置</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/config.html">配置说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/skypilot_examples.html">SkyPilot（集群任务管理工具）示例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">算法</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../algo/ppo.html">Proximal Policy Optimization（近端策略优化，PPO（近端策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/grpo.html">Group Relative Policy Optimization（组相对策略优化，GRPO（组相对策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dapo.html">实践方案：Decoupled Clip and Dynamic Sampling Policy Optimization（解耦裁剪与动态采样策略优化，DAPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/spin.html">实践方案：Self-Play Fine-Tuning（自博弈微调，SPIN）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/sppo.html">实践方案：Self-Play Preference Optimization（自博弈偏好优化，SPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/entropy.html">实践方案：熵机制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opo.html">On-Policy RL（强化学习） with Optimal Reward Baseline（使用最优奖励基线的同策略强化学习，OPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/baseline.html">算法基线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/gpg.html">GPG：Group Policy Gradient（组策略梯度）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr.html">Rollout Correction（策略采样分布修正）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr_math.html">Mathematical Formulations of Rollout Correction Methods in <code class="docutils literal notranslate"><span class="pre">verl</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/otb.html">Optimal Token Baseline（最优词元基线，OTB）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dppo.html">Divergence Proximal Policy Optimization（散度近端策略优化，DPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opd.html">On-Policy Distillation（同策略蒸馏，OPD）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dro.html">Direct Reward Optimization（直接奖励优化）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/torchtitan_workers.html">TorchTitan（PyTorch（深度学习框架） 原生大模型训练框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/sglang_worker.html">SGLang（大模型推理与服务框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/trtllm_worker.html">TensorRT-LLM（大模型推理优化框架） 后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">性能调优指南</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="dpsk.html">训练 DeepSeek 671b</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_context_parallel.html">Dynamic Context Parallelism（动态上下文并行）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="best_practices.html">Verl LLM（大语言模型）最佳实践（DAPO（解耦裁剪与动态采样策略优化）+ Qwen3-235B（通义千问模型））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="perf_tuning.html">性能调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rollout_kv_offload.html">通过 Mooncake-Store 卸载 Rollout KV Cache</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../README_vllm0.8.html">升级到 vLLM（大模型推理引擎）&gt;= 0.8</a></li>
+<li class="toctree-l1"><a class="reference internal" href="device_tuning.html">RL（强化学习）所需硬件资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verl_profiler_system.html">verl（大模型强化学习训练框架） Profiler System（性能剖析系统）</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">verl（大模型强化学习训练框架） 中的 NVIDIA（英伟达） Nsight Systems（系统性能剖析工具）profiling（性能剖析）</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#configuration">配置</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#prerequisites">前置条件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#global-profiling-control">全局 profiling 控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#worker-process-profiling">Worker 进程剖析</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#where-to-find-the-profiling-data">在哪里查找剖析数据</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#finish-hook-relocate-results-and-run-a-custom-command">Finish hook（结束钩子）：迁移结果并运行自定义命令</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#usage-example">使用示例</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#disable-profiler">禁用 profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#enable-profiler-and-one-database-for-one-training-step">启用 profiler，每训练步骤一个数据库</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#enable-profiler-and-multiple-databases-for-one-training-step">启用 profiler，每训练步骤多个数据库</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#profiling-output">剖析输出</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="torch_profiling.html">verl（大模型强化学习训练框架） 中的 PyTorch（深度学习框架） Profiling（性能剖析）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">添加新模型</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">低精度</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/checkpoint.html">使用 Checkpoint（检查点）支持容错训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rope.html">RoPE Scaling（旋转位置编码缩放）覆盖配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/attention_implementation.html">覆盖注意力实现</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/ppo_lora.html">支持 LoRA（低秩适配）的 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/multiturn.html">多轮 Rollout（轨迹采样）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/placement.html">Ray（分布式计算框架）API（应用编程接口）设计教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dpo_extension.html">扩展到其他 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/grafana_prometheus.html">使用 Prometheus（指标采集系统）和 Grafana（监控可视化平台）监控 Rollout（策略采样生成）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/mtp.html">在 SFT（监督微调）/RL（强化学习）训练与推理中使用 MTP（多 token 预测）的指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/determinism.html">用于可复现 RL（强化学习）训练的完全确定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_turbo_backend.html">FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">硬件支持</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../hardware/multi_chip_support.html">多芯片支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ascend_tutorial/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/data.html">数据接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/single_controller.html">Single Controller（单控制器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/trainer.html">Trainer（训练器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/utils.html">工具函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">博客</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../blog/v0.7.html">verl（大模型强化学习训练框架） 0.7 发布博客</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">常见问题</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../faq/faq.html">常见问题</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">贡献</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/editing-agent-instructions.html">编辑 Agent Instructions（智能体指令）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发笔记</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/sandbox_fusion.html">Sandbox Fusion（代码沙箱服务）工具集成</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动端导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">verl</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">verl（大模型强化学习训练框架） 中的 NVIDIA（英伟达） Nsight Systems（系统性能剖析工具）profiling（性能剖析）</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/perf/nsight_profiling.md.txt" rel="nofollow"> 查看原文源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="nvidia-nsight-systems-profiling-in-verl">
+<h1>verl（大模型强化学习训练框架） 中的 NVIDIA（英伟达） Nsight Systems（系统性能剖析工具）profiling（性能剖析）<a class="headerlink" href="#nvidia-nsight-systems-profiling-in-verl" title="Link to this heading"></a></h1>
+<p>最后更新：07/29/2026。</p>
+<p>本指南说明如何用 NVIDIA Nsight Systems 剖析 verl 训练运行。</p>
+<section id="configuration">
+<h2>配置<a class="headerlink" href="#configuration" title="Link to this heading"></a></h2>
+<p>可通过 trainer 配置文件（ppo_trainer.yaml 或 dapo_trainer.yaml 等）的多个参数配置 profiling。</p>
+<section id="prerequisites">
+<h3>前置条件<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h3>
+<p>Nsight Systems 版本很重要，我们使用的版本参见 <code class="docutils literal notranslate"><span class="pre">docker/Dockerfile.vllm.sglang.megatron</span></code>。</p>
+</section>
+<section id="global-profiling-control">
+<h3>全局 profiling 控制<a class="headerlink" href="#global-profiling-control" title="Link to this heading"></a></h3>
+<p>verl 有一个单控制器进程及多个 worker（工作进程），两者均可进行性能剖析。控制器可运行在集群任一节点，因此日志会打印其节点主机名和进程 ID。</p>
+<p><code class="docutils literal notranslate"><span class="pre">global_profiler</span></code> 中的三个新配置项控制 profiler（性能分析器）行为：</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">global_profiler.steps</span></code></strong>：需剖析的步骤编号列表。例如 [1, 2, 5] 剖析第 1、2、5 步，<code class="docutils literal notranslate"><span class="pre">null</span></code> 表示不剖析。</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">global_profiler.profile_continuous_steps</span></code></strong>：若为 true，且下述 <code class="docutils literal notranslate"><span class="pre">global_profiler.discrete==False</span></code>，则将 <code class="docutils literal notranslate"><span class="pre">global_profiler.steps</span></code> 中连续步骤合并为一个数据库。例如第 1、2 步同库，第 5 步另库。若为 false，每步至少占一个数据库。此配置用于观察步骤之间的程序行为。</p></li>
+</ul>
+<p>控制器节点和 Worker 节点的 Nsys 选项在 <code class="docutils literal notranslate"><span class="pre">global_profiler.global_tool_config.nsys</span></code> 中配置：</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">global_profiler.global_tool_config.nsys.controller_nsight_options</span></code></strong>：单控制器配置组，Ray（分布式计算框架） 启动控制器时将所有字段直接传给 Nsight Systems。<code class="docutils literal notranslate"><span class="pre">ppo_trainer.yaml</span></code> 提供可用示例，详情参见 <a class="reference external" href="https://docs.nvidia.com/nsight-systems/UserGuide/index.html">Nsight Systems manual</a> 和 <a class="reference external" href="https://docs.ray.io/en/latest/ray-observability/user-guides/profiling.html">Ray user guide</a>。</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">global_profiler.global_tool_config.nsys.worker_nsight_options</span></code></strong>：Worker 进程配置组。同样，Ray 启动控制器时将所有字段直接传给 Nsight Systems。capture range（捕获范围）控制剖析启停，因此 <code class="docutils literal notranslate"><span class="pre">capture-range:</span> <span class="pre">&quot;cudaProfilerApi&quot;</span></code> 固定，请勿修改。可准确计算后修改 <code class="docutils literal notranslate"><span class="pre">capture-range-end</span></code>，或保留为 <code class="docutils literal notranslate"><span class="pre">null</span></code>。</p></li>
+</ul>
+</section>
+<section id="worker-process-profiling">
+<h3>Worker 进程剖析<a class="headerlink" href="#worker-process-profiling" title="Link to this heading"></a></h3>
+<p>Verl 管理多个 RL（强化学习） 角色：<em>Actor</em>、<em>Ref</em>、<em>Rollout</em>、<em>Critic</em>、<em>Reward</em>，由不同 Worker 类实现。这些 Worker 可组合为一个 Ray Actor，在进程组运行。每个角色有自己的剖析配置组 <code class="docutils literal notranslate"><span class="pre">profiler</span></code>，包含三个字段：</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">all_ranks</span></code> 和 <code class="docutils literal notranslate"><span class="pre">ranks</span></code></strong>：<code class="docutils literal notranslate"><span class="pre">all_ranks</span></code> 设为 <code class="docutils literal notranslate"><span class="pre">True</span></code> 时剖析所有 rank（分布式进程编号）；设为 <code class="docutils literal notranslate"><span class="pre">False</span></code> 时剖析 <code class="docutils literal notranslate"><span class="pre">ranks</span></code>。默认每个 rank 将整个训练过程剖析为一系列 <code class="docutils literal notranslate"> <span class="pre">worker_process_&lt;PID&gt;.&lt;RID&gt;.nsys-rep</span></code> 文件。PID 为进程 ID，RID 为捕获范围 ID。</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">discrete</span></code></strong>：设为 <code class="docutils literal notranslate"><span class="pre">False</span></code> 时，一步中所有角色动作写入同一数据库；设为 <code class="docutils literal notranslate"><span class="pre">True</span></code> 时，<code class="docutils literal notranslate"><span class="pre">DistProfiler.annotate</span></code> 标注的动作写入独立数据库，每个角色动作占一个 <code class="docutils literal notranslate"><span class="pre">&lt;RID&gt;</span></code>。</p></li>
+<li><p><strong>Verl 同置模式</strong>：可将两个 Worker 子类合为一个 Worker Actor。须确保组合 Worker 的 <code class="docutils literal notranslate"><span class="pre">discrete</span></code> 一致。Nsight Systems 无论如何均通过一对 <code class="docutils literal notranslate"><span class="pre">torch.cuda.profiler.start()</span></code> 和 <code class="docutils literal notranslate"><span class="pre">stop()</span></code> 写出 <code class="docutils literal notranslate"><span class="pre">&lt;step&gt;</span></code> 数据库。</p></li>
+</ul>
+</section>
+<section id="where-to-find-the-profiling-data">
+<h3>在哪里查找剖析数据<a class="headerlink" href="#where-to-find-the-profiling-data" title="Link to this heading"></a></h3>
+<p>默认 <code class="docutils literal notranslate"><span class="pre">*.nsys-rep</span></code> 文件保存在各节点 <code class="docutils literal notranslate"><span class="pre">/tmp/ray/session_latest/logs/nsight/</span></code> 目录。Ray 手册说明此默认目录不可更改。默认配置的 <a class="reference external" href="https://docs.ray.io/en/latest/ray-observability/user-guides/profiling.html">“however, Ray preserves the <code class="docutils literal notranslate"><span class="pre">--output</span></code> option of the default config”</a>。</p>
+<p>用户可能觉得不便，但 Ray 可能启动数百进程，若统一保存至中央位置，会对网络文件系统造成很大压力。</p>
+</section>
+<section id="finish-hook-relocate-results-and-run-a-custom-command">
+<h3>Finish hook（结束钩子）：迁移结果并运行自定义命令<a class="headerlink" href="#finish-hook-relocate-results-and-run-a-custom-command" title="Link to this heading"></a></h3>
+<p>Ray 将 Nsight 输出目录硬编码，因此 verl 提供 <em>finish hook</em>。包含两个独立部分，可在 <code class="docutils literal notranslate"><span class="pre">global_profiler</span></code> 下统一配置（所有角色继承），或在各角色 <code class="docutils literal notranslate"><span class="pre">profiler</span></code> 下配置（覆盖全局值）：</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">relocate_results</span></code></strong>（bool，默认 <code class="docutils literal notranslate"><span class="pre">False</span></code>）：为 <code class="docutils literal notranslate"><span class="pre">True</span></code> 时，各被剖析 Worker 将 <em>自己</em>的 <code class="docutils literal notranslate"><span class="pre">worker_process_&lt;pid&gt;.*</span></code> 报告从 <code class="docutils literal notranslate"><span class="pre">/tmp/ray/session_latest/logs/nsight/</span></code> 移到 <code class="docutils literal notranslate"><span class="pre">save_path</span></code>，<strong>每个被剖析步骤都执行</strong>。按 PID 匹配（nsys 的 <code class="docutils literal notranslate"><span class="pre">%p</span></code> token 等于 Worker PID），同置 rank 不会碰彼此文件，无竞争。目标文件名带角色和主机名前缀（如 <code class="docutils literal notranslate"><span class="pre">actor_&lt;host&gt;_worker_process_&lt;pid&gt;.nsys-rep</span></code>），保证跨节点唯一。迁移尽力而为：nsys 仅在捕获会话关闭后完成报告，尚不存在的文件直接跳过，绝不删除任何内容。同一标志也将引擎写入 <code class="docutils literal notranslate"><span class="pre">&lt;save_path&gt;/agent_loop_rollout_replica_&lt;n&gt;/</span></code> 的 rollout trace（跟踪数据）平铺至 <code class="docutils literal notranslate"><span class="pre">save_path</span></code>，参见 <a class="reference internal" href="torch_profiling.html"><span class="std std-doc">PyTorch profiling</span></a>。</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">finish_hook_cmd</span></code></strong>（str，默认 <code class="docutils literal notranslate"><span class="pre">null</span></code>）：在选定 rank 上 <strong>仅执行一次、在最后一个被剖析步骤之后</strong> 的 shell 命令（并非每步一次）。用于后处理、压缩或上传 trace 至远程存储。每步仍执行后端停止和 <code class="docutils literal notranslate"><span class="pre">relocate_results</span></code>，因此最后一步时 <code class="docutils literal notranslate"><span class="pre">save_path</span></code> 包含全部报告。命令只运行一次，上传整个目录时每份报告只传一次。运行环境变量如下：</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">VERL_PROFILE_SAVE_PATH</span></code>：配置的 <code class="docutils literal notranslate"><span class="pre">save_path</span></code>（命令运行时包含全部剖析步骤报告）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">VERL_PROFILE_TOOL</span></code>：profiler 工具（如 <code class="docutils literal notranslate"><span class="pre">nsys</span></code>）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">VERL_PROFILE_RANK</span></code>：全局 rank。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">VERL_PROFILE_PID</span></code>：Worker PID（与报告文件名的 <code class="docutils literal notranslate"><span class="pre">%p</span></code> 匹配）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">VERL_PROFILE_ROLE</span></code>：Worker 角色（若已知）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">VERL_PROFILE_RAY_NSIGHT_DIR</span></code>：Ray 固定 Nsight 日志目录（仅 nsys），便于获取迟到文件。</p></li>
+</ul>
+</li>
+</ul>
+<p>只运行一次保证每份报告只上传一次。若每个剖析步骤运行，目录上传会重复发送早期报告（<code class="docutils literal notranslate"><span class="pre">save_path</span></code> 不断累积）；按上传时间记录版本的工具会将同一报告存为多个仅末尾时间戳不同的文件。最终一次上传完全避免此问题。</p>
+<p><strong>选择执行命令的 rank。</strong><code class="docutils literal notranslate"><span class="pre">finish_hook_cmd</span></code> 在 <code class="docutils literal notranslate"><span class="pre">finish_hook_all_ranks</span></code>/<code class="docutils literal notranslate"><span class="pre">finish_hook_ranks</span></code> 运行。两者未设时回退至被剖析 rank（<code class="docutils literal notranslate"><span class="pre">all_ranks</span></code>/<code class="docutils literal notranslate"><span class="pre">ranks</span></code>），默认在剖析发生位置运行。<code class="docutils literal notranslate"><span class="pre">finish_hook_ranks</span></code> 也可选择 <em>未</em>被剖析的 rank（如在 rank 0 进行一次聚合）。<code class="docutils literal notranslate"><span class="pre">relocate_results</span></code> 始终在被剖析 rank 运行，因为产物在那里。<code class="docutils literal notranslate"><span class="pre">save_path</span></code> 通常为节点本地路径，命令在每个选定 rank/节点运行：多节点剖析每节点选一个 rank（勿仅缩为 rank 0，否则其他节点产物无人收集），避免多个选定 rank 共享同节点目录，否则会重复上传。</p>
+<p><strong>适用哪个角色的配置。</strong>Worker 只读取自身角色对应的一个配置块：同置 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref</span></code> Worker 读取 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.profiler</span></code>，<code class="docutils literal notranslate"><span class="pre">rollout.profiler</span></code> 只适用于独立 rollout Worker。将 hook 设在 <code class="docutils literal notranslate"><span class="pre">global_profiler</span></code> 可避免猜测。</p>
+<p>示例：每步将全部 rank 报告迁至 <code class="docutils literal notranslate"><span class="pre">save_path</span></code>，剖析完成后一次上传各节点目录至 HDFS：</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="w">    </span><span class="nt">global_profiler</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tool</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nsys</span>
+<span class="w">        </span><span class="nt">steps</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">2</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">5</span><span class="p p-Indicator">]</span>
+<span class="w">        </span><span class="nt">save_path</span><span class="p">:</span><span class="w"> </span><span class="s">"outputs/profile"</span>
+<span class="w">        </span><span class="nt">relocate_results</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+<span class="w">        </span><span class="nt">finish_hook_cmd</span><span class="p">:</span><span class="w"> </span><span class="s">'hdfs</span><span class="nv"> </span><span class="s">dfs</span><span class="nv"> </span><span class="s">-put</span><span class="nv"> </span><span class="s">-f</span><span class="nv"> </span><span class="s">"$VERL_PROFILE_SAVE_PATH"/*.nsys-rep</span><span class="nv"> </span><span class="s">hdfs:///my/profiles/'</span>
+<span class="w">    </span><span class="nt">actor_rollout_ref</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">actor</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">profiler</span><span class="p">:</span>
+<span class="w">                </span><span class="nt">enable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+<span class="w">                </span><span class="nt">all_ranks</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+</pre></div>
+</div>
+<p>命令仅运行一次（此处第 5 步后），用 glob 匹配 <code class="docutils literal notranslate"><span class="pre">save_path</span></code> 恰好上传每份报告一次，无需去重每步重复上传。命令行引用变量时用单引号包裹，避免 shell 在 Worker 看到前展开。值本身不得含双引号，Hydra override parser（覆盖参数解析器）会拒绝；需引号的命令（如含空格路径）应放入小脚本，由 hook 调用。</p>
+<p><strong>观察 hook。</strong>最后一个剖析步骤后，选定 rank 在 Worker stdout 打印 <code class="docutils literal notranslate"><span class="pre">[Profiler][finish_hook]</span></code> 行，说明是否配置命令及当前 rank 是否选中，随后打印命令行、实时合并 stdout/stderr 和退出码。这是普通打印而非日志调用，因此无论日志级别都会出现在 Ray Worker 日志。命令失败（非零退出或启动错误）绝不中断训练。</p>
+</section>
+</section>
+<section id="usage-example">
+<h2>使用示例<a class="headerlink" href="#usage-example" title="Link to this heading"></a></h2>
+<p>为特定组件及步骤启用剖析，请如下修改 ppo_trainer.yaml：</p>
+<section id="disable-profiler">
+<h3>禁用 profiler<a class="headerlink" href="#disable-profiler" title="Link to this heading"></a></h3>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="w">    </span><span class="nt">profiler</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">steps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w"> </span><span class="c1"># disable profile</span>
+</pre></div>
+</div>
+</section>
+<section id="enable-profiler-and-one-database-for-one-training-step">
+<h3>启用 profiler，每训练步骤一个数据库<a class="headerlink" href="#enable-profiler-and-one-database-for-one-training-step" title="Link to this heading"></a></h3>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="w">    </span><span class="nt">global_profiler</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">steps</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">2</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">5</span><span class="p p-Indicator">]</span>
+<span class="w">        </span><span class="nt">discrete</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span>
+<span class="w">    </span><span class="nt">actor_rollout_ref</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">actor</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">profiler</span><span class="p">:</span>
+<span class="w">                </span><span class="nt">enable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+<span class="w">                </span><span class="nt">all_ranks</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+<span class="w">        </span><span class="c1"># rollout &amp; ref follow actor settings</span>
+<span class="w">    </span><span class="nt">critic</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">profiler</span><span class="p">:</span>
+<span class="w">                </span><span class="nt">enable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+<span class="w">                </span><span class="nt">all_ranks</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+<span class="w">    </span><span class="nt">reward_model</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">profiler</span><span class="p">:</span>
+<span class="w">                </span><span class="nt">enable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+<span class="w">                </span><span class="nt">all_ranks</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+</pre></div>
+</div>
+</section>
+<section id="enable-profiler-and-multiple-databases-for-one-training-step">
+<h3>启用 profiler，每训练步骤多个数据库<a class="headerlink" href="#enable-profiler-and-multiple-databases-for-one-training-step" title="Link to this heading"></a></h3>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="w">    </span><span class="nt">profiler</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">steps</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">2</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">5</span><span class="p p-Indicator">]</span>
+<span class="w">        </span><span class="nt">discrete</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="profiling-output">
+<h2>剖析输出<a class="headerlink" href="#profiling-output" title="Link to this heading"></a></h2>
+<p>启用时，verl 为指定组件和步骤生成 Nsight Systems profile（剖析记录），包含：</p>
+<ul class="simple">
+<li><p>CUDA（NVIDIA 的并行计算平台） kernel（算子）执行</p></li>
+<li><p>内存操作</p></li>
+<li><p>CPU（中央处理器）-GPU（图形处理器） 同步</p></li>
+<li><p>关键操作的 NVTX 标记</p></li>
+</ul>
+<p>Nsight Systems 支持同时打开多个数据库的 multi-report view（多报告视图），可在同一时间线上对齐不同进程和步骤，便于分析。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="verl_profiler_system.html" class="btn btn-neutral float-left" title="verl Profiler System" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="torch_profiling.html" class="btn btn-neutral float-right" title="PyTorch Profiling in verl" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024 ByteDance Seed Foundation MLSys Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

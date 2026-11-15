@@ -1,0 +1,579 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>verl（大模型强化学习训练框架） 0.7 发布博客 &mdash; verl  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=27552b18" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/runllm-widget.js?v=53011e60"></script>
+      <script src="../_static/js/resizable-sidebar.js?v=5610fd81"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Frequently Asked Questions" href="../faq/faq.html" />
+    <link rel="prev" title="Utilities" href="../api/utils.html" /> 
+<script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/blog/v0.7.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../chinese-font.css"><script defer src="../offline.js"></script></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            verl
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">快速开始</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../start/install.html">安装</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">快速入门：在 GSM8K（小学数学题数据集）上进行 PPO（近端策略优化）训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/multinode.html">多节点训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/ray_debug_tutorial.html">Ray（分布式计算框架）调试教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/more_resources.html">更多资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/agentic_rl.html">Agentic RL（智能体强化学习）训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">编程指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../extend_guide.html">如何扩展 verl（大模型强化学习训练框架）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hybrid_flow.html">HybridFlow（混合流）编程指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../single_controller.html">The Design of <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">数据准备</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/prepare_data.html">准备后训练数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/reward_function.html">为数据集实现奖励函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">配置</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/config.html">配置说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/skypilot_examples.html">SkyPilot（集群任务管理工具）示例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">算法</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../algo/ppo.html">Proximal Policy Optimization（近端策略优化，PPO（近端策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/grpo.html">Group Relative Policy Optimization（组相对策略优化，GRPO（组相对策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dapo.html">实践方案：Decoupled Clip and Dynamic Sampling Policy Optimization（解耦裁剪与动态采样策略优化，DAPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/spin.html">实践方案：Self-Play Fine-Tuning（自博弈微调，SPIN）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/sppo.html">实践方案：Self-Play Preference Optimization（自博弈偏好优化，SPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/entropy.html">实践方案：熵机制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opo.html">On-Policy RL（强化学习） with Optimal Reward Baseline（使用最优奖励基线的同策略强化学习，OPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/baseline.html">算法基线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/gpg.html">GPG：Group Policy Gradient（组策略梯度）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr.html">Rollout Correction（策略采样分布修正）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr_math.html">Mathematical Formulations of Rollout Correction Methods in <code class="docutils literal notranslate"><span class="pre">verl</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/otb.html">Optimal Token Baseline（最优词元基线，OTB）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dppo.html">Divergence Proximal Policy Optimization（散度近端策略优化，DPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opd.html">On-Policy Distillation（同策略蒸馏，OPD）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dro.html">Direct Reward Optimization（直接奖励优化）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/torchtitan_workers.html">TorchTitan（PyTorch（深度学习框架） 原生大模型训练框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/sglang_worker.html">SGLang（大模型推理与服务框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/trtllm_worker.html">TensorRT-LLM（大模型推理优化框架） 后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">性能调优指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../perf/dpsk.html">训练 DeepSeek 671b</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_context_parallel.html">Dynamic Context Parallelism（动态上下文并行）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/best_practices.html">Verl LLM（大语言模型）最佳实践（DAPO（解耦裁剪与动态采样策略优化）+ Qwen3-235B（通义千问模型））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/perf_tuning.html">性能调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/rollout_kv_offload.html">通过 Mooncake-Store 卸载 Rollout KV Cache</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../README_vllm0.8.html">升级到 vLLM（大模型推理引擎）&gt;= 0.8</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/device_tuning.html">RL（强化学习）所需硬件资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/verl_profiler_system.html">verl（大模型强化学习训练框架） Profiler System（性能剖析系统）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/nsight_profiling.html">verl（大模型强化学习训练框架） 中的 NVIDIA（英伟达） Nsight Systems（系统性能剖析工具）profiling（性能剖析）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/torch_profiling.html">verl（大模型强化学习训练框架） 中的 PyTorch（深度学习框架） Profiling（性能剖析）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">添加新模型</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">低精度</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/checkpoint.html">使用 Checkpoint（检查点）支持容错训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rope.html">RoPE Scaling（旋转位置编码缩放）覆盖配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/attention_implementation.html">覆盖注意力实现</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/ppo_lora.html">支持 LoRA（低秩适配）的 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/multiturn.html">多轮 Rollout（轨迹采样）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/placement.html">Ray（分布式计算框架）API（应用编程接口）设计教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dpo_extension.html">扩展到其他 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/grafana_prometheus.html">使用 Prometheus（指标采集系统）和 Grafana（监控可视化平台）监控 Rollout（策略采样生成）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/mtp.html">在 SFT（监督微调）/RL（强化学习）训练与推理中使用 MTP（多 token 预测）的指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/determinism.html">用于可复现 RL（强化学习）训练的完全确定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_turbo_backend.html">FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">硬件支持</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../hardware/multi_chip_support.html">多芯片支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ascend_tutorial/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/data.html">数据接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/single_controller.html">Single Controller（单控制器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/trainer.html">Trainer（训练器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/utils.html">工具函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">博客</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">verl（大模型强化学习训练框架） 0.7 发布博客</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#overview">概述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#verl-core">verl-core</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#model-engine">Model Engine（模型引擎）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#rollout-engine">Rollout Engine（采样引擎）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#transferqueue">TransferQueue（传输队列）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#checkpoint-engine">Checkpoint Engine（检查点引擎）</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#verl-trainer">verl-trainer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#roadmap">路线图</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#v0-7-release">v0.7 发布</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#v0-8">v0.8</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#v0-9">v0.9</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">常见问题</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../faq/faq.html">常见问题</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">贡献</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/editing-agent-instructions.html">编辑 Agent Instructions（智能体指令）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发笔记</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/sandbox_fusion.html">Sandbox Fusion（代码沙箱服务）工具集成</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动端导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">verl</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">verl（大模型强化学习训练框架） 0.7 发布博客</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/blog/v0.7.md.txt" rel="nofollow"> 查看原文源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="verl-0-7-release-blog">
+<h1>verl（大模型强化学习训练框架） 0.7 发布博客<a class="headerlink" href="#verl-0-7-release-blog" title="Link to this heading"></a></h1>
+<p><strong>作者：</strong>verl 团队</p>
+<p>最后更新：01/03/2026。</p>
+<section id="overview">
+<h2>概述<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>verl 采用 Hybrid-Controller（混合控制器）架构，也称为 HybridFlow（混合流）。其设计原则与 Google Pathways 等异步分片数据流系统相通，将 Reinforcement Learning（RL（强化学习），强化学习）算法，如 PPO（近端策略优化）、GRPO（组相对策略优化）、DAPO 等，建模为多阶段、多模型且可并行化的数据流图。</p>
+<p>为兼顾灵活性与性能，verl 统一了两种不同的编程模型：</p>
+<p><strong>高层 Single-Controller（单控制器，MPMD）</strong>：在编排层面，单个进程 <code class="docutils literal notranslate"><span class="pre">RLTrainer</span></code> 管理全局计算图，处理调度 rollout（轨迹采样）生成、触发奖励评分和分派分布式训练任务等宏观任务。</p>
+<p><strong>内部 Multi-Controller（多控制器，SPMD）</strong>：在内部，Model Engine（模型引擎）以标准分布式训练模式运行。Worker（工作进程）通过 FSDP（完全分片数据并行）、Megatron 或 VeOmni 等训练后端，或 vLLM（大模型推理引擎）/SGLang（大模型推理与服务框架）/TensorRT-LLM（大模型推理优化框架） 等 rollout 执行器（并非 rollout 服务器）执行相同程序，完成繁重的分布式计算，并通过集合通信同步。</p>
+<div align="center">
+ <img src="https://github.com/wuxibin89/verl/blob/wuxibin/doc_images/docs/_static/hybridflow.png?raw=true" width="800" alt="hybridflow.png">
+</div>
+<p>这种混合方法带来显著优势：</p>
+<p><strong>灵活编排</strong>：单控制器设计让 verl 能动态管理计算图中的复杂约束，包括灵活的数据依赖、多样的资源分配与模型放置，以及细粒度的异步陈旧度控制。</p>
+<p><strong>封装复杂性</strong>：我们将 5D parallelism（五维并行，DP（数据并行）、TP（张量并行）、CP（上下文并行）、PP（流水线并行） 和 EP（专家并行））等复杂并行策略严格封装在 Model Engine 内。这让用户能专注于 RL 算法实现，而无需陷入分布式训练细节。</p>
+<p>此外，利用 Ray（分布式计算框架）的 placement group（资源放置组），verl 提供了 <code class="docutils literal notranslate"><span class="pre">ResourcePool</span></code> 和 <code class="docutils literal notranslate"><span class="pre">WorkerGroup</span></code> 抽象。这使 RL 流程中的 actor（策略模型）、critic（价值模型）、reward（奖励模型）和 rollout 等角色可灵活共享 GPU（图形处理器），让组件在保持隔离的同时高效共享资源。</p>
+<p>如下图所示，verl 的整体架构分为两层：</p>
+<ul class="simple">
+<li><p><strong>verl-core</strong>：提供 RL 流水线所需的四个组件：model engine、rollout engine、checkpoint engine（检查点引擎）和 transfer queue（传输队列）。每个组件均暴露抽象接口，支持扩展和插拔。</p></li>
+<li><p><strong>verl-trainer</strong>：基于这些组件构建 on-policy（同策略）、one-step-off-policy（单步异策略）和完全异步等不同 RL 流水线，以满足不同场景的需求。</p></li>
+</ul>
+<div align="center">
+ <img src="https://github.com/wuxibin89/verl/blob/wuxibin/doc_images/docs/_static/verl-arch.png?raw=true" width="400" alt="verl-arch.png">
+</div>
+</section>
+<section id="verl-core">
+<h2>verl-core<a class="headerlink" href="#verl-core" title="Link to this heading"></a></h2>
+<section id="model-engine">
+<h3>Model Engine（模型引擎）<a class="headerlink" href="#model-engine" title="Link to this heading"></a></h3>
+<p>Model Engine 是 verl 的核心训练引擎，定义了一组支持可插拔后端的抽象接口。它以 SPMD 模式运行：</p>
+<ul class="simple">
+<li><p>SFT（监督微调）：通过 torchrun 启动 Worker。</p></li>
+<li><p>RL：通过单控制器调用 WorkerGroup API（应用编程接口） 执行 Worker。</p></li>
+</ul>
+<p>抽象接口包含 <code class="docutils literal notranslate"><span class="pre">initialize</span></code>、<code class="docutils literal notranslate"><span class="pre">forward</span></code>、<code class="docutils literal notranslate"><span class="pre">optimizer_step</span></code> 和 <code class="docutils literal notranslate"><span class="pre">load</span></code>/<code class="docutils literal notranslate"><span class="pre">offload</span></code> 等方法。集成新训练引擎只需继承并实现这些接口。关键在于，所有后端都遵循这一统一抽象，因此添加新的 Model Engine 完全无需修改调用方代码。RLTrainer 调用这些接口时，无需了解后端具体的并行策略，WorkerGroup 会根据底层并行方式自动处理数据分派和收集。</p>
+<p>目前，Model Engine 支持以下后端（未来可能支持更多后端，如 torchtitan）：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>后端</p></th>
+<th class="head"><p>并行方式</p></th>
+<th class="head"><p>性能</p></th>
+<th class="head"><p>支持的模型</p></th>
+<th class="head"><p>新模型支持所需时间</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>FSDP</p></td>
+<td><p>FSDP+SP（序列并行）</p></td>
+<td><p>Dense（稠密模型）中等 / MoE（混合专家模型）低</p></td>
+<td><p>所有 transformer 模型</p></td>
+<td><p>第 0 天</p></td>
+</tr>
+<tr class="row-odd"><td><p>MCore</p></td>
+<td><p>DP+TP+PP+EP+CP</p></td>
+<td><p>高</p></td>
+<td><p>参见 <a class="reference external" href="https://github.com/NVIDIA-NeMo/Megatron-Bridge">Megatron-Bridge</a> 支持的模型列表</p></td>
+<td><p>数周或一个月</p></td>
+</tr>
+<tr class="row-even"><td><p>VeOmni</p></td>
+<td><p>FSDP+SP+EP</p></td>
+<td><p>中等</p></td>
+<td><p>参见 <a class="reference external" href="https://github.com/ByteDance-Seed/VeOmni">VeOmni</a> 支持的模型列表</p></td>
+<td><p>约 1 周</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">BaseEngine</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">initialize</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Instantiate or load the model, optimizer, and learning rate scheduler."""</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">optimizer_zero_grad</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Zero the gradients of the optimizer."""</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">optimizer_step</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Perform an optimization step using the optimizer."""</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">lr_scheduler_step</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Advance the learning rate scheduler by one step."""</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward_backward_batch</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">TensorDict</span><span class="p">,</span> <span class="n">loss_function</span><span class="p">:</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">forward_only</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Perform a forward pass and optionally a backward pass on a batch of data."""</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_per_tensor_param</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Generator</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">],</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">dict</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">"""Get a generator that yields per-tensor parameters and optional peft config."""</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">to</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">device</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">model</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">optimizer</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">grad</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Move model parameters, optimizer states, or both to the specified device."""</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span>
+</pre></div>
+</div>
+</section>
+<section id="rollout-engine">
+<h3>Rollout Engine（采样引擎）<a class="headerlink" href="#rollout-engine" title="Link to this heading"></a></h3>
+<p>随着 LLM（大语言模型）强化学习从单轮静态任务发展到多轮、动态、可交互的 agentic（智能体）任务，verl 以前使用的 SPMD rollout 模式已不足以满足需求。因此，在 verl v0.7 中，我们移除了 SPMD rollout 模式，并默认改用 rollout 服务器模式。</p>
+<div align="center">
+    <img src="https://github.com/wuxibin89/verl/blob/wuxibin/doc_images/docs/_static/rollout_engine.png?raw=true" width="300" alt="rollout_engine.png">
+</div>
+<p>在服务器模式下，LLM 服务器采用在线服务方式，而非传统的离线批量推理。客户端逐样本向服务器发送请求，使引擎能使用 dynamic batching（动态批处理），显著提升多轮对话的吞吐效率。此外，基于服务器的方式无需侵入式修改 LLM 推理引擎，因而可无缝集成 vLLM、SGLang 和 TensorRT-LLM 等现代推理后端。</p>
+<p>在客户端，verl 引入了可扩展的 <strong>AgentLoop（智能体循环）</strong> 抽象，用于定义自定义智能体任务循环。该抽象管理向 LLM 服务器请求响应及与外部环境交互以获取反馈的循环。我们提供两种默认实现：</p>
+<ul class="simple">
+<li><p><strong>SingleTurnAgentLoop</strong>：面向标准单轮任务。</p></li>
+<li><p><strong>ToolAgentLoop</strong>：面向涉及多轮工具调用的经典 ReAct 架构。</p></li>
+</ul>
+<p>用户可根据具体需求实现自定义 AgentLoop 逻辑，如 <a class="reference external" href="https://github.com/verl-project/verl/pull/4080">SWEAgentLoop</a> 或 GUIAgentLoop。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">AgentLoopBase</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
+    <span class="nd">@abstractmethod</span>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sampling_params</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AgentLoopOutput</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Run agent loop to interact with LLM server and environment.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            sampling_params (Dict[str, Any]): LLM sampling params.</span>
+<span class="sd">            **kwargs: dataset fields from `verl.utils.dataset.RLHFDataset`.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            AgentLoopOutput: Agent loop output.</span>
+<span class="sd">        """</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span>
+</pre></div>
+</div>
+</section>
+<section id="transferqueue">
+<h3>TransferQueue（传输队列）<a class="headerlink" href="#transferqueue" title="Link to this heading"></a></h3>
+<p>如前所述，verl 使用全局单控制器 RLTrainer 编排计算图。当前实现的一个主要限制是 RLTrainer 同时处理控制流和数据流，在组件间分派数据时形成瓶颈。多模态训练（图像、视频、音频）的海量数据，以及 router replay（路由重放）等每个样本都需传输大张量的复杂算法，会进一步放大这一问题。我们早期尝试用 Ray object store（对象存储）解决，但由于缺少张量优化和细粒度列访问，性能不佳。</p>
+<div align="center">
+    <img src="https://github.com/wuxibin89/verl/blob/wuxibin/doc_images/docs/_static/transfer_queue.png?raw=true" width="500" alt="transfer_queue.png">
+</div>
+<p>在 v0.7 中，我们实验性地引入 <strong>TransferQueue</strong>，以解耦控制流和数据流。RLTrainer 现在仅分派指令和元数据，TransferQueue 则通过引用传递处理数据传输。TransferQueue 专门针对 PyTorch（深度学习框架） 张量优化，支持 zero-copy（零拷贝）和 RDMA（远程直接内存访问），并允许扩展 ZeroMQ、NIXL 和 Ray RDT 等后端。我们计划在 v0.8 中将其设为默认传输方式。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># In PPOTrainer</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="n">batch</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">dataloader</span><span class="p">)</span>
+    <span class="n">gen_batch</span><span class="p">:</span> <span class="n">BatchMeta</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rollout_manager</span><span class="o">.</span><span class="n">generate_sequences</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span>
+    <span class="n">output</span><span class="p">:</span> <span class="n">BatchMeta</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">actor_rollout_wg</span><span class="o">.</span><span class="n">compute_log_prob</span><span class="p">(</span><span class="n">gen_batch</span><span class="p">)</span>
+    <span class="n">gen_batch</span> <span class="o">=</span> <span class="n">gen_batch</span><span class="o">.</span><span class="n">union</span><span class="p">(</span><span class="n">output</span><span class="p">)</span>
+    <span class="n">output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">actor_rollout_wg</span><span class="o">.</span><span class="n">update_actor</span><span class="p">(</span><span class="n">gen_batch</span><span class="p">)</span>
+
+<span class="c1"># In Worker</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">compute_log_prob</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">batch</span><span class="p">:</span> <span class="n">BatchMeta</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BatchMeta</span><span class="p">:</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">tq</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span>
+    <span class="n">output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">actor</span><span class="o">.</span><span class="n">infer_batch</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">data</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">tq</span><span class="o">.</span><span class="n">put</span><span class="p">(</span><span class="n">output</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="checkpoint-engine">
+<h3>Checkpoint Engine（检查点引擎）<a class="headerlink" href="#checkpoint-engine" title="Link to this heading"></a></h3>
+<p>随着 LLM 上下文长度增加及智能体任务演进，rollout 中的“长尾”问题日益突出，限制了 RL 训练的整体效率。</p>
+<p>缓解这一问题的一种可行策略，是从 on-policy 同步训练转向 off-policy（异策略）异步训练，例如 <a class="reference external" href="https://arxiv.org/abs/2510.12633">Laminar</a>、<a class="reference external" href="https://arxiv.org/abs/2505.24298">Areal</a>、<a class="reference external" href="https://arxiv.org/abs/2504.15930">StreamRL</a>、<a class="reference external" href="https://arxiv.org/pdf/2505.24034">LlamaRL</a>、<a class="reference external" href="https://arxiv.org/abs/2509.19128">PipelineRL</a>。这涉及将 rollout 和模型引擎放到不同节点上（分离式架构，相对于同置式架构），通过队列传输数据。这种分离可缓解 rollout 长尾问题，并支持 rollout 弹性扩缩容、容错和异构硬件。但也带来新挑战：高效的跨节点参数同步。</p>
+<div align="center">
+    <img src="https://github.com/wuxibin89/verl/blob/wuxibin/doc_images/docs/_static/checkpoint_engine.png?raw=true" width="500" alt="checkpoint_engine.png">
+</div>
+<p>为此，我们引入 Checkpoint Engine：用于在各种训练和推理后端之间同步权重的统一抽象层。</p>
+<ul class="simple">
+<li><p>它提供三个统一 API，实现参数的流式传输。</p></li>
+<li><p>用户可根据具体基础设施要求（设备、网络、本地缓存等）扩展 Transport Layer（传输层）实现。</p></li>
+</ul>
+<p>目前，我们提供两个传输后端：NCCL（用于广播集合通信）和 NIXL（用于 P2P 点对点通信）。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">CheckpointEngine</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
+    <span class="nd">@abstractmethod</span>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">send_weights</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">weights</span><span class="p">:</span> <span class="n">Generator</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">],</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]):</span>
+<span class="w">        </span><span class="sd">"""Send the weights of the model.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            weights: A generator that yields the name of the weight tensor and the tensor itself.</span>
+<span class="sd">        """</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span>
+
+    <span class="nd">@abstractmethod</span>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">receive_weights</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Generator</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">],</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Receive the weights of the model.</span>
+
+<span class="sd">        Yields:</span>
+<span class="sd">            A tuple of the name of the weight tensor and the tensor itself.</span>
+<span class="sd">        """</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="verl-trainer">
+<h2>verl-trainer<a class="headerlink" href="#verl-trainer" title="Link to this heading"></a></h2>
+<p>基于 verl-core 提供的四个核心组件，verl-trainer 构建了针对特定场景的多种 RL 训练流水线。这些流水线旨在应对不同规模和需求下的训练效率挑战：</p>
+<p><strong>On-policy（同步）</strong></p>
+<ul class="simple">
+<li><p>主要特点：串行执行 rollout 和训练，通常共享 GPU 资源（Colocate，同置）。严格遵循标准 on-policy 算法定义，训练必须等待所有样本生成完毕。</p></li>
+<li><p>适用场景：基线实现，以及相比训练吞吐量更重视严格算法正确性的场景。</p></li>
+</ul>
+<p><strong>One-step-off-policy（异步）</strong></p>
+<ul class="simple">
+<li><p>主要特点：将当前训练步骤与下一批次生成重叠执行，使生成与训练并行。采用资源隔离，并使用前一步的参数进行 rollout，以尽量减少 GPU 空闲时间。</p></li>
+<li><p>适用场景：需要适度提升效率（20%–40%），同时保持与严格 on-policy 方法非常接近的训练稳定性。</p></li>
+</ul>
+<p><strong>完全异步（解耦与流式处理）</strong></p>
+<ul class="simple">
+<li><p>主要特点：将 Trainer（训练器）与 Rollouter（采样器）完全解耦到独立节点。利用流式数据传输、陈旧度控制和 partial rollout（部分采样）机制，最大化吞吐量并缓解长尾生成延迟。</p></li>
+<li><p>适用场景：大规模训练（如 128 张及以上 GPU），或生成延迟严重限制性能的复杂推理任务（如长 chain-of-thought，思维链）。</p></li>
+</ul>
+<div align="center">
+    <img src="https://github.com/wuxibin89/verl/blob/wuxibin/doc_images/docs/_static/fully_async.png?raw=true" width="1000" alt="fully_async.png">
+</div>
+</section>
+<section id="roadmap">
+<h2>路线图<a class="headerlink" href="#roadmap" title="Link to this heading"></a></h2>
+<section id="v0-7-release">
+<h3>v0.7 发布<a class="headerlink" href="#v0-7-release" title="Link to this heading"></a></h3>
+<p><strong>Model Engine（模型引擎）</strong></p>
+<ul class="simple">
+<li><p>集成 Megatron-Bridge 并支持 LoRA（低秩适配）/PEFT，参见博客文章：<a class="reference external" href="https://macaron.im/mindlab/research/building-trillion-parameter-reasoning-rl-with-10-gpus">How We Build Trillion Parameter Reasoning RL with 10% GPUs</a></p></li>
+<li><p>为 megatron 后端支持实验性 fp8 训练</p></li>
+<li><p>为 megatron 后端支持新模型：GPT-OSS、Qwen3-Next</p></li>
+<li><p>全面支持新 model engine，FSDP 和 Megatron 引擎已可用于生产环境。</p>
+<ul>
+<li><p>分派使用 nested tensor（嵌套张量）的 tensordict，取代填充后的 DataProto</p></li>
+<li><p>添加提供类似 Tinker API 的 TrainingWorker</p></li>
+<li><p>为 model engine、SFT 和 RL trainer 添加 VLM（视觉语言模型）支持</p></li>
+<li><p>添加基于 model engine 的 critic 模型</p></li>
+<li><p>使用 TrainingWorker 实现 ActorRolloutRefWorker，支持在一个 Worker 中使用不同后端</p></li>
+</ul>
+</li>
+<li><p>添加新的 VeOmni 引擎，目前仍处于 alpha 阶段。</p></li>
+</ul>
+<p><strong>Rollout Engine</strong></p>
+<ul class="simple">
+<li><p>移除 SPMD rollout 模式</p></li>
+<li><p>为 vllm 和 sglang 支持分块 fp8 rollout；为 vllm 支持使用 torchao 的在线量化</p></li>
+<li><p>为 vllm 提供实验性 router replay 支持</p></li>
+<li><p>优化多模态数据获取与预处理，支持视频输入</p></li>
+<li><p>升级至 vllm==0.12.0；sglang==0.5.6</p></li>
+</ul>
+<p><strong>奖励</strong></p>
+<ul class="simple">
+<li><p>支持混合奖励场景，包括生成式、判别式、基于规则的奖励及其组合。</p></li>
+<li><p>将奖励模型重构为服务器模式，支持同置和独立部署。</p></li>
+<li><p>引入新的奖励管理器处理更复杂的场景：limited 模式用于控制请求速率，remote 模式用于 CPU（中央处理器） 密集型任务。</p></li>
+</ul>
+<p><strong>算法</strong></p>
+<ul class="simple">
+<li><p>添加 <a class="reference external" href="https://arxiv.org/pdf/2506.13585">CISPO</a>：Clipped IS-weight Policy Optimization（截断重要性采样权重策略优化）</p></li>
+<li><p>添加 <a class="reference external" href="https://arxiv.org/abs/2511.20347">SAPO</a>：Soft Adaptive Policy Optimization（软自适应策略优化）</p></li>
+</ul>
+<p><strong>Recipe（训练方案）</strong></p>
+<ul class="simple">
+<li><p>[新增] VLA（视觉语言动作模型）：添加 VLA 模型的实验性支持</p></li>
+<li><p>[新增] <a class="reference external" href="https://arxiv.org/abs/2508.18588">rhymerl</a>：History Rhymes: Accelerating LLM Reinforcement Learning with RhymeRL（历史的押韵：使用 RhymeRL 加速 LLM 强化学习）</p></li>
+<li><p>TransferQueue：支持多数据分区并优化张量零拷贝序列化</p></li>
+<li><p>One-step-off-policy/完全异步：通过支持 bucket（分桶）和 pipeline（流水线）的 checkpoint engine 优化权重同步。</p></li>
+</ul>
+</section>
+<section id="v0-8">
+<h3>v0.8<a class="headerlink" href="#v0-8" title="Link to this heading"></a></h3>
+<p><strong>Model Engine（模型引擎）</strong></p>
+<ul class="simple">
+<li><p>使用 Tensordict 替代 DataProto，实现无填充传输</p></li>
+<li><p>默认切换至新的 model engine，将旧引擎（fsdp_workers.py、megatron_workers.py）标记为弃用</p></li>
+<li><p>新旧 model engine 功能对齐：LoRA/PEFT 等</p></li>
+<li><p>完善 VeOmni 引擎，使其达到生产可用状态</p></li>
+<li><p>支持 MTP（多 token 预测）RL 训练</p></li>
+<li><p>优化长上下文的 GPU 显存：细粒度 activation recomputation/offload（激活重计算/卸载）</p></li>
+<li><p>新模型支持：DeepSeek V3.2 等</p></li>
+</ul>
+<p><strong>Rollout Engine</strong></p>
+<ul class="simple">
+<li><p>新的 rollout 引擎 TensorRT-LLM</p></li>
+<li><p>将 vllm Worker 与 trainer 进程分离，通过 cuda ipc 更新权重</p></li>
+</ul>
+<p><strong>TransferQueue</strong></p>
+<ul class="simple">
+<li><p>将 TransferQueue recipe 合并至主分支</p></li>
+<li><p>通过 TransferQueue 优化端到端图像/视频 VLM 训练流水线</p></li>
+<li><p>通过 TransferQueue 优化 router replay 传输</p></li>
+</ul>
+<p><strong>Checkpoint Engine</strong></p>
+<ul class="simple">
+<li><p>添加 checkpoint engine 抽象接口</p></li>
+<li><p>添加 NCCL 和 NIXL 传输后端</p></li>
+<li><p>添加更多传输后端</p></li>
+</ul>
+</section>
+<section id="v0-9">
+<h3>v0.9<a class="headerlink" href="#v0-9" title="Link to this heading"></a></h3>
+<p><strong>Trainer（训练器）</strong></p>
+<ul class="simple">
+<li><p>将完全异步方案合并至主分支：使用 verl-core 组件重构</p></li>
+</ul>
+<p><strong>Model Engine（模型引擎）</strong></p>
+<ul class="simple">
+<li><p>移除旧 model engine（fsdp_workers.py、megatron_workers.py）</p></li>
+<li><p>支持 omni-model（全模态模型）RL 训练：Qwen3-Omni、BAGEL 等</p></li>
+</ul>
+<p><strong>Rollout Engine</strong></p>
+<ul class="simple">
+<li><p>新的 rollout 引擎 vllm-omni</p></li>
+</ul>
+<p><strong>更多智能体训练 recipe</strong></p>
+<ul class="simple">
+<li><p>SWEAgent</p></li>
+<li><p>GUIAgent</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../api/utils.html" class="btn btn-neutral float-left" title="Utilities" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../faq/faq.html" class="btn btn-neutral float-right" title="Frequently Asked Questions" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024 ByteDance Seed Foundation MLSys Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

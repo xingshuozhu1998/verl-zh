@@ -1,0 +1,443 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delta Weight Sync（增量权重同步） &mdash; verl  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=27552b18" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/runllm-widget.js?v=53011e60"></script>
+      <script src="../_static/js/resizable-sidebar.js?v=5610fd81"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="V1 Async Trainer" href="v1_async_trainer.html" />
+    <link rel="prev" title="Recipe: One Step Off Policy Async Trainer" href="one_step_off.html" /> 
+<script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/advance/delta_weight_sync.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../chinese-font.css"><script defer src="../offline.js"></script></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            verl
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">快速开始</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../start/install.html">安装</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">快速入门：在 GSM8K（小学数学题数据集）上进行 PPO（近端策略优化）训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/multinode.html">多节点训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/ray_debug_tutorial.html">Ray（分布式计算框架）调试教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/more_resources.html">更多资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/agentic_rl.html">Agentic RL（智能体强化学习）训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">编程指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../extend_guide.html">如何扩展 verl（大模型强化学习训练框架）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hybrid_flow.html">HybridFlow（混合流）编程指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../single_controller.html">The Design of <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">数据准备</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/prepare_data.html">准备后训练数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/reward_function.html">为数据集实现奖励函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">配置</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/config.html">配置说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/skypilot_examples.html">SkyPilot（集群任务管理工具）示例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">算法</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../algo/ppo.html">Proximal Policy Optimization（近端策略优化，PPO（近端策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/grpo.html">Group Relative Policy Optimization（组相对策略优化，GRPO（组相对策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dapo.html">实践方案：Decoupled Clip and Dynamic Sampling Policy Optimization（解耦裁剪与动态采样策略优化，DAPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/spin.html">实践方案：Self-Play Fine-Tuning（自博弈微调，SPIN）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/sppo.html">实践方案：Self-Play Preference Optimization（自博弈偏好优化，SPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/entropy.html">实践方案：熵机制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opo.html">On-Policy RL（强化学习） with Optimal Reward Baseline（使用最优奖励基线的同策略强化学习，OPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/baseline.html">算法基线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/gpg.html">GPG：Group Policy Gradient（组策略梯度）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr.html">Rollout Correction（策略采样分布修正）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr_math.html">Mathematical Formulations of Rollout Correction Methods in <code class="docutils literal notranslate"><span class="pre">verl</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/otb.html">Optimal Token Baseline（最优词元基线，OTB）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dppo.html">Divergence Proximal Policy Optimization（散度近端策略优化，DPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opd.html">On-Policy Distillation（同策略蒸馏，OPD）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dro.html">Direct Reward Optimization（直接奖励优化）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/torchtitan_workers.html">TorchTitan（PyTorch（深度学习框架） 原生大模型训练框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/sglang_worker.html">SGLang（大模型推理与服务框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/trtllm_worker.html">TensorRT-LLM（大模型推理优化框架） 后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">性能调优指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../perf/dpsk.html">训练 DeepSeek 671b</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dynamic_context_parallel.html">Dynamic Context Parallelism（动态上下文并行）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/best_practices.html">Verl LLM（大语言模型）最佳实践（DAPO（解耦裁剪与动态采样策略优化）+ Qwen3-235B（通义千问模型））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/perf_tuning.html">性能调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/rollout_kv_offload.html">通过 Mooncake-Store 卸载 Rollout KV Cache</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../README_vllm0.8.html">升级到 vLLM（大模型推理引擎）&gt;= 0.8</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/device_tuning.html">RL（强化学习）所需硬件资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/verl_profiler_system.html">verl（大模型强化学习训练框架） Profiler System（性能剖析系统）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/nsight_profiling.html">verl（大模型强化学习训练框架） 中的 NVIDIA（英伟达） Nsight Systems（系统性能剖析工具）profiling（性能剖析）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/torch_profiling.html">verl（大模型强化学习训练框架） 中的 PyTorch（深度学习框架） Profiling（性能剖析）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">添加新模型</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Delta Weight Sync（增量权重同步）</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#motivation">动机</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#wire-contract-what-a-rank-sends-to-rank-0">传输约定：各 rank 向 rank 0 发送什么</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#design">设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#backend">后端</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#delta-sharded-sharded-snapshot"><code class="docutils literal notranslate"><span class="pre">delta_sharded</span></code> (sharded snapshot)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#measured-results">实测结果</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#usage">使用方法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#roadmap">路线图</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">低精度</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="checkpoint.html">使用 Checkpoint（检查点）支持容错训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rope.html">RoPE Scaling（旋转位置编码缩放）覆盖配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="attention_implementation.html">覆盖注意力实现</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ppo_lora.html">支持 LoRA（低秩适配）的 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/multiturn.html">多轮 Rollout（轨迹采样）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="placement.html">Ray（分布式计算框架）API（应用编程接口）设计教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dpo_extension.html">扩展到其他 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="agent_loop.html">Agent Loop（智能体运行循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reward_loop.html">Reward Loop（奖励计算循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="grafana_prometheus.html">使用 Prometheus（指标采集系统）和 Grafana（监控可视化平台）监控 Rollout（策略采样生成）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mtp.html">在 SFT（监督微调）/RL（强化学习）训练与推理中使用 MTP（多 token 预测）的指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="determinism.html">用于可复现 RL（强化学习）训练的完全确定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fsdp_turbo_backend.html">FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">硬件支持</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../hardware/multi_chip_support.html">多芯片支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ascend_tutorial/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/data.html">数据接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/single_controller.html">Single Controller（单控制器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/trainer.html">Trainer（训练器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/utils.html">工具函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">博客</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../blog/v0.7.html">verl（大模型强化学习训练框架） 0.7 发布博客</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">常见问题</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../faq/faq.html">常见问题</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">贡献</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/editing-agent-instructions.html">编辑 Agent Instructions（智能体指令）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发笔记</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/sandbox_fusion.html">Sandbox Fusion（代码沙箱服务）工具集成</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动端导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">verl</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Delta Weight Sync（增量权重同步）</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/advance/delta_weight_sync.md.txt" rel="nofollow"> 查看原文源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="delta-weight-sync">
+<h1>Delta Weight Sync（增量权重同步）<a class="headerlink" href="#delta-weight-sync" title="Link to this heading"></a></h1>
+<p>最后更新：08/23/2026。</p>
+<section id="motivation">
+<h2>动机<a class="headerlink" href="#motivation" title="Link to this heading"></a></h2>
+<p>在解耦部署中（<code class="docutils literal notranslate"><span class="pre">hybrid_engine=False</span></code>），训练器每步结束后都必须向 rollout（策略采样生成）引擎广播更新后的权重。默认采用完整权重广播，其成本随模型规模增长。由于 RL（强化学习）更新高度稀疏，在典型学习率下，超过 99% 的 BF16（16 位脑浮点数）权重字节在相邻步骤间保持不变，因此可以仅广播变化的参数（<em>delta（增量）</em>），将权重同步流量降至稀疏比例，同时保持无损（逐位精确；接收端会验证每次发送的校验和）。</p>
+<p>适用场景：训练器与 rollout 之间通过链路连接的解耦训练。这里叠加了两种效果，它们在不同场景下收益不同：</p>
+<ul class="simple">
+<li><p><strong>稀疏传输（“delta”部分）</strong>：每步仅约 1–3% 的参数字节变化，广播数据量相应缩小。这种收益随模型规模和网络距离增长；对于节点内高速链路上的小模型，完整广播本身成本就很低。</p></li>
+<li><p><strong>分片本地差分与稀疏收集（“sharded”部分）</strong>：任何 rank（分布式进程编号）都不会构造完整张量或完整模型快照，收集时也仅传输变化的元素。这样去除了普通 <code class="docutils literal notranslate"><span class="pre">nccl</span></code> 引擎<em>无论网络速度如何</em>都要承担的完整张量 all-gather（全体收集）和 rank-0 暂存成本。这也解释了为什么 <code class="docutils literal notranslate"><span class="pre">delta_sharded</span></code> 在我们测量的所有规模（0.5B 到 235B，提速 1.3–21 倍）都优于完整广播，而不仅限于大型模型。</p></li>
+</ul>
+<p>因此，<code class="docutils literal notranslate"><span class="pre">delta_sharded</span></code> 是我们唯一提供的 delta 后端：早期的完整收集变体（在 rank-0 的完整模型快照上计算差分）在所有测量规模下都比 <code class="docutils literal notranslate"><span class="pre">delta_sharded</span></code> 更慢，所以被分片设计取代。</p>
+</section>
+<section id="wire-contract-what-a-rank-sends-to-rank-0">
+<h2>传输约定：各 rank 向 rank 0 发送什么<a class="headerlink" href="#wire-contract-what-a-rank-sends-to-rank-0" title="Link to this heading"></a></h2>
+<p>稳态下只有一种标准结构。对于每个参数，各 rank 提供一个三元组 <code class="docutils literal notranslate"><span class="pre">(counts[K],</span> <span class="pre">idx_concat</span> <span class="pre">int32,</span> <span class="pre">val_concat)</span></code>，其中：</p>
+<ul class="simple">
+<li><p><strong>K 是参数的槽位数量</strong>，由所有 rank 上相同的静态槽位表确定。恒等参数（稠密 DTensor（分布式张量）、显式块、未分片参数）使用 <code class="docutils literal notranslate"><span class="pre">K=1</span></code>，槽位即参数本身。可枚举槽位的转换器参数（<code class="docutils literal notranslate"><span class="pre">spec.hf_slots</span></code>）为每个转换器输出分配一个槽位（例如融合的 <code class="docutils literal notranslate"><span class="pre">gate_up</span></code> 堆叠：<code class="docutils literal notranslate"><span class="pre">K</span> <span class="pre">=</span> <span class="pre">E</span> <span class="pre">x</span> <span class="pre">2</span></code>）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">idx</span></code>/<code class="docutils literal notranslate"><span class="pre">val</span></code> 的第 k 个切片包含<strong>槽位 k 内的最终 HF（Hugging Face）坐标</strong>：发送端已经完成所有转换，此后坐标语义不再变化。rank 0 只负责按槽位组装：将各 rank 在同一槽位下互不重叠的片段拼接、分桶并广播。不执行转换，不重建，也无需了解布局。</p></li>
+</ul>
+<p>不变量：(1) <em>对齐</em>：每个 rank 枚举相同的 K 和槽位顺序，未变化槽位使用 <code class="docutils literal notranslate"><span class="pre">counts[k]=0</span></code>，确保批量收集同步推进；(2) <em>不相交</em>：同一槽位中，不同 rank 的坐标集合永不重叠（由块的几何布局保证），因此并集等于拼接；(3) <em>边界</em>：一个槽位少于 2^31 个元素（int32 位置）。当最大的单 rank 数据块将超过 <code class="docutils literal notranslate"><span class="pre">bucket_size</span></code> 时，批量收集内部会将本轮确定性地拆分成子轮次（根据全体收集的计数矩阵推导，因此每个 rank 得到相同的拆分）。Flush（批量发送）的触发条件仅依赖计数，且必须在所有 rank 上一致；各 rank 的总字节数并不一致。</p>
+<p>有两个明确的例外：对于没有可枚举槽位表的转换器参数（自定义 <code class="docutils literal notranslate"><span class="pre">MOE_PARAM_HANDERS</span></code>、Megatron 分片列表约定），回退到分片本地载荷以及 rank-0 上分段的 NaN（非数值）重建；恒等参数的稠密初始化仅传输数值，不传位置，因为首次同步覆盖全部元素。槽位参数的初始化则使用全覆盖的稳态结构。</p>
+</section>
+<section id="design">
+<h2>设计<a class="headerlink" href="#design" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">delta_sharded</span></code> 后端接入标准检查点引擎流程（<code class="docutils literal notranslate"><span class="pre">CheckpointEngineManager</span></code> → <code class="docutils literal notranslate"><span class="pre">CheckpointEngineWorker</span></code>），因此可用于任何通过检查点引擎驱动权重同步的训练器（包括 V1 <code class="docutils literal notranslate"><span class="pre">separate_async</span></code> 训练器）。</p>
+<ul class="simple">
+<li><p><strong>导出约定</strong>：delta 引擎接收最终 HF 坐标的载荷；所有后端专属逻辑，包括权重到 HF 的命名、HF 格式转换、差分及其基准，都位于后端。<strong>seed（初始化同步）</strong> 使用仅含数值的传输格式流式发送后端已有的完整导出 <code class="docutils literal notranslate"><span class="pre">get_per_tensor_param()</span></code>：每个后端本来就能组装和转换自己的完整张量（FSDP（完全分片数据并行）全体收集、veomni（分布式训练框架）专家重堆叠、Megatron（大规模模型训练框架）TP（张量并行）/PP（流水线并行）融合），因此初始化自动继承这些能力，训练器恢复也自然受到支持。初始化后，后端固定其分片（<code class="docutils literal notranslate"><span class="pre">prime_delta_snapshots</span></code>）；每次<strong>稳态</strong>同步使用 <code class="docutils literal notranslate"><span class="pre">get_per_tensor_param_delta_shard()</span></code>，即逐参数条目 <code class="docutils literal notranslate"><span class="pre">(slots,</span> <span class="pre">dtype_str,</span> <span class="pre">counts,</span> <span class="pre">hf_idx,</span> <span class="pre">hf_val,</span> <span class="pre">gather_group)</span></code>，其坐标已经是最终 HF 坐标。引擎仅负责批处理、收集、分桶和发送。</p></li>
+<li><p><strong>差分（由后端负责）</strong>：默认策略（<code class="docutils literal notranslate"><span class="pre">BaseEngine.get_per_tensor_param_delta_shard</span></code>，通过 <code class="docutils literal notranslate"><span class="pre">verl.workers.engine.utils.hf_delta_export</span></code> 提供，因此实现分片导出的后端自动获得该能力）将各 rank <strong>自己的分片</strong>与其锁页 CPU（中央处理器）快照逐字节比较，快照在每次导出时更新（任何 rank 都不持有完整模型快照）。比较逐位精确（使用整数视图判断不等），因此重建天然无损，没有阈值，也没有漂移。若后端已保留前一步的权重（例如 Decoupled PPO（解耦的近端策略优化）），可以改用该检查点作为差分基准，省去专用快照。</p></li>
+<li><p><strong>稀疏收集与编码</strong>：仅将发生变化的 <code class="docutils literal notranslate"><span class="pre">(position,</span> <span class="pre">value)</span></code> 对收集到 rank 0（批量、变长），转换成完整张量坐标，并打包为共享 <code class="docutils literal notranslate"><span class="pre">(positions,</span> <span class="pre">values)</span></code> 载荷及逐参数清单（<code class="docutils literal notranslate"><span class="pre">indices</span></code> 编码：int32 绝对位置）。</p></li>
+<li><p><strong>传输</strong>：稀疏载荷通过已有的 NCCL（GPU（图形处理器） 集合通信库）集合通信组，按桶大小分批广播（流式发送：每批生成后立即发送并释放，因此发送端内存峰值保持约 2 个桶，与模型规模无关）。</p></li>
+<li><p><strong>应用</strong>：每个 rollout worker（工作进程）通过同 GPU（图形处理器）IPC（进程间通信）转发本地副本。SGLang（大模型推理与服务框架）使用通过原生 <code class="docutils literal notranslate"><span class="pre">--custom-weight-loader</span></code> 钩子注册的 VERL 加载器，无需修改 SGLang。vLLM（大模型推理引擎）使用 VERL 的 <code class="docutils literal notranslate"><span class="pre">WeightTransferEngine</span></code> 适配器和 vLLM 检查点修改 API（应用编程接口）。原生模型加载器仍负责检查点名称、打包参数和 TP 切片。两条路径都验证校验和并更新运行中的权重，不保留完整的 rollout 模型副本。</p></li>
+<li><p><strong>初始化</strong>：首次同步是显式的<strong>稠密</strong>传输：原始权重通过相同的分桶传输格式流式发送，不附带位置（仅发送数值），同时逐步填充训练器侧快照。因此，使用占位初始化的 rollout 可以获得正确基准，无需承担稀疏编码开销。后续同步采用稀疏形式。</p></li>
+</ul>
+</section>
+<section id="backend">
+<h2>后端<a class="headerlink" href="#backend" title="Link to this heading"></a></h2>
+<section id="delta-sharded-sharded-snapshot">
+<h3><code class="docutils literal notranslate"><span class="pre">delta_sharded</span></code>（分片快照）<a class="headerlink" href="#delta-sharded-sharded-snapshot" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">delta_sharded</span></code> 将差分计算下移到 all-gather <em>之前</em>：每个 actor（策略模型）rank 仅固定<strong>自己的</strong> FSDP 分片快照，在本地逐字节计算差分，并仅向 rank 0 收集变化的 <code class="docutils literal notranslate"><span class="pre">(position,</span> <span class="pre">value)</span></code> 对（通过引擎的 <code class="docutils literal notranslate"><span class="pre">get_per_tensor_param_shard()</span></code> 导出）。因此，收集数据量从完整参数降至稀疏比例（约 1–3%），任何 rank 都无需完整模型快照；内存与收集流量都随进程总数分片。</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="w">    </span>actor_rollout_ref.rollout.checkpoint_engine.backend<span class="o">=</span>delta_sharded<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>+actor_rollout_ref.rollout.checkpoint_engine.engine_kwargs.delta_sharded.encoding<span class="o">=</span>indices
+</pre></div>
+</div>
+<p>组装后的 delta 与先完整收集再计算差分的结果<strong>逐位一致</strong>，因此传输格式、每批发送的校验和及 rollout 端接收器都无需变化。每个 rank 仅在本地根据 DTensor 规格计算其分片在完整展平参数中的绝对位置，无需额外集合通信。</p>
+<p><strong>支持的训练引擎</strong>：分片导出需要 <code class="docutils literal notranslate"><span class="pre">Shard(0)</span></code> DTensor 参数，两代 FSDP 和 TorchTitan（PyTorch（深度学习框架） 原生大模型训练框架）都提供：</p>
+<ul class="simple">
+<li><p><strong>FSDP2（第二代完全分片数据并行）</strong>（<code class="docutils literal notranslate"><span class="pre">fully_shard</span></code>、<code class="docutils literal notranslate"><span class="pre">actor.strategy=fsdp2</span></code>）：原生 DTensor 参数；导出时不会在 GPU 上暂存整个分片（<code class="docutils literal notranslate"><span class="pre">state_dict()</span></code> 仅保存引用，分片按参数延迟移动）。</p></li>
+<li><p><strong>FSDP1</strong>（<code class="docutils literal notranslate"><span class="pre">actor.strategy=fsdp</span></code>，默认）：verl（大模型强化学习训练框架） 配置 <code class="docutils literal notranslate"><span class="pre">SHARDED_STATE_DICT</span></code>，其导出也生成各 rank 的 <code class="docutils literal notranslate"><span class="pre">Shard(0)</span></code> DTensor。FSDP1 的状态字典导出经过解除分片机制，因此会保留整个分片在 GPU 上暂存的往返过程（FSDP2 跳过这一过程）。单 GPU FSDP1 使用 <code class="docutils literal notranslate"><span class="pre">FULL_STATE_DICT</span></code>（普通张量），并退回复制/rank-0 路径；结果仍正确，只是没有分片并行。</p></li>
+<li><p><strong>TorchTitan</strong>（<code class="docutils literal notranslate"><span class="pre">model_engine=torchtitan</span></code>）：底层为 FSDP2，HF 名称来自 TorchTitan 自身的状态字典适配器。HSDP（混合分片数据并行）复制、CP（上下文并行）、TP 和 EP（专家并行）均可使用。TP 与 EP 会切分 FSDP2 已切分的维度，torch 将其表示为 <code class="docutils literal notranslate"><span class="pre">_StridedShard</span></code>，但仍是每个 rank 一个块；旁边的复制维度保持固定，不跨该维度展开。EP 的差异在于命名，而非几何布局：<code class="docutils literal notranslate"><span class="pre">to_hf()</span></code> 仅保留本地拥有的专家，因此导出会发送整个融合堆叠，并用槽位表为各专家命名。HSDP 与 EP 组合还需要 TorchTitan 侧修复：其 MoE（混合专家模型）适配器在检查分布放置类型前读取 <code class="docutils literal notranslate"><span class="pre">placement.dim</span></code>，导致加载检查点时抛出异常。PP 在导出边界被拒绝：其各阶段持有互不相交的切片，而收集需要同步推进。</p></li>
+</ul>
+<p>不支持 <code class="docutils literal notranslate"><span class="pre">Shard(0)</span></code> 之外的分片维度，会抛出异常。</p>
+<blockquote>
+<div><p><strong>配置说明</strong>：训练引擎读取<strong>顶层</strong> <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.strategy</span></code>；仅设置 <code class="docutils literal notranslate"><span class="pre">actor.fsdp_config.strategy</span></code> <em>不会</em>选择 FSDP2。</p>
+</div></blockquote>
+</section>
+</section>
+<section id="measured-results">
+<h2>实测结果<a class="headerlink" href="#measured-results" title="Link to this heading"></a></h2>
+<p>所有数据均来自：H100（NVIDIA（英伟达） GPU）节点、GSM8K（数学应用题数据集）GRPO（组相对策略优化）、verl V1 <code class="docutils literal notranslate"><span class="pre">separate_async</span></code>（训练器/rollout 解耦）、SGLang rollout，以及每步稳态权重同步。<code class="docutils literal notranslate"><span class="pre">nccl</span></code> 基线为当前 main（包含 #7005 的锁页暂存修复）；除非另有说明，参数/优化器卸载均已开启。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>模型（部署位置）</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">delta_sharded</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">nccl</span></code>（完整广播）</p></th>
+<th class="head"><p>加速比</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Qwen2.5-7B（通义千问模型）（1+1 个节点）</p></td>
+<td><p><strong>3.9-4.9 s</strong></p></td>
+<td><p>5.5-6.0 s</p></td>
+<td><p>~1.3x</p></td>
+</tr>
+<tr class="row-odd"><td><p>Qwen2.5-32B（2+2 个节点）</p></td>
+<td><p><strong>11.2-11.9 s</strong></p></td>
+<td><p>17.7-18.1 s</p></td>
+<td><p>1.55x</p></td>
+</tr>
+<tr class="row-even"><td><p>Qwen2.5-32B（2+2 个节点，关闭卸载）</p></td>
+<td><p><strong>6.2 s</strong></p></td>
+<td><p>14.2 s</p></td>
+<td><p>2.3x</p></td>
+</tr>
+<tr class="row-odd"><td><p>Qwen2.5-72B（4+4 个节点，生成采用 TP8，关闭卸载）</p></td>
+<td><p><strong>12.0-13.0 s</strong></p></td>
+<td><p>28.5-29.1 s</p></td>
+<td><p>2.3x</p></td>
+</tr>
+<tr class="row-even"><td><p>Qwen3-30B-A3B（veomni ep8，1+1 个节点，50 步的中位数）</p></td>
+<td><p><strong>7.1 s</strong></p></td>
+<td><p>32.2 s</p></td>
+<td><p><strong>4.5x</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Qwen3-235B-A22B（veomni ep8 x fsdp8，8+2 个节点，生成采用 TP16）</p></td>
+<td><p><strong>11.4-14.9 s</strong></p></td>
+<td><p>246-266 s</p></td>
+<td><p><strong>~21x</strong></p></td>
+</tr>
+</tbody>
+</table>
+<p>从 32B 到 235B，delta 同步耗时基本保持平稳：分片稀疏收集成本由更多训练器进程分摊；完整广播则需要构造完整模型，其成本随参数字节数线性增长。因此优势随模型规模和 MoE 稀疏性扩大。稠密模型每步发生变化的比例约为参数字节数的 1–3%（235B MoE 初期步骤为 0.02–0.05%），且在长时间运行中保持在这一范围。</p>
+<p>TorchTitan 引擎和 verl 自己的 FSDP 引擎（<code class="docutils literal notranslate"><span class="pre">model_engine=dp</span></code>）进行了独立测量，使用 A100/A800 80GB（NVIDIA GPU）、<code class="docutils literal notranslate"><span class="pre">one_step_off_policy</span></code>，关闭卸载，因此不能与上表直接比较：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>模型（训练器部署位置）</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">delta_sharded</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">nccl</span></code>（完整广播）</p></th>
+<th class="head"><p>加速比</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Qwen3-8B（2+2 个节点，FSDP2 <code class="docutils literal notranslate"><span class="pre">dp_shard=16</span></code>）</p></td>
+<td><p><strong>3.34 s</strong></p></td>
+<td><p>34.26 s</p></td>
+<td><p><strong>10.3x</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Qwen3-8B（2+2 个节点，FSDP2 <code class="docutils literal notranslate"><span class="pre">dp_shard=8</span></code> x TP2）</p></td>
+<td><p><strong>3.40 s</strong></p></td>
+<td><p>34.26 s</p></td>
+<td><p><strong>10.1x</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>Qwen3-8B（2+2 个节点，HSDP <code class="docutils literal notranslate"><span class="pre">dp_replicate=2</span></code> x <code class="docutils literal notranslate"><span class="pre">dp_shard=4</span></code> x TP2）</p></td>
+<td><p><strong>2.41 s</strong></p></td>
+<td><p>10.24 s</p></td>
+<td><p><strong>4.2x</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Qwen3-8B（1+1 个节点，持续运行 50 步）</p></td>
+<td><p><strong>3.00 s</strong></p></td>
+<td><p>11.00 s</p></td>
+<td><p>3.7x</p></td>
+</tr>
+<tr class="row-even"><td><p>Qwen3-30B-A3B MoE（2+2 个节点，FSDP2 x EP8，efsdp=2）</p></td>
+<td><p><strong>8.07 s</strong></p></td>
+<td><p>43.43 s</p></td>
+<td><p><strong>5.4x</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Qwen3-0.6B（1 个节点，节点内 NVLink（GPU 高速互连））</p></td>
+<td><p>0.59 s</p></td>
+<td><p>0.61 s</p></td>
+<td><p>1.0x</p></td>
+</tr>
+<tr class="row-even"><td><p>Qwen3-8B（2+2 个节点，FSDP 引擎，FSDP2 <code class="docutils literal notranslate"><span class="pre">fsdp_size=16</span></code>）</p></td>
+<td><p><strong>2.24 s</strong></p></td>
+<td><p>38.58 s</p></td>
+<td><p><strong>17.2x</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Qwen3-8B（2+2 个节点，FSDP 引擎，FSDP1 <code class="docutils literal notranslate"><span class="pre">fsdp_size=16</span></code>）</p></td>
+<td><p>24.86 s</p></td>
+<td><p>65.22 s</p></td>
+<td><p>2.6x</p></td>
+</tr>
+</tbody>
+</table>
+<p>TP 和 HSDP 副本都不会改变载荷大小（三行 8B TorchTitan 数据的变化比例分别为 0.884%、0.884% 和 0.895%），FSDP 引擎在相同配置下独立得到 0.893%：它们改变的是由哪个 rank 报告元素，而不是变化元素的数量。加速比按各自测试会话计算；HSDP 和 FSDP 行使用了更快的节点，因此每行只应与其自己的 <code class="docutils literal notranslate"><span class="pre">nccl</span></code> 基线比较。FSDP1 对应忽略上文配置提示的情况：其导出在每次同步时都会将模型重新调入 GPU。</p>
+<p>正确性证据（详情见 PR（拉取请求））：</p>
+<ul class="simple">
+<li><p><strong>7B 模型的 200 步 GRPO 等价性</strong>（delta 对比 nccl，400 次同步）：奖励轨迹各阶段一致，最终奖励差异处于采样噪声范围，接收端校验和零失败。</p></li>
+<li><p><strong>30B-A3B（veomni ep8）的 50 步 GRPO 等价性</strong>：分数轨迹同步上升（delta 为 0.646-&gt;0.719，nccl 为 0.639-&gt;0.697），逐步差距处于独立采样的噪声下限，校验和零失败。</p></li>
+<li><p><strong>逐位精确的往返验证</strong>：扰动 -&gt; 作为 delta 应用 -&gt; 撤销 -&gt; 作为 delta 应用，可在每个提示词上逐字节复现贪心生成结果。</p></li>
+</ul>
+</section>
+<section id="usage">
+<h2>使用方法<a class="headerlink" href="#usage" title="Link to this heading"></a></h2>
+<p>可运行示例为 <code class="docutils literal notranslate"><span class="pre">verl/experimental/one_step_off_policy/shell/grpo_0.6b_gsm8k_fsdp2_sglang_delta_sharded_2_6.sh</span></code>，即使用 <code class="docutils literal notranslate"><span class="pre">backend=delta_sharded</span></code> 的 SGLang 2+6 解耦 GRPO 实践方案。</p>
+<p>当前范围是解耦（<code class="docutils literal notranslate"><span class="pre">hybrid_engine=False</span></code>）的 BF16 rollout。生产端支持 FSDP1、FSDP2 和 TorchTitan 训练引擎，rollout 消费端可使用 SGLang 或 vLLM。vLLM 路径需要 CUDA（GPU 并行计算平台）IPC、<code class="docutils literal notranslate"><span class="pre">data_parallel_size=1</span></code>、<code class="docutils literal notranslate"><span class="pre">pipeline_parallel_size=1</span></code>、非量化模型，以及 vLLM 的检查点修改 API。稀疏更新要求模型加载器在运行时最后执行的写入是浮点 <code class="docutils literal notranslate"><span class="pre">copy_</span></code>，且源与目标形状相同。vLLM 路径不支持 <code class="docutils literal notranslate"><span class="pre">verify_every</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>、PD disaggregation（预填充与解码分离）、推测解码或 EPLB（专家并行负载均衡）。vLLM 的 MoE delta 更新需要 Triton（GPU 内核编程与编译框架）后端。选择其他 rollout 引擎会在 worker 启动时抛出 <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code>。</p>
+</section>
+<section id="roadmap">
+<h2>路线图<a class="headerlink" href="#roadmap" title="Link to this heading"></a></h2>
+<p>按设计顺序列出的计划扩展：</p>
+<ul class="simple">
+<li><p><strong>Megatron-core 训练器</strong>：使用同一个 <code class="docutils literal notranslate"><span class="pre">delta_sharded</span></code> 后端，通过 Megatron 的 <code class="docutils literal notranslate"><span class="pre">get_per_tensor_param_shard</span></code> 导出。原生 mcore→HF 转换器是处理完整参数的黑盒，不符合可按第 0 维分离的 <code class="docutils literal notranslate"><span class="pre">to_hf_chunk</span></code> 约定。后续方向是按参数族将其重写为 <code class="docutils literal notranslate"><span class="pre">to_hf_chunk</span></code> + <code class="docutils literal notranslate"><span class="pre">hf_slots</span></code>：主要融合操作（交错 qkv、gate_up 拼接）是行/块置换，符合该约定；TP 列切分则已可表示为 <code class="docutils literal notranslate"><span class="pre">BlockPlacement</span></code> 的第 1 维偏移（见 #7060）。</p></li>
+<li><p><strong>量化 rollout（fp8 等）</strong>：对量化字节计算差分（先量化再差分），使低精度 rollout 引擎无需 bf16 中间表示即可使用 delta。</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="one_step_off.html" class="btn btn-neutral float-left" title="Recipe: One Step Off Policy Async Trainer" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="v1_async_trainer.html" class="btn btn-neutral float-right" title="V1 Async Trainer" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024 ByteDance Seed Foundation MLSys Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

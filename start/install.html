@@ -1,0 +1,778 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>安装 &mdash; verl  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=27552b18" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/runllm-widget.js?v=53011e60"></script>
+      <script src="../_static/js/resizable-sidebar.js?v=5610fd81"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Quickstart: PPO training on GSM8K dataset" href="quickstart.html" />
+    <link rel="prev" title="Welcome to verl’s documentation!" href="../index.html" /> 
+<script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/start/install.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../chinese-font.css"><script defer src="../offline.js"></script></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            verl
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">快速开始</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">安装</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#requirements">环境要求</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#choices-of-backend-engines">后端引擎的选择</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#install-with-uv">使用 uv（Python 包与环境管理工具）安装</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#run-a-job-or-a-test">运行作业或测试</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#falling-back-to-system-python">回退到系统 python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#valid-backend-combinations">有效的后端组合</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#run-from-the-uv-docker-image">通过 uv Docker 镜像运行</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#other-backends">其他后端</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#upgrade-or-modify-dependencies">升级或修改依赖</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#install-with-uv-in-a-custom-environment">在自定义环境中使用 uv 安装</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#pick-a-base-image">选择基础镜像</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#set-up">配置环境</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#managing-environments-explicitly">显式管理环境</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#uv-troubleshooting">uv 故障排查</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#install-from-docker-image">从 Docker 镜像安装</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#base-image">基础镜像</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#application-image">应用镜像</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#installation-from-docker">通过 Docker 安装</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#install-with-amd-gpus-rocm-kernel-support">使用 AMD GPU 安装 - ROCM 内核支持</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#find-the-docker-for-amd-rocm-docker-rocm-dockerfile-rocm">找到适用于 AMD ROCm 的 Dockerfile：docker/rocm/Dockerfile.rocm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#build-the-image">构建镜像</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#launch-the-container">启动容器</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入门：在 GSM8K（小学数学题数据集）上进行 PPO（近端策略优化）训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multinode.html">多节点训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ray_debug_tutorial.html">Ray（分布式计算框架）调试教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="more_resources.html">更多资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="agentic_rl.html">Agentic RL（智能体强化学习）训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">编程指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../extend_guide.html">如何扩展 verl（大模型强化学习训练框架）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hybrid_flow.html">HybridFlow（混合流）编程指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../single_controller.html">The Design of <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">数据准备</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/prepare_data.html">准备后训练数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/reward_function.html">为数据集实现奖励函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">配置</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/config.html">配置说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/skypilot_examples.html">SkyPilot（集群任务管理工具）示例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">算法</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../algo/ppo.html">Proximal Policy Optimization（近端策略优化，PPO（近端策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/grpo.html">Group Relative Policy Optimization（组相对策略优化，GRPO（组相对策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dapo.html">实践方案：Decoupled Clip and Dynamic Sampling Policy Optimization（解耦裁剪与动态采样策略优化，DAPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/spin.html">实践方案：Self-Play Fine-Tuning（自博弈微调，SPIN）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/sppo.html">实践方案：Self-Play Preference Optimization（自博弈偏好优化，SPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/entropy.html">实践方案：熵机制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opo.html">On-Policy RL（强化学习） with Optimal Reward Baseline（使用最优奖励基线的同策略强化学习，OPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/baseline.html">算法基线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/gpg.html">GPG：Group Policy Gradient（组策略梯度）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr.html">Rollout Correction（策略采样分布修正）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr_math.html">Mathematical Formulations of Rollout Correction Methods in <code class="docutils literal notranslate"><span class="pre">verl</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/otb.html">Optimal Token Baseline（最优词元基线，OTB）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dppo.html">Divergence Proximal Policy Optimization（散度近端策略优化，DPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opd.html">On-Policy Distillation（同策略蒸馏，OPD）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dro.html">Direct Reward Optimization（直接奖励优化）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/torchtitan_workers.html">TorchTitan（PyTorch（深度学习框架） 原生大模型训练框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/sglang_worker.html">SGLang（大模型推理与服务框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/trtllm_worker.html">TensorRT-LLM（大模型推理优化框架） 后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">性能调优指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../perf/dpsk.html">训练 DeepSeek 671b</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_context_parallel.html">Dynamic Context Parallelism（动态上下文并行）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/best_practices.html">Verl LLM（大语言模型）最佳实践（DAPO（解耦裁剪与动态采样策略优化）+ Qwen3-235B（通义千问模型））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/perf_tuning.html">性能调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/rollout_kv_offload.html">通过 Mooncake-Store 卸载 Rollout KV Cache</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../README_vllm0.8.html">升级到 vLLM（大模型推理引擎）&gt;= 0.8</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/device_tuning.html">RL（强化学习）所需硬件资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/verl_profiler_system.html">verl（大模型强化学习训练框架） Profiler System（性能剖析系统）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/nsight_profiling.html">verl（大模型强化学习训练框架） 中的 NVIDIA（英伟达） Nsight Systems（系统性能剖析工具）profiling（性能剖析）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/torch_profiling.html">verl（大模型强化学习训练框架） 中的 PyTorch（深度学习框架） Profiling（性能剖析）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">添加新模型</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">低精度</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/checkpoint.html">使用 Checkpoint（检查点）支持容错训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rope.html">RoPE Scaling（旋转位置编码缩放）覆盖配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/attention_implementation.html">覆盖注意力实现</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/ppo_lora.html">支持 LoRA（低秩适配）的 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/multiturn.html">多轮 Rollout（轨迹采样）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/placement.html">Ray（分布式计算框架）API（应用编程接口）设计教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dpo_extension.html">扩展到其他 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/grafana_prometheus.html">使用 Prometheus（指标采集系统）和 Grafana（监控可视化平台）监控 Rollout（策略采样生成）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/mtp.html">在 SFT（监督微调）/RL（强化学习）训练与推理中使用 MTP（多 token 预测）的指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/determinism.html">用于可复现 RL（强化学习）训练的完全确定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_turbo_backend.html">FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">硬件支持</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../hardware/multi_chip_support.html">多芯片支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ascend_tutorial/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/data.html">数据接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/single_controller.html">Single Controller（单控制器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/trainer.html">Trainer（训练器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/utils.html">工具函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">博客</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../blog/v0.7.html">verl（大模型强化学习训练框架） 0.7 发布博客</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">常见问题</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../faq/faq.html">常见问题</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">贡献</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/editing-agent-instructions.html">编辑 Agent Instructions（智能体指令）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发笔记</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/sandbox_fusion.html">Sandbox Fusion（代码沙箱服务）工具集成</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动端导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">verl</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">安装</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/start/install.rst.txt" rel="nofollow"> 查看原文源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="installation">
+<h1>安装<a class="headerlink" href="#installation" title="Link to this heading"></a></h1>
+<section id="requirements">
+<h2>环境要求<a class="headerlink" href="#requirements" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Python（编程语言）</strong>：版本 &gt;= 3.10</p></li>
+<li><p><strong>CUDA（NVIDIA（英伟达） 的并行计算平台）</strong>：版本 &gt;= 12.8</p></li>
+</ul>
+<p>verl（强化学习训练框架）支持多种后端。目前可用的配置如下：</p>
+<ul class="simple">
+<li><p><strong>FSDP（完全分片数据并行）</strong> 和 <strong>Megatron-LM（大规模语言模型训练框架）</strong>（可选）用于训练。</p></li>
+<li><p><strong>SGLang（大模型推理与服务框架）</strong>、<strong>vLLM（大模型推理引擎）</strong> 和 <strong>TGI（文本生成推理服务）</strong> 用于 rollout（策略采样生成）。</p></li>
+</ul>
+</section>
+<section id="choices-of-backend-engines">
+<h2>后端引擎的选择<a class="headerlink" href="#choices-of-backend-engines" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>训练：</p></li>
+</ol>
+<p>我们推荐使用 <strong>FSDP / FSDP2（第二代 FSDP）</strong> 后端，探索、研究不同的模型、数据集和 RL（强化学习）算法，并构建原型。对于追求更好扩展能力的用户，我们推荐 <strong>Megatron-LM</strong> 后端。目前支持 <a class="reference external" href="https://github.com/NVIDIA/Megatron-LM/tree/core_v0.13.1">Megatron-LM v0.13.1</a>。这两种后端都通过同一个统一的 worker（工作进程）层提供服务：worker 层的 API（应用编程接口）见 <a class="reference internal" href="../workers/engine_workers.html"><span class="doc">Engine Workers（引擎工作进程）</span></a>，引擎层的设计见 <a class="reference internal" href="../workers/model_engine.html"><span class="doc">Model Engine（模型引擎）</span></a>。</p>
+<ol class="arabic simple" start="2">
+<li><p>推理：</p></li>
+</ol>
+<p>推理支持 vllm 0.18.0 及更新版本；旧版本已无法与 verl 配合使用。</p>
+<p>SGLang 的详细安装和使用说明见 <a class="reference internal" href="../workers/sglang_worker.html"><span class="doc">SGLang（大模型推理与服务框架）后端</span></a>。SGLang rollout 正在持续开发中，提供了许多高级功能和优化。我们鼓励用户通过 <a class="reference external" href="https://github.com/zhaochenyang20/Awesome-ML-SYS-Tutorial/issues/106">SGLang Issue Tracker</a> 报告问题或提供反馈。</p>
+<p>huggingface（机器学习模型与工具平台）的 TGI 集成通常用于调试和单 GPU（图形处理器）探索。</p>
+</section>
+<section id="install-with-uv">
+<h2>使用 uv（Python 包与环境管理工具）安装<a class="headerlink" href="#install-with-uv" title="Link to this heading"></a></h2>
+<p>verl 的 Python 环境由 <a class="reference external" href="https://docs.astral.sh/uv/">uv</a> 管理：提交到仓库中的一个
+<code class="docutils literal notranslate"><span class="pre">uv.lock</span></code> 覆盖所有后端；每次运行时，通过
+<strong>extras（可选依赖组）</strong> 选择所需的后端：</p>
+<ul class="simple">
+<li><p>推理：<code class="docutils literal notranslate"><span class="pre">vllm</span></code> 或 <code class="docutils literal notranslate"><span class="pre">sglang</span></code>。</p></li>
+<li><p>训练：<code class="docutils literal notranslate"><span class="pre">fsdp</span></code> 或 <code class="docutils literal notranslate"><span class="pre">megatron</span></code>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cpu</span></code>（CPU（中央处理器），中央处理器）：无需 GPU，用于 CI（持续集成）/ 快速检查。</p></li>
+</ul>
+<p><strong>无需单独安装</strong>。<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">--extra</span> <span class="pre">...</span></code> 会在首次使用时创建项目
+虚拟环境（<code class="docutils literal notranslate"><span class="pre">.venv</span></code>），依赖来自 <code class="docutils literal notranslate"><span class="pre">uv.lock</span></code>，之后复用该环境。因此，无论
+环境是否已存在，启动作业都使用同一条命令；
+<code class="docutils literal notranslate"><span class="pre">examples/</span></code> 下的脚本和 CI 也采用这种方式。
+<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span></code> 和 <code class="docutils literal notranslate"><span class="pre">manage_envs.py</span></code> 用于处理 <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span></code> 未涵盖的情况
+（重新生成 lockfile（依赖锁定文件）、并存多个环境、使用已激活环境的
+shell（命令行解释器）、将缓存预置到 Docker（容器平台）镜像）；见 <a class="reference internal" href="#managing-environments-explicitly">显式管理环境</a>。</p>
+<div class="admonition note">
+<p class="admonition-title">说明</p>
+<p>uv 工作流程面向 <strong>运行 Python 3.12 的 Linux（操作系统），支持 x86_64（64 位 x86 架构）和 aarch64（64 位 ARM 架构）</strong>
+（GH200 / GB200）。这两种架构都已在 <code class="docutils literal notranslate"><span class="pre">[tool.uv].environments</span></code> 中声明，因此
+提交到仓库中的 <code class="docutils literal notranslate"><span class="pre">uv.lock</span></code> 同时包含二者；下文所有命令
+在两种机器上的写法完全一致。uv 会根据主机的
+平台标签选择相应的 wheel（Python 预构建分发包）。架构不作为 extra 指定：没有
+<code class="docutils literal notranslate"><span class="pre">vllm-aarch64</span></code>，只有 <code class="docutils literal notranslate"><span class="pre">vllm</span></code>。Ascend NPU（昇腾神经网络处理器）和 AMD ROCm（AMD 的 GPU 计算软件平台）仍不在
+uv 工作流程的支持范围内；请使用专用镜像。</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">说明</p>
+<p>uv 从不从源码编译原生扩展包。<code class="docutils literal notranslate"><span class="pre">apex</span></code>（混合精度训练工具）、
+<code class="docutils literal notranslate"><span class="pre">transformer-engine</span></code>（Transformer 优化计算库）和 <code class="docutils literal notranslate"><span class="pre">flash-attn</span></code>（高效注意力计算实现），以及纯 Python 编写的
+<code class="docutils literal notranslate"><span class="pre">megatron-bridge</span></code>（Megatron 模型训练适配库），均从 verl 的 wheelhouse（预构建 wheel 仓库）索引拉取
+<strong>预构建版本</strong>（<a class="reference external" href="https://verl-project.github.io/verl-wheelhouse/simple/">verl-project.github.io/verl-wheelhouse</a>，配置位于
+<code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> 的 <code class="docutils literal notranslate"><span class="pre">[tool.uv.index]</span></code> / <code class="docutils literal notranslate"><span class="pre">[tool.uv.sources]</span></code> 下）；这些
+wheel 针对 cu130 / torch（PyTorch（深度学习框架） 深度学习框架）2.13 / CPython（Python 的标准实现）3.12 构建，同时支持 <code class="docutils literal notranslate"><span class="pre">linux_x86_64</span></code>
+和 <code class="docutils literal notranslate"><span class="pre">linux_aarch64</span></code>（aarch64 构建的目标为
+<code class="docutils literal notranslate"><span class="pre">TORCH_CUDA_ARCH_LIST</span></code> <code class="docutils literal notranslate"><span class="pre">9.0;10.0</span></code>，这是 arm64 主机
+所使用的 CUDA 硬件架构）。推理引擎
+（<code class="docutils literal notranslate"><span class="pre">vllm</span></code>、<code class="docutils literal notranslate"><span class="pre">sglang</span></code>、<code class="docutils literal notranslate"><span class="pre">sglang-kernel</span></code>）直接来自 PyPI（Python 包索引），其
+锁定版本的 wheel 已经针对 cu130 / torch-2.13 构建。只有
+来自 git（版本控制工具）源码的 <code class="docutils literal notranslate"><span class="pre">megatron-core</span></code>（Megatron 核心训练库）（<code class="docutils literal notranslate"><span class="pre">core_v0.19.2</span></code>，与
+<code class="docutils literal notranslate"><span class="pre">megatron-bridge</span></code> 0.6.2 配套）会在首次创建环境时构建。</p>
+</div>
+<section id="run-a-job-or-a-test">
+<h3>运行作业或测试<a class="headerlink" href="#run-a-job-or-a-test" title="Link to this heading"></a></h3>
+<p>请从 verl 仓库根目录运行；uv 会在那里找到 <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> 和
+<code class="docutils literal notranslate"><span class="pre">uv.lock</span></code>。<code class="docutils literal notranslate"><span class="pre">examples/</span></code> 下的脚本已集成 uv，因此
+试运行无需提前准备：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bash<span class="w"> </span>examples/grpo_trainer/run_qwen3_8b_fsdp.sh
+
+<span class="c1"># the script picks the extras matching the engine you ask for</span>
+<span class="nv">INFER_BACKEND</span><span class="o">=</span>sglang<span class="w"> </span>bash<span class="w"> </span>examples/grpo_trainer/run_qwen3_8b_fsdp.sh
+</pre></div>
+</div>
+<p>每个脚本都会在末尾附近的一小段代码中组装启动命令，例如
+<code class="docutils literal notranslate"><span class="pre">examples/grpo_trainer/run_qwen3_8b_fsdp.sh</span></code>：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">LAUNCH</span><span class="o">=(</span>python3<span class="o">)</span>
+<span class="nv">RAY</span><span class="o">=(</span>ray_kwargs.ray_init.runtime_env.py_executable<span class="o">=</span>null<span class="o">)</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">VERL_USE_UV</span><span class="k">:-</span><span class="nv">1</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">DEVICE</span><span class="k">:-</span><span class="nv">gpu</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>gpu<span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">INFER_BACKEND</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>vllm<span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">INFER_BACKEND</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>sglang<span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="o">}</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="nv">LAUNCH</span><span class="o">=(</span>uv<span class="w"> </span>run<span class="w"> </span>--frozen<span class="w"> </span>--all-packages<span class="w"> </span>--extra<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">INFER_BACKEND</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>--extra<span class="w"> </span>fsdp<span class="w"> </span>python3<span class="o">)</span>
+<span class="w">    </span><span class="nv">RAY</span><span class="o">=(</span>ray_kwargs.ray_init.runtime_env.py_executable<span class="o">=</span><span class="s2">"uv -v run --frozen --all-packages --extra </span><span class="si">${</span><span class="nv">INFER_BACKEND</span><span class="si">}</span><span class="s2"> --extra fsdp"</span><span class="o">)</span>
+<span class="k">fi</span>
+<span class="s2">"</span><span class="si">${</span><span class="nv">LAUNCH</span><span class="p">[@]</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>verl.trainer.main_ppo<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">DATA</span><span class="p">[@]</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>...<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">RAY</span><span class="p">[@]</span><span class="si">}</span><span class="s2">"</span>
+</pre></div>
+</div>
+<p>主控进程通过 <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span></code> 运行；Ray（分布式计算框架）使用相同命令启动 TaskRunner（任务执行器）和每一个 worker
+actor（有状态工作单元），具体通过
+<code class="docutils literal notranslate"><span class="pre">ray_kwargs.ray_init.runtime_env.py_executable</span></code> 实现，因此作业中的所有进程
+都会使用同一环境。各参数的含义如下：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--frozen</span></code> — 原样使用已提交的 <code class="docutils literal notranslate"><span class="pre">uv.lock</span></code>，不重新解析依赖。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--all-packages</span></code> — 安装 uv 工作区中的所有包。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--extra</span> <span class="pre">&lt;engine&gt;</span> <span class="pre">--extra</span> <span class="pre">&lt;trainer&gt;</span></code> — 本次运行的后端组合。</p></li>
+</ul>
+<p>你想运行的其他内容，包括 pytest（Python 测试框架）、数据预处理和自定义入口程序，
+都使用相同的命令前缀。CI 也是这样运行的（见 <code class="docutils literal notranslate"><span class="pre">.github/workflows/</span></code>）：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">UV_RUN</span><span class="o">=</span><span class="s2">"uv run --frozen --all-packages --extra vllm --extra megatron"</span>
+<span class="nv">$UV_RUN</span><span class="w"> </span>uv<span class="w"> </span>pip<span class="w"> </span>list<span class="w">                        </span><span class="c1"># what the combination resolved to</span>
+<span class="nv">$UV_RUN</span><span class="w"> </span>python3<span class="w"> </span>examples/data_preprocess/gsm8k.py<span class="w"> </span>--local_save_dir<span class="w"> </span>~/data/gsm8k
+<span class="nv">$UV_RUN</span><span class="w"> </span>pytest<span class="w"> </span>-s<span class="w"> </span>tests/experimental/agent_loop
+<span class="nv">$UV_RUN</span><span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>verl.trainer.main_ppo<span class="w"> </span>trainer.n_gpus_per_node<span class="o">=</span><span class="m">8</span><span class="w"> </span>...
+</pre></div>
+</div>
+<p>同一作业的所有命令应使用相同的 extras：<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span></code> 会将
+<code class="docutils literal notranslate"><span class="pre">.venv</span></code> 精确同步为所指定的 extras，因此交替使用不同组合
+会导致每次都重新安装 torch。</p>
+<div class="admonition note">
+<p class="admonition-title">说明</p>
+<p>Ray &gt;= 2.47 自带 <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span></code> 的运行环境钩子，会改写
+<code class="docutils literal notranslate"><span class="pre">runtime_env[&quot;working_dir&quot;]</span></code>，并在遇到 verl 显式传入的 <code class="docutils literal notranslate"><span class="pre">working_dir=None</span></code>
+时崩溃。因此 <code class="docutils literal notranslate"><span class="pre">verl/__init__.py</span></code> 设置了 <code class="docutils literal notranslate"><span class="pre">RAY_ENABLE_UV_RUN_RUNTIME_ENV=0</span></code>；
+uv 环境已通过 <code class="docutils literal notranslate"><span class="pre">py_executable</span></code> 传递给 worker。如果
+启动器在调用 <code class="docutils literal notranslate"><span class="pre">ray.init()</span></code> 前更改了工作目录（导致
+worker 当前工作目录中没有可解析的项目），请将 <code class="docutils literal notranslate"><span class="pre">py_executable</span></code> 设置为解释器
+路径，例如 <code class="docutils literal notranslate"><span class="pre">/abs/path/verl/.venv/bin/python3</span></code>，而不是使用 <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span></code>
+命令前缀。</p>
+</div>
+</section>
+<section id="falling-back-to-system-python">
+<h3>回退到系统 python<a class="headerlink" href="#falling-back-to-system-python" title="Link to this heading"></a></h3>
+<p>设置 <code class="docutils literal notranslate"><span class="pre">VERL_USE_UV=0</span></code>，即可改用当前环境中的解释器启动；同时
+<code class="docutils literal notranslate"><span class="pre">py_executable</span></code> 会保持默认值 <code class="docutils literal notranslate"><span class="pre">null</span></code>：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># default: driver and Ray workers under uv</span>
+<span class="n">bash</span> <span class="n">examples</span><span class="o">/</span><span class="n">grpo_trainer</span><span class="o">/</span><span class="n">run_qwen3_8b_fsdp</span><span class="o">.</span><span class="n">sh</span>
+
+<span class="c1"># transition fallback: system python, no uv</span>
+<span class="n">VERL_USE_UV</span><span class="o">=</span><span class="mi">0</span> <span class="n">bash</span> <span class="n">examples</span><span class="o">/</span><span class="n">grpo_trainer</span><span class="o">/</span><span class="n">run_qwen3_8b_fsdp</span><span class="o">.</span><span class="n">sh</span>
+</pre></div>
+</div>
+<p>无论 <code class="docutils literal notranslate"><span class="pre">VERL_USE_UV</span></code> 如何设置，NPU / trtllm（TensorRT-LLM（大模型推理优化框架） 推理后端）以及其他非 uv 后端
+都会回退到系统 python：每个 uv 分支还受到
+<code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">&quot;${DEVICE:-gpu}&quot;</span> <span class="pre">=</span> <span class="pre">gpu</span> <span class="pre">]</span></code> 这一条件的限制，因此 <code class="docutils literal notranslate"><span class="pre">DEVICE=npu</span></code> 永远不会进入 uv 分支（lockfile
+仅解析 CUDA 后端）；Ascend 运行会沿用当前环境中的解释器，
+Ray worker 也一样。<code class="docutils literal notranslate"><span class="pre">tests/special_sanity/check_uv_gpu_only.py</span></code>（一个
+pre-commit（提交前检查工具）钩子）会强制执行这一规则：uv 命令必须位于该条件判断之内，
+而 <code class="docutils literal notranslate"><span class="pre">examples/ascend_extras/</span></code> 和 <code class="docutils literal notranslate"><span class="pre">tests/special_npu/</span></code> 等
+仅用于 NPU 的目录树完全不得引用 uv。</p>
+</section>
+<section id="valid-backend-combinations">
+<h3>有效的后端组合<a class="headerlink" href="#valid-backend-combinations" title="Link to this heading"></a></h3>
+<p>典型的运行会将 <strong>一个推理引擎</strong> 与 <strong>一个训练后端</strong> 组合使用，
+例如 <code class="docutils literal notranslate"><span class="pre">--extra</span> <span class="pre">vllm</span> <span class="pre">--extra</span> <span class="pre">fsdp</span></code>。规则如下：</p>
+<ul class="simple">
+<li><p>最多选择一个推理引擎：<code class="docutils literal notranslate"><span class="pre">vllm</span></code> <strong>或</strong> <code class="docutils literal notranslate"><span class="pre">sglang</span></code>（不能同时选择两者）。</p></li>
+<li><p>添加一个训练后端：<code class="docutils literal notranslate"><span class="pre">fsdp</span></code>（默认）或 <code class="docutils literal notranslate"><span class="pre">megatron</span></code>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cpu</span></code> 无需 GPU，应单独使用。</p></li>
+</ul>
+<p>互斥组合已在 <code class="docutils literal notranslate"><span class="pre">[tool.uv].conflicts</span></code> 中声明，因此 uv
+会拒绝无效组合，而不会尝试解析其依赖。需要查看时，<code class="docutils literal notranslate"><span class="pre">python</span>
+<span class="pre">manage_envs.py</span> <span class="pre">list</span></code> 会打印 extras、冲突规则，以及
+<code class="docutils literal notranslate"><span class="pre">.venv</span></code> 的状态。</p>
+</section>
+<section id="run-from-the-uv-docker-image">
+<h3>通过 uv Docker 镜像运行<a class="headerlink" href="#run-from-the-uv-docker-image" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">docker/Dockerfile.uv.cu130</span></code> 将所有后端的 uv <strong>包缓存</strong>
+预置到镜像中，但不会预置固定的 <code class="docutils literal notranslate"><span class="pre">.venv</span></code>。只需构建一次，之后在
+运行时选择组合；首次 <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span></code> 会使用预置缓存离线创建 <code class="docutils literal notranslate"><span class="pre">.venv</span></code>：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">DOCKER_BUILDKIT</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>docker<span class="w"> </span>build<span class="w"> </span>-f<span class="w"> </span>docker/Dockerfile.uv.cu130<span class="w"> </span>-t<span class="w"> </span>verl:uv-cu130<span class="w"> </span>.
+
+docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-it<span class="w"> </span>--gpus<span class="w"> </span>all<span class="w"> </span>verl:uv-cu130<span class="w"> </span>bash
+<span class="c1"># inside the container (workdir /workspace/verl, its .venv already on PATH):</span>
+bash<span class="w"> </span>examples/grpo_trainer/run_qwen3_8b_fsdp.sh
+<span class="c1"># ... or drive it yourself:</span>
+uv<span class="w"> </span>run<span class="w"> </span>--frozen<span class="w"> </span>--all-packages<span class="w"> </span>--extra<span class="w"> </span>sglang<span class="w"> </span>--extra<span class="w"> </span>megatron<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>python3<span class="w"> </span>-m<span class="w"> </span>verl.trainer.main_ppo<span class="w"> </span>trainer.n_gpus_per_node<span class="o">=</span><span class="m">8</span><span class="w"> </span>...
+</pre></div>
+</div>
+</section>
+<section id="other-backends">
+<h3>其他后端<a class="headerlink" href="#other-backends" title="Link to this heading"></a></h3>
+<p>Ascend NPU、AMD ROCm 和 <code class="docutils literal notranslate"><span class="pre">trtllm</span></code> 不在 uv 工作流程的支持范围内。请改用
+独立的 Dockerfile（容器镜像构建文件），例如 <code class="docutils literal notranslate"><span class="pre">docker/ascend/</span></code>（Ascend）、
+<code class="docutils literal notranslate"><span class="pre">docker/rocm/Dockerfile.rocm</span></code>（AMD），或 <code class="docutils literal notranslate"><span class="pre">docker/Dockerfile.stable.trtllm</span></code>
+（TensorRT-LLM，NVIDIA 的大模型推理框架）。</p>
+<p>aarch64 GPU <strong>不</strong>在这一列表中：它们属于 uv
+工作流程正式支持的范围，与 x86_64 使用相同的 extras 和 <code class="docutils literal notranslate"><span class="pre">uv.lock</span></code>。在 arm64 主机上构建
+<code class="docutils literal notranslate"><span class="pre">docker/Dockerfile.uv.cu130</span></code>，然后按上文相同的方法使用即可。</p>
+</section>
+<section id="upgrade-or-modify-dependencies">
+<h3>升级或修改依赖<a class="headerlink" href="#upgrade-or-modify-dependencies" title="Link to this heading"></a></h3>
+<p>要升级、降级或锁定某个包的版本（例如 <code class="docutils literal notranslate"><span class="pre">vllm</span></code>），请修改
+<code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> 中的版本，更新 lockfile，并验证：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 1. edit pyproject.toml — e.g. bump the vllm pin in the [vllm] extra</span>
+<span class="c1"># 2. refresh the lockfile and check the combination resolves:</span>
+python<span class="w"> </span>manage_envs.py<span class="w"> </span>lock<span class="w">                                        </span><span class="c1"># regenerate uv.lock</span>
+uv<span class="w"> </span>run<span class="w"> </span>--frozen<span class="w"> </span>--all-packages<span class="w"> </span>--extra<span class="w"> </span>vllm<span class="w"> </span>--extra<span class="w"> </span>fsdp<span class="w"> </span>uv<span class="w"> </span>pip<span class="w"> </span>list<span class="w">   </span><span class="c1"># install + validate</span>
+<span class="c1"># 3. commit the manifest and the lockfile together:</span>
+git<span class="w"> </span>add<span class="w"> </span>pyproject.toml<span class="w"> </span>uv.lock
+</pre></div>
+</div>
+<p>包版本位于 <code class="docutils literal notranslate"><span class="pre">[project.optional-dependencies]</span></code> 下，所在文件为
+<code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>（每个后端对应一个配置块）；少量项目级版本锁定
+（<code class="docutils literal notranslate"><span class="pre">numpy</span></code>、<code class="docutils literal notranslate"><span class="pre">kernels</span></code>）以及各引擎的 <code class="docutils literal notranslate"><span class="pre">transformers</span></code> 版本锁定，位于
+<code class="docutils literal notranslate"><span class="pre">[tool.uv].override-dependencies</span></code> 下。请更新该包出现的每一处。</p>
+<p><code class="docutils literal notranslate"><span class="pre">transformers</span></code> 的版本取决于推理引擎（必须与
+引擎的需求匹配）：<code class="docutils literal notranslate"><span class="pre">vllm</span></code> 锁定为 <code class="docutils literal notranslate"><span class="pre">5.5.3</span></code>，而 <code class="docutils literal notranslate"><span class="pre">sglang</span></code> 和 <code class="docutils literal notranslate"><span class="pre">cpu</span></code> 开发
+依赖组锁定为 <code class="docutils literal notranslate"><span class="pre">5.3.0</span></code>。训练后端（<code class="docutils literal notranslate"><span class="pre">fsdp</span></code> / <code class="docutils literal notranslate"><span class="pre">megatron</span></code>）本身不锁定
+<code class="docutils literal notranslate"><span class="pre">transformers</span></code> 的版本，因此运行时沿用所选引擎对应的版本
+（<code class="docutils literal notranslate"><span class="pre">--extra</span> <span class="pre">vllm</span> <span class="pre">--extra</span> <span class="pre">megatron</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">5.5.3</span></code>；<code class="docutils literal notranslate"><span class="pre">--extra</span> <span class="pre">sglang</span> <span class="pre">--extra</span> <span class="pre">fsdp</span></code>
+-&gt; <code class="docutils literal notranslate"><span class="pre">5.3.0</span></code>）；仅使用训练后端的组合会回退到 <code class="docutils literal notranslate"><span class="pre">5.3.0</span></code>。
+各引擎的版本锁定使用 <code class="docutils literal notranslate"><span class="pre">extra</span></code> 冲突标记，配置位于 <code class="docutils literal notranslate"><span class="pre">override-dependencies</span></code> 中，
+uv 会在每个依赖解析分支中分别评估这些标记。</p>
+<p>若想在不提交更改的情况下试用某个版本，可将其安装到已有的 <code class="docutils literal notranslate"><span class="pre">.venv</span></code> 中
+（下一次 <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span></code> / <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span></code> 会将其恢复）：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">source</span> <span class="o">.</span><span class="n">venv</span><span class="o">/</span><span class="nb">bin</span><span class="o">/</span><span class="n">activate</span>
+<span class="n">uv</span> <span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">U</span> <span class="n">vllm</span>        <span class="c1"># or: uv pip install vllm==&lt;version&gt;</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">说明</p>
+<p>升级 <code class="docutils literal notranslate"><span class="pre">vllm</span></code> / <code class="docutils literal notranslate"><span class="pre">sglang</span></code> 可能需要匹配的 <code class="docutils literal notranslate"><span class="pre">torch</span></code>（所有 GPU
+后端共用同一个 <code class="docutils literal notranslate"><span class="pre">torch</span></code>）；大幅升级 <code class="docutils literal notranslate"><span class="pre">torch</span></code> / CUDA 时，可能
+需要更换 Docker 基础镜像。</p>
+</div>
+</section>
+</section>
+<section id="install-with-uv-in-a-custom-environment">
+<h2>在自定义环境中使用 uv 安装<a class="headerlink" href="#install-with-uv-in-a-custom-environment" title="Link to this heading"></a></h2>
+<p>如果不使用 Docker 镜像，请在自己的主机或基础镜像上运行。uv
+只安装 Python 软件包，因此，请准备一个 CUDA 运行时与所选
+GPU 后端匹配的基础环境。</p>
+<section id="pick-a-base-image">
+<h3>选择基础镜像<a class="headerlink" href="#pick-a-base-image" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Extra(s)</p></th>
+<th class="head"><p>推荐的基础镜像</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vllm</span></code> / <code class="docutils literal notranslate"><span class="pre">fsdp</span></code> / <code class="docutils literal notranslate"><span class="pre">megatron</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nvidia/cuda:13.0.2-devel-ubuntu24.04</span></code>（与 <code class="docutils literal notranslate"><span class="pre">docker/Dockerfile.uv.cu130</span></code> 匹配）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sglang</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lmsysorg/sglang:v0.5.20</span></code> 或 <code class="docutils literal notranslate"><span class="pre">nvidia/cuda:13.0.2-cudnn-devel-ubuntu24.04</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cpu</span></code>（CI / 基本检查）</p></td>
+<td><p>任何安装了 Python 3.12 的 x86_64 或 aarch64 Linux 主机；不需要 GPU</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="set-up">
+<h3>配置环境<a class="headerlink" href="#set-up" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># one-time: install uv</span>
+curl<span class="w"> </span>-LsSf<span class="w"> </span>https://astral.sh/uv/install.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>sh
+
+git<span class="w"> </span>clone<span class="w"> </span>https://github.com/verl-project/verl.git
+<span class="nb">cd</span><span class="w"> </span>verl
+
+<span class="c1"># no install step: this first uv run builds .venv from the committed uv.lock</span>
+uv<span class="w"> </span>run<span class="w"> </span>--frozen<span class="w"> </span>--all-packages<span class="w"> </span>--extra<span class="w"> </span>vllm<span class="w"> </span>--extra<span class="w"> </span>fsdp<span class="w"> </span>uv<span class="w"> </span>pip<span class="w"> </span>list
+</pre></div>
+</div>
+<p>然后按 <a class="reference internal" href="#run-a-job-or-a-test">运行作业或测试</a> 中的说明启动——使用 <code class="docutils literal notranslate"><span class="pre">examples/</span></code> 中的脚本，或自行执行
+<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">--frozen</span> <span class="pre">--all-packages</span> <span class="pre">--extra</span> <span class="pre">&lt;engine&gt;</span> <span class="pre">--extra</span> <span class="pre">&lt;trainer&gt;</span> <span class="pre">...</span></code>。</p>
+</section>
+</section>
+<section id="managing-environments-explicitly">
+<h2>显式管理环境<a class="headerlink" href="#managing-environments-explicitly" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span></code> 适用于常规运行。<code class="docutils literal notranslate"><span class="pre">manage_envs.py</span></code> 是用于验证
+extra 组合并向 <code class="docutils literal notranslate"><span class="pre">uv</span></code> 传递正确选项的驱动脚本，适用于常规运行未涵盖的
+情况。对于 <code class="docutils literal notranslate"><span class="pre">lock</span></code> / <code class="docutils literal notranslate"><span class="pre">sync</span></code> / <code class="docutils literal notranslate"><span class="pre">prefetch</span></code>，<code class="docutils literal notranslate"><span class="pre">--</span></code> 后面的所有内容都会转发
+给底层的 <code class="docutils literal notranslate"><span class="pre">uv</span></code> 命令（对于 <code class="docutils literal notranslate"><span class="pre">run</span></code>，它们是要执行的命令）；
+<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">manage_envs.py</span> <span class="pre">--help</span></code> 会列出全部选项。</p>
+<p><strong>重新生成 lockfile</strong>：编辑 <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> 后执行（参见 <a class="reference internal" href="#upgrade-or-modify-dependencies">Upgrade or
+modify dependencies</a>）：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">manage_envs</span><span class="o">.</span><span class="n">py</span> <span class="n">lock</span>
+</pre></div>
+</div>
+<p><strong>让多个环境并存。</strong> 默认情况下，每种组合都会复用 <code class="docutils literal notranslate"><span class="pre">.venv</span></code>，
+因此切换组合会重新同步该环境。<code class="docutils literal notranslate"><span class="pre">--name</span> <span class="pre">NAME</span></code>（或
+<code class="docutils literal notranslate"><span class="pre">VERL_VENV_NAME</span></code>）则会将环境放在 <code class="docutils literal notranslate"><span class="pre">.venv-&lt;name&gt;</span></code> 中，而 <code class="docutils literal notranslate"><span class="pre">.venv</span></code>
+会变成指向最近同步过的环境的符号链接：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">manage_envs</span><span class="o">.</span><span class="n">py</span> <span class="n">sync</span> <span class="o">--</span><span class="n">name</span> <span class="n">vllm</span><span class="o">-</span><span class="n">mega</span> <span class="n">vllm</span> <span class="n">megatron</span>
+<span class="n">python</span> <span class="n">manage_envs</span><span class="o">.</span><span class="n">py</span> <span class="n">sync</span> <span class="o">--</span><span class="n">name</span> <span class="n">sglang</span><span class="o">-</span><span class="n">fsdp</span> <span class="n">sglang</span> <span class="n">fsdp</span>
+<span class="n">source</span> <span class="o">.</span><span class="n">venv</span><span class="o">/</span><span class="nb">bin</span><span class="o">/</span><span class="n">activate</span>                 <span class="c1"># = the sglang-fsdp env</span>
+</pre></div>
+</div>
+<p>同一个 <code class="docutils literal notranslate"><span class="pre">--name</span></code> 选项也适用于 <code class="docutils literal notranslate"><span class="pre">run</span></code> / <code class="docutils literal notranslate"><span class="pre">shell</span></code> / <code class="docutils literal notranslate"><span class="pre">clean</span></code> / <code class="docutils literal notranslate"><span class="pre">list</span></code>（对于
+<code class="docutils literal notranslate"><span class="pre">sync</span></code> / <code class="docutils literal notranslate"><span class="pre">run</span></code>，请将它放在 extras 之前）。要让普通的 <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span></code> 使用
+指定名称的环境，请导出环境变量 <code class="docutils literal notranslate"><span class="pre">UV_PROJECT_ENVIRONMENT=.venv-vllm-mega</span></code>。</p>
+<p><strong>在已激活的环境中工作</strong>（交互式调试、编辑器，以及
+要求 <code class="docutils literal notranslate"><span class="pre">PATH</span></code> 中包含 venv（虚拟环境）的工具）：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">manage_envs</span><span class="o">.</span><span class="n">py</span> <span class="n">shell</span> <span class="n">vllm</span> <span class="n">fsdp</span>     <span class="c1"># sync, then a shell with .venv active</span>
+<span class="n">python</span> <span class="n">manage_envs</span><span class="o">.</span><span class="n">py</span> <span class="n">clean</span>               <span class="c1"># delete the .venv and start over</span>
+</pre></div>
+</div>
+<p><strong>保留自行构建的软件包。</strong> 如果不能覆盖内部构建的版本（例如自定义的 <code class="docutils literal notranslate"><span class="pre">ray</span></code>
+或 <code class="docutils literal notranslate"><span class="pre">wandb</span></code>（实验跟踪工具）），请将它列入 <code class="docutils literal notranslate"><span class="pre">VERL_UV_NO_INSTALL</span></code>，然后
+自行安装；这样，<code class="docutils literal notranslate"><span class="pre">sync</span></code> 会向 uv 传递
+<code class="docutils literal notranslate"><span class="pre">--no-install-package</span></code> 和 <code class="docutils literal notranslate"><span class="pre">--inexact</span></code>，使它既不会被替换，也不会被
+移除：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">export</span> <span class="n">VERL_UV_NO_INSTALL</span><span class="o">=</span><span class="s2">"ray wandb"</span>
+<span class="n">python</span> <span class="n">manage_envs</span><span class="o">.</span><span class="n">py</span> <span class="n">sync</span> <span class="n">vllm</span> <span class="n">fsdp</span>      <span class="c1"># everything except ray / wandb</span>
+<span class="n">uv</span> <span class="n">pip</span> <span class="n">install</span> <span class="o">&lt;</span><span class="n">your</span> <span class="n">ray</span> <span class="o">/</span> <span class="n">wandb</span> <span class="n">wheels</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>请注意，普通的 <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span></code> 会精确同步依赖，从而破坏这种手动调整过的
+环境；请改用 <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">manage_envs.py</span> <span class="pre">run</span> <span class="pre">vllm</span> <span class="pre">fsdp</span> <span class="pre">--</span> <span class="pre">&lt;cmd&gt;</span></code>（它会添加
+<code class="docutils literal notranslate"><span class="pre">--no-sync</span></code>），或在已激活环境的 shell 中运行。</p>
+<p><strong>预热 Docker 镜像的缓存。</strong> <code class="docutils literal notranslate"><span class="pre">prefetch</span></code> 会将每个
+后端的依赖下载并构建到 <code class="docutils literal notranslate"><span class="pre">UV_CACHE_DIR</span></code> 中，而不会生成可用的
+<code class="docutils literal notranslate"><span class="pre">.venv</span></code>，因此后续运行可以离线解析依赖。它是构建时使用的辅助工具（参见
+<code class="docutils literal notranslate"><span class="pre">docker/Dockerfile.uv.cu130</span></code>），不是运行时命令：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">manage_envs</span><span class="o">.</span><span class="n">py</span> <span class="n">prefetch</span> <span class="n">cu130</span> <span class="n">dev</span> <span class="o">--</span> <span class="o">--</span><span class="n">frozen</span>
+</pre></div>
+</div>
+</section>
+<section id="uv-troubleshooting">
+<h2>uv 故障排查<a class="headerlink" href="#uv-troubleshooting" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>``uv: command not found``</strong> —— <code class="docutils literal notranslate"><span class="pre">curl</span> <span class="pre">-LsSf</span> <span class="pre">https://astral.sh/uv/install.sh</span> <span class="pre">|</span> <span class="pre">sh</span></code>。</p></li>
+<li><p><strong>组合被拒绝</strong> —— 你选择了两个推理引擎；请选择
+<code class="docutils literal notranslate"><span class="pre">vllm</span></code> <strong>或</strong> <code class="docutils literal notranslate"><span class="pre">sglang</span></code>。</p></li>
+<li><p><strong>每次运行都会重新安装 torch</strong> —— 同一任务中的两个命令请求了
+不同的 extras。每个任务应始终使用同一种组合。</p></li>
+<li><p><strong>``No solution found`` 错误涉及 ``apex`` / ``transformer-engine`` /
+``flash-attn``</strong> —— 这些软件包会从 verl wheelhouse 拉取预构建版本（参见
+<em>使用 uv 安装</em> 下的说明）。这表示依赖解析器没有找到
+与当前平台匹配的 wheel，或无法访问 wheelhouse；uv 流程仅支持
+Linux x86_64 或 aarch64 上的 cu130 / torch 2.13 / CPython 3.12。</p></li>
+<li><p><strong>``No solution found`` 错误涉及 ``vllm`` / ``sglang`` / ``sglang-kernel``</strong> —— 这些
+软件包来自 PyPI，那里仅发布适用于 Linux x86_64 和 aarch64 的版本（而且
+<code class="docutils literal notranslate"><span class="pre">sglang</span></code> 仅支持 glibc（GNU C 标准库）&gt;= 2.34），因此同样受上述平台限制。</p></li>
+<li><p><strong>uv 在 macOS 上运行失败</strong> —— uv 工作流仅支持 Linux
+（上述两种架构均可）；请使用 Linux 主机或 Docker 镜像。<code class="docutils literal notranslate"><span class="pre">python</span>
+<span class="pre">manage_envs.py</span> <span class="pre">list</span></code> 会输出检测到的主机信息，以及 <code class="docutils literal notranslate"><span class="pre">uv.lock</span></code>
+是否涵盖该主机。</p></li>
+<li><p><strong>从头开始</strong> —— 执行 <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">manage_envs.py</span> <span class="pre">clean</span></code>，然后重新运行。</p></li>
+</ul>
+<p>有些系统级组件完全不由 uv 处理（由 Dockerfiles 配置）：系统 apt 软件包、用于 MoE（混合专家模型）all-to-all（全对全通信）的 GDRCopy（GPU 显存低延迟复制库）+ DeepEP（专家并行通信库）、用于 SGLang KV-cache（键值缓存）传输的 Mooncake（分布式推理缓存与传输系统）、flashinfer（GPU 推理算子库）的 JIT（即时编译）缓存，以及 sgl-router（SGLang 请求路由器）。参见 <code class="docutils literal notranslate"><span class="pre">docker/Dockerfile.stable.{vllm,sglang}</span></code>。</p>
+</section>
+<section id="install-from-docker-image">
+<h2>从 Docker 镜像安装<a class="headerlink" href="#install-from-docker-image" title="Link to this heading"></a></h2>
+<p>预构建的稳定版镜像是上述 uv 工作流的另一种选择：每个
+镜像标签都提供一套固定的引擎与训练组件，并已安装所需依赖，
+因此在镜像内部只需使用 <code class="docutils literal notranslate"><span class="pre">pip</span></code> 安装 verl 本身，再使用当前环境中的
+<code class="docutils literal notranslate"><span class="pre">python3</span></code> 启动（<code class="docutils literal notranslate"><span class="pre">VERL_USE_UV=0</span></code> 适用于 <code class="docutils literal notranslate"><span class="pre">examples/</span></code> 中的脚本）。</p>
+<p>从 v0.6.0 开始，我们使用 vllm 和 sglang 的发布版镜像作为基础镜像。</p>
+<section id="base-image">
+<h3>基础镜像<a class="headerlink" href="#base-image" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>vLLM：<a class="reference external" href="https://hub.docker.com/r/vllm/vllm-openai">https://hub.docker.com/r/vllm/vllm-openai</a></p></li>
+<li><p>SGLang：<a class="reference external" href="https://hub.docker.com/r/lmsysorg/sglang">https://hub.docker.com/r/lmsysorg/sglang</a></p></li>
+</ul>
+</section>
+<section id="application-image">
+<h3>应用镜像<a class="headerlink" href="#application-image" title="Link to this heading"></a></h3>
+<p>在基础镜像上添加以下软件包：</p>
+<ul class="simple">
+<li><p>flash_attn</p></li>
+<li><p>Megatron-LM</p></li>
+<li><p>Apex</p></li>
+<li><p>TransformerEngine</p></li>
+<li><p>DeepEP</p></li>
+</ul>
+<p>最新的 Dockerfile：</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/verl-project/verl/blob/main/docker/Dockerfile.stable.vllm">Dockerfile.stable.vllm</a></p></li>
+<li><p><a class="reference external" href="https://github.com/verl-project/verl/blob/main/docker/Dockerfile.stable.sglang">Dockerfile.stable.sglang</a></p></li>
+</ul>
+<p>所有预构建镜像均可在 Docker Hub（容器镜像托管平台）获取：<a class="reference external" href="https://hub.docker.com/r/verlai/verl">verlai/verl</a>。例如 <code class="docutils literal notranslate"><span class="pre">verlai/verl:sgl055.latest</span></code>、<code class="docutils literal notranslate"><span class="pre">verlai/verl:vllm011.latest</span></code>。</p>
+<p>可以在我们的 GitHub workflows（自动化工作流）中找到用于开发和 CI 的最新镜像：</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/verl-project/verl/blob/main/.github/workflows/vllm.yml">.github/workflows/vllm.yml</a></p></li>
+<li><p><a class="reference external" href="https://github.com/verl-project/verl/blob/main/.github/workflows/sgl.yml">.github/workflows/sgl.yml</a></p></li>
+</ul>
+</section>
+<section id="installation-from-docker">
+<h3>通过 Docker 安装<a class="headerlink" href="#installation-from-docker" title="Link to this heading"></a></h3>
+<p>拉取所需的 Docker 镜像并安装所需的推理和训练框架后，可以按以下步骤运行：</p>
+<ol class="arabic simple">
+<li><p>启动所需的 Docker 镜像，并进入容器：</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>create<span class="w"> </span>--runtime<span class="o">=</span>nvidia<span class="w"> </span>--gpus<span class="w"> </span>all<span class="w"> </span>--net<span class="o">=</span>host<span class="w"> </span>--shm-size<span class="o">=</span><span class="s2">"10g"</span><span class="w"> </span>--cap-add<span class="o">=</span>SYS_ADMIN<span class="w"> </span>-v<span class="w"> </span>.:/workspace/verl<span class="w"> </span>--name<span class="w"> </span>verl<span class="w"> </span>&lt;image:tag&gt;<span class="w"> </span>sleep<span class="w"> </span>infinity
+docker<span class="w"> </span>start<span class="w"> </span>verl
+docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>verl<span class="w"> </span>bash
+</pre></div>
+</div>
+<ol class="arabic simple" start="2">
+<li><p>如果使用我们提供的镜像，只需安装 verl 本身，无需安装依赖：</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># install the nightly version (recommended)</span>
+git<span class="w"> </span>clone<span class="w"> </span>https://github.com/verl-project/verl<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>verl
+pip3<span class="w"> </span>install<span class="w"> </span>--no-deps<span class="w"> </span>-e<span class="w"> </span>.
+</pre></div>
+</div>
+<p>[可选] 如果希望在不同框架之间切换，可以使用以下命令安装 verl：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># install the nightly version (recommended)</span>
+git<span class="w"> </span>clone<span class="w"> </span>https://github.com/verl-project/verl<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>verl
+pip3<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[vllm]"</span>
+pip3<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[sglang]"</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="install-with-amd-gpus-rocm-kernel-support">
+<h2>使用 AMD GPU 安装 - ROCM 内核支持<a class="headerlink" href="#install-with-amd-gpus-rocm-kernel-support" title="Link to this heading"></a></h2>
+<p>在 ROCM 平台上使用 AMD GPU（MI300）运行时，不能使用前面的快速入门方法运行 verl。请按照以下步骤构建并运行 Docker 镜像。
+如果在使用 AMD GPU 运行 verl 时遇到问题，欢迎联系我——<a class="reference external" href="https://yushengsu-thu.github.io/">Yusheng Su</a>。</p>
+<section id="find-the-docker-for-amd-rocm-docker-rocm-dockerfile-rocm">
+<h3>找到适用于 AMD ROCm 的 Dockerfile：<a class="reference external" href="https://github.com/verl-project/verl/blob/main/docker/rocm/Dockerfile.rocm">docker/rocm/Dockerfile.rocm</a><a class="headerlink" href="#find-the-docker-for-amd-rocm-docker-rocm-dockerfile-rocm" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#  Build the docker in the repo dir:</span>
+<span class="c1"># docker build -f docker/rocm/Dockerfile.rocm -t verl-rocm:03.04.2015 .</span>
+<span class="c1"># docker images # you can find your built docker</span>
+FROM<span class="w"> </span>rocm/vllm:rocm6.2_mi300_ubuntu20.04_py3.9_vllm_0.6.4
+
+<span class="c1"># Set working directory</span>
+<span class="c1"># WORKDIR $PWD/app</span>
+
+<span class="c1"># Set environment variables</span>
+ENV<span class="w"> </span><span class="nv">PYTORCH_ROCM_ARCH</span><span class="o">=</span><span class="s2">"gfx90a;gfx942"</span>
+
+<span class="c1"># Install vllm</span>
+RUN<span class="w"> </span>pip<span class="w"> </span>uninstall<span class="w"> </span>-y<span class="w"> </span>vllm<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>rm<span class="w"> </span>-rf<span class="w"> </span>vllm<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span>v0.6.3<span class="w"> </span>https://github.com/vllm-project/vllm.git<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="nb">cd</span><span class="w"> </span>vllm<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="nv">MAX_JOBS</span><span class="o">=</span><span class="k">$(</span>nproc<span class="k">)</span><span class="w"> </span>python3<span class="w"> </span>setup.py<span class="w"> </span>install<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="nb">cd</span><span class="w"> </span>..<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>rm<span class="w"> </span>-rf<span class="w"> </span>vllm
+
+<span class="c1"># Copy the entire project directory</span>
+COPY<span class="w"> </span>.<span class="w"> </span>.
+
+<span class="c1"># Install dependencies</span>
+RUN<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"tensordict&lt;0.6"</span><span class="w"> </span>--no-deps<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>pip<span class="w"> </span>install<span class="w"> </span>accelerate<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>codetiming<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>datasets<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>dill<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>hydra-core<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="s2">"liger-kernel&gt;=0.8.2"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>numpy<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>pandas<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>datasets<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>peft<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="s2">"pyarrow&gt;=15.0.0"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>pylatexenc<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="s2">"ray[data,train,tune,serve]"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>torchdata<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>transformers<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>wandb<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>orjson<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>pybind11<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.<span class="w"> </span>--no-deps
+</pre></div>
+</div>
+</section>
+<section id="build-the-image">
+<h3>构建镜像<a class="headerlink" href="#build-the-image" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>verl-rocm<span class="w"> </span>.
+</pre></div>
+</div>
+</section>
+<section id="launch-the-container">
+<h3>启动容器<a class="headerlink" href="#launch-the-container" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-it<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--device<span class="w"> </span>/dev/dri<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--device<span class="w"> </span>/dev/kfd<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-p<span class="w"> </span><span class="m">8265</span>:8265<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--group-add<span class="w"> </span>video<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--cap-add<span class="w"> </span>SYS_PTRACE<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--security-opt<span class="w"> </span><span class="nv">seccomp</span><span class="o">=</span>unconfined<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--privileged<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-v<span class="w"> </span><span class="nv">$HOME</span>/.ssh:/root/.ssh<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-v<span class="w"> </span><span class="nv">$HOME</span>:<span class="nv">$HOME</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--shm-size<span class="w"> </span>128G<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-w<span class="w"> </span><span class="nv">$PWD</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>verl-rocm<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>/bin/bash
+</pre></div>
+</div>
+<p>如果不想以 root（超级用户）身份运行，而希望使用自己的用户身份，
+请在上述 Docker 启动脚本中添加 <code class="docutils literal notranslate"><span class="pre">-e</span> <span class="pre">HOST_UID=$(id</span> <span class="pre">-u)</span></code> 和 <code class="docutils literal notranslate"><span class="pre">-e</span> <span class="pre">HOST_GID=$(id</span> <span class="pre">-g)</span></code>。</p>
+<p>目前，verl 在 AMD GPU 上支持 FSDP 作为训练引擎，vLLM 和 SGLang 作为推理引擎。未来我们将支持 Megatron。</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../index.html" class="btn btn-neutral float-left" title="Welcome to verl’s documentation!" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="quickstart.html" class="btn btn-neutral float-right" title="Quickstart: PPO training on GSM8K dataset" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024 ByteDance Seed Foundation MLSys Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

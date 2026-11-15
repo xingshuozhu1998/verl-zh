@@ -1,0 +1,547 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>使用 Checkpoint（检查点）支持容错训练 &mdash; verl  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=27552b18" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/runllm-widget.js?v=53011e60"></script>
+      <script src="../_static/js/resizable-sidebar.js?v=5610fd81"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="RoPE Scaling override" href="rope.html" />
+    <link rel="prev" title="NVFP4 QAT (Quantization-Aware Training) in verl" href="../low_precision/nvfp4_qat.html" /> 
+<script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/advance/checkpoint.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../chinese-font.css"><script defer src="../offline.js"></script></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            verl
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">快速开始</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../start/install.html">安装</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">快速入门：在 GSM8K（小学数学题数据集）上进行 PPO（近端策略优化）训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/multinode.html">多节点训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/ray_debug_tutorial.html">Ray（分布式计算框架）调试教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/more_resources.html">更多资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/agentic_rl.html">Agentic RL（智能体强化学习）训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">编程指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../extend_guide.html">如何扩展 verl（大模型强化学习训练框架）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hybrid_flow.html">HybridFlow（混合流）编程指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../single_controller.html">The Design of <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">数据准备</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/prepare_data.html">准备后训练数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/reward_function.html">为数据集实现奖励函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">配置</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/config.html">配置说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/skypilot_examples.html">SkyPilot（集群任务管理工具）示例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">算法</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../algo/ppo.html">Proximal Policy Optimization（近端策略优化，PPO（近端策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/grpo.html">Group Relative Policy Optimization（组相对策略优化，GRPO（组相对策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dapo.html">实践方案：Decoupled Clip and Dynamic Sampling Policy Optimization（解耦裁剪与动态采样策略优化，DAPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/spin.html">实践方案：Self-Play Fine-Tuning（自博弈微调，SPIN）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/sppo.html">实践方案：Self-Play Preference Optimization（自博弈偏好优化，SPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/entropy.html">实践方案：熵机制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opo.html">On-Policy RL（强化学习） with Optimal Reward Baseline（使用最优奖励基线的同策略强化学习，OPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/baseline.html">算法基线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/gpg.html">GPG：Group Policy Gradient（组策略梯度）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr.html">Rollout Correction（策略采样分布修正）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr_math.html">Mathematical Formulations of Rollout Correction Methods in <code class="docutils literal notranslate"><span class="pre">verl</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/otb.html">Optimal Token Baseline（最优词元基线，OTB）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dppo.html">Divergence Proximal Policy Optimization（散度近端策略优化，DPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opd.html">On-Policy Distillation（同策略蒸馏，OPD）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dro.html">Direct Reward Optimization（直接奖励优化）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/torchtitan_workers.html">TorchTitan（PyTorch（深度学习框架） 原生大模型训练框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/sglang_worker.html">SGLang（大模型推理与服务框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/trtllm_worker.html">TensorRT-LLM（大模型推理优化框架） 后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">性能调优指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../perf/dpsk.html">训练 DeepSeek 671b</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dynamic_context_parallel.html">Dynamic Context Parallelism（动态上下文并行）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/best_practices.html">Verl LLM（大语言模型）最佳实践（DAPO（解耦裁剪与动态采样策略优化）+ Qwen3-235B（通义千问模型））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/perf_tuning.html">性能调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/rollout_kv_offload.html">通过 Mooncake-Store 卸载 Rollout KV Cache</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../README_vllm0.8.html">升级到 vLLM（大模型推理引擎）&gt;= 0.8</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/device_tuning.html">RL（强化学习）所需硬件资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/verl_profiler_system.html">verl（大模型强化学习训练框架） Profiler System（性能剖析系统）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/nsight_profiling.html">verl（大模型强化学习训练框架） 中的 NVIDIA（英伟达） Nsight Systems（系统性能剖析工具）profiling（性能剖析）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/torch_profiling.html">verl（大模型强化学习训练框架） 中的 PyTorch（深度学习框架） Profiling（性能剖析）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">添加新模型</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">低精度</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">使用 Checkpoint（检查点）支持容错训练</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#checkpoint-callback">检查点回调</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#checkpoint-saving-directory-structure">检查点保存目录结构</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#lora-only-checkpoints">仅包含 LoRA（低秩适配）的检查点</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#megatron-checkpoint-manager-backends">Megatron 检查点管理器后端</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#recommended-configurations">推荐配置</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#convert-fsdp-and-megatron-checkpoints-to-huggingface-format-model">将 FSDP 和 Megatron 检查点转换为 HuggingFace 格式模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#megatron-merger-details">Megatron 合并工具详解</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#huggingface-to-megatron-distcheckpoint-details">HuggingFace 到 Megatron DistCheckpoint（分布式检查点）的详细说明</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="rope.html">RoPE Scaling（旋转位置编码缩放）覆盖配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="attention_implementation.html">覆盖注意力实现</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ppo_lora.html">支持 LoRA（低秩适配）的 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/multiturn.html">多轮 Rollout（轨迹采样）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="placement.html">Ray（分布式计算框架）API（应用编程接口）设计教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dpo_extension.html">扩展到其他 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="agent_loop.html">Agent Loop（智能体运行循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reward_loop.html">Reward Loop（奖励计算循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="grafana_prometheus.html">使用 Prometheus（指标采集系统）和 Grafana（监控可视化平台）监控 Rollout（策略采样生成）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mtp.html">在 SFT（监督微调）/RL（强化学习）训练与推理中使用 MTP（多 token 预测）的指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="determinism.html">用于可复现 RL（强化学习）训练的完全确定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fsdp_turbo_backend.html">FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">硬件支持</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../hardware/multi_chip_support.html">多芯片支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ascend_tutorial/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/data.html">数据接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/single_controller.html">Single Controller（单控制器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/trainer.html">Trainer（训练器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/utils.html">工具函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">博客</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../blog/v0.7.html">verl（大模型强化学习训练框架） 0.7 发布博客</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">常见问题</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../faq/faq.html">常见问题</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">贡献</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/editing-agent-instructions.html">编辑 Agent Instructions（智能体指令）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发笔记</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/sandbox_fusion.html">Sandbox Fusion（代码沙箱服务）工具集成</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动端导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">verl</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">使用 Checkpoint（检查点）支持容错训练</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/advance/checkpoint.rst.txt" rel="nofollow"> 查看原文源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="using-checkpoints-to-support-fault-tolerance-training">
+<span id="checkpoint-page"></span><h1>使用 Checkpoint（检查点）支持容错训练<a class="headerlink" href="#using-checkpoints-to-support-fault-tolerance-training" title="Link to this heading"></a></h1>
+<p>最后更新：08/24/2026。</p>
+<p>整个 RLHF（基于人类反馈的强化学习）训练过程中可能出现训练错误或机器故障，因此建议启用检查点，以尽量减少损失。</p>
+<p>API（应用编程接口）已在 <a class="reference internal" href="../examples/config.html#config-explain-page"><span class="std std-ref">配置说明</span></a> 中列出，此处不再重复。不过，还有一些技术细节需要说明。</p>
+<p><code class="docutils literal notranslate"><span class="pre">checkpoint.save_contents</span></code> / <code class="docutils literal notranslate"><span class="pre">checkpoint.load_contents</span></code> 字段接受 <code class="docutils literal notranslate"><span class="pre">model</span></code>、<code class="docutils literal notranslate"><span class="pre">optimizer</span></code>、<code class="docutils literal notranslate"><span class="pre">extra</span></code> 和 <code class="docutils literal notranslate"><span class="pre">hf_model</span></code> 的任意组合。FSDP（完全分片数据并行）和 Megatron（大规模模型训练框架）的语义一致：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">model</span></code> — 框架原生的模型状态。对于 <strong>FSDP</strong>，这是各 rank（分布式进程编号）的分片状态；对于 <strong>Megatron</strong>，取决于引擎是否提供 megatron-bridge（Megatron 模型适配库）的 <code class="docutils literal notranslate"><span class="pre">bridge</span></code> 以及 <code class="docutils literal notranslate"><span class="pre">use_dist_checkpointing</span></code>：启用 HF（Hugging Face 模型格式）路径时，HF 权重位于 <code class="docutils literal notranslate"><span class="pre">model/huggingface/</span></code>；Megatron 分片位于 <code class="docutils literal notranslate"><span class="pre">model/dist_ckpt/</span></code>（当 <code class="docutils literal notranslate"><span class="pre">use_dist_checkpointing=True</span></code> 时）；或保存<strong>两者</strong>（若存在 <code class="docutils literal notranslate"><span class="pre">bridge</span></code>，且 <code class="docutils literal notranslate"><span class="pre">model</span></code> 槽位也启用了分布式分片）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">optimizer</span></code> — 优化器状态（FSDP 和 Megatron 均采用分片）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">extra</span></code> — LR（学习率）调度器状态、RNG（随机数生成器）状态，以及（对于 Megatron）序列化后的 <code class="docutils literal notranslate"><span class="pre">TransformerConfig</span></code>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hf_model</span></code> — HuggingFace（模型与工具平台） 格式的完整模型。<strong>Megatron 需要非 ``None`` 的 megatron-bridge ``bridge``</strong>（检查点管理器检查的是 <code class="docutils literal notranslate"><span class="pre">bridge</span></code>，而非单独的标志），只要 <code class="docutils literal notranslate"><span class="pre">hf_model</span></code> 出现在 <code class="docutils literal notranslate"><span class="pre">save_contents</span></code> 或 <code class="docutils literal notranslate"><span class="pre">load_contents</span></code> 中便是如此。实际使用时，启用 megatron-bridge 后（YAML（配置文件格式）中的 <code class="docutils literal notranslate"><span class="pre">use_mbridge=True</span></code>），引擎会提供该 bridge。如果检查点还使用 <code class="docutils literal notranslate"><span class="pre">use_dist_checkpointing=True</span></code> 保存 <code class="docutils literal notranslate"><span class="pre">model</span></code> 槽位，则 HF 导出（<code class="docutils literal notranslate"><span class="pre">model/huggingface/</span></code>）会<strong>额外</strong>写入，除了 <code class="docutils literal notranslate"><span class="pre">model/dist_ckpt/</span></code> 下的 Megatron 分片。若仅使用 HF <code class="docutils literal notranslate"><span class="pre">model</span></code> 路径（权重不使用分布式分片），<code class="docutils literal notranslate"><span class="pre">model</span></code> 和 <code class="docutils literal notranslate"><span class="pre">hf_model</span></code> 指向同一个 HF 目录树，因此会去重（仅保存一次）。</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">说明</p>
+<p>对于 FSDP，<code class="docutils literal notranslate"><span class="pre">checkpoint.save_contents</span></code> 中除 <code class="docutils literal notranslate"><span class="pre">hf_model</span></code> 之外的内容会绑定在一起保存和加载。建议同时包含 <code class="docutils literal notranslate"><span class="pre">model</span></code>、<code class="docutils literal notranslate"><span class="pre">optimizer</span></code> 和 <code class="docutils literal notranslate"><span class="pre">extra</span></code>。</p>
+</div>
+<section id="checkpoint-callback">
+<h2>检查点回调<a class="headerlink" href="#checkpoint-callback" title="Link to this heading"></a></h2>
+<p>将 <code class="docutils literal notranslate"><span class="pre">trainer.checkpoint_callback_class</span></code> 设置为 <code class="docutils literal notranslate"><span class="pre">verl.trainer.ppo.checkpoint_callback.CheckpointCallback</span></code> 子类的完整限定类名，即可在每次训练器保存检查点后（v1 训练器，<code class="docutils literal notranslate"><span class="pre">trainer.use_v1=true</span></code>）运行自定义代码，例如上传检查点到对象存储、登记到模型注册中心，或触发评估。此接口对应 <code class="docutils literal notranslate"><span class="pre">on_save</span></code> 事件，来自 HuggingFace 的 <code class="docutils literal notranslate"><span class="pre">transformers</span></code> <code class="docutils literal notranslate"><span class="pre">TrainerCallback</span></code>：</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">trainer</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">checkpoint_callback_class</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my_pkg.callbacks.MyCheckpointCallback</span>
+</pre></div>
+</div>
+<p>该类必须可由主控进程导入。它会使用完整训练器配置（<code class="docutils literal notranslate"><span class="pre">cls(config=config)</span></code>）实例化一次，其 <code class="docutils literal notranslate"><span class="pre">on_save</span></code> 钩子会通过关键字参数调用：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">verl.trainer.ppo.checkpoint_callback</span><span class="w"> </span><span class="kn">import</span> <span class="n">CheckpointCallback</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">MyCheckpointCallback</span><span class="p">(</span><span class="n">CheckpointCallback</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">on_save</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">trainer</span><span class="p">,</span> <span class="n">global_step</span><span class="p">,</span> <span class="n">checkpoint_dir</span><span class="p">,</span> <span class="n">async_save</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="n">upload_to_my_storage</span><span class="p">(</span><span class="n">checkpoint_dir</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="n">global_step</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>钩子语义：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">on_save</span></code> 在 <code class="docutils literal notranslate"><span class="pre">global_step_{N}</span></code> 目录保存后调用，仅在保存过程成功完成且未抛出异常时触发。使用 <code class="docutils literal notranslate"><span class="pre">async_save=True</span></code>（Megatron 异步检查点保存）时，<code class="docutils literal notranslate"><span class="pre">on_save</span></code> 触发时 worker（工作进程）端可能仍在写入，<code class="docutils literal notranslate"><span class="pre">latest_checkpointed_iteration.txt</span></code> 也可能尚未写入，因此不能认为检查点此时已经持久化完成。</p></li>
+<li><p>钩子仅在 worker 组 RPC（远程过程调用）完成后，在主控进程上运行。不涵盖 FSDP/Megatron 检查点管理器内部各 rank 的钩子。</p></li>
+<li><p>钩子抛出的异常会向上传播并中止训练。若希望尽力执行但不中断训练，请用 <code class="docutils literal notranslate"><span class="pre">try/except</span></code> 包裹钩子主体。</p></li>
+</ul>
+</section>
+<section id="checkpoint-saving-directory-structure">
+<h2>检查点保存目录结构<a class="headerlink" href="#checkpoint-saving-directory-structure" title="Link to this heading"></a></h2>
+<p>通常，使用 <code class="docutils literal notranslate"><span class="pre">default_local_dir</span></code> 作为保存检查点时的前缀；它在 <code class="docutils literal notranslate"><span class="pre">ppo_trainer.yaml</span></code> 或 <code class="docutils literal notranslate"><span class="pre">ppo_megatron_trainer.yml</span></code> 中声明，其值为 <code class="docutils literal notranslate"><span class="pre">checkpoints/${trainer.project_name}/${trainer.experiment_name}</span></code>。</p>
+<p>因此，<strong>FSDP</strong> 检查点的内部结构如下：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>checkpoints/${trainer.project_name}/${trainer.experiment_name}
+├── global_steps_${i}
+│   ├── actor
+│   │   ├── huggingface      # default save config and tokenizer, save huggingface model if include ``hf_model`` in checkpoint.contents
+│   │   └── fsdp_config.json # FSDP config file, including world_size and fsdp version
+│   │   ├── model_world_size_{self.world_size}_rank_{self.rank}.pt
+│   │   ├── optim_world_size_{self.world_size}_rank_{self.rank}.pt
+│   │   └── extra_state_world_size_{self.world_size}_rank_{self.rank}.pt
+│   ├── critic
+│   │   ├── huggingface
+│   │   └── fsdp_config.json
+│   │   ├── model_world_size_{self.world_size}_rank_{self.rank}.pt
+│   │   ├── optim_world_size_{self.world_size}_rank_{self.rank}.pt
+│   │   └── extra_state_world_size_{self.world_size}_rank_{self.rank}.pt
+└── latest_checkpointed_iteration.txt
+</pre></div>
+</div>
+<p>所有模型分片、优化器和额外状态以分片、分布式方式存储在一起。</p>
+</section>
+<section id="lora-only-checkpoints">
+<h2>仅包含 LoRA（低秩适配）的检查点<a class="headerlink" href="#lora-only-checkpoints" title="Link to this heading"></a></h2>
+<p>模型使用 LoRA 适配器训练时，设置 <code class="docutils literal notranslate"><span class="pre">checkpoint.save_lora_only</span> <span class="pre">=</span> <span class="pre">True</span></code>，即可仅保存适配器权重，而非完整模型状态字典。对于 27B 模型，检查点大小可由约 54 GiB 降至约 150 MiB。</p>
+<ul class="simple">
+<li><p><strong>保存</strong>：仅保留包含 <code class="docutils literal notranslate"><span class="pre">lora_</span></code> 或 <code class="docutils literal notranslate"><span class="pre">.adapter_</span></code> 的参数键；排除所有基础模型权重。</p></li>
+<li><p><strong>加载</strong>：检查点管理器通过检查所有键是否都是适配器键，自动识别仅包含 LoRA 的检查点。使用 <code class="docutils literal notranslate"><span class="pre">load_state_dict(strict=False)</span></code>，然后验证是否存在意外键。</p></li>
+<li><p><strong>向后兼容</strong>：完整检查点（全部权重）仍按原先方式使用 <code class="docutils literal notranslate"><span class="pre">strict=True</span></code> 加载；<code class="docutils literal notranslate"><span class="pre">save_lora_only</span></code> 的存在不会影响它们。</p></li>
+</ul>
+<p>仅包含 LoRA 的检查点与完整检查点写入相同的 <code class="docutils literal notranslate"><span class="pre">model_*.pt</span></code> 分片文件，因此目录布局一致。</p>
+<p><strong>Megatron</strong> 当前的检查点结构（布局模式 v2）如下：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>checkpoints/${trainer.project_name}/${trainer.experiment_name}
+├── global_steps_${i}
+│   ├── actor
+│   │   ├── ckpt_contents.json       # manifest mapping each saved content (model, optimizer, …) to its on-disk path; see "Locating saved contents" below
+│   │   ├── transformer_config.json  # serialised Megatron TransformerConfig (written when ``extra`` is in save_contents)
+│   │   ├── model
+│   │   │   ├── huggingface          # HF weights + config + tokenizer (megatron-bridge ``bridge`` + ``model`` / ``hf_model`` in save_contents)
+│   │   │   └── dist_ckpt            # Megatron model shards when ``use_dist_checkpointing``; PEFT adapter shards may live here with megatron-bridge
+│   │   ├── optimizer
+│   │   │   └── dist_ckpt            # optimizer + lr_scheduler shards (written when ``optimizer`` is in save_contents)
+│   │   └── extra
+│   │       └── dist_ckpt            # rng_state shards (written when ``extra`` is in save_contents)
+│   └── critic                       # same layout as actor
+└── latest_checkpointed_iteration.txt
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">说明</p>
+<p><strong>迁移 v2 之前的检查点。</strong>旧版 verl（大模型强化学习训练框架） 生成的目录布局更扁平，根目录下有一个 <code class="docutils literal notranslate"><span class="pre">dist_ckpt/</span></code> 目录（包含优化器、RNG，以及可选的模型分片）和一个 <code class="docutils literal notranslate"><span class="pre">huggingface/</span></code> 目录。v2 加载器会在 <code class="docutils literal notranslate"><span class="pre">load_checkpoint</span></code> 时拒绝该布局，并给出明确错误。使用以下命令原地转换旧检查点：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">scripts</span><span class="o">/</span><span class="n">migrate_megatron_checkpoint_layout</span><span class="o">.</span><span class="n">py</span> \
+    <span class="o">--</span><span class="n">checkpoint</span> <span class="o">/</span><span class="n">path</span><span class="o">/</span><span class="n">to</span><span class="o">/</span><span class="n">global_step_N</span><span class="o">/</span><span class="n">actor</span>
+</pre></div>
+</div>
+<p>也可以使用 <code class="docutils literal notranslate"><span class="pre">--checkpoint-root</span> <span class="pre">/path/to/run</span> <span class="pre">--all-steps</span></code> 迁移某次运行下的所有步骤。迁移默认将旧 <code class="docutils literal notranslate"><span class="pre">dist_ckpt</span></code> 数据硬链接到新的 <code class="docutils literal notranslate"><span class="pre">model/optimizer/extra</span></code> 子目录，因此速度快，且不会重复占用磁盘空间。</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">提示</p>
+<p><strong>定位已保存的内容。</strong>每个 Megatron 检查点目录的根目录都有一个 <code class="docutils literal notranslate"><span class="pre">ckpt_contents.json</span></code> 清单。要查找检查点中某项内容的位置（HF 权重、优化器分片、tokenizer（文本分词器）、PEFT（参数高效微调）适配器等），请打开 <code class="docutils literal notranslate"><span class="pre">ckpt_contents.json</span></code>，在 <code class="docutils literal notranslate"><span class="pre">contents</span></code> 映射中查询逻辑名称。每项都包含 <code class="docutils literal notranslate"><span class="pre">path</span></code> 字段（相对于检查点目录）和 <code class="docutils literal notranslate"><span class="pre">format</span></code> 字段。清单在保存过程中最后写入，因此清单存在也表示检查点已完整保存。典型清单如下：</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"framework"</span><span class="p">:</span><span class="w"> </span><span class="s2">"megatron"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"role"</span><span class="p">:</span><span class="w"> </span><span class="s2">"actor"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"arch"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Qwen3ForCausalLM"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"global_step"</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"world_size"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"backend"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"has_bridge"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">"use_dist_checkpointing"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="nt">"peft"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"save_contents"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"model"</span><span class="p">,</span><span class="w"> </span><span class="s2">"optimizer"</span><span class="p">,</span><span class="w"> </span><span class="s2">"extra"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"contents"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"model"</span><span class="p">:</span><span class="w">              </span><span class="p">{</span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"model/huggingface"</span><span class="p">,</span><span class="w">    </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"huggingface"</span><span class="p">,</span><span class="w"> </span><span class="nt">"backend"</span><span class="p">:</span><span class="w"> </span><span class="s2">"megatron-bridge"</span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"optimizer"</span><span class="p">:</span><span class="w">          </span><span class="p">{</span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"optimizer/dist_ckpt"</span><span class="p">,</span><span class="w">  </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"megatron_dist_checkpoint"</span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"lr_scheduler"</span><span class="p">:</span><span class="w">       </span><span class="p">{</span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"optimizer/dist_ckpt"</span><span class="p">,</span><span class="w">  </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"megatron_dist_checkpoint"</span><span class="p">,</span><span class="w"> </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"lr_scheduler"</span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"rng_state"</span><span class="p">:</span><span class="w">          </span><span class="p">{</span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"extra/dist_ckpt"</span><span class="p">,</span><span class="w">      </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"megatron_dist_checkpoint"</span><span class="p">,</span><span class="w"> </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rng_state"</span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"transformer_config"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"transformer_config.json"</span><span class="p">,</span><span class="w"> </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"json"</span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"hf_config"</span><span class="p">:</span><span class="w">          </span><span class="p">{</span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"model/huggingface"</span><span class="p">,</span><span class="w">    </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"huggingface"</span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"tokenizer"</span><span class="p">:</span><span class="w">          </span><span class="p">{</span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"model/huggingface"</span><span class="p">,</span><span class="w">    </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"huggingface"</span><span class="p">}</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"directories"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"model/huggingface"</span><span class="p">:</span><span class="w">   </span><span class="s2">"HuggingFace-format artifacts written via megatron-bridge: model weights, config.json, …"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"optimizer/dist_ckpt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Megatron dist_checkpointing shards for the optimizer state …"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"extra/dist_ckpt"</span><span class="p">:</span><span class="w">     </span><span class="s2">"Megatron dist_checkpointing shards for extra state (rng_state)."</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"saved_any_dist_ckpt"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="megatron-checkpoint-manager-backends">
+<h2>Megatron 检查点管理器后端<a class="headerlink" href="#megatron-checkpoint-manager-backends" title="Link to this heading"></a></h2>
+<p>Megatron 模型权重由 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron</span></code> 上的两个布尔配置项控制（以及对应的 <code class="docutils literal notranslate"><span class="pre">critic</span></code> / <code class="docutils literal notranslate"><span class="pre">ref</span></code> 配置键）：</p>
+<ul class="simple">
+<li><p><strong>``use_mbridge``（默认 ``True``）</strong> — 启用后，Megatron 引擎构建 Megatron-Bridge 实例，传给 <code class="docutils literal notranslate"><span class="pre">MegatronCheckpointManager</span></code> 的 <code class="docutils literal notranslate"><span class="pre">bridge</span></code> 参数；这是<strong>必需的</strong>，用于 <code class="docutils literal notranslate"><span class="pre">global_step_${i}/${role}/model/huggingface/</span></code> 下的 HuggingFace 格式模型权重。管理器本身仅检查 <code class="docutils literal notranslate"><span class="pre">bridge</span> <span class="pre">is</span> <span class="pre">not</span>
+<span class="pre">None</span></code>，用于 <code class="docutils literal notranslate"><span class="pre">hf_model</span></code>（及其他 HF 模型路径）。</p></li>
+<li><p><strong>``use_dist_checkpointing``</strong> — 当设置为 <code class="docutils literal notranslate"><span class="pre">True</span></code> 时，Megatron <code class="docutils literal notranslate"><span class="pre">dist_checkpointing</span></code> 分片用于 <code class="docutils literal notranslate"><span class="pre">model</span></code> 槽位，在 <code class="docutils literal notranslate"><span class="pre">global_step_${i}/${role}/model/dist_ckpt/</span></code> 下写入/读取。</p></li>
+</ul>
+<p>这两个标志<strong>相互独立</strong>：二者可同时为 <code class="docutils literal notranslate"><span class="pre">True</span></code>，在同一步中保存便于恢复训练的分片<strong>以及</strong> HF 目录树。设置 <code class="docutils literal notranslate"><span class="pre">use_mbridge=False</span></code> 会禁用通过 megatron-bridge 进行 HF 导出/加载；<code class="docutils literal notranslate"><span class="pre">use_dist_checkpointing=False</span></code> 会禁用 <code class="docutils literal notranslate"><span class="pre">model</span></code> 槽位的 Megatron 模型分片（除非 PEFT 仍需要 <code class="docutils literal notranslate"><span class="pre">model/dist_ckpt/</span></code> 下的适配器分片）。</p>
+<p>优化器与 LR 调度器（<code class="docutils literal notranslate"><span class="pre">optimizer/dist_ckpt/</span></code>）和 RNG 状态（<code class="docutils literal notranslate"><span class="pre">extra/dist_ckpt/</span></code>）始终通过 <code class="docutils literal notranslate"><span class="pre">dist_checkpointing</span></code> 写入各自的同级目录。</p>
+<div class="admonition note">
+<p class="admonition-title">说明</p>
+<p>建议明确设置 <code class="docutils literal notranslate"><span class="pre">use_mbridge</span></code> 和 <code class="docutils literal notranslate"><span class="pre">use_dist_checkpointing</span></code>。不要依赖二者之间非正式的等价关系；混合检查点需要同时启用二者。</p>
+</div>
+<p>下图（来自 <a class="reference external" href="https://github.com/verl-project/verl/issues/5630">RFC #5630</a>）汇总了各种后端与 <code class="docutils literal notranslate"><span class="pre">save_contents</span></code> 条目的组合如何解析：</p>
+<img alt="Megatron checkpoint manager backend × save_contents behaviour" class="align-center" src="https://github.com/user-attachments/assets/6036822e-9d8a-4c1f-bbcc-a15dcb584c1b" />
+<p>表格形式如下：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>标志（megatron-bridge / dist_ckpt）</p></th>
+<th class="head"><p>save_contents</p></th>
+<th class="head"><p>行为</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>仅 megatron-bridge</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">model</span></code></p></td>
+<td><p>HF 权重位于 <code class="docutils literal notranslate"><span class="pre">model/huggingface/</span></code>。</p></td>
+</tr>
+<tr class="row-odd"><td><p>仅 megatron-bridge</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hf_model</span></code></p></td>
+<td><p>相同（HF 目录树）；<code class="docutils literal notranslate"><span class="pre">model</span></code> / <code class="docutils literal notranslate"><span class="pre">hf_model</span></code> 去重。</p></td>
+</tr>
+<tr class="row-even"><td><p>仅 megatron-bridge</p></td>
+<td><p>两者</p></td>
+<td><p>同一 HF 检查点仅保存<strong>一次</strong>（去重）。</p></td>
+</tr>
+<tr class="row-odd"><td><p>仅 dist_ckpt</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">model</span></code></p></td>
+<td><p>分片权重位于 <code class="docutils literal notranslate"><span class="pre">model/dist_ckpt/</span></code>。</p></td>
+</tr>
+<tr class="row-even"><td><p>仅 dist_ckpt</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hf_model</span></code></p></td>
+<td><p><strong>错误</strong> — <code class="docutils literal notranslate"><span class="pre">hf_model</span></code> 需要 <code class="docutils literal notranslate"><span class="pre">bridge</span></code>（请在引擎中启用 megatron-bridge）。</p></td>
+</tr>
+<tr class="row-odd"><td><p>megatron-bridge + dist_ckpt</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">model</span></code></p></td>
+<td><p>仅在 <code class="docutils literal notranslate"><span class="pre">model/dist_ckpt/</span></code> 下保存分片权重（除非还列出了 <code class="docutils literal notranslate"><span class="pre">hf_model</span></code>，否则不导出 HF 权重）。</p></td>
+</tr>
+<tr class="row-even"><td><p>megatron-bridge + dist_ckpt</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">model</span></code> +
+<code class="docutils literal notranslate"><span class="pre">hf_model</span></code></p></td>
+<td><p>Megatron 分片<strong>以及</strong> HF 导出（磁盘上的两棵目录树）。</p></td>
+</tr>
+</tbody>
+</table>
+<p>在上述所有行中，<code class="docutils literal notranslate"><span class="pre">optimizer</span></code> 和 <code class="docutils literal notranslate"><span class="pre">extra</span></code>（若列在 <code class="docutils literal notranslate"><span class="pre">save_contents</span></code> 中）都会通过 <code class="docutils literal notranslate"><span class="pre">dist_checkpointing</span></code> 保存到各自目录，即 <code class="docutils literal notranslate"><span class="pre">optimizer/dist_ckpt/</span></code> 和 <code class="docutils literal notranslate"><span class="pre">extra/dist_ckpt/</span></code>。即使使用 megatron-bridge 后端，PEFT/LoRA 适配器分片仍会写入 <code class="docutils literal notranslate"><span class="pre">model/dist_ckpt/</span></code>（因为 megatron-bridge 仅处理基础模型权重），与 megatron-bridge 生成的 <code class="docutils literal notranslate"><span class="pre">model/huggingface/</span></code> 目录树并列。</p>
+<section id="recommended-configurations">
+<h3>推荐配置<a class="headerlink" href="#recommended-configurations" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>默认/生产环境</strong>：保留 <code class="docutils literal notranslate"><span class="pre">use_mbridge=True</span></code>，并使用 <code class="docutils literal notranslate"><span class="pre">save_contents=['model',</span>
+<span class="pre">'optimizer',</span> <span class="pre">'extra']</span></code>。megatron-bridge 生成的 <code class="docutils literal notranslate"><span class="pre">model/huggingface/</span></code> 文件夹可直接由 HuggingFace Transformers（模型工具库）加载，无需额外转换。</p></li>
+<li><p><strong>仅导出 HuggingFace</strong>：<code class="docutils literal notranslate"><span class="pre">save_contents=['hf_model']</span></code>（需要 megatron-bridge）。适用于仅需要可部署的 HF 检查点、不需要可恢复训练状态的场景。</p></li>
+<li><p><strong>纯 Megatron 分片模型</strong>：设置 <code class="docutils literal notranslate"><span class="pre">use_mbridge=False</span></code> 和 <code class="docutils literal notranslate"><span class="pre">use_dist_checkpointing=True</span></code>，并使用 <code class="docutils literal notranslate"><span class="pre">save_contents=['model',</span> <span class="pre">'optimizer',</span> <span class="pre">'extra']</span></code>。模型写入 <code class="docutils literal notranslate"><span class="pre">model/dist_ckpt/</span></code>。随后可运行 <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">verl.model_merger</span> <span class="pre">merge</span> <span class="pre">--backend</span> <span class="pre">megatron</span> <span class="pre">...</span></code>（见下文），生成 HF 检查点。</p></li>
+<li><p><strong>混合模式（恢复训练 + HF 导出）</strong>：设置 <code class="docutils literal notranslate"><span class="pre">use_mbridge=True</span></code>、<code class="docutils literal notranslate"><span class="pre">use_dist_checkpointing=True</span></code>，并使用例如 <code class="docutils literal notranslate"><span class="pre">save_contents=['model',</span> <span class="pre">'hf_model',</span> <span class="pre">'optimizer',</span> <span class="pre">'extra']</span></code>，即可在同一步中写入 <code class="docutils literal notranslate"><span class="pre">model/dist_ckpt/</span></code> 和 <code class="docutils literal notranslate"><span class="pre">model/huggingface/</span></code>。</p></li>
+</ul>
+</section>
+</section>
+<section id="convert-fsdp-and-megatron-checkpoints-to-huggingface-format-model">
+<h2>将 FSDP 和 Megatron 检查点转换为 HuggingFace 格式模型<a class="headerlink" href="#convert-fsdp-and-megatron-checkpoints-to-huggingface-format-model" title="Link to this heading"></a></h2>
+<p>我们提供了将 FSDP 和 Megatron 检查点转换为 HuggingFace 格式模型的工具，位于 <code class="docutils literal notranslate"><span class="pre">verl/model_merger</span></code>。对于检查点中不包含 fsdp_config.json 的旧版 verl，可使用位于 <code class="docutils literal notranslate"><span class="pre">verl/scripts/legacy_model_merger.py</span></code> 的旧版模型合并工具。</p>
+<p>脚本支持两个主要子命令：<cite>merge</cite>（转换并保存检查点）和 <cite>test</cite>（与参考模型对比，验证合并后的检查点）。<cite>merge</cite> 子命令的参数如下：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>usage:<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>verl.model_merger<span class="w"> </span>merge<span class="w"> </span><span class="o">[</span>-h<span class="o">]</span><span class="w"> </span>--backend<span class="w"> </span><span class="o">{</span>fsdp,megatron<span class="o">}</span><span class="w"> </span><span class="o">[</span>--local_dir<span class="w"> </span>LOCAL_DIR<span class="o">]</span><span class="w"> </span><span class="o">[</span>--tie-word-embedding<span class="o">]</span><span class="w"> </span><span class="o">[</span>--is-value-model<span class="o">]</span><span class="w"> </span><span class="o">[</span>--use_cpu_initialization<span class="o">]</span><span class="w"> </span><span class="o">[</span>--target_dir<span class="w"> </span>TARGET_DIR<span class="o">]</span>
+<span class="w">                     </span><span class="o">[</span>--hf_upload_path<span class="w"> </span>HF_UPLOAD_PATH<span class="o">]</span><span class="w"> </span><span class="o">[</span>--private<span class="o">]</span>
+
+options:
+-h,<span class="w"> </span>--help<span class="w">            </span>show<span class="w"> </span>this<span class="w"> </span><span class="nb">help</span><span class="w"> </span>message<span class="w"> </span>and<span class="w"> </span><span class="nb">exit</span>
+--backend<span class="w"> </span><span class="o">{</span>fsdp,megatron<span class="o">}</span>
+<span class="w">                        </span>The<span class="w"> </span>backend<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>model
+--local_dir<span class="w"> </span>LOCAL_DIR
+<span class="w">                        </span>Path<span class="w"> </span>to<span class="w"> </span>the<span class="w"> </span>saved<span class="w"> </span>model<span class="w"> </span>checkpoints
+--tie-word-embedding<span class="w">  </span>Whether<span class="w"> </span>to<span class="w"> </span>tie<span class="w"> </span>word<span class="w"> </span>embedding<span class="w"> </span>weights<span class="w"> </span><span class="o">(</span>currently<span class="w"> </span>only<span class="w"> </span>Megatron<span class="w"> </span>supported<span class="o">)</span>
+--is-value-model<span class="w">      </span>Whether<span class="w"> </span>the<span class="w"> </span>model<span class="w"> </span>is<span class="w"> </span>a<span class="w"> </span>value<span class="w"> </span>model<span class="w"> </span><span class="o">(</span>currently<span class="w"> </span>only<span class="w"> </span>Megatron<span class="w"> </span>supported<span class="o">)</span>
+--use_cpu_initialization
+<span class="w">                        </span>Whether<span class="w"> </span>to<span class="w"> </span>use<span class="w"> </span>CPU<span class="w"> </span>initialization<span class="w"> </span><span class="k">for</span><span class="w"> </span>the<span class="w"> </span>model.<span class="w"> </span>This<span class="w"> </span>is<span class="w"> </span>useful<span class="w"> </span><span class="k">for</span><span class="w"> </span>large<span class="w"> </span>models<span class="w"> </span>that<span class="w"> </span>cannot<span class="w"> </span>fit<span class="w"> </span>into<span class="w"> </span>GPU<span class="w"> </span>memory<span class="w"> </span>during<span class="w"> </span>initialization.
+--target_dir<span class="w"> </span>TARGET_DIR
+<span class="w">                        </span>Directory<span class="w"> </span>to<span class="w"> </span>save<span class="w"> </span>the<span class="w"> </span>merged<span class="w"> </span>huggingface<span class="w"> </span>model
+--hf_upload_path<span class="w"> </span>HF_UPLOAD_PATH
+<span class="w">                        </span>Hugging<span class="w"> </span>Face<span class="w"> </span>repository<span class="w"> </span>ID<span class="w"> </span>to<span class="w"> </span>upload<span class="w"> </span>the<span class="w"> </span>model
+--private<span class="w">             </span>Whether<span class="w"> </span>to<span class="w"> </span>upload<span class="w"> </span>the<span class="w"> </span>model<span class="w"> </span>to<span class="w"> </span>a<span class="w"> </span>private<span class="w"> </span>Hugging<span class="w"> </span>Face<span class="w"> </span>repository
+</pre></div>
+</div>
+<p>合并 Megatron 检查点的使用示例：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>verl.model_merger<span class="w"> </span>merge<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--backend<span class="w"> </span>megatron<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--tie-word-embedding<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--local_dir<span class="w"> </span>checkpoints/verl_megatron_gsm8k_examples/qwen2_5_0b5_megatron_saveload/global_step_1/actor<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--target_dir<span class="w"> </span>/path/to/merged_hf_model
+</pre></div>
+</div>
+<p>分布式合并 Megatron 检查点的使用示例：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>torchrun<span class="w"> </span>--nproc_per_node<span class="w"> </span><span class="m">1</span><span class="w"> </span>--nnodes<span class="w"> </span><span class="m">8</span><span class="w"> </span>--node_rank<span class="w"> </span><span class="si">${</span><span class="nv">RANK</span><span class="si">}</span><span class="w"> </span>-m<span class="w"> </span>verl.model_merger<span class="w"> </span>merge<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--backend<span class="w"> </span>megatron<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--tie-word-embedding<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--local_dir<span class="w"> </span>checkpoints/verl_megatron_gsm8k_examples/qwen2_5_0b5_megatron_saveload/global_step_1/actor<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--target_dir<span class="w"> </span>/path/to/merged_hf_model
+</pre></div>
+</div>
+<p>合并 FSDP 检查点的使用示例：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>verl.model_merger<span class="w"> </span>merge<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--backend<span class="w"> </span>fsdp<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--local_dir<span class="w"> </span>checkpoints/verl_fsdp_gsm8k_examples/qwen2_5_0b5_fsdp_saveload/global_step_1/actor<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--target_dir<span class="w"> </span>/path/to/merged_hf_model
+</pre></div>
+</div>
+</section>
+<section id="megatron-merger-details">
+<h2>Megatron 合并工具详解<a class="headerlink" href="#megatron-merger-details" title="Link to this heading"></a></h2>
+<p>当前解码器层的实现使用 <code class="docutils literal notranslate"><span class="pre">nn.ModuleList</span></code> 存储各层，因此每个 PP（流水线并行）rank 和 VPP（虚拟流水线并行）rank 上模型层的索引都从 0 开始。</p>
+<p>有 3 种方式可以修正此行为：</p>
+<ol class="arabic simple">
+<li><p>修改解码器层的 state_dict（状态字典），为各层索引加上 <code class="docutils literal notranslate"><span class="pre">offset</span></code>，从而重写 <code class="docutils literal notranslate"><span class="pre">nn.ModuleList</span></code> 的实现。</p></li>
+<li><p>保存检查点时修改层索引，加载检查点时恢复。</p></li>
+<li><p>检查点合并工具完成此工作，计算实际的 <code class="docutils literal notranslate"><span class="pre">offset</span></code>，仅依据 <code class="docutils literal notranslate"><span class="pre">state_dict</span></code>，这种方式稍复杂。</p></li>
+</ol>
+<p>当前实现采用方案 2。</p>
+</section>
+<section id="huggingface-to-megatron-distcheckpoint-details">
+<h2>HuggingFace 到 Megatron DistCheckpoint（分布式检查点）的详细说明<a class="headerlink" href="#huggingface-to-megatron-distcheckpoint-details" title="Link to this heading"></a></h2>
+<p>通过 <code class="docutils literal notranslate"><span class="pre">megatron-bridge</span></code>，可以在训练过程中直接将 mcore 模型保存为 huggingface 格式，无需转换为 Megatron 分布式检查点格式。</p>
+<div class="admonition note">
+<p class="admonition-title">说明</p>
+<p>Megatron 提供多种优化器检查点格式，由以下选项控制：</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">dist_ckpt_optim_fully_reshardable</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">False</span></code>（默认，dp-reshardable（可调整数据并行分片））：优化器检查点支持以不同数据并行规模恢复训练。此格式保存检查点更快，内存开销也更低。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">True</span></code>（fully-reshardable（可完全重新分片））：优化器检查点支持以任意并行配置恢复训练，但此格式更慢，且会引入额外内存开销。</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">distrib_optim_fully_reshardable_mem_efficient</span></code>:</p>
+<p>使用 fully-reshardable 格式时，启用此选项会将通信从 NCCL（GPU（图形处理器） 集合通信库）切换到 Gloo（分布式通信库），以减少 CUDA（GPU 并行计算平台）显存使用，但会牺牲性能。</p>
+</li>
+</ul>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>当 <code class="docutils literal notranslate"><span class="pre">dist_ckpt_optim_fully_reshardable=True</span></code> 时，保存优化器检查点需要在数据并行 rank 0 上收集优化器状态。虽然最终检查点是分片的，但保存过程中会引入一次临时聚合。</p>
+<p>这可能增加 CPU（中央处理器）内存使用，并导致大型模型出现 OOM（内存不足）问题。多数情况下建议使用默认的 dp-reshardable 格式。</p>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../low_precision/nvfp4_qat.html" class="btn btn-neutral float-left" title="NVFP4 QAT (Quantization-Aware Training) in verl" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="rope.html" class="btn btn-neutral float-right" title="RoPE Scaling override" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024 ByteDance Seed Foundation MLSys Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

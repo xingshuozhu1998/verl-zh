@@ -1,0 +1,476 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>支持 LoRA（低秩适配）的 RL（强化学习）(HF)（基于人类反馈的强化学习）算法 &mdash; verl  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=27552b18" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/runllm-widget.js?v=53011e60"></script>
+      <script src="../_static/js/resizable-sidebar.js?v=5610fd81"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Multi-turn Rollout Support" href="../sglang_multiturn/multiturn.html" />
+    <link rel="prev" title="Attention Implementation Override" href="attention_implementation.html" /> 
+<script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/advance/ppo_lora.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../chinese-font.css"><script defer src="../offline.js"></script></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            verl
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">快速开始</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../start/install.html">安装</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">快速入门：在 GSM8K（小学数学题数据集）上进行 PPO（近端策略优化）训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/multinode.html">多节点训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/ray_debug_tutorial.html">Ray（分布式计算框架）调试教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/more_resources.html">更多资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/agentic_rl.html">Agentic RL（智能体强化学习）训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">编程指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../extend_guide.html">如何扩展 verl（大模型强化学习训练框架）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hybrid_flow.html">HybridFlow（混合流）编程指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../single_controller.html">The Design of <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">数据准备</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/prepare_data.html">准备后训练数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/reward_function.html">为数据集实现奖励函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">配置</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/config.html">配置说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/skypilot_examples.html">SkyPilot（集群任务管理工具）示例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">算法</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../algo/ppo.html">Proximal Policy Optimization（近端策略优化，PPO（近端策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/grpo.html">Group Relative Policy Optimization（组相对策略优化，GRPO（组相对策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dapo.html">实践方案：Decoupled Clip and Dynamic Sampling Policy Optimization（解耦裁剪与动态采样策略优化，DAPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/spin.html">实践方案：Self-Play Fine-Tuning（自博弈微调，SPIN）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/sppo.html">实践方案：Self-Play Preference Optimization（自博弈偏好优化，SPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/entropy.html">实践方案：熵机制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opo.html">On-Policy RL（强化学习） with Optimal Reward Baseline（使用最优奖励基线的同策略强化学习，OPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/baseline.html">算法基线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/gpg.html">GPG：Group Policy Gradient（组策略梯度）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr.html">Rollout Correction（策略采样分布修正）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr_math.html">Mathematical Formulations of Rollout Correction Methods in <code class="docutils literal notranslate"><span class="pre">verl</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/otb.html">Optimal Token Baseline（最优词元基线，OTB）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dppo.html">Divergence Proximal Policy Optimization（散度近端策略优化，DPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opd.html">On-Policy Distillation（同策略蒸馏，OPD）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dro.html">Direct Reward Optimization（直接奖励优化）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/torchtitan_workers.html">TorchTitan（PyTorch（深度学习框架） 原生大模型训练框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/sglang_worker.html">SGLang（大模型推理与服务框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/trtllm_worker.html">TensorRT-LLM（大模型推理优化框架） 后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">性能调优指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../perf/dpsk.html">训练 DeepSeek 671b</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dynamic_context_parallel.html">Dynamic Context Parallelism（动态上下文并行）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/best_practices.html">Verl LLM（大语言模型）最佳实践（DAPO（解耦裁剪与动态采样策略优化）+ Qwen3-235B（通义千问模型））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/perf_tuning.html">性能调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/rollout_kv_offload.html">通过 Mooncake-Store 卸载 Rollout KV Cache</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../README_vllm0.8.html">升级到 vLLM（大模型推理引擎）&gt;= 0.8</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/device_tuning.html">RL（强化学习）所需硬件资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/verl_profiler_system.html">verl（大模型强化学习训练框架） Profiler System（性能剖析系统）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/nsight_profiling.html">verl（大模型强化学习训练框架） 中的 NVIDIA（英伟达） Nsight Systems（系统性能剖析工具）profiling（性能剖析）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/torch_profiling.html">verl（大模型强化学习训练框架） 中的 PyTorch（深度学习框架） Profiling（性能剖析）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">添加新模型</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">低精度</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="checkpoint.html">使用 Checkpoint（检查点）支持容错训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rope.html">RoPE Scaling（旋转位置编码缩放）覆盖配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="attention_implementation.html">覆盖注意力实现</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">支持 LoRA（低秩适配）的 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#fsdp-backend-usage-guide">FSDP（完全分片数据并行）后端使用指南</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#megatron-backend-usage-guide">Megatron 后端使用指南</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#best-practices-and-notes">最佳实践与说明</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#example-scripts">示例脚本</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/multiturn.html">多轮 Rollout（轨迹采样）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="placement.html">Ray（分布式计算框架）API（应用编程接口）设计教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dpo_extension.html">扩展到其他 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="agent_loop.html">Agent Loop（智能体运行循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reward_loop.html">Reward Loop（奖励计算循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="grafana_prometheus.html">使用 Prometheus（指标采集系统）和 Grafana（监控可视化平台）监控 Rollout（策略采样生成）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mtp.html">在 SFT（监督微调）/RL（强化学习）训练与推理中使用 MTP（多 token 预测）的指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="determinism.html">用于可复现 RL（强化学习）训练的完全确定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fsdp_turbo_backend.html">FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">硬件支持</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../hardware/multi_chip_support.html">多芯片支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ascend_tutorial/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/data.html">数据接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/single_controller.html">Single Controller（单控制器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/trainer.html">Trainer（训练器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/utils.html">工具函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">博客</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../blog/v0.7.html">verl（大模型强化学习训练框架） 0.7 发布博客</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">常见问题</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../faq/faq.html">常见问题</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">贡献</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/editing-agent-instructions.html">编辑 Agent Instructions（智能体指令）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发笔记</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/sandbox_fusion.html">Sandbox Fusion（代码沙箱服务）工具集成</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动端导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">verl</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">支持 LoRA（低秩适配）的 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/advance/ppo_lora.rst.txt" rel="nofollow"> 查看原文源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="rl-hf-algorithms-with-lora-support">
+<h1>支持 LoRA（低秩适配）的 RL（强化学习）(HF)（基于人类反馈的强化学习）算法<a class="headerlink" href="#rl-hf-algorithms-with-lora-support" title="Link to this heading"></a></h1>
+<p>最后更新：02/03/2026。</p>
+<p>我们支持在 PPO（近端策略优化）、GRPO（组相对策略优化）等强化学习算法中使用 LoRA（Low-Rank Adaptation）。</p>
+<p>LoRA 是一种参数高效微调技术，将可训练的低秩矩阵注入预训练权重（通常是线性层）。它减少内存占用和计算成本，使硬件资源有限时也能微调大型模型。</p>
+<p>带来的收益包括：</p>
+<ul class="simple">
+<li><p>使用有限硬件（如 8x80G GPU（图形处理器））对超大模型（如 70B+）进行强化学习，</p></li>
+<li><p>减少内存使用，从而支持更大的批次，</p></li>
+<li><p>简化模型迁移和部署，因为只需保存 LoRA 适配器，</p></li>
+<li><p>结合 <a class="reference external" href="https://arxiv.org/abs/2311.03285">SLoRA</a> 或 <a class="reference external" href="https://arxiv.org/abs/2407.11686">CCoE</a> 等技术，高效服务多个 LoRA 适配器</p></li>
+</ul>
+<p>本指南介绍如何在 RL 训练中启用 LoRA 并配置相关参数。</p>
+<section id="fsdp-backend-usage-guide">
+<h2>FSDP（完全分片数据并行）后端使用指南<a class="headerlink" href="#fsdp-backend-usage-guide" title="Link to this heading"></a></h2>
+<div class="admonition note">
+<p class="admonition-title">说明</p>
+<p>本节<strong>仅适用于 FSDP/FSDP2（第二代完全分片数据并行） 后端</strong>。Megatron（大规模模型训练框架）后端见下文 <a class="reference internal" href="#megatron-lora"><span class="std std-ref">Megatron 后端使用指南</span></a> 部分。</p>
+</div>
+<ol class="arabic simple">
+<li><p>Lora 可用于 <cite>verl（大模型强化学习训练框架）.trainer.ppo.ray_trainer.RayPPOTrainer</cite>。示例使用 <cite>verl.trainer.main_ppo</cite> 入口。</p></li>
+<li><p>通过 huggingface（模型与工具平台）的 peft（参数高效微调库），在 fsdp/fsdp2 及 vllm（大模型推理引擎）、sglang（大模型推理与服务框架）rollout（策略采样生成）后端上支持 LoRA。</p></li>
+</ol>
+<ul class="simple">
+<li><p><cite>strategy=fsdp</cite> 或 <cite>strategy=fsdp2</cite></p></li>
+<li><p><cite>rollout.name=vllm</cite> 或 <cite>rollout.name=sglang</cite></p></li>
+</ul>
+<ol class="arabic simple" start="3">
+<li><p>LoRA 必需配置：</p></li>
+</ol>
+<ul class="simple">
+<li><p><cite>actor_rollout_ref.model.lora_rank</cite>：int，设为大于 0 的合理值（例如 8、16、32、64）</p></li>
+<li><p><cite>actor_rollout_ref.model.lora_alpha</cite>：float，LoRA 中的 alpha 项</p></li>
+<li><p><cite>actor_rollout_ref.rollout.load_format=”safetensors”</cite>：必需，使 vLLM（大模型推理引擎） 能加载基础模型。</p></li>
+<li><p><cite>actor_rollout_ref.model.target_modules</cite>：LoRA 的目标模块，通常设为 “all-linear”。</p></li>
+</ul>
+<ol class="arabic simple" start="4">
+<li><p>LoRA 可选配置：</p></li>
+</ol>
+<ul class="simple">
+<li><dl class="simple">
+<dt><cite>actor_rollout_ref.model.lora_adapter_path</cite>：string，预训练 LoRA 适配器目录的路径。</dt><dd><p>提供此项时，加载已有适配器而不创建新适配器，可基于此前保存的适配器进行多阶段训练。目录需包含 <cite>adapter_model.safetensors</cite> 和 <cite>adapter_config.json</cite>。</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><cite>actor_rollout_ref.model.lora.merge</cite>：bool，是否在传输给 rollout 引擎（vLLM 或 SGLang（大模型推理与服务框架））之前，将 LoRA 适配器合并到基础模型权重中。</dt><dd><p>为 True 时，将 LoRA 适配器合并到基础权重，同步完整合并权重；为 False 时，原生传输仅包含 LoRA 适配器增量。SGLang 当前要求 <code class="docutils literal notranslate"><span class="pre">merge=True</span></code>。计划支持 SGLang 原生适配器加载（<code class="docutils literal notranslate"><span class="pre">merge=False</span></code>）。</p>
+</dd>
+</dl>
+</li>
+</ul>
+<ol class="arabic simple" start="5">
+<li><p>推荐选项：</p></li>
+</ol>
+<ul class="simple">
+<li><p><cite>actor_rollout_ref.model.use_shm=True</cite>：将模型预加载到 <cite>/dev/shm</cite>，提高模型加载速度。</p></li>
+<li><p><cite>actor_rollout_ref.rollout.layered_summon=True</cite>：向 vLLM 同步 LoRA Adapter 时，actor（策略模型）按层收集 FSDP 分片，降低 GPU 显存峰值。模型很大（70B+）或显存有限（&lt; 48GB）时推荐使用。</p></li>
+</ul>
+</section>
+<section id="megatron-backend-usage-guide">
+<span id="megatron-lora"></span><h2>Megatron 后端使用指南<a class="headerlink" href="#megatron-backend-usage-guide" title="Link to this heading"></a></h2>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>FSDP 专属配置<strong>不适用于</strong> Megatron 后端，即使设置也会被忽略。仅 <code class="docutils literal notranslate"><span class="pre">lora</span></code> 配置键下列出的选项适用：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.lora.*</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">critic.model.lora.*</span></code></p></li>
+</ul>
+</div>
+<p>Megatron 的 LoRA 支持需要安装并启用 Megatron-Bridge（模型适配库）。</p>
+<p>请确保 Megatron-Bridge 版本高于 0.2.0；建议使用 0.5.0 或更新版本以获得完整支持，并用以下设置启用 Megatron-Bridge：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.use_mbridge=True</span></code></p></li>
+</ul>
+<p><strong>与 FSDP LoRA 的关键差异：</strong></p>
+<ol class="arabic simple">
+<li><p><strong>LoRA 实现</strong>：Verl 的 Megatron 后端使用 Megatron-Bridge 原生 LoRA 实现，与 HuggingFace（模型与工具平台） PEFT 不同。</p></li>
+<li><p><strong>权重同步/Refit（权重重新装载）机制</strong>：目前 Megatron-Bridge 既支持在传输给 vLLM 前将 LoRA 适配器合并到基础权重（推理更快，但重新装载更耗时，且可能损失精度），也支持加载独立适配器。</p></li>
+</ol>
+<p><strong>Megatron LoRA 配置：</strong></p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">actor_rollout_ref</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">model</span><span class="p">:</span>
+<span class="w">   </span><span class="nt">lora</span><span class="p">:</span>
+<span class="w">     </span><span class="c1"># LoRA type: "lora", "vlm_lora", "canonical_lora", or "dora"</span>
+<span class="w">     </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lora</span>
+
+<span class="w">     </span><span class="c1"># whether to sync weights / refit by either merging LoRA adapters into the base model weights before transferring to vLLM (for better inference speed but more refit time and potential precision loss). If this is False, it will load separate adapters.</span>
+<span class="w">     </span><span class="nt">merge</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span>
+
+<span class="w">     </span><span class="c1"># LoRA rank (Dimension of the low-rank projection space.). Set to 0 to disable LoRA</span>
+<span class="w">     </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+
+<span class="w">     </span><span class="c1">#  Weighting factor for the low-rank projection. Defaults to 32</span>
+<span class="w">     </span><span class="nt">alpha</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">32</span>
+
+<span class="w">     </span><span class="c1"># Dropout rate for the low-rank projection. Defaults to 0.0</span>
+<span class="w">     </span><span class="nt">dropout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
+
+<span class="w">     </span><span class="c1"># A list of module names to apply LoRA to.</span>
+<span class="w">     </span><span class="c1"># For fused LoRA, Defaults to all linear layers ['linear_qkv', 'linear_proj', 'linear_fc1', 'linear_fc2'].</span>
+<span class="w">     </span><span class="c1"># For canonical LoRA: ["linear_q", "linear_k", "linear_v", "linear_proj", "linear_fc1_up", "linear_fc1_gate", "linear_fc2"]</span>
+<span class="w">     </span><span class="c1"># - 'linear_qkv': Apply LoRA to the fused linear layer used for query, key, and value projections in self-attention</span>
+<span class="w">     </span><span class="c1"># - 'linear_proj': Apply LoRA to the linear layer used for projecting the output of self-attention</span>
+<span class="w">     </span><span class="c1"># - 'linear_fc1': Apply LoRA to the first fully-connected layer in MLP</span>
+<span class="w">     </span><span class="c1"># - 'linear_fc2': Apply LoRA to the second fully-connected layer in MLP</span>
+<span class="w">     </span><span class="c1"># Target modules can also contain wildcards. For example, you can specify</span>
+<span class="w">     </span><span class="c1"># target_modules=['*.layers.0.*.linear_qkv', '*.layers.1.*.linear_qkv'] to add LoRA to only linear_qkv on the first two layers</span>
+<span class="w">     </span><span class="c1">#</span>
+<span class="w">     </span><span class="c1"># Note:</span>
+<span class="w">     </span><span class="c1"># For MLA (e.g., DeepSeek), you should use ["linear_kv_down_proj","linear_kv_up_proj","linear_q_down_proj","linear_q_up_proj","linear_q_proj"]</span>
+<span class="w">     </span><span class="c1"># Instead of "linear_qkv" or ["linear_q","linear_k","linear_v"]</span>
+<span class="w">     </span><span class="c1"># By default, MoE routers are excluded from LoRA adaptation, and you will need to specify "router" in target_modules to include them.</span>
+<span class="w">     </span><span class="nt">target_modules</span><span class="p">:</span>
+<span class="w">       </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">linear_qkv</span>
+<span class="w">       </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">linear_proj</span>
+<span class="w">       </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">linear_fc1</span>
+<span class="w">       </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">linear_fc2</span>
+
+<span class="w">     </span><span class="c1"># A list of module names not to apply LoRa to. It will match all nn.Linear &amp; nn.Linear-adjacent modules whose name</span>
+<span class="w">     </span><span class="c1"># does not match any string in exclude_modules. If used, will require target_modules to be empty list or None</span>
+<span class="w">     </span><span class="nt">exclude_modules</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[]</span>
+
+<span class="w">     </span><span class="c1"># Position for applying dropout, can be 'pre' (before the low-rank projection) or 'post' (after). Defaults to 'pre'</span>
+<span class="w">     </span><span class="nt">dropout_position</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pre</span>
+
+<span class="w">     </span><span class="c1"># Initialization method for the low-rank matrix A. Defaults to "xavier".</span>
+<span class="w">     </span><span class="nt">lora_A_init_method</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">xavier</span>
+
+<span class="w">     </span><span class="c1"># Initialization method for the low-rank matrix B. Defaults to "zero".</span>
+<span class="w">     </span><span class="nt">lora_B_init_method</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">zero</span>
+
+<span class="w">     </span><span class="c1"># Enables the experimental All-to-All (A2A) communication strategy. Defaults to False</span>
+<span class="w">     </span><span class="nt">a2a_experimental</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span>
+
+<span class="w">     </span><span class="c1"># Parameter data type for LoRA weights. Default to null, which will use model's dtype.</span>
+<span class="w">     </span><span class="nt">dtype</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+
+<span class="w">     </span><span class="c1"># Path to pre-trained LoRA adapter weights (null to train from scratch)</span>
+<span class="w">     </span><span class="nt">adapter_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+
+<span class="w">     </span><span class="c1"># Whether to fully shard LoRA adapters. Defaults to False</span>
+<span class="w">     </span><span class="c1"># https://docs.vllm.ai/en/latest/api/vllm/config/lora/#vllm.config.lora.LoRAConfig.fully_sharded_loras</span>
+<span class="w">     </span><span class="nt">fully_sharded_loras</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bool</span>
+
+<span class="w">     </span><span class="c1"># VLMLoRA additionally allows the user to specify whether the language or vision models should be frozen.</span>
+<span class="w">     </span><span class="c1"># For example, a common finetuning workload for multimodal models is to apply adapters to language model and fully</span>
+<span class="w">     </span><span class="c1"># finetune the vision model.</span>
+<span class="w">     </span><span class="nt">freeze_vision_model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+<span class="w">     </span><span class="nt">freeze_vision_projection</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+<span class="w">     </span><span class="nt">freeze_language_model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+</pre></div>
+</div>
+<p>在单节点 8 * H200（NVIDIA（英伟达） GPU）上使用 Qwen3-8B（通义千问模型）进行 LoRA 训练，对比 FSDP 与 Megatron 后端（脚本改编自 examples/tuning/lora/run_qwen3_8b_fsdp.sh）：</p>
+<img alt="https://github.com/user-attachments/assets/0482f423-01a3-4e52-a7ee-8b9cd79b7b1a" src="https://github.com/user-attachments/assets/0482f423-01a3-4e52-a7ee-8b9cd79b7b1a" />
+<img alt="https://github.com/user-attachments/assets/6ce10400-8164-47d8-90a6-c1bf002fb9e8" src="https://github.com/user-attachments/assets/6ce10400-8164-47d8-90a6-c1bf002fb9e8" />
+<img alt="https://github.com/user-attachments/assets/092d3a43-4eba-425e-a584-8d83c1f02de4" src="https://github.com/user-attachments/assets/092d3a43-4eba-425e-a584-8d83c1f02de4" />
+</section>
+<section id="best-practices-and-notes">
+<h2>最佳实践与说明<a class="headerlink" href="#best-practices-and-notes" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p><strong>学习率</strong>：建议将学习率提高一个数量级。</p></li>
+<li><p><strong>LoRA 秩</strong>：</p></li>
+</ol>
+<ul class="simple">
+<li><p>秩过小可能影响收敛。</p></li>
+<li><p>@thelongestusernameofall 提供的 LoRA 秩建议：</p>
+<ul>
+<li><p>很小的 lora_rank 可能导致收敛更慢或训练表现更差。建议 lora_rank&gt;=32。测试表明，对于 0.5B 模型，lora_rank=32 时，训练收敛速度和最终表现与不使用 LoRA 的训练几乎相同。</p></li>
+<li><p>对于 32B 模型，lora_rank=128 时，训练收敛速度和最终表现也与不使用 LoRA 的训练几乎相同。</p></li>
+<li><p>更全面的参考结果即将提供。</p></li>
+</ul>
+</li>
+</ul>
+<img alt="https://github.com/eric-haibin-lin/verl-community/blob/f2b80b8b26829124dd393b7a795a0640eff11644/docs/lora.jpg?raw=true" src="https://github.com/eric-haibin-lin/verl-community/blob/f2b80b8b26829124dd393b7a795a0640eff11644/docs/lora.jpg?raw=true" />
+<ol class="arabic simple" start="3">
+<li><p><strong>FSDP 专属：</strong>使用 8 x 80GB GPU 对 Qwen2.5-72B 模型进行 RL 训练的参考配置（按需增加 lora_rank）：</p></li>
+</ol>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">data</span><span class="o">.</span><span class="n">train_batch_size</span><span class="o">=</span><span class="mi">64</span> \
+<span class="n">actor_rollout_ref</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">use_shm</span><span class="o">=</span><span class="kc">True</span> \
+<span class="n">actor_rollout_ref</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">lora_rank</span><span class="o">=</span><span class="mi">32</span> \
+<span class="n">actor_rollout_ref</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">lora_alpha</span><span class="o">=</span><span class="mi">32</span> \
+<span class="n">actor_rollout_ref</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">target_modules</span><span class="o">=</span><span class="nb">all</span><span class="o">-</span><span class="n">linear</span> \
+<span class="n">actor_rollout_ref</span><span class="o">.</span><span class="n">actor</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">lr</span><span class="o">=</span><span class="mf">3e-5</span> \
+<span class="n">actor_rollout_ref</span><span class="o">.</span><span class="n">actor</span><span class="o">.</span><span class="n">fsdp_config</span><span class="o">.</span><span class="n">fsdp_size</span><span class="o">=</span><span class="mi">8</span> \
+<span class="n">actor_rollout_ref</span><span class="o">.</span><span class="n">actor</span><span class="o">.</span><span class="n">fsdp_config</span><span class="o">.</span><span class="n">param_offload</span><span class="o">=</span><span class="kc">True</span> \
+<span class="n">actor_rollout_ref</span><span class="o">.</span><span class="n">actor</span><span class="o">.</span><span class="n">fsdp_config</span><span class="o">.</span><span class="n">optimizer_offload</span><span class="o">=</span><span class="kc">True</span> \
+<span class="n">actor_rollout_ref</span><span class="o">.</span><span class="n">rollout</span><span class="o">.</span><span class="n">tensor_model_parallel_size</span><span class="o">=</span><span class="mi">8</span> \
+<span class="n">actor_rollout_ref</span><span class="o">.</span><span class="n">rollout</span><span class="o">.</span><span class="n">name</span><span class="o">=</span><span class="n">vllm</span> \
+<span class="n">actor_rollout_ref</span><span class="o">.</span><span class="n">rollout</span><span class="o">.</span><span class="n">gpu_memory_utilization</span><span class="o">=</span><span class="mf">0.4</span> \
+<span class="n">actor_rollout_ref</span><span class="o">.</span><span class="n">rollout</span><span class="o">.</span><span class="n">n</span><span class="o">=</span><span class="mi">5</span> \
+<span class="n">actor_rollout_ref</span><span class="o">.</span><span class="n">rollout</span><span class="o">.</span><span class="n">max_num_seqs</span><span class="o">=</span><span class="mi">64</span> \
+<span class="n">actor_rollout_ref</span><span class="o">.</span><span class="n">rollout</span><span class="o">.</span><span class="n">max_model_len</span><span class="o">=</span><span class="mi">1536</span> \
+<span class="n">actor_rollout_ref</span><span class="o">.</span><span class="n">rollout</span><span class="o">.</span><span class="n">max_num_batched_tokens</span><span class="o">=</span><span class="mi">1536</span> \
+<span class="n">actor_rollout_ref</span><span class="o">.</span><span class="n">rollout</span><span class="o">.</span><span class="n">load_format</span><span class="o">=</span><span class="n">safetensors</span> \
+<span class="n">actor_rollout_ref</span><span class="o">.</span><span class="n">rollout</span><span class="o">.</span><span class="n">layered_summon</span><span class="o">=</span><span class="kc">True</span> \
+<span class="n">actor_rollout_ref</span><span class="o">.</span><span class="n">ref</span><span class="o">.</span><span class="n">fsdp_config</span><span class="o">.</span><span class="n">param_offload</span><span class="o">=</span><span class="kc">True</span> \
+<span class="n">actor_rollout_ref</span><span class="o">.</span><span class="n">actor</span><span class="o">.</span><span class="n">fsdp_config</span><span class="o">.</span><span class="n">ulysses_sequence_parallel_size</span><span class="o">=</span><span class="mi">1</span> \
+</pre></div>
+</div>
+</section>
+<section id="example-scripts">
+<h2>示例脚本<a class="headerlink" href="#example-scripts" title="Link to this heading"></a></h2>
+<p>端到端示例见以下脚本：</p>
+<p><strong>FSDP 示例：</strong></p>
+<ul class="simple">
+<li><p>从零开始 LoRA 训练：examples/tuning/lora/run_qwen3_8b_fsdp.sh</p></li>
+<li><p>从适配器路径开始 LoRA 训练：examples/tuning/lora/run_qwen3_8b_from_adapter_fsdp.sh</p></li>
+<li><p>VLM（视觉语言模型）的 LoRA 训练：examples/tuning/lora/run_qwen2_5_vl_7b_fsdp.sh</p></li>
+</ul>
+<p><strong>Megatron 示例：</strong></p>
+<ul class="simple">
+<li><p>MoE（混合专家模型）的 LoRA 训练：examples/tuning/lora/run_qwen3_30b_a3b_megatron.sh</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="attention_implementation.html" class="btn btn-neutral float-left" title="Attention Implementation Override" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../sglang_multiturn/multiturn.html" class="btn btn-neutral float-right" title="Multi-turn Rollout Support" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024 ByteDance Seed Foundation MLSys Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

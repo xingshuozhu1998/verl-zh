@@ -1,0 +1,687 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NPU Qwen3-32B GSPO 优化实践 &mdash; verl  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=27552b18" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../../_static/js/runllm-widget.js?v=53011e60"></script>
+      <script src="../../../../_static/js/resizable-sidebar.js?v=5610fd81"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <script src="../../../../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="多机任务拉起操作指南" href="multi-machine_task_startup_practice.html" />
+    <link rel="prev" title="DAPO 模型优化实践" href="dapo_multi_model_optimization_practice.html" /> 
+<script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/ascend_tutorial/zh/model_support/examples/gspo_optimization_practice.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../../../../chinese-font.css"><script defer src="../../../../offline.js"></script></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            verl
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">快速开始</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../start/install.html">安装</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../start/quickstart.html">快速入门：在 GSM8K（小学数学题数据集）上进行 PPO（近端策略优化）训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../start/multinode.html">多节点训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../start/ray_debug_tutorial.html">Ray（分布式计算框架）调试教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../start/more_resources.html">更多资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../start/agentic_rl.html">Agentic RL（智能体强化学习）训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">编程指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../extend_guide.html">如何扩展 verl（大模型强化学习训练框架）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../hybrid_flow.html">HybridFlow（混合流）编程指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../single_controller.html">The Design of <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">数据准备</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../preparation/prepare_data.html">准备后训练数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../preparation/reward_function.html">为数据集实现奖励函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">配置</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/config.html">配置说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/gsm8k_example.html">GSM8K 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/multi_modal_example.html">多模态示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/skypilot_examples.html">SkyPilot（集群任务管理工具）示例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">算法</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/ppo.html">Proximal Policy Optimization（近端策略优化，PPO（近端策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/grpo.html">Group Relative Policy Optimization（组相对策略优化，GRPO（组相对策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/dapo.html">实践方案：Decoupled Clip and Dynamic Sampling Policy Optimization（解耦裁剪与动态采样策略优化，DAPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/spin.html">实践方案：Self-Play Fine-Tuning（自博弈微调，SPIN）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/sppo.html">实践方案：Self-Play Preference Optimization（自博弈偏好优化，SPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/entropy.html">实践方案：熵机制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/opo.html">On-Policy RL（强化学习） with Optimal Reward Baseline（使用最优奖励基线的同策略强化学习，OPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/baseline.html">算法基线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/gpg.html">GPG：Group Policy Gradient（组策略梯度）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/rollout_corr.html">Rollout Correction（策略采样分布修正）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/rollout_corr_math.html">Mathematical Formulations of Rollout Correction Methods in <code class="docutils literal notranslate"><span class="pre">verl</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/otb.html">Optimal Token Baseline（最优词元基线，OTB）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/dppo.html">Divergence Proximal Policy Optimization（散度近端策略优化，DPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/opd.html">On-Policy Distillation（同策略蒸馏，OPD）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/dro.html">Direct Reward Optimization（直接奖励优化）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/model_engine.html">Model Engine（模型引擎）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/torchtitan_workers.html">TorchTitan（PyTorch（深度学习框架） 原生大模型训练框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/sglang_worker.html">SGLang（大模型推理与服务框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/trtllm_worker.html">TensorRT-LLM（大模型推理优化框架） 后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">性能调优指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/dpsk.html">训练 DeepSeek 671b</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/dynamic_context_parallel.html">Dynamic Context Parallelism（动态上下文并行）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/best_practices.html">Verl LLM（大语言模型）最佳实践（DAPO（解耦裁剪与动态采样策略优化）+ Qwen3-235B（通义千问模型））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/perf_tuning.html">性能调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/rollout_kv_offload.html">通过 Mooncake-Store 卸载 Rollout KV Cache</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../README_vllm0.8.html">升级到 vLLM（大模型推理引擎）&gt;= 0.8</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/device_tuning.html">RL（强化学习）所需硬件资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/verl_profiler_system.html">verl（大模型强化学习训练框架） Profiler System（性能剖析系统）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/nsight_profiling.html">verl（大模型强化学习训练框架） 中的 NVIDIA（英伟达） Nsight Systems（系统性能剖析工具）profiling（性能剖析）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/torch_profiling.html">verl（大模型强化学习训练框架） 中的 PyTorch（深度学习框架） Profiling（性能剖析）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">添加新模型</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">低精度</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/checkpoint.html">使用 Checkpoint（检查点）支持容错训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/rope.html">RoPE Scaling（旋转位置编码缩放）覆盖配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/attention_implementation.html">覆盖注意力实现</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/ppo_lora.html">支持 LoRA（低秩适配）的 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../sglang_multiturn/multiturn.html">多轮 Rollout（轨迹采样）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/placement.html">Ray（分布式计算框架）API（应用编程接口）设计教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/dpo_extension.html">扩展到其他 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/grafana_prometheus.html">使用 Prometheus（指标采集系统）和 Grafana（监控可视化平台）监控 Rollout（策略采样生成）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/mtp.html">在 SFT（监督微调）/RL（强化学习）训练与推理中使用 MTP（多 token 预测）的指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/determinism.html">用于可复现 RL（强化学习）训练的完全确定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/fsdp_turbo_backend.html">FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">硬件支持</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../hardware/multi_chip_support.html">多芯片支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../README.html">Ascend 使用教程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_start/dockerfile_build_guidance.html">昇腾镜像说明</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_start/install_guidance.html">昇腾安装指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_start/quick_start.html">昇腾快速上手说明</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_start/install_guidance_950.html">昇腾安装指南(Ascend 950PR&amp;DT系列产品)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../feature_support/ascend_backend_features.html">昇腾后端特性指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../feature_support/npu_advance_features.html">NPU 高级特性指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_and_algorithm_support.html">NPU 模型与算法支持情况</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ascend_retool_best_practice.html">昇腾 ReTool 最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ascend_sglang_best_practices.html">昇腾 SGLang 最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ascend_vllm_best_practices.html">昇腾 vLLM 最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dapo_multi_model_optimization_practice.html">DAPO 模型优化实践</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">NPU Qwen3-32B GSPO 优化实践</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1">算法适配</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id2">基础环境</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id7">性能调优</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#npu">NPU调优参考文章</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="multi-machine_task_startup_practice.html">多机任务拉起操作指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="qwen3_5_megatron_npu.html">Qwen3.5 Megatron NPU 使用指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../dev_guide/model_dev/evaluation.html">模型评测</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../dev_guide/model_dev/parameter_and_metrics.html">训练配置参数与指标说明</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../dev_guide/model_dev/transfer_to_npu_guide.html">模型迁移至 NPU 指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../dev_guide/precision_analysis/precision_alignment.html">精度对齐指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../dev_guide/performance/ascend_performance_analysis_guide.html">昇腾性能分析指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../dev_guide/performance/perf_tuning_on_ascend.html">昇腾性能调优指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../dev_guide/performance/ascend_profiling.html">Profiling采集指导</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../faq/faq.html">NPU 常见问题解答</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contribution_guide/ascend_ci_guide.html">NPU-CI 添加指导</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../en/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/data.html">数据接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/single_controller.html">Single Controller（单控制器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/trainer.html">Trainer（训练器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/utils.html">工具函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">博客</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../blog/v0.7.html">verl（大模型强化学习训练框架） 0.7 发布博客</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">常见问题</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../faq/faq.html">常见问题</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">贡献</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../contributing/editing-agent-instructions.html">编辑 Agent Instructions（智能体指令）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发笔记</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../sglang_multiturn/sandbox_fusion.html">Sandbox Fusion（代码沙箱服务）工具集成</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动端导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">verl</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+      <li class="breadcrumb-item active">NPU Qwen3-32B GSPO 优化实践</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/ascend_tutorial/zh/model_support/examples/gspo_optimization_practice.md.txt" rel="nofollow"> 查看原文源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="npu-qwen3-32b-gspo">
+<h1>NPU Qwen3-32B GSPO 优化实践<a class="headerlink" href="#npu-qwen3-32b-gspo" title="Link to this heading"></a></h1>
+<p>最后更新： 07/03/2026.</p>
+<p>为保障使用体验，请切换 verl 至 main 分支，commit id 为 9d05508f5e3bd8ecb70cf94ab10dc087b57a716d。注意：main 分支可能会因迭代重构导致 patch 出问题，如需稳定版本可切换至 <code class="docutils literal notranslate"><span class="pre">release/v0.8.0</span></code>。</p>
+<p>本实践对应的训练脚本：<a class="reference download internal" download="" href="../../../../_downloads/fb27de0b4f7398df583560f030a78826/run_qwen3_32b_fsdp.sh"><span class="xref download myst">run_qwen3_32b_fsdp.sh</span></a>（<code class="docutils literal notranslate"><span class="pre">examples/ascend_extras/gspo_trainer/run_qwen3_32b_fsdp.sh</span></code>）。</p>
+<section id="id1">
+<h2>算法适配<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>GSPO通过将优化颗粒度从<strong>token级</strong>提升到<strong>sequence级</strong>，规避了GRPO会遇到的<strong>方差急剧增大</strong>导致训练不稳定的情况，增加了训练的稳定性，同时该算法也在一定程度上提升了算法的收敛速度。</p>
+<p>想要成功在verl仓库中调用到GSPO算法，需要进行如下的必要配置</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 核心算法配置  </span>
+algorithm.adv_estimator<span class="o">=</span>grpo<span class="w"> </span><span class="se">\ </span><span class="w">                   </span><span class="c1"># 使用GRPO优势估计器  </span>
+algorithm.use_kl_in_reward<span class="o">=</span>False<span class="w"> </span><span class="se">\ </span><span class="w">               </span><span class="c1"># 不在奖励中添加KL惩罚  </span>
+<span class="c1"># GSPO策略损失模式  </span>
+actor_rollout_ref.actor.policy_loss.loss_mode<span class="o">=</span>gspo<span class="w"> </span><span class="se">\ </span><span class="c1"># 启用GSPO策略损失</span>
+<span class="c1"># 极小裁剪范围（GSPO特色）  </span>
+actor_rollout_ref.actor.clip_ratio_low<span class="o">=</span><span class="m">0</span>.0003<span class="w"> </span><span class="se">\ </span><span class="w">  </span><span class="c1"># 裁剪下界，论文推荐值  </span>
+actor_rollout_ref.actor.clip_ratio_high<span class="o">=</span><span class="m">0</span>.0004<span class="w"> </span><span class="se">\ </span><span class="w"> </span><span class="c1"># 裁剪上界，论文推荐值  </span>
+<span class="c1"># KL配置（GSPO不使用KL loss）  </span>
+actor_rollout_ref.actor.use_kl_loss<span class="o">=</span>False<span class="w"> </span><span class="se">\ </span><span class="w">      </span><span class="c1"># 禁用KL损失  </span>
+actor_rollout_ref.actor.kl_loss_coef<span class="o">=</span><span class="m">0</span>.0<span class="w"> </span><span class="se">\ </span><span class="w">       </span><span class="c1"># KL损失系数设为0  </span>
+<span class="c1"># 序列级损失聚合模式（GSPO核心）  </span>
+actor_rollout_ref.actor.loss_agg_mode<span class="o">=</span>seq-mean-token-mean<span class="w"> </span><span class="se">\ </span><span class="c1"># 序列级平均，GSPO论文推荐  </span>
+<span class="c1"># 批次配置  </span>
+actor_rollout_ref.rollout.n<span class="o">=</span><span class="m">16</span><span class="w"> </span><span class="se">\ </span><span class="w">                 </span><span class="c1"># 每个prompt生成16个响应（组采样）</span>
+</pre></div>
+</div>
+<p>一般选择入口函数为 <code class="docutils literal notranslate"><span class="pre">verl.trainer.main_ppo</span></code>。完整可运行示例见 <a class="reference download internal" download="" href="../../../../_downloads/fb27de0b4f7398df583560f030a78826/run_qwen3_32b_fsdp.sh"><span class="xref download myst">run_qwen3_32b_fsdp.sh</span></a>。</p>
+</section>
+<section id="id2">
+<h2>基础环境<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>当前支持Atlas 800T A3 与 Atlas 900 A3 SuperPoD。完成本次最佳实践需要 4台Atlas 800T A3。</p>
+<section id="id3">
+<h3>安装基础环境<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>软件</p></th>
+<th class="head"><p>版本</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Python</p></td>
+<td><p>3.11</p></td>
+</tr>
+<tr class="row-odd"><td><p>CANN（昇腾异构计算架构）</p></td>
+<td><p>==9.0.0.B160 (CANN900B160)</p></td>
+</tr>
+<tr class="row-even"><td><p>torch</p></td>
+<td><p>==2.9.0</p></td>
+</tr>
+<tr class="row-odd"><td><p>torch_npu（PyTorch 昇腾适配库）</p></td>
+<td><p>==2.9.0</p></td>
+</tr>
+<tr class="row-even"><td><p>triton_ascend</p></td>
+<td><p>==3.2.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>verl</p></td>
+<td><p>main</p></td>
+</tr>
+<tr class="row-even"><td><p>vllm</p></td>
+<td><p>v0.18.0</p></td>
+</tr>
+<tr class="row-odd"><td><p>vllm-ascend</p></td>
+<td><p>v0.18.0</p></td>
+</tr>
+<tr class="row-even"><td><p>transformers（预训练模型库）</p></td>
+<td><p>5.3.0</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>verl
+git<span class="w"> </span>checkout<span class="w"> </span>main
+<span class="c1"># 指定相应的recipe版本</span>
+git<span class="w"> </span>submodule<span class="w"> </span>update<span class="w"> </span>--init<span class="w"> </span>--recursive<span class="w"> </span>recipe
+</pre></div>
+</div>
+</section>
+<section id="id4">
+<h3>权重获取<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>从Hugging Face库下载对应的模型权重：<a class="reference external" href="https://huggingface.co/Qwen/Qwen3-32B">Qwen/Qwen3-32B · Hugging Face</a></p>
+</section>
+<section id="id5">
+<h3>数据集准备<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 下载math-17k数据集</span>
+git<span class="w"> </span>clone<span class="w"> </span>https://huggingface.co/datasets/BytedTsinghua-SIA/DAPO-Math-17k
+
+<span class="c1"># 下载AIME_2024测试数据集</span>
+git<span class="w"> </span>clone<span class="w"> </span>https://huggingface.co/datasets/Maxwell-Jia/AIME_2024
+</pre></div>
+</div>
+</section>
+<section id="jemalloc">
+<h3>安装 jemalloc（内存分配器）<a class="headerlink" href="#jemalloc" title="Link to this heading"></a></h3>
+<p>为了确保 Ray 进程能够正常回收内存，需要安装并使能 jemalloc 库进行内存管理。</p>
+<section id="ubuntu">
+<h4>Ubuntu 操作系统<a class="headerlink" href="#ubuntu" title="Link to this heading"></a></h4>
+<p>通过操作系统源安装jemalloc（注意：要求ubuntu版本&gt;=20.04）：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>libjemalloc2
+</pre></div>
+</div>
+<p>在启动任务前执行如下命令通过环境变量导入jemalloc，需先通过 <strong>find /usr -name libjemalloc.so.2</strong> 确认文件是否存在 ：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># arm64架构</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">LD_PRELOAD</span><span class="o">=</span>/usr/lib/aarch64-linux-gnu/libjemalloc.so.2
+<span class="c1"># x86_64架构</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">LD_PRELOAD</span><span class="o">=</span>/usr/lib/x86_64-linux-gnu/libjemalloc.so.2
+</pre></div>
+</div>
+</section>
+<section id="openeuler">
+<h4>OpenEuler 操作系统<a class="headerlink" href="#openeuler" title="Link to this heading"></a></h4>
+<p>执行如下命令通过操作系统源安装jemalloc</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>yum<span class="w"> </span>install<span class="w"> </span>jemalloc
+</pre></div>
+</div>
+<p>如果上述方法无法正常安装，可以通过源码编译安装。前往jemalloc官网下载最新稳定版本，官网地址:https://github.com/jemalloc/jemalloc/releases/</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>tar<span class="w"> </span>-xvf<span class="w"> </span>jemalloc-<span class="o">{</span>version<span class="o">}</span>.tar.bz2
+<span class="nb">cd</span><span class="w"> </span>jemalloc-<span class="o">{</span>version<span class="o">}</span>
+./configure<span class="w"> </span>--prefix<span class="o">=</span>/usr/local
+make
+make<span class="w"> </span>install
+</pre></div>
+</div>
+<p>在启动任务前执行如下命令通过环境变量导入jemalloc：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1">#根据实际安装路径设置环境变量，例如安装路径为:/usr/local/lib/libjemalloc.so.2,可通过以下命令来设置环境变量(可通过 find /usr -name libjemalloc.so.2 确认文件是否存在)</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">LD_PRELOAD</span><span class="o">=</span>/usr/lib/aarch64-linux-gnu/libjemalloc.so.2
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id6">
+<h3>多机任务拉起<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>针对本实践提供的多机任务，可用下面的脚本拉起</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pkill<span class="w"> </span>-9<span class="w"> </span>python
+ray<span class="w"> </span>stop<span class="w"> </span>--force
+rm<span class="w"> </span>-rf<span class="w"> </span>/tmp/ray
+
+<span class="nb">export</span><span class="w"> </span><span class="nv">RAY_DEDUP_LOGS</span><span class="o">=</span><span class="m">0</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">HYDRA_FULL_ERROR</span><span class="o">=</span><span class="m">1</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">TASK_QUEUE_ENABLE</span><span class="o">=</span><span class="m">1</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">HCCL_EXEC_TIMEOUT</span><span class="o">=</span><span class="m">3600</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">HCCL_CONNECT_TIMEOUT</span><span class="o">=</span><span class="m">3600</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">HCCL_ASYNC_ERROR_HANDLING</span><span class="o">=</span><span class="m">0</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">CPU_AFFINITY_CONF</span><span class="o">=</span><span class="m">1</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">VLLM_USE_V1</span><span class="o">=</span><span class="m">1</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">VLLM_ATTENTION_BACKEND</span><span class="o">=</span>XFORMERS
+<span class="nb">export</span><span class="w"> </span><span class="nv">VLLM_ASCEND_ENABLE_FLASHCOMM</span><span class="o">=</span><span class="m">1</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">VLLM_ASCEND_ENABLE_PREFETCH_MLP</span><span class="o">=</span><span class="m">1</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">VLLM_ASCEND_ENABLE_DENSE_OPTIMIZE</span><span class="o">=</span><span class="m">1</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">LD_PRELOAD</span><span class="o">=</span>/usr/local/lib/libjemalloc.so.2
+
+<span class="c1"># 修改为当前需要跑的用例路径</span>
+<span class="nv">DEFAULT_SH</span><span class="o">=</span><span class="s2">"./run_*.sh"</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"Use </span><span class="nv">$DEFAULT_SH</span><span class="s2">"</span>
+
+<span class="nb">ulimit</span><span class="w"> </span>-n<span class="w"> </span><span class="m">32768</span>
+mkdir<span class="w"> </span>logs
+
+<span class="nv">NNODES</span><span class="o">=</span><span class="m">4</span>
+<span class="nv">NPUS_PER_NODE</span><span class="o">=</span><span class="m">16</span>
+<span class="c1"># 修改为对应主节点IP</span>
+<span class="nv">MASTER_ADDR</span><span class="o">=</span><span class="s2">"IP FOR MASTER NODE"</span>
+<span class="c1"># 修改为当前节点的通信网卡</span>
+<span class="nv">SOCKET_IFNAME</span><span class="o">=</span><span class="s2">"Your SOCKET IFNAME"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">HCCL_SOCKET_IFNAME</span><span class="o">=</span><span class="s2">"SOCKET IFNAME FOR CURRENT NODE"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">GLOO_SOCKET_IFNAME</span><span class="o">=</span><span class="s2">"SOCKET IFNAME FOR CURRENT NODE"</span>
+<span class="c1"># 获取当前IP</span>
+<span class="nv">CURRENT_IP</span><span class="o">=</span><span class="k">$(</span>ifconfig<span class="w"> </span><span class="nv">$SOCKET_IFNAME</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-Eo<span class="w"> </span><span class="s1">'inet (addr:)?([0-9]{1,3}\.){3}[0-9]{1,3}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'{print $NF}'</span><span class="k">)</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$MASTER_ADDR</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"</span><span class="nv">$CURRENT_IP</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">  </span><span class="c1"># 主节点启动</span>
+<span class="w">  </span>ray<span class="w"> </span>start<span class="w"> </span>--head<span class="w"> </span>--port<span class="w"> </span><span class="m">6766</span><span class="w"> </span>--dashboard-host<span class="o">=</span><span class="nv">$MASTER_ADDR</span><span class="w"> </span>--node-ip-address<span class="o">=</span><span class="nv">$CURRENT_IP</span><span class="w"> </span>--dashboard-port<span class="o">=</span><span class="m">8260</span><span class="w"> </span>--resources<span class="o">=</span><span class="s1">'{"NPU": '</span><span class="nv">$NPUS_PER_NODE</span><span class="s1">'}'</span>
+
+<span class="w">  </span><span class="k">while</span><span class="w"> </span>true<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">      </span><span class="nv">ray_status_output</span><span class="o">=</span><span class="k">$(</span>ray<span class="w"> </span>status<span class="k">)</span>
+<span class="w">      </span><span class="nv">npu_count</span><span class="o">=</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$ray_status_output</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-oP<span class="w"> </span><span class="s1">'(?&lt;=/)\d+\.\d+(?=\s*NPU)'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-n<span class="w"> </span><span class="m">1</span><span class="k">)</span>
+<span class="w">      </span><span class="nv">npu_count_int</span><span class="o">=</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$npu_count</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'{print int($1)}'</span><span class="k">)</span>
+<span class="w">      </span><span class="nv">device_count</span><span class="o">=</span><span class="k">$((</span><span class="nv">npu_count_int</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nv">$NPUS_PER_NODE</span><span class="k">))</span>
+
+<span class="w">      </span><span class="c1"># 判断device_count 是否与 NNODES 相等</span>
+<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$device_count</span><span class="s2">"</span><span class="w"> </span>-eq<span class="w"> </span><span class="s2">"</span><span class="nv">$NNODES</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">          </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Ray cluster is ready with </span><span class="nv">$device_count</span><span class="s2"> devices (from </span><span class="nv">$npu_count</span><span class="s2"> NPU resources), starting Python script."</span>
+<span class="w">          </span>ray<span class="w"> </span>status
+<span class="w">          </span>bash<span class="w"> </span><span class="nv">$DEFAULT_SH</span>
+<span class="w">          </span><span class="k">break</span>
+<span class="w">      </span><span class="k">else</span>
+<span class="w">          </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Waiting for Ray to allocate </span><span class="nv">$NNODES</span><span class="s2"> devices. Current device count: </span><span class="nv">$device_count</span><span class="s2">"</span>
+<span class="w">          </span>sleep<span class="w"> </span><span class="m">5</span>
+<span class="w">      </span><span class="k">fi</span>
+<span class="w">  </span><span class="k">done</span>
+<span class="k">else</span>
+<span class="w">  </span><span class="c1"># 子节点尝试往主节点注册 ray 直到成功</span>
+<span class="w">  </span><span class="k">while</span><span class="w"> </span>true<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">      </span><span class="c1"># 尝试连接 ray 集群</span>
+<span class="w">      </span>ray<span class="w"> </span>start<span class="w"> </span>--address<span class="o">=</span><span class="s2">"</span><span class="nv">$MASTER_ADDR</span><span class="s2">:6766"</span><span class="w"> </span>--resources<span class="o">=</span><span class="s1">'{"NPU": '</span><span class="nv">$NPUS_PER_NODE</span><span class="s1">'}'</span><span class="w"> </span>--node-ip-address<span class="o">=</span><span class="nv">$CURRENT_IP</span>
+
+<span class="w">      </span><span class="c1"># 检查连接是否成功</span>
+<span class="w">      </span>ray<span class="w"> </span>status
+<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="nv">$?</span><span class="w"> </span>-eq<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">          </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Successfully connected to the Ray cluster!"</span>
+<span class="w">          </span><span class="k">break</span>
+<span class="w">      </span><span class="k">else</span>
+<span class="w">          </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Failed to connect to the Ray cluster. Retrying in 5 seconds..."</span>
+<span class="w">          </span>sleep<span class="w"> </span><span class="m">5</span>
+<span class="w">      </span><span class="k">fi</span>
+<span class="w">  </span><span class="k">done</span>
+<span class="k">fi</span>
+
+sleep<span class="w"> </span><span class="m">600</span>
+</pre></div>
+</div>
+<p>DEFAULT_SH:修改为训练所用配置 sh 文件路径。在此案例中修改为 <a class="reference download internal" download="" href="../../../../_downloads/fb27de0b4f7398df583560f030a78826/run_qwen3_32b_fsdp.sh"><span class="xref download myst">run_qwen3_32b_fsdp.sh</span></a>（即 <code class="docutils literal notranslate"><span class="pre">examples/ascend_extras/gspo_trainer/run_qwen3_32b_fsdp.sh</span></code>）。</p>
+<p>NNODES 和 NPUS_PER_NODE:修改为使用节点数量和每个节点 NPU 数量。在此案例中分别为4和16。</p>
+<p>MASTER_ADDR:修改为对应主节点 IP。即所有节点的 MASTER_ADDR 应该相同。</p>
+<p>SOCKET_IFNAME, HCCL_SOCKET_IFNAME, GLOO_SOCKET_IFNAME: 修改为对应通信网卡，通信网卡可以通过以下命令获取：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ifconfig<span class="w"> </span><span class="p">|</span>grep<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>hostname<span class="w"> </span>-I<span class="w"> </span><span class="p">|</span>awk<span class="w"> </span><span class="s1">'{print $1}'</span><span class="p">|</span>awk<span class="w"> </span>-F<span class="w"> </span><span class="s1">'.'</span><span class="w"> </span><span class="s1">'{print $0}'</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span>-B<span class="w"> </span><span class="m">1</span><span class="p">|</span>awk<span class="w"> </span>-F<span class="w"> </span><span class="s1">':'</span><span class="w"> </span><span class="s1">'{print$1}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-1<span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-1
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id7">
+<h2>性能调优<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<p>优化从训练、推理、调度和其他四个方面入手。</p>
+<section id="id8">
+<h3>训练<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<section id="bsz">
+<h4>动态bsz<a class="headerlink" href="#bsz" title="Link to this heading"></a></h4>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">actor_ppo_max_token_len</span><span class="o">=</span><span class="k">$((</span><span class="o">(</span><span class="nv">max_prompt_length</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">max_response_length</span><span class="o">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nv">sp_size</span><span class="k">))</span>
+<span class="nv">infer_ppo_max_token_len</span><span class="o">=</span><span class="k">$((</span><span class="o">(</span><span class="nv">max_prompt_length</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">max_response_length</span><span class="o">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nv">sp_size</span><span class="k">))</span>
+</pre></div>
+</div>
+<p><strong>这个优化点主要调整上面这两个参数，不过需要注意这两个参数调整得太大会导致OOM</strong></p>
+<p><strong>主要调整</strong> <code class="docutils literal notranslate"><span class="pre">actor_ppo_max_token_len</span></code>,调大了会降低训练的耗时，调整 <code class="docutils literal notranslate"><span class="pre">infer_ppo_max_token_len</span></code>没有明显的收益，可以不动</p>
+<p><strong>这两个参数的作用介绍如下：</strong></p>
+<p><strong>这两个参数用于控制动态批处理(dynamic batch size)模式下每个GPU处理的最大token数量</strong></p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">actor_ppo_max_token_len</span></code></strong>: Actor模型在PPO更新(前向+反向传播)时每个GPU能处理的最大token数</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">infer_ppo_max_token_len</span></code></strong>: 推理阶段(Reference policy和Rollout)计算log概率时每个GPU能处理的最大token数</p></li>
+</ul>
+</section>
+</section>
+<section id="id9">
+<h3>推理<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<section id="aclgraph-full-decode-only">
+<h4>ACLgraph+FULL_DECODE_ONLY<a class="headerlink" href="#aclgraph-full-decode-only" title="Link to this heading"></a></h4>
+<p>推理算子下发方面的优化，平均能有 <code class="docutils literal notranslate"><span class="pre">15%~20%</span></code>左右的性能收益。</p>
+<p>先看单开<strong>ACLgraph</strong>，如下：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 开启ACLgraph+FULL_DECODE_ONLY（注意：当设置此参数为False时，TASK_QUEUE_ENABLE必须设置为1，不然会报错）</span>
+actor_rollout_ref.rollout.enforce_eager<span class="o">=</span>False<span class="w"> </span><span class="se">\</span>
+actor_rollout_ref.rollout.engine_kwargs.vllm.compilation_config.cudagraph_capture_sizes<span class="o">=</span><span class="s1">'[8,16,32,64,128]'</span><span class="w"> </span><span class="se">\</span>
+actor_rollout_ref.rollout.engine_kwargs.vllm.compilation_config.cudagraph_mode<span class="o">=</span><span class="s1">'FULL_DECODE_ONLY'</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">FULL_DECODE_ONLY</span></code>开启成功后有如下输出：</p>
+<p><img alt="FULL_DECODE_ONLY result" src="https://github.com/wucong25/verl-data/blob/main/ascend_acl_graph.png" /></p>
+<p><strong><code class="docutils literal notranslate"><span class="pre">cudagraph_capture_sizes</span></code>参数设置指南</strong></p>
+<p>cudagraph_capture_sizes设置的值对应的是批大小，这里的批大小不是配置里的DP域对应的那个批次大小，这里是相较于vllm来说的批大小，单位为<strong>token</strong></p>
+<p>默认生成的算法如下，可做参考</p>
+<p><img alt="cudagraph_capture_sizes" src="https://github.com/wucong25/verl-data/blob/main/ascend_set_cudagraph_sizes.png" /></p>
+<section id="id10">
+<h5>推理后端切换<a class="headerlink" href="#id10" title="Link to this heading"></a></h5>
+<p>使用方式：<code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">VLLM_ATTENTION_BACKEND=XFORMERS</span></code></p>
+<p><img alt="VLLM_ATTENTION_BACKEND" src="https://github.com/wucong25/verl-data/blob/main/ascend_vllm_attn_backend.png" /></p>
+<p>注：需要注意某些后端在一些比较老的vllm-ascend版本内并不支持</p>
+</section>
+<section id="vllm-v1">
+<h5>使能vllm v1版本<a class="headerlink" href="#vllm-v1" title="Link to this heading"></a></h5>
+<p>使用方式：<code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">VLLM_USE_V1=1</span></code></p>
+<p>可以常开，一般都是正收益。</p>
+</section>
+</section>
+</section>
+<section id="id11">
+<h3>调度<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<section id="aiv">
+<h4>AIV<a class="headerlink" href="#aiv" title="Link to this heading"></a></h4>
+<p>打开方式：设置 <code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">HCCL_OP_EXPANSION_MODE=&quot;AIV&quot;</span></code></p>
+<p>HCCL_OP_EXPANSION_MODE环境变量用于配置通信算法的编排展开位置，支持如下取值：</p>
+<ul class="simple">
+<li><p>AI_CPU：代表通信算法的编排展开位置在Device侧的AI CPU计算单元。</p></li>
+<li><p>AIV：代表通信算法的编排展开位置在Device侧的Vector Core计算单元。</p></li>
+<li><p>HOST：代表通信算法的编排展开位置为Host侧CPU，Device侧根据硬件型号自动选择相应的调度器。</p></li>
+<li><p>HOST_TS：代表通信算法的编排展开位置为Host侧CPU，Host向Device的Task Scheduler下发任务，Device的Task Scheduler进行任务调度执行。</p></li>
+</ul>
+<p>下面介绍两种展开机制</p>
+<section id="host">
+<h5>HOST展开<a class="headerlink" href="#host" title="Link to this heading"></a></h5>
+<img src="https://github.com/wucong25/verl-data/blob/main/ascend_task_queue1.png" alt="image-20260113194257095" style="zoom:50%;" />
+<ul class="simple">
+<li><p>软件栈工作在host CPU，通信算法展开一个个task</p></li>
+<li><p>每个task调用runtime接口，下发到device的rtsqueue</p></li>
+<li><p>STARS从rtsqueue上顺序拿取task</p></li>
+<li><p>根据task类型分别调用SDMA和RDMA引擎。
+<strong>单算子瓶颈</strong>：hostbound 每个task提交是2~5us，一个通信算子有几百个task，单算子场景不会在device上缓存，下发一个执行一个</p></li>
+</ul>
+</section>
+<section id="aicpu">
+<h5>AICPU机制展开<a class="headerlink" href="#aicpu" title="Link to this heading"></a></h5>
+<img src="https://github.com/wucong25/verl-data/blob/main/ascend_task_queue3.png" alt="image-20260113194333218" style="zoom:50%;" />
+<ul class="simple">
+<li><p>host侧不下发一个个task，把通信算子作为一个个kernel，放在通信算子kernel的队列上去。</p></li>
+<li><p>STARS调度kernel队列流上的kernel，把kernel放到AiCPU上去执行。</p></li>
+<li><p>AICPU调用函数（kernel），用一个线程执行kernel 函数，在函数内把通信task展开，把task放到rtsqueue上，STARS调用。</p></li>
+<li><p>降低host和aicpu交互，由几百次降低为一次。</p></li>
+<li><p>task的提交在AICPU上提交，做了提交的部分合并。</p></li>
+</ul>
+</section>
+</section>
+<section id="task-queue-enable">
+<h4>TASK_QUEUE_ENABLE<a class="headerlink" href="#task-queue-enable" title="Link to this heading"></a></h4>
+<p><strong>使用方式：</strong><code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">TASK_QUEUE_ENABLE=2</span></code></p>
+<p>TASK_QUEUE_ENABLE，下发优化，图模式设置为1（即开启图模式的时候这个要设置为1），非图模式设置为2</p>
+<p>示意图：</p>
+<p><img alt="ascend task queue" src="https://github.com/wucong25/verl-data/blob/main/ascend_task_queue2.png" /></p>
+<section id="id12">
+<h5>绑核优化<a class="headerlink" href="#id12" title="Link to this heading"></a></h5>
+<p><strong>使用方式：</strong><code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">CPU_AFFINITY_CONF=1</span></code></p>
+<p>详细设置原理可看：https://www.hiascend.com/document/detail/zh/Pytorch/latest/apiref/ENV/docs/zh/environment_variable_reference/CPU_AFFINITY_CONF.md</p>
+</section>
+</section>
+</section>
+<section id="id13">
+<h3>其他<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
+<p>以下内容汇总了若干全局环境变量的调优配置。由于这些参数在训练阶段与推理阶段往往都能带来正向收益，且目前尚缺乏足够精细的消融实验来严格区分它们各自对训练或推理的贡献占比，故统一归拢在此，供后续持续监控与进一步拆解分析。</p>
+<section id="id14">
+<h4>使能jemalloc<a class="headerlink" href="#id14" title="Link to this heading"></a></h4>
+<p>使用方式（注意需要先安装jemalloc库）：<code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">LD_PRELOAD=/usr/local/lib/libjemalloc.so.2</span></code></p>
+<p><strong>安装使用教程：</strong><a class="reference external" href="https://gitcode.com/Ascend/MindSpeed-RL/blob/master/docs/install_guide.md#%E9%AB%98%E6%80%A7%E8%83%BD%E5%86%85%E5%AD%98%E5%BA%93-jemalloc-%E5%AE%89%E8%A3%85">MindSpeed-RL/docs/install_guide.md · Ascend/MindSpeed-RL - AtomGit | GitCode</a></p>
+</section>
+<section id="id15">
+<h4>多流复用<a class="headerlink" href="#id15" title="Link to this heading"></a></h4>
+<p>内存方面有优化</p>
+<p>使能方式：<code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">MULTI_STREAM_MEMORY_REUSE=1</span></code></p>
+<p>原理介绍：https://www.hiascend.com/document/detail/zh/Pytorch/latest/devguide/fwfeatures/docs/zh/framework_feature_guide_pytorch/multistream_memory_reuse.md</p>
+</section>
+<section id="vllm-ascend-enable-flashcomm">
+<h4>VLLM_ASCEND_ENABLE_FLASHCOMM<a class="headerlink" href="#vllm-ascend-enable-flashcomm" title="Link to this heading"></a></h4>
+<p>使用方式：<code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">VLLM_ASCEND_ENABLE_FLASHCOMM=1</span></code></p>
+<p>启用昇腾 NPU 特有的FLASHCOMM高速通信优化技术</p>
+<p>地址：https://vllm-ascend.readthedocs.io/zh-cn/latest/user_guide/release_notes.html</p>
+</section>
+<section id="vllm-ascend-enable-dense-optimize">
+<h4>VLLM_ASCEND_ENABLE_DENSE_OPTIMIZE<a class="headerlink" href="#vllm-ascend-enable-dense-optimize" title="Link to this heading"></a></h4>
+<p>使用方式：<code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">VLLM_ASCEND_ENABLE_DENSE_OPTIMIZE=1</span></code></p>
+<p>启用昇腾 NPU针对大模型推理的稠密计算优化</p>
+<p>地址：https://vllm-ascend.readthedocs.io/zh-cn/latest/user_guide/release_notes.html</p>
+</section>
+<section id="vllm-ascend-enable-prefetch-mlp">
+<h4>VLLM_ASCEND_ENABLE_PREFETCH_MLP<a class="headerlink" href="#vllm-ascend-enable-prefetch-mlp" title="Link to this heading"></a></h4>
+<p>使用方式：<code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">VLLM_ASCEND_ENABLE_PREFETCH_MLP=1</span></code></p>
+<p>启用 MLP 层的权重预取机制</p>
+<img src="https://github.com/wucong25/verl-data/blob/main/ascend_prefetch.png" alt="image-20251124173132677" style="zoom:50%;" />
+</section>
+</section>
+<section id="verl">
+<h3>verl框架参数设置<a class="headerlink" href="#verl" title="Link to this heading"></a></h3>
+<p>以下是内存方面的一些设置开关（注意，这个里面的优化都或多或少会导致吞吐量有一定程度的劣化）</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 梯度检查点 (Gradient Checkpointing)</span>
+<span class="c1"># 作用: 通过重新计算激活值来节省显存,以计算换内存。在前向传播时不保存中间激活值,反向传播时重新计算,可以显著降低显存占用,允许使用更大的batch size。</span>
+actor_rollout_ref.model.enable_gradient_checkpointing<span class="o">=</span>True<span class="w"> </span><span class="se">\</span>
+
+<span class="c1"># 参数卸载 (Parameter Offload)</span>
+<span class="c1"># 作用: 将模型参数卸载到CPU内存,训练时再加载回GPU。</span>
+actor_rollout_ref.actor.fsdp_config.param_offload<span class="o">=</span>True<span class="w"> </span><span class="se">\</span>
+actor_rollout_ref.ref.fsdp_config.param_offload<span class="o">=</span>True<span class="w"> </span><span class="se">\</span>
+
+<span class="c1"># 优化器状态卸载 (Optimizer Offload)</span>
+<span class="c1"># 作用: 将优化器状态(如Adam的动量)卸载到CPU。优化器状态通常占用大量显存(对于Adam,每个参数需要额外8字节),卸载可以节省显存。</span>
+actor_rollout_ref.actor.fsdp_config.optimizer_offload<span class="o">=</span>True<span class="w"> </span><span class="se">\</span>
+
+<span class="c1"># 释放推理引擎缓存 (Free Cache Engine)</span>
+<span class="c1"># 作用: 在训练阶段释放推理引擎的KV cache和权重。这是3D-HybridEngine的核心优化,允许在同一GPU上交替进行推理和训练,显著降低显存需求。</span>
+actor_rollout_ref.rollout.free_cache_engine<span class="o">=</span>True<span class="w"> </span><span class="se">\</span>
+
+<span class="c1">#  熵计算优化</span>
+<span class="c1"># entropy_checkpointing: 在训练时对熵计算启用重计算,降低显存峰值</span>
+<span class="c1"># entropy_from_logits_with_chunking: 分块处理logits张量(如2048 tokens一组),避免一次性加载整个[bsz*seq_len, vocab]张量</span>
+actor_rollout_ref.actor.entropy_checkpointing<span class="o">=</span>True<span class="w"> </span><span class="se">\</span>
+actor_rollout_ref.ref.entropy_checkpointing<span class="o">=</span>True<span class="w"> </span><span class="se">\</span>
+actor_rollout_ref.actor.entropy_from_logits_with_chunking<span class="o">=</span>True<span class="w"> </span><span class="se">\</span>
+actor_rollout_ref.ref.entropy_from_logits_with_chunking<span class="o">=</span>True<span class="w"> </span><span class="se">\</span>
+
+<span class="c1"># 推理引擎显存配置</span>
+<span class="c1"># gpu_memory_utilization: 控制vLLM使用的GPU显存比例(0.90 = 90%)</span>
+<span class="c1"># enforce_eager=False: 启用CUDA graphs加速推理,但会占用额外显存</span>
+actor_rollout_ref.rollout.gpu_memory_utilization<span class="o">=</span><span class="m">0</span>.90<span class="w"> </span><span class="se">\</span>
+actor_rollout_ref.rollout.enforce_eager<span class="o">=</span>False<span class="w"> </span><span class="se">\</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="npu">
+<h2>NPU调优参考文章<a class="headerlink" href="#npu" title="Link to this heading"></a></h2>
+<p>环境变量相关：<a class="reference external" href="https://www.hiascend.com/document/detail/zh/Pytorch/latest/apiref/ENV/docs/zh/environment_variable_reference/env_variable_list.md">环境变量列表-TorchNPU-昇腾社区</a></p>
+<p>社区性能调优教程：<a class="reference external" href="https://www.hiascend.com/document/detail/zh/ModelZoo/traditional_model_train/PyTorch/docs/zh/performance_tuning/performance_overview.md">模型性能调优-TorchNPU-昇腾社区</a></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="dapo_multi_model_optimization_practice.html" class="btn btn-neutral float-left" title="DAPO 模型优化实践" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="multi-machine_task_startup_practice.html" class="btn btn-neutral float-right" title="多机任务拉起操作指南" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024 ByteDance Seed Foundation MLSys Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

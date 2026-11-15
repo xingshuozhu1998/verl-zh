@@ -1,0 +1,431 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>常见问题 &mdash; verl  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=27552b18" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/runllm-widget.js?v=53011e60"></script>
+      <script src="../_static/js/resizable-sidebar.js?v=5610fd81"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Editing Agent Instructions" href="../contributing/editing-agent-instructions.html" />
+    <link rel="prev" title="verl 0.7 release blog" href="../blog/v0.7.html" /> 
+<script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/faq/faq.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../chinese-font.css"><script defer src="../offline.js"></script></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            verl
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">快速开始</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../start/install.html">安装</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">快速入门：在 GSM8K（小学数学题数据集）上进行 PPO（近端策略优化）训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/multinode.html">多节点训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/ray_debug_tutorial.html">Ray（分布式计算框架）调试教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/more_resources.html">更多资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/agentic_rl.html">Agentic RL（智能体强化学习）训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">编程指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../extend_guide.html">如何扩展 verl（大模型强化学习训练框架）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hybrid_flow.html">HybridFlow（混合流）编程指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../single_controller.html">The Design of <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">数据准备</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/prepare_data.html">准备后训练数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/reward_function.html">为数据集实现奖励函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">配置</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/config.html">配置说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/skypilot_examples.html">SkyPilot（集群任务管理工具）示例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">算法</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../algo/ppo.html">Proximal Policy Optimization（近端策略优化，PPO（近端策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/grpo.html">Group Relative Policy Optimization（组相对策略优化，GRPO（组相对策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dapo.html">实践方案：Decoupled Clip and Dynamic Sampling Policy Optimization（解耦裁剪与动态采样策略优化，DAPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/spin.html">实践方案：Self-Play Fine-Tuning（自博弈微调，SPIN）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/sppo.html">实践方案：Self-Play Preference Optimization（自博弈偏好优化，SPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/entropy.html">实践方案：熵机制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opo.html">On-Policy RL（强化学习） with Optimal Reward Baseline（使用最优奖励基线的同策略强化学习，OPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/baseline.html">算法基线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/gpg.html">GPG：Group Policy Gradient（组策略梯度）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr.html">Rollout Correction（策略采样分布修正）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr_math.html">Mathematical Formulations of Rollout Correction Methods in <code class="docutils literal notranslate"><span class="pre">verl</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/otb.html">Optimal Token Baseline（最优词元基线，OTB）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dppo.html">Divergence Proximal Policy Optimization（散度近端策略优化，DPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opd.html">On-Policy Distillation（同策略蒸馏，OPD）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dro.html">Direct Reward Optimization（直接奖励优化）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/torchtitan_workers.html">TorchTitan（PyTorch（深度学习框架） 原生大模型训练框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/sglang_worker.html">SGLang（大模型推理与服务框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/trtllm_worker.html">TensorRT-LLM（大模型推理优化框架） 后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">性能调优指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../perf/dpsk.html">训练 DeepSeek 671b</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_context_parallel.html">Dynamic Context Parallelism（动态上下文并行）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/best_practices.html">Verl LLM（大语言模型）最佳实践（DAPO（解耦裁剪与动态采样策略优化）+ Qwen3-235B（通义千问模型））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/perf_tuning.html">性能调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/rollout_kv_offload.html">通过 Mooncake-Store 卸载 Rollout KV Cache</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../README_vllm0.8.html">升级到 vLLM（大模型推理引擎）&gt;= 0.8</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/device_tuning.html">RL（强化学习）所需硬件资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/verl_profiler_system.html">verl（大模型强化学习训练框架） Profiler System（性能剖析系统）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/nsight_profiling.html">verl（大模型强化学习训练框架） 中的 NVIDIA（英伟达） Nsight Systems（系统性能剖析工具）profiling（性能剖析）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/torch_profiling.html">verl（大模型强化学习训练框架） 中的 PyTorch（深度学习框架） Profiling（性能剖析）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">添加新模型</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">低精度</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/checkpoint.html">使用 Checkpoint（检查点）支持容错训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rope.html">RoPE Scaling（旋转位置编码缩放）覆盖配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/attention_implementation.html">覆盖注意力实现</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/ppo_lora.html">支持 LoRA（低秩适配）的 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/multiturn.html">多轮 Rollout（轨迹采样）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/placement.html">Ray（分布式计算框架）API（应用编程接口）设计教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dpo_extension.html">扩展到其他 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/grafana_prometheus.html">使用 Prometheus（指标采集系统）和 Grafana（监控可视化平台）监控 Rollout（策略采样生成）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/mtp.html">在 SFT（监督微调）/RL（强化学习）训练与推理中使用 MTP（多 token 预测）的指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/determinism.html">用于可复现 RL（强化学习）训练的完全确定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_turbo_backend.html">FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">硬件支持</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../hardware/multi_chip_support.html">多芯片支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ascend_tutorial/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/data.html">数据接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/single_controller.html">Single Controller（单控制器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/trainer.html">Trainer（训练器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/utils.html">工具函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">博客</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../blog/v0.7.html">verl（大模型强化学习训练框架） 0.7 发布博客</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">常见问题</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">常见问题</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#ray-related">Ray（分布式计算框架）相关</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#how-to-add-breakpoint-for-debugging-with-distributed-ray">如何在分布式 Ray 中添加断点进行调试？</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#unable-to-register-worker-with-raylet">“Unable to register worker with raylet”（无法向 raylet 注册 Worker）</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#distributed-training">分布式训练</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#how-to-run-multi-node-post-training-with-ray">如何用 Ray 运行多节点后训练？</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#how-to-use-verl-on-a-slurm-managed-cluster">如何在 Slurm 管理的集群上使用 verl（大模型强化学习训练框架）？</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#install-related">安装相关</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#notimplementederror-tensordict-does-not-support-membership-checks-with-the-in-keyword">NotImplementedError: TensorDict does not support membership checks with the <cite>in</cite> keyword.</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#illegal-memory-access">Illegal memory access（非法内存访问）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#checkpoints">检查点</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#triton-compile-module-from-src-error">Triton <code class="docutils literal notranslate"><span class="pre">compile_module_from_src</span></code> error</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-is-the-meaning-of-train-batch-size-mini-batch-size-and-micro-batch-size">train batch size（训练批次大小）、mini batch size（小批次大小）和 micro batch size（微批次大小）是什么意思？</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#how-to-generate-ray-timeline-to-analyse-performance-of-a-training-job">如何生成 Ray timeline（时间线）分析训练作业性能？</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#how-to-set-proxy-only-for-wandb">如何仅为 wandb 设置代理？</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#missmatch-between-inference-and-training-sequence-high-actor-grad-norm">推理与训练序列不匹配（actor/grad_norm 较高）</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">贡献</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/editing-agent-instructions.html">编辑 Agent Instructions（智能体指令）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发笔记</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/sandbox_fusion.html">Sandbox Fusion（代码沙箱服务）工具集成</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动端导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">verl</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">常见问题</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/faq/faq.rst.txt" rel="nofollow"> 查看原文源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="frequently-asked-questions">
+<h1>常见问题<a class="headerlink" href="#frequently-asked-questions" title="Link to this heading"></a></h1>
+<p>最后更新：09/24/2025。</p>
+<section id="ray-related">
+<h2>Ray（分布式计算框架）相关<a class="headerlink" href="#ray-related" title="Link to this heading"></a></h2>
+<section id="how-to-add-breakpoint-for-debugging-with-distributed-ray">
+<h3>如何在分布式 Ray 中添加断点进行调试？<a class="headerlink" href="#how-to-add-breakpoint-for-debugging-with-distributed-ray" title="Link to this heading"></a></h3>
+<p>请查看 Ray 官方调试指南：<a class="reference external" href="https://docs.ray.io/en/latest/ray-observability/ray-distributed-debugger.html">https://docs.ray.io/en/latest/ray-observability/ray-distributed-debugger.html</a></p>
+</section>
+<section id="unable-to-register-worker-with-raylet">
+<h3>“Unable to register worker with raylet”（无法向 raylet 注册 Worker）<a class="headerlink" href="#unable-to-register-worker-with-raylet" title="Link to this heading"></a></h3>
+<p>问题源于某些系统设置，例如 SLURM（集群作业调度系统）对节点上的 CPU（中央处理器）共享方式施加约束。<cite>ray.init()</cite> 会尝试启动与机器 CPU 核心数相同数量的 worker（工作进程），但 SLURM 的某些约束使 <cite>core-workers</cite> 无法看到 <cite>raylet</cite> 进程，从而导致问题。</p>
+<p>可将配置项 <code class="docutils literal notranslate"><span class="pre">ray_init.num_cpus</span></code> 设为系统允许的数量来解决。</p>
+</section>
+</section>
+<section id="distributed-training">
+<h2>分布式训练<a class="headerlink" href="#distributed-training" title="Link to this heading"></a></h2>
+<section id="how-to-run-multi-node-post-training-with-ray">
+<h3>如何用 Ray 运行多节点后训练？<a class="headerlink" href="#how-to-run-multi-node-post-training-with-ray" title="Link to this heading"></a></h3>
+<p>可按 Ray 官方指南启动 Ray 集群并提交 Ray 作业：<a class="reference external" href="https://docs.ray.io/en/latest/ray-core/starting-ray.html">https://docs.ray.io/en/latest/ray-core/starting-ray.html</a></p>
+<p>然后将 <code class="docutils literal notranslate"><span class="pre">trainer.nnode</span></code> 配置设为作业使用的机器数。</p>
+</section>
+<section id="how-to-use-verl-on-a-slurm-managed-cluster">
+<h3>如何在 Slurm 管理的集群上使用 verl（大模型强化学习训练框架）？<a class="headerlink" href="#how-to-use-verl-on-a-slurm-managed-cluster" title="Link to this heading"></a></h3>
+<p>Ray 提供 <a class="reference external" href="https://docs.ray.io/en/latest/cluster/vms/user-guides/community/slurm.html">this</a> 官方教程，介绍在 Slurm 上启动 Ray 集群。我们已按以下步骤在 Slurm 集群的多节点设置中验证 <a class="reference internal" href="../examples/gsm8k_example.html"><span class="doc">GSM8K example</span></a>。</p>
+<p>1. [可选] 若集群支持 <a class="reference external" href="https://apptainer.org/docs/user/main/">Apptainer or Singularity</a> 且希望使用，可将 verl Docker（容器平台） 镜像转为 Apptainer 镜像。也可用集群可用的包管理器搭建环境，或采用其他可用容器运行时（如通过 <a class="reference external" href="https://slurm.schedmd.com/containers.html">Slurm’s OCI support</a>）。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>apptainer<span class="w"> </span>pull<span class="w"> </span>/your/dest/dir/vemlp-th2.4.0-cu124-vllm0.6.3-ray2.10-te1.7-v0.0.3.sif<span class="w"> </span>docker://verlai/verl:vemlp-th2.4.0-cu124-vllm0.6.3-ray2.10-te1.7-v0.0.3
+</pre></div>
+</div>
+<ol class="arabic simple" start="2">
+<li><p>按 <a class="reference internal" href="../examples/gsm8k_example.html"><span class="doc">GSM8K example</span></a> 准备数据集和模型检查点。</p></li>
+<li><p>将 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/examples/tutorial/slurm/ray_on_slurm.slurm">examples/tutorial/slurm/ray_on_slurm.slurm</a> 修改为集群实际信息。</p></li>
+<li><p>用 <cite>sbatch</cite> 向 Slurm 集群提交作业脚本。</p></li>
+</ol>
+<p>Slurm 集群配置可能不同。遇到问题时，请参阅 Ray 的 <a class="reference external" href="https://docs.ray.io/en/latest/cluster/vms/user-guides/community/slurm.html">Slurm user guide</a> 了解常见注意事项。</p>
+<p>若修改 Slurm 资源规格，请确保必要时更新作业脚本中的环境变量。</p>
+</section>
+</section>
+<section id="install-related">
+<h2>安装相关<a class="headerlink" href="#install-related" title="Link to this heading"></a></h2>
+<section id="notimplementederror-tensordict-does-not-support-membership-checks-with-the-in-keyword">
+<h3>NotImplementedError: TensorDict 不支持使用 <cite>in</cite> 关键字检查成员。<a class="headerlink" href="#notimplementederror-tensordict-does-not-support-membership-checks-with-the-in-keyword" title="Link to this heading"></a></h3>
+<p>详细错误信息：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>NotImplementedError:<span class="w"> </span>TensorDict<span class="w"> </span>does<span class="w"> </span>not<span class="w"> </span>support<span class="w"> </span>membership<span class="w"> </span>checks<span class="w"> </span>with<span class="w"> </span>the<span class="w"> </span><span class="sb">`</span><span class="k">in</span><span class="sb">`</span><span class="w"> </span>keyword.<span class="w"> </span>If<span class="w"> </span>you<span class="w"> </span>want<span class="w"> </span>to<span class="w"> </span>check<span class="w"> </span><span class="k">if</span><span class="w"> </span>a<span class="w"> </span>particular<span class="w"> </span>key<span class="w"> </span>is<span class="w"> </span><span class="k">in</span><span class="w"> </span>your<span class="w"> </span>TensorDict,<span class="w"> </span>please<span class="w"> </span>use<span class="w"> </span><span class="sb">`</span>key<span class="w"> </span><span class="k">in</span><span class="w"> </span>tensordict.keys<span class="o">()</span><span class="sb">`</span><span class="w"> </span>instead.
+</pre></div>
+</div>
+<p>原因：linux-arm64 平台没有合适版本的 tensordict 包。确认方法如下：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">tensordict</span><span class="o">==</span><span class="m">0</span>.6.2
+</pre></div>
+</div>
+<p>输出示例：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ERROR:<span class="w"> </span>Could<span class="w"> </span>not<span class="w"> </span>find<span class="w"> </span>a<span class="w"> </span>version<span class="w"> </span>that<span class="w"> </span>satisfies<span class="w"> </span>the<span class="w"> </span>requirement<span class="w"> </span><span class="nv">tensordict</span><span class="o">==</span><span class="m">0</span>.6.2<span class="w"> </span><span class="o">(</span>from<span class="w"> </span>versions:<span class="w"> </span><span class="m">0</span>.0.1a0,<span class="w"> </span><span class="m">0</span>.0.1b0,<span class="w"> </span><span class="m">0</span>.0.1rc0,<span class="w"> </span><span class="m">0</span>.0.2a0,<span class="w"> </span><span class="m">0</span>.0.2b0,<span class="w"> </span><span class="m">0</span>.0.3,<span class="w"> </span><span class="m">0</span>.1.0,<span class="w"> </span><span class="m">0</span>.1.1,<span class="w"> </span><span class="m">0</span>.1.2,<span class="w"> </span><span class="m">0</span>.8.0,<span class="w"> </span><span class="m">0</span>.8.1,<span class="w"> </span><span class="m">0</span>.8.2,<span class="w"> </span><span class="m">0</span>.8.3<span class="o">)</span>
+ERROR:<span class="w"> </span>No<span class="w"> </span>matching<span class="w"> </span>distribution<span class="w"> </span>found<span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nv">tensordict</span><span class="o">==</span><span class="m">0</span>.6.2
+</pre></div>
+</div>
+<dl class="simple">
+<dt>方案 1：</dt><dd><p>从源码安装 tensordict：</p>
+</dd>
+</dl>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>uninstall<span class="w"> </span>tensordict
+git<span class="w"> </span>clone<span class="w"> </span>https://github.com/pytorch/tensordict.git
+<span class="nb">cd</span><span class="w"> </span>tensordict/
+git<span class="w"> </span>checkout<span class="w"> </span>v0.6.2
+python<span class="w"> </span>setup.py<span class="w"> </span>develop
+pip<span class="w"> </span>install<span class="w"> </span>-v<span class="w"> </span>-e<span class="w"> </span>.
+</pre></div>
+</div>
+<dl class="simple">
+<dt>方案 2：</dt><dd><p>临时修改报错处代码：tensordict_var -&gt; tensordict_var.keys()</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="illegal-memory-access">
+<h2>Illegal memory access（非法内存访问）<a class="headerlink" href="#illegal-memory-access" title="Link to this heading"></a></h2>
+<p>rollout 期间遇到类似 <code class="docutils literal notranslate"><span class="pre">CUDA</span> <span class="pre">error:</span> <span class="pre">an</span> <span class="pre">illegal</span> <span class="pre">memory</span> <span class="pre">access</span> <span class="pre">was</span> <span class="pre">encountered</span></code> 的错误时，请查看 vLLM（大模型推理引擎） 文档，按对应版本的步骤排查。</p>
+</section>
+<section id="checkpoints">
+<h2>检查点<a class="headerlink" href="#checkpoints" title="Link to this heading"></a></h2>
+<p>将模型检查点转为 huggingface safetensor 格式，请参阅 <code class="docutils literal notranslate"><span class="pre">verl/model_merger</span></code>。</p>
+</section>
+<section id="triton-compile-module-from-src-error">
+<h2>Triton <code class="docutils literal notranslate"><span class="pre">compile_module_from_src</span></code> 错误<a class="headerlink" href="#triton-compile-module-from-src-error" title="Link to this heading"></a></h2>
+<p>遇到类似以下堆栈的 triton 编译错误时，请设置 <code class="docutils literal notranslate"><span class="pre">use_torch_compile</span></code> 标志，参照 <a class="reference external" href="https://verl.readthedocs.io/en/latest/examples/config.html">https://verl.readthedocs.io/en/latest/examples/config.html</a> 禁用融合算子的 just-in-time（即时）编译。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>File<span class="w"> </span><span class="s2">"/data/lbh/conda_envs/verl/lib/python3.10/site-packages/triton/runtime/jit.py"</span>,<span class="w"> </span>line<span class="w"> </span><span class="m">345</span>,<span class="w"> </span><span class="k">in</span><span class="w"> </span>&lt;lambda&gt;
+<span class="w">  </span><span class="k">return</span><span class="w"> </span>lambda<span class="w"> </span>*args,<span class="w"> </span>**kwargs:<span class="w"> </span>self.run<span class="o">(</span><span class="nv">grid</span><span class="o">=</span>grid,<span class="w"> </span><span class="nv">warmup</span><span class="o">=</span>False,<span class="w"> </span>*args,<span class="w"> </span>**kwargs<span class="o">)</span>
+File<span class="w"> </span><span class="s2">"/data/lbh/conda_envs/verl/lib/python3.10/site-packages/triton/runtime/autotuner.py"</span>,<span class="w"> </span>line<span class="w"> </span><span class="m">338</span>,<span class="w"> </span><span class="k">in</span><span class="w"> </span>run
+<span class="w">  </span><span class="k">return</span><span class="w"> </span>self.fn.run<span class="o">(</span>*args,<span class="w"> </span>**kwargs<span class="o">)</span>
+File<span class="w"> </span><span class="s2">"/data/lbh/conda_envs/verl/lib/python3.10/site-packages/triton/runtime/jit.py"</span>,<span class="w"> </span>line<span class="w"> </span><span class="m">607</span>,<span class="w"> </span><span class="k">in</span><span class="w"> </span>run
+<span class="w">  </span><span class="nv">device</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>driver.active.get_current_device<span class="o">()</span>
+File<span class="w"> </span><span class="s2">"/data/lbh/conda_envs/verl/lib/python3.10/site-packages/triton/runtime/driver.py"</span>,<span class="w"> </span>line<span class="w"> </span><span class="m">23</span>,<span class="w"> </span><span class="k">in</span><span class="w"> </span>__getattr__
+<span class="w">  </span>self._initialize_obj<span class="o">()</span>
+File<span class="w"> </span><span class="s2">"/data/lbh/conda_envs/verl/lib/python3.10/site-packages/triton/runtime/driver.py"</span>,<span class="w"> </span>line<span class="w"> </span><span class="m">20</span>,<span class="w"> </span><span class="k">in</span><span class="w"> </span>_initialize_obj
+<span class="w">  </span>self._obj<span class="w"> </span><span class="o">=</span><span class="w"> </span>self._init_fn<span class="o">()</span>
+File<span class="w"> </span><span class="s2">"/data/lbh/conda_envs/verl/lib/python3.10/site-packages/triton/runtime/driver.py"</span>,<span class="w"> </span>line<span class="w"> </span><span class="m">9</span>,<span class="w"> </span><span class="k">in</span><span class="w"> </span>_create_driver
+<span class="w">  </span><span class="k">return</span><span class="w"> </span>actives<span class="o">[</span><span class="m">0</span><span class="o">]()</span>
+File<span class="w"> </span><span class="s2">"/data/lbh/conda_envs/verl/lib/python3.10/site-packages/triton/backends/nvidia/driver.py"</span>,<span class="w"> </span>line<span class="w"> </span><span class="m">371</span>,<span class="w"> </span><span class="k">in</span><span class="w"> </span>__init__
+<span class="w">  </span>self.utils<span class="w"> </span><span class="o">=</span><span class="w"> </span>CudaUtils<span class="o">()</span><span class="w">  </span><span class="c1"># TODO: make static</span>
+File<span class="w"> </span><span class="s2">"/data/lbh/conda_envs/verl/lib/python3.10/site-packages/triton/backends/nvidia/driver.py"</span>,<span class="w"> </span>line<span class="w"> </span><span class="m">80</span>,<span class="w"> </span><span class="k">in</span><span class="w"> </span>__init__
+<span class="w">  </span><span class="nv">mod</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>compile_module_from_src<span class="o">(</span>Path<span class="o">(</span>os.path.join<span class="o">(</span>dirname,<span class="w"> </span><span class="s2">"driver.c"</span><span class="o">))</span>.read_text<span class="o">()</span>,<span class="w"> </span><span class="s2">"cuda_utils"</span><span class="o">)</span>
+File<span class="w"> </span><span class="s2">"/data/lbh/conda_envs/verl/lib/python3.10/site-packages/triton/backends/nvidia/driver.py"</span>,<span class="w"> </span>line<span class="w"> </span><span class="m">57</span>,<span class="w"> </span><span class="k">in</span><span class="w"> </span>compile_module_from_src
+<span class="w">  </span><span class="nv">so</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>_build<span class="o">(</span>name,<span class="w"> </span>src_path,<span class="w"> </span>tmpdir,<span class="w"> </span>library_dirs<span class="o">()</span>,<span class="w"> </span>include_dir,<span class="w"> </span>libraries<span class="o">)</span>
+File<span class="w"> </span><span class="s2">"/data/lbh/conda_envs/verl/lib/python3.10/site-packages/triton/runtime/build.py"</span>,<span class="w"> </span>line<span class="w"> </span><span class="m">48</span>,<span class="w"> </span><span class="k">in</span><span class="w"> </span>_build
+<span class="w">  </span><span class="nv">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>subprocess.check_call<span class="o">(</span>cc_cmd<span class="o">)</span>
+File<span class="w"> </span><span class="s2">"/data/lbh/conda_envs/verl/lib/python3.10/subprocess.py"</span>,<span class="w"> </span>line<span class="w"> </span><span class="m">369</span>,<span class="w"> </span><span class="k">in</span><span class="w"> </span>check_call
+<span class="w">  </span>raise<span class="w"> </span>CalledProcessError<span class="o">(</span>retcode,<span class="w"> </span>cmd<span class="o">)</span>
+</pre></div>
+</div>
+</section>
+<section id="what-is-the-meaning-of-train-batch-size-mini-batch-size-and-micro-batch-size">
+<h2>train batch size（训练批次大小）、mini batch size（小批次大小）和 micro batch size（微批次大小）是什么意思？<a class="headerlink" href="#what-is-the-meaning-of-train-batch-size-mini-batch-size-and-micro-batch-size" title="Link to this heading"></a></h2>
+<p>此图展示不同批次大小配置的关系。</p>
+<p><a class="reference external" href="https://excalidraw.com/#json=pfhkRmiLm1jnnRli9VFhb,Ut4E8peALlgAUpr7E5pPCA">https://excalidraw.com/#json=pfhkRmiLm1jnnRli9VFhb,Ut4E8peALlgAUpr7E5pPCA</a></p>
+<img alt="https://github.com/user-attachments/assets/16aebad1-0da6-4eb3-806d-54a74e712c2d" src="https://github.com/user-attachments/assets/16aebad1-0da6-4eb3-806d-54a74e712c2d" />
+</section>
+<section id="how-to-generate-ray-timeline-to-analyse-performance-of-a-training-job">
+<h2>如何生成 Ray timeline（时间线）分析训练作业性能？<a class="headerlink" href="#how-to-generate-ray-timeline-to-analyse-performance-of-a-training-job" title="Link to this heading"></a></h2>
+<p>将配置项 <code class="docutils literal notranslate"><span class="pre">ray_init.timeline_json_file</span></code> 设为 JSON 文件路径，即可生成 Ray timeline。例如：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ray_init.timeline_json_file<span class="o">=</span>/tmp/ray_timeline.json
+</pre></div>
+</div>
+<p>训练作业结束时，会在指定路径生成文件。可用 chrome://tracing 或 Perfetto UI 等工具查看 Ray timeline 文件。</p>
+<p>此图展示在 1 个节点、4 张 GPU（图形处理器） 的训练作业中生成的 Ray timeline 文件。</p>
+<img alt="https://github.com/eric-haibin-lin/verl-community/blob/main/docs/ray_timeline.png?raw=true" src="https://github.com/eric-haibin-lin/verl-community/blob/main/docs/ray_timeline.png?raw=true" />
+</section>
+<section id="how-to-set-proxy-only-for-wandb">
+<h2>如何仅为 wandb 设置代理？<a class="headerlink" href="#how-to-set-proxy-only-for-wandb" title="Link to this heading"></a></h2>
+<p>需要代理访问 wandb 时，可在训练作业脚本添加以下配置。相比全局 https_proxy 环境变量，这种方法不会干扰 ChatCompletionScheduler 等其他 HTTP 请求。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>+trainer.wandb_proxy<span class="o">=</span>http://&lt;your<span class="w"> </span>proxy<span class="w"> </span>and<span class="w"> </span>port&gt;
+</pre></div>
+</div>
+</section>
+<section id="missmatch-between-inference-and-training-sequence-high-actor-grad-norm">
+<h2>推理与训练序列不匹配（actor/grad_norm 较高）<a class="headerlink" href="#missmatch-between-inference-and-training-sequence-high-actor-grad-norm" title="Link to this heading"></a></h2>
+<p>若训练时 actor/grad_norm 指标持续升高，可能是推理引擎与训练间严重精度不匹配。可用以下参数确认：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>actor_rollout_ref.rollout.calculate_log_probs<span class="o">=</span>True
+</pre></div>
+</div>
+<p>此参数添加 training/rollout_probs_diff_mean 等指标，用于确认推理与训练间是否存在精度差异。</p>
+<p>正常时 training/rollout_probs_diff_mean 应低于 0.005；高于 0.01 表示推理引擎存在精度问题。已知以下情况会出现此问题：</p>
+<ol class="arabic simple">
+<li><p>使用 A100、L20、B200 等非 Hopper 架构 GPU。</p></li>
+<li><p>使用 vLLM <a class="reference external" href="https://github.com/vllm-project/vllm/issues/22103">with issue 22103</a> 作为推理引擎。</p></li>
+<li><p>输入输出文本很长，例如用 Qwen3 等推理模型进行 RL（强化学习） 训练的多轮场景。</p></li>
+</ol>
+<p>同时满足以上三个条件且 rollout_probs_diff_mean 过高时，建议添加以下参数解决精度问题：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>+actor_rollout_ref.rollout.engine_kwargs.vllm.disable_cascade_attn<span class="o">=</span>True
+</pre></div>
+</div>
+<p>根因是 vLLM 使用的 flash attention（高效注意力实现）存在 bug。虽已修复，但修复尚未包含在最新 vLLM（v0.10.2）中。详细解释参见 <a class="reference external" href="https://github.com/vllm-project/flash-attention/pull/87">Fix LSE output error in FA2 kv-split</a>。</p>
+<p>vLLM 发布包含修复的新版本前，建议用上述配置禁用 cascade attention（级联注意力）作为临时方案。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../blog/v0.7.html" class="btn btn-neutral float-left" title="verl 0.7 release blog" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../contributing/editing-agent-instructions.html" class="btn btn-neutral float-right" title="Editing Agent Instructions" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024 ByteDance Seed Foundation MLSys Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

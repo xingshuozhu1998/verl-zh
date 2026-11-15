@@ -1,0 +1,735 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>verl.utils.checkpoint.fsdp_checkpoint_manager &mdash; verl  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=27552b18" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../../_static/js/runllm-widget.js?v=53011e60"></script>
+      <script src="../../../../_static/js/resizable-sidebar.js?v=5610fd81"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <script src="../../../../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+<script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/_modules/verl/utils/checkpoint/fsdp_checkpoint_manager.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../../../../chinese-font.css"><script defer src="../../../../offline.js"></script></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            verl
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">快速开始</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../start/install.html">安装</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../start/quickstart.html">快速入门：在 GSM8K（小学数学题数据集）上进行 PPO（近端策略优化）训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../start/multinode.html">多节点训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../start/ray_debug_tutorial.html">Ray（分布式计算框架）调试教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../start/more_resources.html">更多资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../start/agentic_rl.html">Agentic RL（智能体强化学习）训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">编程指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../extend_guide.html">如何扩展 verl（大模型强化学习训练框架）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../hybrid_flow.html">HybridFlow（混合流）编程指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../single_controller.html">The Design of <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">数据准备</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../preparation/prepare_data.html">准备后训练数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../preparation/reward_function.html">为数据集实现奖励函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">配置</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/config.html">配置说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/gsm8k_example.html">GSM8K 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/multi_modal_example.html">多模态示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/skypilot_examples.html">SkyPilot（集群任务管理工具）示例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">算法</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/ppo.html">Proximal Policy Optimization（近端策略优化，PPO（近端策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/grpo.html">Group Relative Policy Optimization（组相对策略优化，GRPO（组相对策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/dapo.html">实践方案：Decoupled Clip and Dynamic Sampling Policy Optimization（解耦裁剪与动态采样策略优化，DAPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/spin.html">实践方案：Self-Play Fine-Tuning（自博弈微调，SPIN）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/sppo.html">实践方案：Self-Play Preference Optimization（自博弈偏好优化，SPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/entropy.html">实践方案：熵机制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/opo.html">On-Policy RL（强化学习） with Optimal Reward Baseline（使用最优奖励基线的同策略强化学习，OPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/baseline.html">算法基线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/gpg.html">GPG：Group Policy Gradient（组策略梯度）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/rollout_corr.html">Rollout Correction（策略采样分布修正）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/rollout_corr_math.html">Mathematical Formulations of Rollout Correction Methods in <code class="docutils literal notranslate"><span class="pre">verl</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/otb.html">Optimal Token Baseline（最优词元基线，OTB）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/dppo.html">Divergence Proximal Policy Optimization（散度近端策略优化，DPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/opd.html">On-Policy Distillation（同策略蒸馏，OPD）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/dro.html">Direct Reward Optimization（直接奖励优化）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/model_engine.html">Model Engine（模型引擎）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/torchtitan_workers.html">TorchTitan（PyTorch（深度学习框架） 原生大模型训练框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/sglang_worker.html">SGLang（大模型推理与服务框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/trtllm_worker.html">TensorRT-LLM（大模型推理优化框架） 后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">性能调优指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/dpsk.html">训练 DeepSeek 671b</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/dynamic_context_parallel.html">Dynamic Context Parallelism（动态上下文并行）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/best_practices.html">Verl LLM（大语言模型）最佳实践（DAPO（解耦裁剪与动态采样策略优化）+ Qwen3-235B（通义千问模型））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/perf_tuning.html">性能调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/rollout_kv_offload.html">通过 Mooncake-Store 卸载 Rollout KV Cache</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../README_vllm0.8.html">升级到 vLLM（大模型推理引擎）&gt;= 0.8</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/device_tuning.html">RL（强化学习）所需硬件资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/verl_profiler_system.html">verl（大模型强化学习训练框架） Profiler System（性能剖析系统）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/nsight_profiling.html">verl（大模型强化学习训练框架） 中的 NVIDIA（英伟达） Nsight Systems（系统性能剖析工具）profiling（性能剖析）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/torch_profiling.html">verl（大模型强化学习训练框架） 中的 PyTorch（深度学习框架） Profiling（性能剖析）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">添加新模型</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">低精度</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/checkpoint.html">使用 Checkpoint（检查点）支持容错训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/rope.html">RoPE Scaling（旋转位置编码缩放）覆盖配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/attention_implementation.html">覆盖注意力实现</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/ppo_lora.html">支持 LoRA（低秩适配）的 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../sglang_multiturn/multiturn.html">多轮 Rollout（轨迹采样）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/placement.html">Ray（分布式计算框架）API（应用编程接口）设计教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/dpo_extension.html">扩展到其他 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/grafana_prometheus.html">使用 Prometheus（指标采集系统）和 Grafana（监控可视化平台）监控 Rollout（策略采样生成）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/mtp.html">在 SFT（监督微调）/RL（强化学习）训练与推理中使用 MTP（多 token 预测）的指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/determinism.html">用于可复现 RL（强化学习）训练的完全确定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/fsdp_turbo_backend.html">FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">硬件支持</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../hardware/multi_chip_support.html">多芯片支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../ascend_tutorial/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/data.html">数据接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/single_controller.html">Single Controller（单控制器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/trainer.html">Trainer（训练器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/utils.html">工具函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">博客</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../blog/v0.7.html">verl（大模型强化学习训练框架） 0.7 发布博客</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">常见问题</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../faq/faq.html">常见问题</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">贡献</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../contributing/editing-agent-instructions.html">编辑 Agent Instructions（智能体指令）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发笔记</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../sglang_multiturn/sandbox_fusion.html">Sandbox Fusion（代码沙箱服务）工具集成</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动端导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">verl</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">verl.utils.checkpoint.fsdp_checkpoint_manager</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for verl.utils.checkpoint.fsdp_checkpoint_manager</h1><div class="highlight"><pre>
+<span></span><span class="c1"># Copyright 2024 Bytedance Ltd. and/or its affiliates</span>
+<span class="c1">#</span>
+<span class="c1"># Licensed under the Apache License, Version 2.0 (the "License");</span>
+<span class="c1"># you may not use this file except in compliance with the License.</span>
+<span class="c1"># You may obtain a copy of the License at</span>
+<span class="c1">#</span>
+<span class="c1">#     http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="c1">#</span>
+<span class="c1"># Unless required by applicable law or agreed to in writing, software</span>
+<span class="c1"># distributed under the License is distributed on an "AS IS" BASIS,</span>
+<span class="c1"># WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="c1"># See the License for the specific language governing permissions and</span>
+<span class="c1"># limitations under the License.</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">asdict</span><span class="p">,</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.distributed</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">accelerate</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_empty_weights</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">omegaconf</span><span class="w"> </span><span class="kn">import</span> <span class="n">DictConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch.distributed.fsdp</span><span class="w"> </span><span class="kn">import</span> <span class="n">FullyShardedDataParallel</span> <span class="k">as</span> <span class="n">FSDP</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch.distributed.fsdp</span><span class="w"> </span><span class="kn">import</span> <span class="n">ShardedOptimStateDictConfig</span><span class="p">,</span> <span class="n">ShardedStateDictConfig</span><span class="p">,</span> <span class="n">StateDictType</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">GenerationConfig</span><span class="p">,</span> <span class="n">PreTrainedTokenizer</span><span class="p">,</span> <span class="n">ProcessorMixin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers.dynamic_module_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">custom_object_save</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">verl.utils.device</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_cuda_available</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">verl.utils.fs</span><span class="w"> </span><span class="kn">import</span> <span class="n">copy_to_local</span><span class="p">,</span> <span class="n">is_non_local</span><span class="p">,</span> <span class="n">local_mkdir_safe</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">verl.utils.fsdp_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">fsdp_version</span><span class="p">,</span> <span class="n">get_fsdp_full_state_dict</span><span class="p">,</span> <span class="n">get_fsdp_state_ctx</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">verl.utils.logger</span><span class="w"> </span><span class="kn">import</span> <span class="n">log_with_rank</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">verl.utils.transformers_compat</span><span class="w"> </span><span class="kn">import</span> <span class="n">drop_tied_target_keys</span><span class="p">,</span> <span class="n">get_auto_model_for_vision2seq</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.checkpoint_manager</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseCheckpointManager</span>
+
+<span class="c1"># Setup logging</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">setLevel</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">"VERL_LOGGING_LEVEL"</span><span class="p">,</span> <span class="s2">"INFO"</span><span class="p">))</span>
+
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">FSDPConfig</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Configuration for FSDP checkpointing.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        FSDP_version (int): Version of FSDP being used.</span>
+<span class="sd">        world_size (int): Number of processes in the distributed training setup.</span>
+<span class="sd">    """</span>
+
+    <span class="n">FSDP_version</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">world_size</span><span class="p">:</span> <span class="nb">int</span>
+
+
+<div class="viewcode-block" id="FSDPCheckpointManager">
+<a class="viewcode-back" href="../../../../api/utils.html#verl.utils.checkpoint.fsdp_checkpoint_manager.FSDPCheckpointManager">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">FSDPCheckpointManager</span><span class="p">(</span><span class="n">BaseCheckpointManager</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Manage FSDP checkpointing in SPMD training.</span>
+
+<span class="sd">    - Saves/loads per-rank sharded model &amp; optimizer states</span>
+<span class="sd">    - Persists full lr_scheduler and RNG state</span>
+<span class="sd">    - Stores HF tokenizer/processor and model/config for unified restore</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        model (FSDP): Wrapped model instance.</span>
+<span class="sd">        optimizer (Optimizer): Training optimizer.</span>
+<span class="sd">        lr_scheduler (LRScheduler): Learning-rate scheduler.</span>
+<span class="sd">        processing_class (PreTrainedTokenizer or ProcessorMixin, optional):</span>
+<span class="sd">            Pre-/post-processing artifact handler.</span>
+<span class="sd">        checkpoint_contents DictConfig: Configuration for checkpoint contents.</span>
+<span class="sd">            - 'load': Components to load; must contain 'model'. Defaults to ['model', 'optimizer', 'extra'].</span>
+<span class="sd">            - 'save': Components to save; must contain 'model'. Defaults to ['model', 'optimizer', 'extra'].</span>
+<span class="sd">        trust_remote_code: Whether to trust_remote_code when loading the model configuration</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">model</span><span class="p">:</span> <span class="n">FSDP</span><span class="p">,</span>
+        <span class="n">optimizer</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">Optimizer</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">lr_scheduler</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">lr_scheduler</span><span class="o">.</span><span class="n">LRScheduler</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">processing_class</span><span class="p">:</span> <span class="n">PreTrainedTokenizer</span> <span class="o">|</span> <span class="n">ProcessorMixin</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">checkpoint_config</span><span class="p">:</span> <span class="n">DictConfig</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">trust_remote_code</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
+    <span class="p">):</span>
+        <span class="k">if</span> <span class="n">processing_class</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="s2">"tokenizer"</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
+            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
+                <span class="s2">"`tokenizer` is deprecated. use `processing_class` instead."</span><span class="p">,</span> <span class="ne">DeprecationWarning</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span>
+            <span class="p">)</span>
+            <span class="n">processing_class</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"tokenizer"</span><span class="p">)</span>
+
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="n">model</span><span class="p">,</span>
+            <span class="n">optimizer</span><span class="p">,</span>
+            <span class="n">lr_scheduler</span><span class="o">=</span><span class="n">lr_scheduler</span><span class="p">,</span>
+            <span class="n">processing_class</span><span class="o">=</span><span class="n">processing_class</span><span class="p">,</span>
+            <span class="n">checkpoint_config</span><span class="o">=</span><span class="n">checkpoint_config</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">trust_remote_code</span> <span class="o">=</span> <span class="n">trust_remote_code</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_lora_train_meta</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">unwrap_model</span><span class="p">):</span>
+        <span class="n">peft_config</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">unwrap_model</span><span class="p">,</span> <span class="s2">"peft_config"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">peft_config</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">peft_config</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+            <span class="n">peft_config</span> <span class="o">=</span> <span class="n">peft_config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">peft_config</span><span class="o">.</span><span class="n">values</span><span class="p">()),</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">peft_config</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+
+        <span class="n">lora_rank</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">peft_config</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="ow">or</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">lora_rank</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+
+        <span class="n">lora_alpha</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">peft_config</span><span class="p">,</span> <span class="s2">"lora_alpha"</span><span class="p">,</span> <span class="n">lora_rank</span><span class="p">)</span> <span class="ow">or</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="n">task_type</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">peft_config</span><span class="p">,</span> <span class="s2">"task_type"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">"CAUSAL_LM"</span>
+        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">task_type</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">):</span>
+            <span class="n">task_type</span> <span class="o">=</span> <span class="n">task_type</span><span class="o">.</span><span class="n">value</span>
+
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"r"</span><span class="p">:</span> <span class="n">lora_rank</span><span class="p">,</span> <span class="s2">"lora_alpha"</span><span class="p">:</span> <span class="n">lora_alpha</span><span class="p">,</span> <span class="s2">"task_type"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">task_type</span><span class="p">)}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_save_lora_train_meta</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">local_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">unwrap_model</span><span class="p">):</span>
+        <span class="n">lora_train_meta</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_lora_train_meta</span><span class="p">(</span><span class="n">unwrap_model</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">lora_train_meta</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+
+        <span class="n">lora_meta_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">local_path</span><span class="p">,</span> <span class="s2">"lora_train_meta.json"</span><span class="p">)</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">lora_meta_path</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">lora_train_meta</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+        <span class="n">log_with_rank</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Saved LoRA rank/alpha metadata to </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">lora_meta_path</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="n">rank</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">rank</span><span class="p">,</span>
+            <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">,</span>
+            <span class="n">log_only_rank_0</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">lora_meta_path</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_has_lora</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="n">unwrap</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">,</span> <span class="s2">"_fsdp_wrapped_module"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">unwrap</span><span class="p">,</span> <span class="s2">"peft_config"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_backfill_optimizer_state</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state_dict</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Fill in entries that a flattened DSD optimizer checkpoint does not contain.</span>
+
+<span class="sd">        Engines that save through ``torch.distributed.checkpoint.state_dict`` with</span>
+<span class="sd">        ``flatten_optimizer_state_dict=True`` (veomni's ``MultiOptimizer``) only persist</span>
+<span class="sd">        params that already own optimizer state, i.e. params that received a gradient at</span>
+<span class="sd">        least once. Params that never do -- the DeepSeek-V4 sparse-attention indexer for</span>
+<span class="sd">        instance, whose forward only returns top-k indices -- are absent from the file,</span>
+<span class="sd">        and torch's unflatten path turns each of their missing entries into an empty dict</span>
+<span class="sd">        rather than skipping it, which then fails in ``Adam.__setstate__``. Backfilling</span>
+<span class="sd">        from the freshly initialized optimizer mirrors what DCP's ``allow_partial_load``</span>
+<span class="sd">        does: those params resume with default state.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="s2">"state"</span> <span class="ow">in</span> <span class="n">state_dict</span> <span class="ow">or</span> <span class="s2">"param_groups"</span> <span class="ow">in</span> <span class="n">state_dict</span><span class="p">:</span>
+            <span class="c1"># Plain optimizer state dict; torch already tolerates params without state.</span>
+            <span class="k">return</span> <span class="n">state_dict</span>
+
+        <span class="n">current_state_dict</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">optimizer</span><span class="o">.</span><span class="n">state_dict</span><span class="p">()</span>
+        <span class="k">if</span> <span class="s2">"state"</span> <span class="ow">in</span> <span class="n">current_state_dict</span> <span class="ow">or</span> <span class="s2">"param_groups"</span> <span class="ow">in</span> <span class="n">current_state_dict</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">state_dict</span>
+
+        <span class="n">missing_keys</span> <span class="o">=</span> <span class="p">[</span><span class="n">key</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">current_state_dict</span> <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">state_dict</span><span class="p">]</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">missing_keys</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">state_dict</span>
+
+        <span class="n">log_with_rank</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">missing_keys</span><span class="p">)</span><span class="si">}</span><span class="s2"> optimizer state entries are absent from the checkpoint and keep their "</span>
+            <span class="sa">f</span><span class="s2">"initial value, e.g. </span><span class="si">{</span><span class="n">missing_keys</span><span class="p">[:</span><span class="mi">5</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="n">rank</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">rank</span><span class="p">,</span>
+            <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">,</span>
+            <span class="n">log_only_rank_0</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="p">{</span><span class="o">**</span><span class="n">current_state_dict</span><span class="p">,</span> <span class="o">**</span><span class="n">state_dict</span><span class="p">}</span>
+
+<div class="viewcode-block" id="FSDPCheckpointManager.load_checkpoint">
+<a class="viewcode-back" href="../../../../api/utils.html#verl.utils.checkpoint.fsdp_checkpoint_manager.FSDPCheckpointManager.load_checkpoint">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">load_checkpoint</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">local_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">hdfs_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">del_local_after_load</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Load an FSDP checkpoint for this rank.</span>
+
+<span class="sd">        Downloads and loads:</span>
+<span class="sd">          - model and optimizer shards</span>
+<span class="sd">          - extra state dict (scheduler + RNG)</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            local_path: Directory with per-rank checkpoint files.</span>
+<span class="sd">            hdfs_path: Unused (for API compatibility).</span>
+<span class="sd">            del_local_after_load: Remove local files after loading.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">local_path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span>
+
+        <span class="c1"># check if the checkpoint_load_contents is valid</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">should_load_model</span><span class="p">:</span>
+            <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"model must be provided when checkpoint_contents.load includes ['model']"</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">should_load_optimizer</span><span class="p">:</span>
+            <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">optimizer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span> <span class="p">(</span>
+                <span class="s2">"optimizer must be provided when checkpoint_contents.load includes ['optimizer']"</span>
+            <span class="p">)</span>
+
+        <span class="c1"># every rank download its own checkpoint</span>
+        <span class="n">state_dict_cfg</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">ShardedStateDictConfig</span><span class="p">(</span><span class="n">offload_to_cpu</span><span class="o">=</span><span class="kc">True</span> <span class="k">if</span> <span class="n">is_cuda_available</span> <span class="k">else</span> <span class="kc">False</span><span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">should_load_model</span>
+            <span class="k">else</span> <span class="kc">None</span>
+        <span class="p">)</span>
+        <span class="n">optim_cfg</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">ShardedOptimStateDictConfig</span><span class="p">(</span><span class="n">offload_to_cpu</span><span class="o">=</span><span class="kc">True</span> <span class="k">if</span> <span class="n">is_cuda_available</span> <span class="k">else</span> <span class="kc">False</span><span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">should_load_optimizer</span>
+            <span class="k">else</span> <span class="kc">None</span>
+        <span class="p">)</span>
+        <span class="k">with</span> <span class="n">get_fsdp_state_ctx</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">,</span> <span class="n">StateDictType</span><span class="o">.</span><span class="n">SHARDED_STATE_DICT</span><span class="p">,</span> <span class="n">state_dict_cfg</span><span class="p">,</span> <span class="n">optim_cfg</span><span class="p">):</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">should_load_model</span><span class="p">:</span>
+                <span class="n">remote_model_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">local_path</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"model_world_size_</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">world_size</span><span class="si">}</span><span class="s2">_rank_</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">rank</span><span class="si">}</span><span class="s2">.pt"</span><span class="p">)</span>
+                <span class="n">local_model_path</span> <span class="o">=</span> <span class="n">copy_to_local</span><span class="p">(</span><span class="n">remote_model_path</span><span class="p">)</span>
+                <span class="n">model_state_dict</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">local_model_path</span><span class="p">,</span> <span class="n">weights_only</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_lora_only_state_dict</span><span class="p">(</span><span class="n">model_state_dict</span><span class="p">):</span>
+                    <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">load_state_dict</span><span class="p">(</span><span class="n">model_state_dict</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">result</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">result</span><span class="o">.</span><span class="n">unexpected_keys</span><span class="p">:</span>
+                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                            <span class="sa">f</span><span class="s2">"Failed to load LoRA-only checkpoint: unexpected keys </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">unexpected_keys</span><span class="si">}</span><span class="s2">. "</span>
+                            <span class="sa">f</span><span class="s2">"Ensure the model has the correct LoRA adapters configured."</span>
+                        <span class="p">)</span>
+                    <span class="n">log_with_rank</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">"Loaded LoRA-only checkpoint (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">model_state_dict</span><span class="p">)</span><span class="si">}</span><span class="s2"> keys) from </span><span class="si">{</span><span class="n">remote_model_path</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                        <span class="n">rank</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">rank</span><span class="p">,</span>
+                        <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">,</span>
+                    <span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">load_state_dict</span><span class="p">(</span><span class="n">model_state_dict</span><span class="p">)</span>
+                    <span class="n">log_with_rank</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Loaded model from </span><span class="si">{</span><span class="n">remote_model_path</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">rank</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">rank</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">)</span>
+
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">should_load_optimizer</span><span class="p">:</span>
+                <span class="n">remote_optim_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">local_path</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"optim_world_size_</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">world_size</span><span class="si">}</span><span class="s2">_rank_</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">rank</span><span class="si">}</span><span class="s2">.pt"</span><span class="p">)</span>
+                <span class="n">local_optim_path</span> <span class="o">=</span> <span class="n">copy_to_local</span><span class="p">(</span><span class="n">remote_optim_path</span><span class="p">)</span>
+                <span class="n">optimizer_state_dict</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">local_optim_path</span><span class="p">,</span> <span class="n">weights_only</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+                <span class="n">optimizer_state_dict</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_backfill_optimizer_state</span><span class="p">(</span><span class="n">optimizer_state_dict</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">optimizer</span><span class="o">.</span><span class="n">load_state_dict</span><span class="p">(</span><span class="n">optimizer_state_dict</span><span class="p">)</span>
+                <span class="n">log_with_rank</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Loaded optimizer from </span><span class="si">{</span><span class="n">remote_optim_path</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">rank</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">rank</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">should_load_extra</span><span class="p">:</span>
+            <span class="n">remote_extra_state_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+                <span class="n">local_path</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"extra_state_world_size_</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">world_size</span><span class="si">}</span><span class="s2">_rank_</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">rank</span><span class="si">}</span><span class="s2">.pt"</span>
+            <span class="p">)</span>
+            <span class="n">local_extra_state_path</span> <span class="o">=</span> <span class="n">copy_to_local</span><span class="p">(</span><span class="n">remote_extra_state_path</span><span class="p">)</span>
+            <span class="n">extra_state_dict</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">local_extra_state_path</span><span class="p">,</span> <span class="n">weights_only</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+            <span class="c1"># recover random state</span>
+            <span class="k">if</span> <span class="s2">"rng"</span> <span class="ow">in</span> <span class="n">extra_state_dict</span><span class="p">:</span>
+                <span class="c1"># 'rng' may not exist for backward compatibility</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">load_rng_state</span><span class="p">(</span><span class="n">extra_state_dict</span><span class="p">[</span><span class="s2">"rng"</span><span class="p">])</span>
+                <span class="n">log_with_rank</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Loaded rng from </span><span class="si">{</span><span class="n">remote_extra_state_path</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">rank</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">rank</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">)</span>
+
+            <span class="n">lr_scheduler_state_dict</span> <span class="o">=</span> <span class="n">extra_state_dict</span><span class="p">[</span><span class="s2">"lr_scheduler"</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">lr_scheduler_state_dict</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">lr_scheduler</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">lr_scheduler</span><span class="o">.</span><span class="n">load_state_dict</span><span class="p">(</span><span class="n">lr_scheduler_state_dict</span><span class="p">)</span>
+                <span class="n">log_with_rank</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Loaded lr_scheduler from </span><span class="si">{</span><span class="n">remote_extra_state_path</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">rank</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">rank</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">rank</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">del_local_after_load</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">local_model_path</span><span class="p">)</span> <span class="k">if</span> <span class="n">is_non_local</span><span class="p">(</span><span class="n">local_model_path</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+                <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">local_optim_path</span><span class="p">)</span> <span class="k">if</span> <span class="n">is_non_local</span><span class="p">(</span><span class="n">local_optim_path</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+                <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">local_extra_state_path</span><span class="p">)</span> <span class="k">if</span> <span class="n">is_non_local</span><span class="p">(</span><span class="n">local_extra_state_path</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+            <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                <span class="n">log_with_rank</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"remove local resume ckpt file after loading failed, exception </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2"> will be ignored"</span><span class="p">,</span>
+                    <span class="n">rank</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">rank</span><span class="p">,</span>
+                    <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">,</span>
+                <span class="p">)</span>
+
+        <span class="c1"># wait for everyone to load checkpoints</span>
+        <span class="n">torch</span><span class="o">.</span><span class="n">distributed</span><span class="o">.</span><span class="n">barrier</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="FSDPCheckpointManager.save_checkpoint">
+<a class="viewcode-back" href="../../../../api/utils.html#verl.utils.checkpoint.fsdp_checkpoint_manager.FSDPCheckpointManager.save_checkpoint">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">save_checkpoint</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">local_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">hdfs_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">global_step</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">max_ckpt_to_keep</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Save an FSDP checkpoint for this rank.</span>
+
+<span class="sd">        Writes:</span>
+<span class="sd">          - model &amp; optimizer shard files</span>
+<span class="sd">          - extra state dict (scheduler + RNG)</span>
+<span class="sd">          - HF tokenizer/processor and model/config on rank 0</span>
+<span class="sd">          - optional full HF model under 'huggingface/' if requested</span>
+
+<span class="sd">        Rotates old checkpoints, keeping at most `max_ckpt_to_keep`.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            local_path: Target directory for checkpoint files.</span>
+<span class="sd">            hdfs_path: Unused (for API compatibility).</span>
+<span class="sd">            global_step: Current training step (used for bookkeeping).</span>
+<span class="sd">            max_ckpt_to_keep: Number of recent checkpoints to retain.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">local_path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span>
+
+        <span class="c1"># record the previous global step</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">previous_global_step</span> <span class="o">=</span> <span class="n">global_step</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">rank</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">ensure_checkpoint_capacity</span><span class="p">(</span><span class="n">max_ckpt_to_keep</span><span class="p">)</span>
+
+        <span class="n">local_path</span> <span class="o">=</span> <span class="n">local_mkdir_safe</span><span class="p">(</span><span class="n">local_path</span><span class="p">)</span>
+        <span class="n">torch</span><span class="o">.</span><span class="n">distributed</span><span class="o">.</span><span class="n">barrier</span><span class="p">()</span>
+
+        <span class="c1"># check if the checkpoint_save_contents is valid</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">should_save_model</span><span class="p">:</span>
+            <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"model must be provided when checkpoint_contents.save includes ['model']"</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">should_save_optimizer</span><span class="p">:</span>
+            <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">optimizer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span> <span class="p">(</span>
+                <span class="s2">"optimizer must be provided when checkpoint_contents.save includes ['optimizer']"</span>
+            <span class="p">)</span>
+
+        <span class="c1"># every rank will save its own model and optim shard</span>
+        <span class="n">state_dict_cfg</span> <span class="o">=</span> <span class="n">ShardedStateDictConfig</span><span class="p">(</span><span class="n">offload_to_cpu</span><span class="o">=</span><span class="kc">True</span> <span class="k">if</span> <span class="n">is_cuda_available</span> <span class="k">else</span> <span class="kc">False</span><span class="p">)</span>
+        <span class="n">optim_cfg</span> <span class="o">=</span> <span class="n">ShardedOptimStateDictConfig</span><span class="p">(</span><span class="n">offload_to_cpu</span><span class="o">=</span><span class="kc">True</span> <span class="k">if</span> <span class="n">is_cuda_available</span> <span class="k">else</span> <span class="kc">False</span><span class="p">)</span>
+        <span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">():</span>
+            <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">)</span>
+            <span class="k">with</span> <span class="n">get_fsdp_state_ctx</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">,</span> <span class="n">StateDictType</span><span class="o">.</span><span class="n">SHARDED_STATE_DICT</span><span class="p">,</span> <span class="n">state_dict_cfg</span><span class="p">,</span> <span class="n">optim_cfg</span><span class="p">):</span>
+                <span class="n">model_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">local_path</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"model_world_size_</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">world_size</span><span class="si">}</span><span class="s2">_rank_</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">rank</span><span class="si">}</span><span class="s2">.pt"</span><span class="p">)</span>
+                <span class="n">optim_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">local_path</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"optim_world_size_</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">world_size</span><span class="si">}</span><span class="s2">_rank_</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">rank</span><span class="si">}</span><span class="s2">.pt"</span><span class="p">)</span>
+                <span class="n">extra_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">local_path</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"extra_state_world_size_</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">world_size</span><span class="si">}</span><span class="s2">_rank_</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">rank</span><span class="si">}</span><span class="s2">.pt"</span><span class="p">)</span>
+
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">should_save_model</span><span class="p">:</span>
+                    <span class="n">model_state_dict</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">state_dict</span><span class="p">()</span>
+                    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">should_save_lora_only</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_has_lora</span><span class="p">():</span>
+                        <span class="n">n_total</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">model_state_dict</span><span class="p">)</span>
+                        <span class="n">model_state_dict</span> <span class="o">=</span> <span class="p">{</span>
+                            <span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">model_state_dict</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="s2">"lora_"</span> <span class="ow">in</span> <span class="n">k</span> <span class="ow">or</span> <span class="s2">".adapter_"</span> <span class="ow">in</span> <span class="n">k</span>
+                        <span class="p">}</span>
+                        <span class="k">if</span> <span class="ow">not</span> <span class="n">model_state_dict</span><span class="p">:</span>
+                            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                                <span class="sa">f</span><span class="s2">"save_lora_only is True and the model has a peft_config, "</span>
+                                <span class="sa">f</span><span class="s2">"but no LoRA/adapter parameters were found in the state dict. "</span>
+                                <span class="sa">f</span><span class="s2">"Total params checked: </span><span class="si">{</span><span class="n">n_total</span><span class="si">}</span><span class="s2">."</span>
+                            <span class="p">)</span>
+                        <span class="n">lora_bytes</span> <span class="o">=</span> <span class="mi">0</span>
+                        <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">model_state_dict</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+                            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="s2">"numel"</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="s2">"element_size"</span><span class="p">):</span>
+                                <span class="n">lora_bytes</span> <span class="o">+=</span> <span class="n">v</span><span class="o">.</span><span class="n">numel</span><span class="p">()</span> <span class="o">*</span> <span class="n">v</span><span class="o">.</span><span class="n">element_size</span><span class="p">()</span>
+                            <span class="k">elif</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="s2">"local_shards"</span><span class="p">):</span>
+                                <span class="k">for</span> <span class="n">shard</span> <span class="ow">in</span> <span class="n">v</span><span class="o">.</span><span class="n">local_shards</span><span class="p">():</span>
+                                    <span class="n">lora_bytes</span> <span class="o">+=</span> <span class="n">shard</span><span class="o">.</span><span class="n">tensor</span><span class="o">.</span><span class="n">numel</span><span class="p">()</span> <span class="o">*</span> <span class="n">shard</span><span class="o">.</span><span class="n">tensor</span><span class="o">.</span><span class="n">element_size</span><span class="p">()</span>
+                        <span class="n">lora_mib</span> <span class="o">=</span> <span class="n">lora_bytes</span> <span class="o">/</span> <span class="mi">1024</span><span class="o">**</span><span class="mi">2</span>
+                        <span class="n">log_with_rank</span><span class="p">(</span>
+                            <span class="sa">f</span><span class="s2">"LoRA-only save: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">model_state_dict</span><span class="p">)</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">n_total</span><span class="si">}</span><span class="s2"> params (</span><span class="si">{</span><span class="n">lora_mib</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> MiB)"</span><span class="p">,</span>
+                            <span class="n">rank</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">rank</span><span class="p">,</span>
+                            <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">,</span>
+                            <span class="n">log_only_rank_0</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                        <span class="p">)</span>
+                    <span class="n">torch</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">model_state_dict</span><span class="p">,</span> <span class="n">model_path</span><span class="p">)</span>
+                    <span class="n">log_with_rank</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Saved model to </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">model_path</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">rank</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">rank</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">)</span>
+
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">should_save_optimizer</span><span class="p">:</span>
+                    <span class="n">optimizer_state_dict</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">optimizer</span><span class="o">.</span><span class="n">state_dict</span><span class="p">()</span>
+                    <span class="n">torch</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">optimizer_state_dict</span><span class="p">,</span> <span class="n">optim_path</span><span class="p">)</span>
+                    <span class="n">log_with_rank</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Saved optim to </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">optim_path</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">rank</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">rank</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">)</span>
+
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">should_save_extra</span><span class="p">:</span>
+                    <span class="n">lr_scheduler_state_dict</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">lr_scheduler</span><span class="o">.</span><span class="n">state_dict</span><span class="p">()</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">lr_scheduler</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+                    <span class="n">extra_state_dict</span> <span class="o">=</span> <span class="p">{</span>
+                        <span class="s2">"lr_scheduler"</span><span class="p">:</span> <span class="n">lr_scheduler_state_dict</span><span class="p">,</span>
+                        <span class="s2">"rng"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_rng_state</span><span class="p">(),</span>
+                    <span class="p">}</span>
+                    <span class="n">torch</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">extra_state_dict</span><span class="p">,</span> <span class="n">extra_path</span><span class="p">)</span>
+                    <span class="n">log_with_rank</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Saved extra_state to </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">extra_path</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">rank</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">rank</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">rank</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="c1"># Save HF tokenizer/processor and model config on rank 0 to huggingface/ directory, no matter whether</span>
+            <span class="c1"># huggingface model is requested to be saved or not.</span>
+
+            <span class="k">if</span> <span class="n">fsdp_version</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="n">unwrap_model</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">_fsdp_wrapped_module</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">unwrap_model</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span>
+
+            <span class="n">hf_config_tokenizer_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">local_path</span><span class="p">,</span> <span class="s2">"huggingface"</span><span class="p">)</span>
+            <span class="n">local_mkdir_safe</span><span class="p">(</span><span class="n">hf_config_tokenizer_path</span><span class="p">)</span>
+            <span class="n">model_config</span> <span class="o">=</span> <span class="n">unwrap_model</span><span class="o">.</span><span class="n">config</span>
+            <span class="n">generation_config</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">if</span> <span class="n">unwrap_model</span><span class="o">.</span><span class="n">can_generate</span><span class="p">()</span> <span class="ow">and</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">model_config</span><span class="p">,</span> <span class="s2">"name_or_path"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">model_config</span><span class="o">.</span><span class="n">name_or_path</span><span class="p">:</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="c1"># Some model's name_or_path is empty if not initialized from pretrained,</span>
+                    <span class="c1"># in this cases, we don't save generation config.</span>
+                    <span class="n">generation_config</span> <span class="o">=</span> <span class="n">GenerationConfig</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="n">model_config</span><span class="o">.</span><span class="n">name_or_path</span><span class="p">)</span>
+                    <span class="n">generation_config</span><span class="o">.</span><span class="n">save_pretrained</span><span class="p">(</span><span class="n">hf_config_tokenizer_path</span><span class="p">)</span>
+                <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+                    <span class="c1"># if the generation config isn't available, we don't save it</span>
+                    <span class="k">pass</span>
+
+            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">model_config</span><span class="p">,</span> <span class="s2">"auto_map"</span><span class="p">)</span> <span class="ow">and</span> <span class="kc">None</span> <span class="ow">in</span> <span class="n">model_config</span><span class="o">.</span><span class="n">auto_map</span><span class="p">:</span>
+                <span class="n">model_config</span><span class="o">.</span><span class="n">auto_map</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">model_config</span><span class="o">.</span><span class="n">auto_map</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">}</span>
+
+            <span class="n">model_config</span><span class="o">.</span><span class="n">save_pretrained</span><span class="p">(</span><span class="n">hf_config_tokenizer_path</span><span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">processing_class</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">processing_class</span><span class="o">.</span><span class="n">save_pretrained</span><span class="p">(</span><span class="n">hf_config_tokenizer_path</span><span class="p">)</span>
+            <span class="n">log_with_rank</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Saved model config and tokenizer class to </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">hf_config_tokenizer_path</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="n">rank</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">rank</span><span class="p">,</span>
+                <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">,</span>
+                <span class="n">log_only_rank_0</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="p">)</span>
+
+            <span class="c1"># If we have a custom model, we copy the file defining it in the folder and set the attributes so it can be</span>
+            <span class="c1"># loaded from the Hub.</span>
+            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">model_config</span><span class="p">,</span> <span class="s2">"auto_map"</span><span class="p">):</span>
+                <span class="c1"># custom_object_save copies the source of type(obj).__module__, so it needs the base</span>
+                <span class="c1"># model's module. For a PEFT model unwrap_model is the PeftModel wrapper, so unwrap it</span>
+                <span class="c1"># first; get_base_model() is peft-only (a plain model lacks it and is passed through).</span>
+                <span class="n">save_obj</span> <span class="o">=</span> <span class="n">unwrap_model</span><span class="o">.</span><span class="n">get_base_model</span><span class="p">()</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">unwrap_model</span><span class="p">,</span> <span class="s2">"get_base_model"</span><span class="p">)</span> <span class="k">else</span> <span class="n">unwrap_model</span>
+                <span class="n">custom_object_save</span><span class="p">(</span><span class="n">save_obj</span><span class="p">,</span> <span class="n">hf_config_tokenizer_path</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="n">model_config</span><span class="p">)</span>
+
+            <span class="c1"># Also save runtime FSDP config</span>
+            <span class="n">fsdp_config_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">local_path</span><span class="p">,</span> <span class="s2">"fsdp_config.json"</span><span class="p">)</span>
+            <span class="n">fsdp_config</span> <span class="o">=</span> <span class="n">FSDPConfig</span><span class="p">(</span>
+                <span class="n">FSDP_version</span><span class="o">=</span><span class="n">fsdp_version</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">),</span>
+                <span class="n">world_size</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">world_size</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">fsdp_config_path</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+                <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">asdict</span><span class="p">(</span><span class="n">fsdp_config</span><span class="p">),</span> <span class="n">f</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_save_lora_train_meta</span><span class="p">(</span><span class="n">local_path</span><span class="p">,</span> <span class="n">unwrap_model</span><span class="p">)</span>
+
+        <span class="c1"># wait for everyone to dump to local</span>
+        <span class="n">torch</span><span class="o">.</span><span class="n">distributed</span><span class="o">.</span><span class="n">barrier</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">should_save_hf_model</span><span class="p">:</span>
+            <span class="c1"># Only rank 0 will save hf model and,</span>
+            <span class="c1"># offload to cpu to save LLMs which may be too large to fit in one GPU</span>
+            <span class="n">state_dict</span> <span class="o">=</span> <span class="n">get_fsdp_full_state_dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">,</span> <span class="n">offload_to_cpu</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">rank0_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">rank</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">hf_local_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">local_path</span><span class="p">,</span> <span class="s2">"huggingface"</span><span class="p">)</span>
+                <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">hf_local_path</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+                <span class="k">if</span> <span class="s2">"ForTokenClassification"</span> <span class="ow">in</span> <span class="n">model_config</span><span class="o">.</span><span class="n">architectures</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+                    <span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoModelForTokenClassification</span>
+
+                    <span class="n">auto_model_cls</span> <span class="o">=</span> <span class="n">AutoModelForTokenClassification</span>
+                <span class="k">elif</span> <span class="s2">"ForCausalLM"</span> <span class="ow">in</span> <span class="n">model_config</span><span class="o">.</span><span class="n">architectures</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+                    <span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoModelForCausalLM</span>
+
+                    <span class="n">auto_model_cls</span> <span class="o">=</span> <span class="n">AutoModelForCausalLM</span>
+                <span class="k">elif</span> <span class="s2">"ForConditionalGeneration"</span> <span class="ow">in</span> <span class="n">model_config</span><span class="o">.</span><span class="n">architectures</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+                    <span class="n">auto_model_cls</span> <span class="o">=</span> <span class="n">get_auto_model_for_vision2seq</span><span class="p">()</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unknown architecture </span><span class="si">{</span><span class="n">model_config</span><span class="p">[</span><span class="s1">'architectures'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+                <span class="k">with</span> <span class="n">init_empty_weights</span><span class="p">():</span>
+                    <span class="n">save_model</span> <span class="o">=</span> <span class="n">auto_model_cls</span><span class="o">.</span><span class="n">from_config</span><span class="p">(</span>
+                        <span class="n">model_config</span><span class="p">,</span> <span class="n">torch_dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">bfloat16</span><span class="p">,</span> <span class="n">trust_remote_code</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">trust_remote_code</span>
+                    <span class="p">)</span>
+
+                <span class="n">save_model</span><span class="o">.</span><span class="n">to_empty</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">)</span>
+
+                <span class="k">if</span> <span class="n">save_model</span><span class="o">.</span><span class="n">can_generate</span><span class="p">():</span>
+                    <span class="k">if</span> <span class="n">generation_config</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="n">save_model</span><span class="o">.</span><span class="n">generation_config</span> <span class="o">=</span> <span class="n">generation_config</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="nb">print</span><span class="p">(</span>
+                            <span class="sa">f</span><span class="s2">"Warning: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.save_checkpoint: Generation config file not found "</span>
+                            <span class="sa">f</span><span class="s2">"in, using a generation config created from the model config when saving hf_model."</span>
+                        <span class="p">)</span>
+
+                <span class="n">drop_tied_target_keys</span><span class="p">(</span><span class="n">state_dict</span><span class="p">,</span> <span class="n">save_model</span><span class="p">,</span> <span class="n">model_config</span><span class="p">)</span>
+
+                <span class="n">save_model</span><span class="o">.</span><span class="n">save_pretrained</span><span class="p">(</span><span class="n">hf_local_path</span><span class="p">,</span> <span class="n">state_dict</span><span class="o">=</span><span class="n">state_dict</span><span class="p">)</span>
+                <span class="n">log_with_rank</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"Saved hf_model to </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">hf_local_path</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                    <span class="n">rank</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">rank</span><span class="p">,</span>
+                    <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">,</span>
+                    <span class="n">log_only_rank_0</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="p">)</span>
+                <span class="k">del</span> <span class="n">state_dict</span>
+                <span class="k">del</span> <span class="n">save_model</span>
+
+            <span class="c1"># wait for rank0 to dump hf_model to local</span>
+            <span class="n">torch</span><span class="o">.</span><span class="n">distributed</span><span class="o">.</span><span class="n">barrier</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">rank</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">register_checkpoint</span><span class="p">(</span><span class="n">local_path</span><span class="p">,</span> <span class="n">max_ckpt_to_keep</span><span class="p">)</span></div>
+</div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024 ByteDance Seed Foundation MLSys Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

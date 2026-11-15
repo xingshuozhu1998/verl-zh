@@ -1,0 +1,913 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>On-Policy Distillation（同策略蒸馏，OPD） &mdash; verl  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=27552b18" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+      <script src="../_static/js/runllm-widget.js?v=53011e60"></script>
+      <script src="../_static/js/resizable-sidebar.js?v=5610fd81"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Direct Reward Optimization" href="dro.html" />
+    <link rel="prev" title="Divergence Proximal Policy Optimization (DPPO)" href="dppo.html" /> 
+<script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/algo/opd.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../chinese-font.css"><script defer src="../offline.js"></script></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            verl
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">快速开始</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../start/install.html">安装</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">快速入门：在 GSM8K（小学数学题数据集）上进行 PPO（近端策略优化）训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/multinode.html">多节点训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/ray_debug_tutorial.html">Ray（分布式计算框架）调试教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/more_resources.html">更多资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/agentic_rl.html">Agentic RL（智能体强化学习）训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">编程指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../extend_guide.html">如何扩展 verl（大模型强化学习训练框架）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hybrid_flow.html">HybridFlow（混合流）编程指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../single_controller.html">The Design of <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">数据准备</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/prepare_data.html">准备后训练数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/reward_function.html">为数据集实现奖励函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">配置</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/config.html">配置说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/skypilot_examples.html">SkyPilot（集群任务管理工具）示例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">算法</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ppo.html">Proximal Policy Optimization（近端策略优化，PPO（近端策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="grpo.html">Group Relative Policy Optimization（组相对策略优化，GRPO（组相对策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dapo.html">实践方案：Decoupled Clip and Dynamic Sampling Policy Optimization（解耦裁剪与动态采样策略优化，DAPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spin.html">实践方案：Self-Play Fine-Tuning（自博弈微调，SPIN）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sppo.html">实践方案：Self-Play Preference Optimization（自博弈偏好优化，SPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="entropy.html">实践方案：熵机制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="opo.html">On-Policy RL（强化学习） with Optimal Reward Baseline（使用最优奖励基线的同策略强化学习，OPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="baseline.html">算法基线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gpg.html">GPG：Group Policy Gradient（组策略梯度）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rollout_corr.html">Rollout Correction（策略采样分布修正）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rollout_corr_math.html">Mathematical Formulations of Rollout Correction Methods in <code class="docutils literal notranslate"><span class="pre">verl</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="otb.html">Optimal Token Baseline（最优词元基线，OTB）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dppo.html">Divergence Proximal Policy Optimization（散度近端策略优化，DPPO）</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">On-Policy Distillation（同策略蒸馏，OPD）</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#background">背景</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#summary">概述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#knowledge-distillation">知识蒸馏</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#on-policy-rl">On-Policy RL（同策略强化学习）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#on-policy-distillation">On-Policy Distillation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#loss-variants">损失变体</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#gkd-opd">GKD OPD</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pg-opd">PG OPD</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#multi-teacher-opd">Multi-Teacher OPD（多教师 OPD）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#bibliography">参考文献</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#configuration-parameters">配置参数</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#distillation-enabled-bool"><code class="docutils literal notranslate"><span class="pre">distillation.enabled</span></code> (bool)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#distillation-n-gpus-per-node-int"><code class="docutils literal notranslate"><span class="pre">distillation.n_gpus_per_node</span></code> (int)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#distillation-nnodes-int"><code class="docutils literal notranslate"><span class="pre">distillation.nnodes</span></code> (int)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#distillation-teacher-key-str"><code class="docutils literal notranslate"><span class="pre">distillation.teacher_key</span></code> (str)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#distillation-teacher-models-dict"><code class="docutils literal notranslate"><span class="pre">distillation.teacher_models</span></code> (dict)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#distillation-teacher-models-name-key-str"><code class="docutils literal notranslate"><span class="pre">distillation.teacher_models.&lt;name&gt;.key</span></code> (str)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#distillation-teacher-models-name-model-path-str"><code class="docutils literal notranslate"><span class="pre">distillation.teacher_models.&lt;name&gt;.model_path</span></code> (str)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#distillation-teacher-models-name-num-replicas-int"><code class="docutils literal notranslate"><span class="pre">distillation.teacher_models.&lt;name&gt;.num_replicas</span></code> (int)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#distillation-teacher-models-name-inference"><code class="docutils literal notranslate"><span class="pre">distillation.teacher_models.&lt;name&gt;.inference.*</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#distillation-distillation-loss-loss-mode-str"><code class="docutils literal notranslate"><span class="pre">distillation.distillation_loss.loss_mode</span></code> (str)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#distillation-distillation-loss-topk-int-optional"><code class="docutils literal notranslate"><span class="pre">distillation.distillation_loss.topk</span></code> (int, optional)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#distillation-distillation-loss-use-task-rewards-bool"><code class="docutils literal notranslate"><span class="pre">distillation.distillation_loss.use_task_rewards</span></code> (bool)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#distillation-distillation-loss-distillation-loss-coef-float"><code class="docutils literal notranslate"><span class="pre">distillation.distillation_loss.distillation_loss_coef</span></code> (float)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#distillation-distillation-loss-loss-max-clamp-float-optional"><code class="docutils literal notranslate"><span class="pre">distillation.distillation_loss.loss_max_clamp</span></code> (float, optional)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#distillation-distillation-loss-log-prob-min-clamp-float-optional"><code class="docutils literal notranslate"><span class="pre">distillation.distillation_loss.log_prob_min_clamp</span></code> (float, optional)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#distillation-distillation-loss-use-policy-gradient-bool"><code class="docutils literal notranslate"><span class="pre">distillation.distillation_loss.use_policy_gradient</span></code> (bool)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#distillation-distillation-loss-policy-loss-mode-str"><code class="docutils literal notranslate"><span class="pre">distillation.distillation_loss.policy_loss_mode</span></code> (str)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#distillation-distillation-loss-clip-ratio-float"><code class="docutils literal notranslate"><span class="pre">distillation.distillation_loss.clip_ratio</span></code> (float)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#distillation-distillation-loss-clip-ratio-low-float"><code class="docutils literal notranslate"><span class="pre">distillation.distillation_loss.clip_ratio_low</span></code> (float)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#distillation-distillation-loss-clip-ratio-high-float"><code class="docutils literal notranslate"><span class="pre">distillation.distillation_loss.clip_ratio_high</span></code> (float)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#distillation-distillation-loss-global-batch-info-loss-settings"><code class="docutils literal notranslate"><span class="pre">distillation.distillation_loss.global_batch_info</span></code> / <code class="docutils literal notranslate"><span class="pre">loss_settings</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#usage">使用方法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#quick-start">快速入门</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id1">GKD OPD</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">PG OPD</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#task-rewards">任务奖励</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id3">多教师 OPD</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#teacher-routing">教师路由</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#metrics">指标</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#core-metrics">核心指标</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#top-k-metrics">Top-<span class="math notranslate nohighlight">\(k\)</span> metrics</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#debugging">调试</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#architecture">架构</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#teacher-logprob-computation">教师对数概率计算</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#student-training">学生训练</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#files">文件</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#core-implementation"><strong>核心实现</strong></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#configuration-files"><strong>配置文件</strong></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#documentation"><strong>文档</strong></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#example-scripts"><strong>示例脚本</strong></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tests"><strong>测试</strong></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="dro.html">Direct Reward Optimization（直接奖励优化）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/torchtitan_workers.html">TorchTitan（PyTorch（深度学习框架） 原生大模型训练框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/sglang_worker.html">SGLang（大模型推理与服务框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/trtllm_worker.html">TensorRT-LLM（大模型推理优化框架） 后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">性能调优指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../perf/dpsk.html">训练 DeepSeek 671b</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_context_parallel.html">Dynamic Context Parallelism（动态上下文并行）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/best_practices.html">Verl LLM（大语言模型）最佳实践（DAPO（解耦裁剪与动态采样策略优化）+ Qwen3-235B（通义千问模型））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/perf_tuning.html">性能调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/rollout_kv_offload.html">通过 Mooncake-Store 卸载 Rollout KV Cache</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../README_vllm0.8.html">升级到 vLLM（大模型推理引擎）&gt;= 0.8</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/device_tuning.html">RL（强化学习）所需硬件资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/verl_profiler_system.html">verl（大模型强化学习训练框架） Profiler System（性能剖析系统）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/nsight_profiling.html">verl（大模型强化学习训练框架） 中的 NVIDIA（英伟达） Nsight Systems（系统性能剖析工具）profiling（性能剖析）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/torch_profiling.html">verl（大模型强化学习训练框架） 中的 PyTorch（深度学习框架） Profiling（性能剖析）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">添加新模型</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">低精度</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/checkpoint.html">使用 Checkpoint（检查点）支持容错训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rope.html">RoPE Scaling（旋转位置编码缩放）覆盖配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/attention_implementation.html">覆盖注意力实现</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/ppo_lora.html">支持 LoRA（低秩适配）的 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/multiturn.html">多轮 Rollout（轨迹采样）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/placement.html">Ray（分布式计算框架）API（应用编程接口）设计教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dpo_extension.html">扩展到其他 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/grafana_prometheus.html">使用 Prometheus（指标采集系统）和 Grafana（监控可视化平台）监控 Rollout（策略采样生成）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/mtp.html">在 SFT（监督微调）/RL（强化学习）训练与推理中使用 MTP（多 token 预测）的指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/determinism.html">用于可复现 RL（强化学习）训练的完全确定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_turbo_backend.html">FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">硬件支持</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../hardware/multi_chip_support.html">多芯片支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ascend_tutorial/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/data.html">数据接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/single_controller.html">Single Controller（单控制器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/trainer.html">Trainer（训练器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/utils.html">工具函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">博客</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../blog/v0.7.html">verl（大模型强化学习训练框架） 0.7 发布博客</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">常见问题</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../faq/faq.html">常见问题</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">贡献</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/editing-agent-instructions.html">编辑 Agent Instructions（智能体指令）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发笔记</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/sandbox_fusion.html">Sandbox Fusion（代码沙箱服务）工具集成</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动端导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">verl</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">On-Policy Distillation（同策略蒸馏，OPD）</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/algo/opd.md.txt" rel="nofollow"> 查看原文源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="on-policy-distillation-opd">
+<h1>On-Policy Distillation（同策略蒸馏，OPD）<a class="headerlink" href="#on-policy-distillation-opd" title="Link to this heading"></a></h1>
+<p><strong>作者：</strong><a class="reference external" href="https://jacobhelwig.github.io/">Jacob Helwig</a></p>
+<p>最后更新：05/26/2026。</p>
+<section id="background">
+<h2>背景<a class="headerlink" href="#background" title="Link to this heading"></a></h2>
+<section id="summary">
+<h3>概述<a class="headerlink" href="#summary" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>OPD 在从学生策略采样的状态上，将教师模型的知识蒸馏到学生模型。</p></li>
+<li><p>相比 SFT（监督微调）或标准 KD（知识蒸馏），OPD 通过对齐训练与推理状态减少 exposure bias（暴露偏差）。</p></li>
+<li><p>相比 RLVR（可验证奖励强化学习），OPD 提供密集、连续、token（词元）级监督，而非稀疏的结果级奖励。</p></li>
+</ol>
+</section>
+<section id="knowledge-distillation">
+<h3>知识蒸馏<a class="headerlink" href="#knowledge-distillation" title="Link to this heading"></a></h3>
+<p>Knowledge distillation（KD）将教师模型行为传递给学生模型。例如数学推理中，标准 KD 从教师采样推理轨迹与最终答案，然后用针对教师分布的下一 token 预测目标训练学生。</p>
+<p>这可能引入暴露偏差。训练时学生观察教师采样状态，推理时状态却由学生采样。除非教师与学生产生相同状态分布，否则学生可能无法学到教师在学生实际访问状态中会如何行动。</p>
+<p>例如，学生可能偏好代数证明，教师偏好几何证明。标准 KD 主要沿几何证明轨迹蒸馏教师行为，即使学生在推理时仍生成代数证明轨迹。</p>
+</section>
+<section id="on-policy-rl">
+<h3>On-Policy RL（同策略强化学习）<a class="headerlink" href="#on-policy-rl" title="Link to this heading"></a></h3>
+<p>RLVR 的设计保证训练与推理状态一致：rollout（采样生成）从学生策略采样，因此训练状态正是其推理时会访问的状态。rollout 产生正确最终答案时，策略更新以提高所采样解答的概率。</p>
+<p>这样对齐训练与推理状态，但奖励稀疏且基于结果。一次 rollout 通常提供序列级二值成功信号，而非密集 token 级反馈。</p>
+</section>
+<section id="on-policy-distillation">
+<h3>On-Policy Distillation<a class="headerlink" href="#on-policy-distillation" title="Link to this heading"></a></h3>
+<p>On-policy distillation（OPD）[1,2,3] 结合了同策略 RL 的状态对齐与 KD 的密集监督。学生从自身策略采样 rollout。对每个学生生成的状态，教师提供下一 token 对数概率，训练学生在这些状态匹配教师分布。</p>
+<p>直观而言，教师根据学生实际选择的轨迹提供指导。学生沿代数证明路径前进时，教师监督它从该代数状态会如何继续。</p>
+<p>形式上，令 <span class="math notranslate nohighlight">\(x \sim p_{\mathrm{data}}\)</span> 为 prompt（提示），<span class="math notranslate nohighlight">\(y \sim \pi_{\theta}(\cdot \mid x)\)</span> 为学生 rollout，<span class="math notranslate nohighlight">\(s_t = (x, y_{&lt;t})\)</span> 为 token <span class="math notranslate nohighlight">\(t\)</span> 处的状态。OPD 最小化</p>
+<div class="math notranslate nohighlight">
+\[
+\mathcal{L}_{\mathrm{OPD}}(\theta)
+=
+\mathbb{E}_{x \sim p_{\mathrm{data}},\, y \sim \pi_{\theta}(\cdot \mid x)}
+\left[
+\frac{1}{|y|}
+\sum_{t=1}^{|y|}
+D\!\left(
+\pi_{\theta}(\cdot \mid s_t),
+\nu(\cdot \mid s_t),
+y_t
+\right)
+\right],
+\]</div>
+<p>其中，<span class="math notranslate nohighlight">\(\pi_{\theta}\)</span> 是学生策略，<span class="math notranslate nohighlight">\(\nu\)</span> 是教师策略，<span class="math notranslate nohighlight">\(D_t\)</span> 是分布级散度或基于所采样 token 的散度估计器。</p>
+<p>实践中，学生更新期间将已采样 rollout 视为固定。监督式 OPD 与策略梯度 OPD 的区别，在于如何应用逐 token 蒸馏信号。</p>
+</section>
+<section id="loss-variants">
+<h3>损失变体<a class="headerlink" href="#loss-variants" title="Link to this heading"></a></h3>
+<p>我们实现两种 OPD 变体。</p>
+<section id="gkd-opd">
+<h4>GKD（广义知识蒸馏）OPD<a class="headerlink" href="#gkd-opd" title="Link to this heading"></a></h4>
+<p>GKD OPD [1] 在学生产生的状态直接最小化教师与学生分布间的 KL（Kullback–Leibler 散度） divergence（KL 散度）。对于正向 KL，</p>
+<div class="math notranslate nohighlight">
+\[
+D\!\left(
+\pi_{\theta}(\cdot \mid s_t),
+\nu(\cdot \mid s_t),
+y_t
+\right)
+=
+\sum_{v \in V}
+\nu(v \mid s_t)
+\log
+\frac{
+\nu(v \mid s_t)
+}{
+\pi_{\theta}(v \mid s_t)
+}.
+\]</div>
+<p>通过对学生概率直接反向传播优化蒸馏损失，利用教师提供的完整分布信号。</p>
+</section>
+<section id="pg-opd">
+<h4>PG（策略梯度）OPD<a class="headerlink" href="#pg-opd" title="Link to this heading"></a></h4>
+<p>PG OPD [3] 将反向 KL 的无偏估计视为奖励，并执行策略梯度更新。反向 KL 为：</p>
+<div class="math notranslate nohighlight">
+\[
+{\mathrm{KL}}\!\left(\pi_{\theta}(\cdot|s_t) \,\Vert \nu(\cdot| s_t)\right)
+=
+\mathbb{E}_{y_t \sim \pi_{\theta}(\cdot \mid s_t)}
+\left[
+\log \pi_{\theta}(y_t \mid s_t)
+-
+\log \nu(y_t \mid s_t)
+\right].
+\]</div>
+<p>由于 token 从学生策略 <span class="math notranslate nohighlight">\(\pi_\theta\)</span> 采样，可用 Monte Carlo（蒙特卡洛）估计器近似此散度。PG OPD 使用单样本估计器，例如 k1 估计器 [4]：</p>
+<div class="math notranslate nohighlight">
+\[
+D\!\left(
+\pi_{\theta}(\cdot \mid s_t),
+\nu(\cdot \mid s_t),
+y_t
+\right)
+=
+\operatorname{sg}\!\left(
+\log \pi_{\theta}(y_t \mid s_t)
+-
+\log \nu(y_t \mid s_t)
+\right),
+\quad
+y_t \sim \pi_{\theta}(\cdot \mid s_t).
+\]</div>
+<p>PG OPD 随后将负的反向 KL 估计作为奖励：</p>
+<div class="math notranslate nohighlight">
+\[
+r_t
+=
+\operatorname{sg}\!\left(
+\log \nu(y_t \mid s_t)
+-
+\log \pi_{\theta}(y_t \mid s_t)
+\right).
+\]</div>
+<p>必须使用 stop-gradient（停止梯度传播），因为奖励用于策略梯度目标。若不使用，对估计器关于学生参数求导会使教师 logprob（对数概率）项为零，导致损失独立于教师信号。</p>
+</section>
+</section>
+<section id="multi-teacher-opd">
+<h3>Multi-Teacher OPD（多教师 OPD）<a class="headerlink" href="#multi-teacher-opd" title="Link to this heading"></a></h3>
+<p>Multi-teacher OPD（MOPD）将 OPD 扩展到多个领域专用教师 [4,5,6,7]，适用于跨领域向学生蒸馏知识。在数学、编程、指令遵循等各领域，可使用专精该领域的不同教师。</p>
+<p>可在各领域独立训练或适配基础模型，每个领域产生一个专家教师。随后在领域混合数据上训练学生。对每个样本，路由键选择相应教师，学生在自身产生的状态匹配该教师的对数概率。</p>
+<p>MOPD 将多个专用策略整合到单个学生模型，同时保留 OPD 的同策略状态对齐。</p>
+</section>
+<section id="bibliography">
+<h3>参考文献<a class="headerlink" href="#bibliography" title="Link to this heading"></a></h3>
+<p>[1] Agarwal, Rishabh, et al. “On-policy distillation of language models: Learning from self-generated mistakes”（语言模型同策略蒸馏：从自身生成的错误中学习）。<em>International Conference on Learning Representations</em>, 2024.</p>
+<p>[2] Yang, An, et al. “Qwen3 Technical Report”（Qwen3 技术报告）。arXiv preprint arXiv:2505.09388, 2025.</p>
+<p>[3] Lu, Kevin and Thinking Machines Lab. “On-Policy Distillation”（同策略蒸馏）。<em>Thinking Machines Lab: Connectionism</em>, Oct. 2025.</p>
+<p>[4] DeepSeek-AI. “DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence”（DeepSeek-V4：迈向高效百万 token 上下文智能）。2026.</p>
+<p>[5] Xiao, Bangjun, et al. “Mimo-v2-flash Technical Report”（Mimo-v2-flash 技术报告）。arXiv preprint arXiv:2601, 2026.</p>
+<p>[6] Zeng, Aohan, et al. “GLM-5: From Vibe Coding to Agentic Engineering”（GLM-5：从 Vibe Coding 到智能体工程）。arXiv preprint arXiv:2602.15763, 2026.</p>
+<p>[7] Yang, Zhuolin, et al. “Nemotron-Cascade 2: Post-Training LLMs with Cascade RL and Multi-Domain On-Policy Distillation”（Nemotron-Cascade 2：利用级联 RL 与多领域同策略蒸馏进行 LLM（大型语言模型） 后训练）。arXiv preprint arXiv:2603.19220, 2026.</p>
+<p>[8] Li, Yaxuan, et al. “Rethinking On-Policy Distillation of Large Language Models: Phenomenology, Mechanism, and Recipe”（重新思考大语言模型同策略蒸馏：现象、机制与实践方案）。arXiv preprint arXiv:2604.13016, 2026.</p>
+</section>
+</section>
+<section id="configuration-parameters">
+<h2>配置参数<a class="headerlink" href="#configuration-parameters" title="Link to this heading"></a></h2>
+<p>OPD 参数位于三个命名空间下：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">distillation.*</span></code> —— 顶层开关与教师资源池（<a class="reference download internal" download="" href="../_downloads/aae723c5dd7be3087ef038478caa73f9/distillation.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">DistillationConfig</span></code></span></a>）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">distillation.teacher_models.&lt;name&gt;.*</span></code> —— 每个教师一个条目（<a class="reference download internal" download="" href="../_downloads/aae723c5dd7be3087ef038478caa73f9/distillation.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">DistillationTeacherModelConfig</span></code></span></a>）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">distillation.distillation_loss.*</span></code> —— 损失模式与聚合设置（<a class="reference download internal" download="" href="../_downloads/aae723c5dd7be3087ef038478caa73f9/distillation.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">DistillationLossConfig</span></code></span></a>）</p></li>
+</ul>
+<p>下列默认值来自 <a class="reference download internal" download="" href="../_downloads/558044b52d4a65d09608b7f4ab25d646/distillation.yaml"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">verl/trainer/config/distillation/distillation.yaml</span></code></span></a> 的 YAML 默认配置。</p>
+<hr class="docutils" />
+<section id="distillation-enabled-bool">
+<h3><code class="docutils literal notranslate"><span class="pre">distillation.enabled</span></code>（bool）<a class="headerlink" href="#distillation-enabled-bool" title="Link to this heading"></a></h3>
+<p>是否启用同策略蒸馏。默认：<code class="docutils literal notranslate"><span class="pre">false</span></code>。</p>
+<p>当 <code class="docutils literal notranslate"><span class="pre">true</span></code> 时，<code class="docutils literal notranslate"><span class="pre">main_ppo</span></code> 分配独立教师资源池，并启动一个或多个教师推理服务器；actor（策略模型）损失从 <code class="docutils literal notranslate"><span class="pre">ppo_loss</span></code> 切换为 <code class="docutils literal notranslate"><span class="pre">distillation_ppo_loss</span></code>。</p>
+</section>
+<section id="distillation-n-gpus-per-node-int">
+<h3><code class="docutils literal notranslate"><span class="pre">distillation.n_gpus_per_node</span></code>（int）<a class="headerlink" href="#distillation-n-gpus-per-node-int" title="Link to this heading"></a></h3>
+<p>教师资源池每节点的 GPU（图形处理器）数。默认：<code class="docutils literal notranslate"><span class="pre">8</span></code>。</p>
+</section>
+<section id="distillation-nnodes-int">
+<h3><code class="docutils literal notranslate"><span class="pre">distillation.nnodes</span></code>（int）<a class="headerlink" href="#distillation-nnodes-int" title="Link to this heading"></a></h3>
+<p>教师资源池节点数。默认：<code class="docutils literal notranslate"><span class="pre">0</span></code>（实际上禁用资源池；必须设为 <code class="docutils literal notranslate"><span class="pre">≥</span> <span class="pre">1</span></code>，当 <code class="docutils literal notranslate"><span class="pre">enabled=True</span></code> 时）。</p>
+<p><strong>约束：</strong>教师资源池总大小（<code class="docutils literal notranslate"><span class="pre">n_gpus_per_node</span> <span class="pre">×</span> <span class="pre">nnodes</span></code>）必须严格等于所有配置教师的 <code class="docutils literal notranslate"><span class="pre">(num_replicas</span> <span class="pre">×</span> <span class="pre">per_replica_world_size)</span></code> 之和，否则 <code class="docutils literal notranslate"><span class="pre">DistillationConfig.__post_init__</span></code> 抛出异常。</p>
+</section>
+<section id="distillation-teacher-key-str">
+<h3><code class="docutils literal notranslate"><span class="pre">distillation.teacher_key</span></code>（str）<a class="headerlink" href="#distillation-teacher-key-str" title="Link to this heading"></a></h3>
+<p>每个样本 data proto（数据交换结构）上的字段，用于在多教师设置中将样本路由至正确教师。默认：<code class="docutils literal notranslate"><span class="pre">&quot;data_source&quot;</span></code>。</p>
+<ul class="simple">
+<li><p><strong>单教师</strong>：忽略（全部送至唯一教师）。</p></li>
+<li><p><strong>多教师</strong>：<code class="docutils literal notranslate"><span class="pre">sample[teacher_key]</span></code> 的值必须匹配已配置某个教师的 <code class="docutils literal notranslate"><span class="pre">key</span></code>，否则 <code class="docutils literal notranslate"><span class="pre">AsyncTeacherLLMServerManager._resolve_teacher_key</span></code> 抛出异常。</p></li>
+</ul>
+</section>
+<section id="distillation-teacher-models-dict">
+<h3><code class="docutils literal notranslate"><span class="pre">distillation.teacher_models</span></code>（dict）<a class="headerlink" href="#distillation-teacher-models-dict" title="Link to this heading"></a></h3>
+<p>教师条目的映射。每个值为 <code class="docutils literal notranslate"><span class="pre">DistillationTeacherModelConfig</span></code>。</p>
+<p>按约定，单教师条目名为 <code class="docutils literal notranslate"><span class="pre">teacher_model</span></code>。<strong>注意陷阱：</strong>添加其他具名教师时，会静默移除 <code class="docutils literal notranslate"><span class="pre">teacher_model</span></code> 条目，因此<strong>不要</strong>让 <code class="docutils literal notranslate"><span class="pre">teacher_model</span></code> 与其他具名教师并存。要么仅使用它，要么重命名（例如 <code class="docutils literal notranslate"><span class="pre">teacher_model1</span></code>）后添加其他教师。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># WRONG: teacher_model is popped, only teacher_model2 is used</span>
+distillation.teacher_models.teacher_model.key<span class="o">=</span>openai/gsm8k
+distillation.teacher_models.teacher_model.model_path<span class="o">=</span>Qwen/Qwen3-4B
++distillation.teacher_models.teacher_model2.key<span class="o">=</span>hiyouga/geometry3k
++distillation.teacher_models.teacher_model2.model_path<span class="o">=</span>Qwen/Qwen3-VL-4B-Instruct
+
+<span class="c1"># RIGHT: rename the first teacher</span>
++distillation.teacher_models.teacher_model1.key<span class="o">=</span>openai/gsm8k
++distillation.teacher_models.teacher_model1.model_path<span class="o">=</span>Qwen/Qwen3-4B
++distillation.teacher_models.teacher_model2.key<span class="o">=</span>hiyouga/geometry3k
++distillation.teacher_models.teacher_model2.model_path<span class="o">=</span>Qwen/Qwen3-VL-4B-Instruct
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="distillation-teacher-models-name-key-str">
+<h3><code class="docutils literal notranslate"><span class="pre">distillation.teacher_models.&lt;name&gt;.key</span></code>（str）<a class="headerlink" href="#distillation-teacher-models-name-key-str" title="Link to this heading"></a></h3>
+<p>多教师模式中，将样本路由至此教师的标识符。必须匹配 <code class="docutils literal notranslate"><span class="pre">sample[distillation.teacher_key]</span></code> 的值。默认：<code class="docutils literal notranslate"><span class="pre">null</span></code>（多教师必需；单教师自动设为 <code class="docutils literal notranslate"><span class="pre">&quot;default&quot;</span></code>）。</p>
+</section>
+<section id="distillation-teacher-models-name-model-path-str">
+<h3><code class="docutils literal notranslate"><span class="pre">distillation.teacher_models.&lt;name&gt;.model_path</span></code>（str）<a class="headerlink" href="#distillation-teacher-models-name-model-path-str" title="Link to this heading"></a></h3>
+<p>教师模型本地路径或 Hugging Face（模型生态平台）模型 id。<strong>必需。</strong></p>
+<p>教师必须与学生共享 tokenizer（分词器）/词表；通常选择同一模型家族的教师即可满足（例如 <code class="docutils literal notranslate"><span class="pre">Qwen3-32B</span></code> 教师配 <code class="docutils literal notranslate"><span class="pre">Qwen3-8B</span></code> 学生）。</p>
+</section>
+<section id="distillation-teacher-models-name-num-replicas-int">
+<h3><code class="docutils literal notranslate"><span class="pre">distillation.teacher_models.&lt;name&gt;.num_replicas</span></code>（int）<a class="headerlink" href="#distillation-teacher-models-name-num-replicas-int" title="Link to this heading"></a></h3>
+<p>此教师启动的推理副本数。默认：<code class="docutils literal notranslate"><span class="pre">0</span></code>。</p>
+<p>各副本占用 <code class="docutils literal notranslate"><span class="pre">per_replica_world_size</span> <span class="pre">=</span> <span class="pre">inference.tensor_model_parallel_size</span> <span class="pre">*</span> <span class="pre">inference.data_parallel_size</span> <span class="pre">*</span> <span class="pre">inference.pipeline_model_parallel_size</span></code> 个 GPU，因此此教师总占用为 <code class="docutils literal notranslate"><span class="pre">num_replicas</span> <span class="pre">×</span> <span class="pre">per_replica_world_size</span></code>。</p>
+<p>对于<strong>单教师</strong>，可保留 <code class="docutils literal notranslate"><span class="pre">0</span></code>：<code class="docutils literal notranslate"><span class="pre">_resolve_teacher_models</span></code> 自动填为 <code class="docutils literal notranslate"><span class="pre">pool_size</span> <span class="pre">//</span> <span class="pre">per_replica_world_size</span></code>。</p>
+</section>
+<section id="distillation-teacher-models-name-inference">
+<h3><code class="docutils literal notranslate"><span class="pre">distillation.teacher_models.&lt;name&gt;.inference.*</span></code><a class="headerlink" href="#distillation-teacher-models-name-inference" title="Link to this heading"></a></h3>
+<p>此教师的推理引擎配置；参见 <a class="reference download internal" download="" href="../_downloads/04a11269e7132e98a82c7f564b11c589/rollout.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">RolloutConfig</span></code></span></a>。结构与 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.*</span></code> 相同。继承自 YAML 的重要默认值：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">inference.name</span></code> —— 例如 <code class="docutils literal notranslate"><span class="pre">vllm</span></code>（vLLM（大模型推理引擎） 推理引擎）或 <code class="docutils literal notranslate"><span class="pre">sglang</span></code>（SGLang（大模型推理与服务框架） 推理框架）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">inference.tensor_model_parallel_size</span></code> —— 默认 <code class="docutils literal notranslate"><span class="pre">2</span></code>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">inference.gpu_memory_utilization</span></code> —— 默认 <code class="docutils literal notranslate"><span class="pre">0.5</span></code>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">inference.max_model_len</span></code> —— 必须容纳 <code class="docutils literal notranslate"><span class="pre">student_prompt_length</span> <span class="pre">+</span> <span class="pre">student_response_length</span> <span class="pre">+</span> <span class="pre">1</span></code>，否则 <code class="docutils literal notranslate"><span class="pre">validate_and_prepare_for_distillation</span></code> 抛出异常。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">inference.engine_kwargs.vllm.max_logprobs</span></code> —— 当前损失模式需要 top-k（前 k 项）时，自动提高至 <code class="docutils literal notranslate"><span class="pre">≥</span> <span class="pre">distillation.distillation_loss.topk</span></code>。</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">validate_and_prepare_for_distillation</span></code> 重写 <code class="docutils literal notranslate"><span class="pre">inference.prompt_length</span> <span class="pre">:=</span> <span class="pre">prompt_length</span> <span class="pre">+</span> <span class="pre">response_length</span></code> 与 <code class="docutils literal notranslate"><span class="pre">inference.response_length</span> <span class="pre">:=</span> <span class="pre">1</span></code>，因为教师只对（prompt + response）前缀评分，并输出一个 dummy token（占位 token）。</p>
+</section>
+<hr class="docutils" />
+<section id="distillation-distillation-loss-loss-mode-str">
+<h3><code class="docutils literal notranslate"><span class="pre">distillation.distillation_loss.loss_mode</span></code>（str）<a class="headerlink" href="#distillation-distillation-loss-loss-mode-str" title="Link to this heading"></a></h3>
+<p>蒸馏所用散度。默认：<code class="docutils literal notranslate"><span class="pre">&quot;k3&quot;</span></code>。</p>
+<p>已注册两类：</p>
+<ul class="simple">
+<li><p><strong>Top-k</strong>（<code class="docutils literal notranslate"><span class="pre">forward_kl_topk</span></code>）：使用教师 top-k logits（未归一化输出分数）的正向 KL。</p></li>
+<li><p><strong>单样本 KL 估计器</strong>（<code class="docutils literal notranslate"><span class="pre">kl</span></code>、<code class="docutils literal notranslate"><span class="pre">k1</span></code>、<code class="docutils literal notranslate"><span class="pre">abs</span></code>、<code class="docutils literal notranslate"><span class="pre">mse</span></code>、<code class="docutils literal notranslate"><span class="pre">k2</span></code>、<code class="docutils literal notranslate"><span class="pre">low_var_kl</span></code>、<code class="docutils literal notranslate"><span class="pre">k3</span></code>）：从学生的 <code class="docutils literal notranslate"><span class="pre">log_probs</span></code> 与教师在所采样 token 上的单个 <code class="docutils literal notranslate"><span class="pre">log_prob</span></code> 计算逐 token 的反向 KL Monte Carlo 估计。</p></li>
+</ul>
+</section>
+<section id="distillation-distillation-loss-topk-int-optional">
+<h3><code class="docutils literal notranslate"><span class="pre">distillation.distillation_loss.topk</span></code>（int，可选）<a class="headerlink" href="#distillation-distillation-loss-topk-int-optional" title="Link to this heading"></a></h3>
+<p>用于 top-k 蒸馏损失的 <code class="docutils literal notranslate"><span class="pre">k</span></code>。默认：<code class="docutils literal notranslate"><span class="pre">32</span></code>。</p>
+<p>仅在 <code class="docutils literal notranslate"><span class="pre">loss_mode</span></code> 需要 top-<span class="math notranslate nohighlight">\(k\)</span>（例如 <code class="docutils literal notranslate"><span class="pre">forward_kl_topk</span></code>）时使用。同时控制教师的 <code class="docutils literal notranslate"><span class="pre">prompt_logprobs</span></code> 请求大小，以及 vLLM 的引擎 <code class="docutils literal notranslate"><span class="pre">max_logprobs</span></code> 上限。</p>
+</section>
+<section id="distillation-distillation-loss-use-task-rewards-bool">
+<h3><code class="docutils literal notranslate"><span class="pre">distillation.distillation_loss.use_task_rewards</span></code>（bool）<a class="headerlink" href="#distillation-distillation-loss-use-task-rewards-bool" title="Link to this heading"></a></h3>
+<p>是否在蒸馏损失之外加入标准 PPO（近端策略优化）/GRPO（组相对策略优化）任务奖励损失。默认：<code class="docutils literal notranslate"><span class="pre">true</span></code>。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">true</span></code>：最终损失为 <code class="docutils literal notranslate"><span class="pre">policy_loss</span> <span class="pre">+</span> <span class="pre">distillation_loss_coef</span> <span class="pre">×</span> <span class="pre">distill_loss</span></code>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">false</span></code>：PPO 项置零，仅蒸馏损失起作用。</p></li>
+</ul>
+<p>与 <code class="docutils literal notranslate"><span class="pre">use_policy_gradient</span></code> 正交（后者控制如何应用<em>蒸馏信号本身</em>）。</p>
+</section>
+<section id="distillation-distillation-loss-distillation-loss-coef-float">
+<h3><code class="docutils literal notranslate"><span class="pre">distillation.distillation_loss.distillation_loss_coef</span></code>（float）<a class="headerlink" href="#distillation-distillation-loss-distillation-loss-coef-float" title="Link to this heading"></a></h3>
+<p>与任务奖励结合时的蒸馏损失系数。默认：<code class="docutils literal notranslate"><span class="pre">1.0</span></code>。仅在 <code class="docutils literal notranslate"><span class="pre">use_task_rewards=true</span></code> 时生效。</p>
+</section>
+<section id="distillation-distillation-loss-loss-max-clamp-float-optional">
+<h3><code class="docutils literal notranslate"><span class="pre">distillation.distillation_loss.loss_max_clamp</span></code>（float，可选）<a class="headerlink" href="#distillation-distillation-loss-loss-max-clamp-float-optional" title="Link to this heading"></a></h3>
+<p>将逐 token 蒸馏损失裁剪到 <code class="docutils literal notranslate"><span class="pre">[-clamp,</span> <span class="pre">+clamp]</span></code>。默认：<code class="docutils literal notranslate"><span class="pre">null</span></code>（不裁剪）。</p>
+</section>
+<section id="distillation-distillation-loss-log-prob-min-clamp-float-optional">
+<h3><code class="docutils literal notranslate"><span class="pre">distillation.distillation_loss.log_prob_min_clamp</span></code>（float，可选）<a class="headerlink" href="#distillation-distillation-loss-log-prob-min-clamp-float-optional" title="Link to this heading"></a></h3>
+<p>散度计算中对数概率的裁剪下限，防止 <code class="docutils literal notranslate"><span class="pre">log</span> <span class="pre">q</span> <span class="pre">−</span> <span class="pre">log</span> <span class="pre">p</span></code> 爆炸，当 <code class="docutils literal notranslate"><span class="pre">p</span></code> 或 <code class="docutils literal notranslate"><span class="pre">q</span></code> 接近零时。默认：<code class="docutils literal notranslate"><span class="pre">null</span></code>。</p>
+</section>
+<section id="distillation-distillation-loss-use-policy-gradient-bool">
+<h3><code class="docutils literal notranslate"><span class="pre">distillation.distillation_loss.use_policy_gradient</span></code>（bool）<a class="headerlink" href="#distillation-distillation-loss-use-policy-gradient-bool" title="Link to this heading"></a></h3>
+<p>蒸馏信号的应用方式。<code class="docutils literal notranslate"><span class="pre">true</span></code> 对应 PG OPD，<code class="docutils literal notranslate"><span class="pre">false</span></code> 对应 GKD OPD。默认：<code class="docutils literal notranslate"><span class="pre">false</span></code>。</p>
+<p><strong>验证：</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">use_policy_gradient=False</span></code> + <code class="docutils literal notranslate"><span class="pre">loss_mode=&quot;k1&quot;</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>。k1 损失对教师 logprob 无梯度，因此直接反向传播没有意义。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">use_policy_gradient=True</span></code> + <code class="docutils literal notranslate"><span class="pre">loss_mode=&quot;forward_kl_topk&quot;</span></code> <span class="math notranslate nohighlight">\(\to\)</span> 警告。PG 更新只改变 <span class="math notranslate nohighlight">\(\nabla_\theta\log\pi_\theta(y_t|s_t)\)</span>，针对所采样 token <span class="math notranslate nohighlight">\(y_t\)</span>，因此 top-<span class="math notranslate nohighlight">\(k\)</span> 分布信号大部分未被利用。</p></li>
+</ul>
+</section>
+<section id="distillation-distillation-loss-policy-loss-mode-str">
+<h3><code class="docutils literal notranslate"><span class="pre">distillation.distillation_loss.policy_loss_mode</span></code>（str）<a class="headerlink" href="#distillation-distillation-loss-policy-loss-mode-str" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">use_policy_gradient=True</span></code> 时使用的策略损失名称。默认：<code class="docutils literal notranslate"><span class="pre">&quot;vanilla&quot;</span></code>。<strong>目前只支持 <code class="docutils literal notranslate"><span class="pre">&quot;vanilla&quot;</span></code></strong>；其他值均抛出 <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code>。</p>
+</section>
+<section id="distillation-distillation-loss-clip-ratio-float">
+<h3><code class="docutils literal notranslate"><span class="pre">distillation.distillation_loss.clip_ratio</span></code>（float）<a class="headerlink" href="#distillation-distillation-loss-clip-ratio-float" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">use_policy_gradient=True</span></code> 时策略梯度更新所用的 PPO 裁剪比率。默认：<code class="docutils literal notranslate"><span class="pre">0.2</span></code>。</p>
+</section>
+<section id="distillation-distillation-loss-clip-ratio-low-float">
+<h3><code class="docutils literal notranslate"><span class="pre">distillation.distillation_loss.clip_ratio_low</span></code>（float）<a class="headerlink" href="#distillation-distillation-loss-clip-ratio-low-float" title="Link to this heading"></a></h3>
+<p>PPO 裁剪范围下限。默认：<code class="docutils literal notranslate"><span class="pre">0.2</span></code>。</p>
+</section>
+<section id="distillation-distillation-loss-clip-ratio-high-float">
+<h3><code class="docutils literal notranslate"><span class="pre">distillation.distillation_loss.clip_ratio_high</span></code>（float）<a class="headerlink" href="#distillation-distillation-loss-clip-ratio-high-float" title="Link to this heading"></a></h3>
+<p>PPO 裁剪范围上限。默认：<code class="docutils literal notranslate"><span class="pre">0.2</span></code>。</p>
+</section>
+<section id="distillation-distillation-loss-global-batch-info-loss-settings">
+<h3><code class="docutils literal notranslate"><span class="pre">distillation.distillation_loss.global_batch_info</span></code> / <code class="docutils literal notranslate"><span class="pre">loss_settings</span></code><a class="headerlink" href="#distillation-distillation-loss-global-batch-info-loss-settings" title="Link to this heading"></a></h3>
+<p>运行时填充的内部字段——<strong>用户端不要设置。</strong><code class="docutils literal notranslate"><span class="pre">loss_settings</span></code> 从 <code class="docutils literal notranslate"><span class="pre">loss_mode</span></code> 自动填充，通过 <code class="docutils literal notranslate"><span class="pre">get_distillation_loss_settings</span></code> 实现；<code class="docutils literal notranslate"><span class="pre">global_batch_info</span></code> 在损失运行前由 actor worker 填充。</p>
+</section>
+</section>
+<section id="usage">
+<h2>使用方法<a class="headerlink" href="#usage" title="Link to this heading"></a></h2>
+<p>示例脚本位于 <code class="docutils literal notranslate"><span class="pre">examples/on_policy_distillation_trainer</span></code>。本节展示不同 OPD 实践方案的配置。</p>
+<section id="quick-start">
+<h3>快速入门<a class="headerlink" href="#quick-start" title="Link to this heading"></a></h3>
+<p>单教师 OPD 首先启用蒸馏，分配教师资源池，并指定教师模型与推理服务器设置：</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">distillation</span><span class="p">:</span>
+<span class="w">   </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+
+<span class="w">   </span><span class="nt">n_gpus_per_node</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+<span class="w">   </span><span class="nt">nnodes</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+
+<span class="w">   </span><span class="nt">teacher_models</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">teacher_model</span><span class="p">:</span>
+<span class="w">         </span><span class="nt">model_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Qwen/Qwen3-32B</span>
+<span class="w">         </span><span class="nt">inference</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">vllm</span>
+<span class="w">            </span><span class="nt">gpu_memory_utilization</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.8</span>
+</pre></div>
+</div>
+<p>教师必须与学生共享 tokenizer 和词表。同一家族的模型通常满足，例如 <code class="docutils literal notranslate"><span class="pre">Qwen3-8B</span></code> 学生与 <code class="docutils literal notranslate"><span class="pre">Qwen3-32B</span></code> 教师。</p>
+<p>多数 OPD 运行应禁用标准 PPO/GRPO 参考策略 KL，否则学生同时受到趋向参考策略的正则化，又从教师蒸馏：</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">actor_rollout_ref</span><span class="p">:</span>
+<span class="w">   </span><span class="nt">actor</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">use_kl_loss</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="nt">algorithm</span><span class="p">:</span>
+<span class="w">   </span><span class="nt">use_kl_in_reward</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+</pre></div>
+</div>
+</section>
+<section id="id1">
+<h3>GKD OPD<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<p>为提高效率，当前 GKD OPD 使用 top-<span class="math notranslate nohighlight">\(k\)</span> 正向 KL 近似，利用教师 top-<span class="math notranslate nohighlight">\(k\)</span> logits 与正向 KL：</p>
+<div class="math notranslate nohighlight">
+\[
+\mathcal{L}_{\mathrm{GKD}}^{(k)}(s_t)
+=
+\sum_{v \in \operatorname{TopK}(\nu(\cdot \mid s_t))}
+\nu(v \mid s_t)
+\bigl[
+\log \nu(v \mid s_t)
+-
+\log \pi_\theta(v \mid s_t)
+\bigr].
+\]</div>
+<p>GKD OPD 仅基于教师 top-<span class="math notranslate nohighlight">\(k\)</span> logits 实现，因为当前推理服务器返回采样 token 与教师 top-<span class="math notranslate nohighlight">\(k\)</span> token 的对数概率，但不支持获取任意 token ID 的对数概率。因此支持教师 top-<span class="math notranslate nohighlight">\(k\)</span> 正向 KL，不支持学生 top-<span class="math notranslate nohighlight">\(k\)</span> 反向 KL。</p>
+<p>使用 GKD OPD，设置 <code class="docutils literal notranslate"><span class="pre">loss_mode=forward_kl_topk</span></code>，选择 <code class="docutils literal notranslate"><span class="pre">topk</span></code>，并禁用策略梯度蒸馏：</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">distillation</span><span class="p">:</span>
+<span class="w">   </span><span class="nt">distillation_loss</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">loss_mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">forward_kl_topk</span>
+<span class="w">      </span><span class="nt">topk</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">128</span>
+<span class="w">      </span><span class="nt">use_policy_gradient</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+</pre></div>
+</div>
+<p>不要将 <code class="docutils literal notranslate"><span class="pre">forward_kl_topk</span></code> 与 <code class="docutils literal notranslate"><span class="pre">use_policy_gradient=true</span></code> 配合使用。Top-<span class="math notranslate nohighlight">\(k\)</span> 损失包含许多教师偏好 token 的分布信息，但策略梯度更新只通过采样 token 起作用：</p>
+<div class="math notranslate nohighlight">
+\[
+\nabla_\theta \mathcal{L}_{\mathrm{PG}}
+\propto
+- A_t \nabla_\theta \log \pi_\theta(y_t \mid s_t).
+\]</div>
+<p>因此，更新无法直接为未采样的 top-<span class="math notranslate nohighlight">\(k\)</span> token 分配贡献。这丢弃大部分分布信号，可能导致误导性更新。例如，学生已在采样 token 匹配教师，但高估其他教师 top-<span class="math notranslate nohighlight">\(k\)</span> token 时，正向 KL 仍为正；将其用作策略梯度奖励会错误推动所采样 token。</p>
+</section>
+<section id="id2">
+<h3>PG OPD<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<p>PG OPD 将负的反向 KL 估计视为奖励，并执行策略梯度更新。要使用 <code class="docutils literal notranslate"><span class="pre">k1</span></code> 估计器，设置 <code class="docutils literal notranslate"><span class="pre">loss_mode=k1</span></code>，启用策略梯度蒸馏，并配置 PPO 裁剪范围：</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">distillation</span><span class="p">:</span>
+<span class="w">   </span><span class="nt">distillation_loss</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">loss_mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">k1</span>
+<span class="w">      </span><span class="nt">use_policy_gradient</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">      </span><span class="nt">policy_loss_mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">vanilla</span>
+<span class="w">      </span><span class="nt">clip_ratio_low</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.2</span>
+<span class="w">      </span><span class="nt">clip_ratio_high</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.28</span>
+</pre></div>
+</div>
+<p>目前只支持 <code class="docutils literal notranslate"><span class="pre">policy_loss_mode=vanilla</span></code>。<code class="docutils literal notranslate"><span class="pre">dppo_tv</span></code> 等其他策略损失模式需要附加参数，尚未为 OPD 实现。</p>
+</section>
+<section id="task-rewards">
+<h3>任务奖励<a class="headerlink" href="#task-rewards" title="Link to this heading"></a></h3>
+<p>OPD 可单独优化，也可与标准 PPO/GRPO 任务奖励损失结合。</p>
+<p>当 <code class="docutils literal notranslate"><span class="pre">use_task_rewards=true</span></code> 时，最终损失为</p>
+<div class="math notranslate nohighlight">
+\[
+\mathcal{L}
+=
+\mathcal{L}_{\mathrm{policy}}
++
+\lambda_{\mathrm{distill}}
+\mathcal{L}_{\mathrm{distill}},
+\]</div>
+<p>其中，<span class="math notranslate nohighlight">\(\mathcal{L}_{\mathrm{policy}}\)</span> 是 PPO/GRPO 任务奖励损失，<span class="math notranslate nohighlight">\(\mathcal{L}_{\mathrm{distill}}\)</span> 是蒸馏损失，<span class="math notranslate nohighlight">\(\lambda_{\mathrm{distill}}\)</span> 由 <code class="docutils literal notranslate"><span class="pre">distillation_loss_coef</span></code> 设置。</p>
+<p>结合任务奖励与蒸馏的方法：</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">distillation</span><span class="p">:</span>
+<span class="w">   </span><span class="nt">distillation_loss</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">use_task_rewards</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">      </span><span class="nt">distillation_loss_coef</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.5</span>
+</pre></div>
+</div>
+<p>当 <code class="docutils literal notranslate"><span class="pre">use_task_rewards=false</span></code> 时，PPO/GRPO 任务奖励损失置零，仅优化蒸馏损失。</p>
+</section>
+<section id="id3">
+<h3>多教师 OPD<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>可在 <code class="docutils literal notranslate"><span class="pre">distillation.teacher_models</span></code> 下为每个教师添加条目，配置多个教师。每个教师包含路由 <code class="docutils literal notranslate"><span class="pre">key</span></code>、模型路径、副本数与推理配置。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">distillation</span><span class="p">:</span>
+<span class="w">   </span><span class="nt">n_gpus_per_node</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8</span>
+<span class="w">   </span><span class="nt">nnodes</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+<span class="w">   </span><span class="nt">teacher_key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data_source</span>
+
+<span class="w">   </span><span class="nt">teacher_models</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">gsm8k</span><span class="p">:</span>
+<span class="w">         </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="s">"openai/gsm8k"</span>
+<span class="w">         </span><span class="nt">model_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Qwen/Qwen3-32B</span>
+<span class="w">         </span><span class="nt">num_replicas</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+<span class="w">         </span><span class="nt">inference</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">vllm</span>
+<span class="w">            </span><span class="nt">tensor_model_parallel_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+<span class="w">            </span><span class="nt">gpu_memory_utilization</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.6</span>
+
+<span class="w">      </span><span class="nt">geo3k</span><span class="p">:</span>
+<span class="w">         </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="s">"hiyouga/geometry3k"</span>
+<span class="w">         </span><span class="nt">model_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Qwen/Qwen3-VL-32B-Instruct</span>
+<span class="w">         </span><span class="nt">num_replicas</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+<span class="w">         </span><span class="nt">inference</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">vllm</span>
+<span class="w">            </span><span class="nt">tensor_model_parallel_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span>
+<span class="w">            </span><span class="nt">gpu_memory_utilization</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.8</span>
+
+<span class="nt">data</span><span class="p">:</span>
+<span class="w">   </span><span class="nt">shuffle</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">   </span><span class="nt">reward_fn_key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data_source</span>
+</pre></div>
+</div>
+<p>此示例教师资源池有 <code class="docutils literal notranslate"><span class="pre">8</span> <span class="pre">*</span> <span class="pre">2</span> <span class="pre">=</span> <span class="pre">16</span></code> 个 GPU。假设 <code class="docutils literal notranslate"><span class="pre">data_parallel_size=1</span></code> 与 <code class="docutils literal notranslate"><span class="pre">pipeline_model_parallel_size=1</span></code>，各教师占用为：</p>
+<div class="math notranslate nohighlight">
+\[
+\text{gsm8k}: 2 \text{ replicas} \times 2 \text{ GPUs} = 4 \text{ GPUs}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\text{geo3k}: 3 \text{ replicas} \times 4 \text{ GPUs} = 12 \text{ GPUs}
+\]</div>
+<p>因此教师总占用为 <span class="math notranslate nohighlight">\(4 + 12 = 16\)</span> 个 GPU，与资源池匹配。</p>
+<p>通过将教师资源池线性划分为连续 GPU 资源束，分配教师副本。每个副本必须占用其 <code class="docutils literal notranslate"><span class="pre">per_replica_world_size</span></code> 所要求的节点数：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">per_replica_world_size</span> <span class="o">=</span> <span class="n">tensor_model_parallel_size</span> <span class="o">*</span> <span class="n">data_parallel_size</span> <span class="o">*</span> <span class="n">pipeline_model_parallel_size</span>
+</pre></div>
+</div>
+<p>使用 <code class="docutils literal notranslate"><span class="pre">n_gpus_per_node=8</span></code> 时，上述示例恰好对齐：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>node 0: [gsm8k replica 0: 2 GPUs] [gsm8k replica 1: 2 GPUs] [geo3k replica 0: 4 GPUs]
+node 1: [geo3k replica 1: 4 GPUs] [geo3k replica 2: 4 GPUs]
+</pre></div>
+</div>
+<p>除非其 <code class="docutils literal notranslate"><span class="pre">per_replica_world_size</span></code> 要求多个节点，否则副本不会跨节点边界。</p>
+<p>副本 GPU 资源束未完全落在单节点内时，看似类似的配置也可能失败。例如，同样使用 <code class="docutils literal notranslate"><span class="pre">n_gpus_per_node=8</span></code>、<code class="docutils literal notranslate"><span class="pre">nnodes=2</span></code>（资源池大小 16），但两个教师配置为</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">a</span></code>：<code class="docutils literal notranslate"><span class="pre">tensor_model_parallel_size=3</span></code>、<code class="docutils literal notranslate"><span class="pre">num_replicas=2</span></code> <span class="math notranslate nohighlight">\(\to\)</span> 共 6 个 GPU</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">b</span></code>：<code class="docutils literal notranslate"><span class="pre">tensor_model_parallel_size=5</span></code>、<code class="docutils literal notranslate"><span class="pre">num_replicas=2</span></code> <span class="math notranslate nohighlight">\(\to\)</span> 共 10 个 GPU</p></li>
+</ul>
+<p>资源池大小仍匹配（<code class="docutils literal notranslate"><span class="pre">6</span> <span class="pre">+</span> <span class="pre">10</span> <span class="pre">=</span> <span class="pre">16</span></code>），但线性资源束布局变为</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>node 0: [a_0: 0,1,2] [a_1: 3,4,5] [b_0: 6,7,...
+node 1:                                     ...,8,9,10] [b_1: 11,12,13,14,15]
+</pre></div>
+</div>
+<p>副本 <code class="docutils literal notranslate"><span class="pre">b_0</span></code> 跨越资源束 <code class="docutils literal notranslate"><span class="pre">[6,</span> <span class="pre">11)</span></code>，同时位于节点 0（资源束 6、7）与节点 1（资源束 8、9、10）。具有 <code class="docutils literal notranslate"><span class="pre">n_gpus_per_node=8</span></code> 的 5-GPU 副本应位于单节点（<code class="docutils literal notranslate"><span class="pre">ceil(5</span> <span class="pre">/</span> <span class="pre">8)</span> <span class="pre">=</span> <span class="pre">1</span></code>），因此 <code class="docutils literal notranslate"><span class="pre">_validate_replica_node_alignment</span></code> 抛出异常。解决方法是调整 <code class="docutils literal notranslate"><span class="pre">num_replicas</span></code> 与各教师推理并行配置。</p>
+<section id="teacher-routing">
+<h4>教师路由<a class="headerlink" href="#teacher-routing" title="Link to this heading"></a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">teacher_key</span></code> 控制路由，必须指定每个样本 <code class="docutils literal notranslate"><span class="pre">non_tensor_batch</span></code> 的顶层字段。<code class="docutils literal notranslate"><span class="pre">data_source</span></code> 是此类字段之一，由数据集加载器设置。上述示例中，<code class="docutils literal notranslate"><span class="pre">teacher_key=data_source</span></code>，因此含 <code class="docutils literal notranslate"><span class="pre">data_source=&quot;openai/gsm8k&quot;</span></code> 的样本路由至 <code class="docutils literal notranslate"><span class="pre">gsm8k</span></code> 教师，含 <code class="docutils literal notranslate"><span class="pre">data_source=&quot;hiyouga/geometry3k&quot;</span></code> 的样本路由至 <code class="docutils literal notranslate"><span class="pre">geo3k</span></code> 教师。</p>
+<p>按数据来源路由时，启用数据打乱。不打乱时，由多个数据集拼接而成的数据集可能连续很长一段只激活一个教师。例如，GSM8K 样本之后是 Geo3K 样本，则 epoch 前半段只用 GSM8K 教师，后半段只用 Geo3K 教师。</p>
+</section>
+</section>
+</section>
+<section id="metrics">
+<h2>指标<a class="headerlink" href="#metrics" title="Link to this heading"></a></h2>
+<p>OPD 在 <code class="docutils literal notranslate"><span class="pre">actor/distillation/*</span></code> 下记录指标。</p>
+<section id="core-metrics">
+<h3>核心指标<a class="headerlink" href="#core-metrics" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">actor/distillation/loss</span></code><br /> 未缩放蒸馏损失。<code class="docutils literal notranslate"><span class="pre">use_task_rewards=true</span></code> 时，将其与 <code class="docutils literal notranslate"><span class="pre">actor/pg_loss</span></code> 比较，以选择 <code class="docutils literal notranslate"><span class="pre">distillation_loss_coef</span></code>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor/distillation/abs_loss</span></code><br /> 蒸馏损失绝对值。主要用于 <code class="docutils literal notranslate"><span class="pre">k1</span></code> 等可带符号的估计器，此时散度可能为负。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor/distillation/loss_min</span></code> / <code class="docutils literal notranslate"><span class="pre">actor/distillation/loss_max</span></code><br /> 批次内最小与最大的逐 token 蒸馏损失。</p></li>
+</ul>
+</section>
+<section id="top-k-metrics">
+<h3>Top-<span class="math notranslate nohighlight">\(k\)</span> 指标<a class="headerlink" href="#top-k-metrics" title="Link to this heading"></a></h3>
+<p>这些指标用于 top-<span class="math notranslate nohighlight">\(k\)</span> 损失模式，例如 <code class="docutils literal notranslate"><span class="pre">forward_kl_topk</span></code>。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">actor/distillation/student_mass</span></code><br />学生赋给教师 top-<span class="math notranslate nohighlight">\(k\)</span> token 的平均概率总量。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor/distillation/teacher_mass</span></code><br />教师赋给自身 top-<span class="math notranslate nohighlight">\(k\)</span> token 的平均概率总量。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor/distillation/student_mass_min</span></code> / <code class="docutils literal notranslate"><span class="pre">actor/distillation/student_mass_max</span></code><br />批次内学生赋给教师 top-<span class="math notranslate nohighlight">\(k\)</span> token 的最小和最大概率总量。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor/distillation/teacher_mass_min</span></code> / <code class="docutils literal notranslate"><span class="pre">actor/distillation/teacher_mass_max</span></code><br />批次内教师赋给自身 top-<span class="math notranslate nohighlight">\(k\)</span> token 的最小和最大概率总量。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor/distillation/overlap_ratio</span></code>教师 top-<span class="math notranslate nohighlight">\(k\)</span> token 同时出现在学生 top-<span class="math notranslate nohighlight">\(k\)</span> token 中的平均比例，在回复 token 上按 <span class="math notranslate nohighlight">\(|\operatorname{TopK}_{\nu}(s_t) \cap \operatorname{TopK}_{\pi_\theta}(s_t)| / k\)</span> 计算。接近 <code class="docutils literal notranslate"><span class="pre">1.0</span></code> 表示在学生访问的状态中，教师和学生的 top-<span class="math notranslate nohighlight">\(k\)</span> token 集合大体一致。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor/distillation/overlap_token_advantage</span></code>在教师 top-<span class="math notranslate nohighlight">\(k\)</span> token 中，同时属于学生 top-<span class="math notranslate nohighlight">\(k\)</span> token 的那些 token 的平均负教师 token KL 贡献。逐 token 值仅在至少有一个重叠 token 的位置上求平均；若所有回复位置均无重叠，则报告为 <code class="docutils literal notranslate"><span class="pre">0.0</span></code>。</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">teacher_mass</span></code> 表示选定 top-<span class="math notranslate nohighlight">\(k\)</span> 覆盖多少教师分布。<code class="docutils literal notranslate"><span class="pre">teacher_mass</span></code> 较低说明 top-<span class="math notranslate nohighlight">\(k\)</span> 近似截掉了大量教师概率质量，可能因为 <span class="math notranslate nohighlight">\(k\)</span> 过小，也可能因优化不稳定，使学生生成低概率序列。</p>
+<p><code class="docutils literal notranslate"><span class="pre">student_mass</span></code> 表示学生为教师偏好的 token 分配多少概率。</p>
+<p>重叠指标遵循 [8] 中的 token 级 top-<span class="math notranslate nohighlight">\(k\)</span> 重叠分析。它们仅用于记录诊断，不改变蒸馏损失或梯度。</p>
+</section>
+</section>
+<section id="debugging">
+<h2>调试<a class="headerlink" href="#debugging" title="Link to this heading"></a></h2>
+<p>调试蒸馏流水线的修改或新增功能时，一个有效方法是让学生与教师使用相同模型。损失应近似为零（因训练/推理引擎差异，不会严格为零）。</p>
+</section>
+<section id="architecture">
+<h2>架构<a class="headerlink" href="#architecture" title="Link to this heading"></a></h2>
+<p>OPD 包含两部分：</p>
+<ol class="arabic simple">
+<li><p><strong>教师对数概率计算</strong> — 作为 agent loop（智能体运行循环） 的一部分，在专用教师资源池上运行。</p></li>
+<li><p><strong>学生优化</strong> — 在训练 worker 上运行，即处理 PPO/GRPO 更新的同一批 actor worker。</p></li>
+</ol>
+<section id="teacher-logprob-computation">
+<h3>教师对数概率计算<a class="headerlink" href="#teacher-logprob-computation" title="Link to this heading"></a></h3>
+<p>教师对数概率计算与 rollout 在 <strong>Agent Loop</strong> 内交错进行。每个样本 rollout 一完成就调用教师（无需批次级屏障），使教师工作与其他样本仍在运行的 rollout 重叠。</p>
+<ol class="arabic">
+<li><p><strong>输入。</strong><code class="docutils literal notranslate"><span class="pre">AgentLoopManager.generate_sequences(prompts:</span> <span class="pre">DataProto)</span></code> 接收一批提示词。</p></li>
+<li><p><strong>在 worker 之间分块。</strong>管理器将批次均分给其 <code class="docutils literal notranslate"><span class="pre">AgentLoopWorker</span></code> actor，再通过 <code class="docutils literal notranslate"><span class="pre">worker.generate_sequences.remote(chunk)</span></code> 分发各块。</p></li>
+<li><p><strong>worker 内逐样本展开。</strong>在 <code class="docutils literal notranslate"><span class="pre">AgentLoopWorker.generate_sequences</span></code> 内，数据块中各样本独立启动一个 asyncio（Python 异步任务库）任务，运行 <code class="docutils literal notranslate"><span class="pre">_run_agent_loop</span></code>。agent loop 在 rollout GPU 上运行，产生 rollout（提示词及回复 token ID）。</p></li>
+<li><p><strong>后处理钩子。</strong><code class="docutils literal notranslate"><span class="pre">_run_agent_loop</span></code> 调用 <code class="docutils literal notranslate"><span class="pre">self._agent_loop_postprocess(...)</span></code>。这里在各样本 rollout 就绪后，立即触发该样本的教师对数概率计算。</p></li>
+<li><p><strong>worker 侧教师分派。</strong><code class="docutils literal notranslate"><span class="pre">_agent_loop_postprocess</span></code> 调用 <code class="docutils literal notranslate"><span class="pre">self._compute_teacher_logprobs(...)</span></code>，使用 <code class="docutils literal notranslate"><span class="pre">sample_kwargs[self.teacher_key]</span></code>（默认 <code class="docutils literal notranslate"><span class="pre">teacher_key=&quot;data_source&quot;</span></code>）从样本非张量字段提取路由值，再调用 <code class="docutils literal notranslate"><span class="pre">self.teacher_server_manager.compute_teacher_logprobs_single(...)</span></code>。</p></li>
+<li><p><strong>选择教师。</strong><code class="docutils literal notranslate"><span class="pre">AsyncTeacherLLMServerManager.compute_teacher_logprobs_single</span></code> 通过 <code class="docutils literal notranslate"><span class="pre">_resolve_teacher_key</span></code> 确定教师：</p>
+<ul class="simple">
+<li><p><strong>单教师</strong>：忽略路由键，使用唯一配置的教师。</p></li>
+<li><p><strong>多教师</strong>：<code class="docutils literal notranslate"><span class="pre">routing_key</span></code> 必须匹配 <code class="docutils literal notranslate"><span class="pre">distillation.teacher_models</span></code> 中配置的教师，否则抛出错误。</p></li>
+</ul>
+<p>使用确定的键索引逐教师的 <code class="docutils literal notranslate"><span class="pre">LLMServerClient</span></code> 字典，选择正确客户端。</p>
+</li>
+<li><p><strong>对数概率计算的采样参数。</strong>管理器使用 <code class="docutils literal notranslate"><span class="pre">max_tokens=1</span></code> 和 <code class="docutils literal notranslate"><span class="pre">prompt_logprobs=topk</span></code>（或 <code class="docutils literal notranslate"><span class="pre">0</span></code>）构造采样参数，使教师计算提示词及回复序列的对数概率，而不是生成新 token。<code class="docutils literal notranslate"><span class="pre">topk</span></code> 设为 <code class="docutils literal notranslate"><span class="pre">distillation.distillation_loss.topk</span></code>，当损失模式需要 top-<span class="math notranslate nohighlight">\(k\)</span>（例如 <code class="docutils literal notranslate"><span class="pre">forward_kl_topk</span></code>）时；否则设为 <code class="docutils literal notranslate"><span class="pre">0</span></code>（仅计算单个采样 token 的对数概率）。</p>
+<p><strong>温度始终强制设为 <code class="docutils literal notranslate"><span class="pre">1.0</span></code></strong>，与配置值无关。<code class="docutils literal notranslate"><span class="pre">prompt_logprobs</span></code> 通过对现有提示词及回复 token 执行前向计算得到，不进行采样，因此温度不影响结果。默认蒸馏配置通过 Hydra 插值复制学生 rollout 温度（<code class="docutils literal notranslate"><span class="pre">temperature:</span> <span class="pre">${oc.select:actor_rollout_ref.rollout.temperature}</span></code>）；当 rollout 温度不为 1.0（如 0.7）时，会悄然设为非 1.0 值。管理器忽略配置值，始终使用 <code class="docutils literal notranslate"><span class="pre">temperature=1.0</span></code>，并在配置值不为 1.0 时记录警告。</p>
+</li>
+<li><p><strong>服务器侧负载均衡。</strong>管理器调用 <code class="docutils literal notranslate"><span class="pre">client.generate(...)</span></code>，通过共享的 <code class="docutils literal notranslate"><span class="pre">GlobalRequestLoadBalancer</span></code> actor 获取后端服务器。</p></li>
+<li><p><strong>后端执行。</strong>使用 vLLM 后端时，选中的服务器是 <code class="docutils literal notranslate"><span class="pre">vLLMHttpServer</span></code> actor；其 <code class="docutils literal notranslate"><span class="pre">generate</span></code> 方法执行前向计算，返回 <code class="docutils literal notranslate"><span class="pre">TokenOutput</span></code>，其中含完整提示词及回复序列的 <code class="docutils literal notranslate"><span class="pre">prompt_ids</span></code> 和 <code class="docutils literal notranslate"><span class="pre">prompt_logprobs</span></code>。SGLang 后端有类似的服务器类。</p></li>
+<li><p><strong>返回路径。</strong><code class="docutils literal notranslate"><span class="pre">compute_teacher_logprobs_single</span></code> 将响应打包为两个张量 <code class="docutils literal notranslate"><span class="pre">teacher_ids</span></code> 和 <code class="docutils literal notranslate"><span class="pre">teacher_logprobs</span></code>，形状均为 <code class="docutils literal notranslate"><span class="pre">(S,</span> <span class="pre">1</span> <span class="pre">or</span> <span class="pre">K)</span></code>，其中 <code class="docutils literal notranslate"><span class="pre">S</span></code> 为序列长度，<code class="docutils literal notranslate"><span class="pre">K</span></code> 为 <code class="docutils literal notranslate"><span class="pre">topk</span></code>（或 <code class="docutils literal notranslate"><span class="pre">1</span></code>）。它们保存在 rollout 输出中，稍后拼接到逐批次的 <code class="docutils literal notranslate"><span class="pre">DataProto</span></code>，供学生训练步骤使用。</p></li>
+</ol>
+</section>
+<section id="student-training">
+<h3>学生训练<a class="headerlink" href="#student-training" title="Link to this heading"></a></h3>
+<p>使用 Agent Loop 产生的 <code class="docutils literal notranslate"><span class="pre">DataProto</span></code>（<code class="docutils literal notranslate"><span class="pre">teacher_logprobs</span></code> 中包含 rollout 与教师对数概率），学生训练步骤如下。</p>
+<ol class="arabic simple">
+<li><p><strong>训练入口。</strong><code class="docutils literal notranslate"><span class="pre">TrainingWorker.train_batch</span></code> 调用 <code class="docutils literal notranslate"><span class="pre">self.engine.train_batch(data,</span> <span class="pre">loss_function=self.loss_fn)</span></code>。启用蒸馏时，在 worker 初始化时将 <code class="docutils literal notranslate"><span class="pre">self.loss_fn</span></code> 绑定为 <code class="docutils literal notranslate"><span class="pre">distillation_ppo_loss</span></code>；否则使用标准的 <code class="docutils literal notranslate"><span class="pre">ppo_loss</span></code>。</p></li>
+<li><p><strong>前向计算与可选的内联 top-k 损失。</strong>训练引擎的前向步骤执行模型前向；对于 top-<span class="math notranslate nohighlight">\(k\)</span> 损失模式（<code class="docutils literal notranslate"><span class="pre">distillation_use_topk=True</span></code>），在完整 logits 张量仍在内存时调用 <code class="docutils literal notranslate"><span class="pre">distillation_ppo_loss</span></code>，<strong>作为 logits 处理器</strong>。这对应 <code class="docutils literal notranslate"><span class="pre">student_logits</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">None</span></code> 分支，位于 <code class="docutils literal notranslate"><span class="pre">distillation_ppo_loss</span></code> 中。该分支分派给 <code class="docutils literal notranslate"><span class="pre">compute_forward_kl_topk</span></code>，各训练引擎（FSDP（完全分片数据并行）与 Megatron（大规模模型训练框架））有独立实现。逐 token 的 <code class="docutils literal notranslate"><span class="pre">distillation_losses</span></code>、<code class="docutils literal notranslate"><span class="pre">student_mass</span></code>、<code class="docutils literal notranslate"><span class="pre">teacher_mass</span></code>、<code class="docutils literal notranslate"><span class="pre">overlap_count</span></code> 和 <code class="docutils literal notranslate"><span class="pre">overlap_token_advantage</span></code> 张量写回 <code class="docutils literal notranslate"><span class="pre">model_output</span></code>，使完整 logits 可在最终损失步骤之前释放。重叠张量仅用于记录日志。</p></li>
+<li><p><strong>最终损失。</strong>前向结束后，引擎使用 <code class="docutils literal notranslate"><span class="pre">model_output</span></code> 调用损失函数（完整 logits 已释放）；这对应 <code class="docutils literal notranslate"><span class="pre">student_logits</span> <span class="pre">is</span> <span class="pre">None</span></code> 分支，位于 <code class="docutils literal notranslate"><span class="pre">distillation_ppo_loss</span></code> 中，其中：</p>
+<ol class="arabic simple">
+<li><p><strong>逐 token 蒸馏损失</strong>由 <code class="docutils literal notranslate"><span class="pre">distillation_loss(...)</span></code> 产生，通过 <code class="docutils literal notranslate"><span class="pre">get_distillation_loss_fn(loss_mode)</span></code> 分派给已注册的蒸馏损失之一。</p></li>
+<li><p><strong>可选截限。</strong>若设置 <code class="docutils literal notranslate"><span class="pre">loss_max_clamp</span></code>，将逐 token 损失限制在 <code class="docutils literal notranslate"><span class="pre">[-clamp,</span> <span class="pre">+clamp]</span></code>（尤其 k1 可能为负）。</p></li>
+<li><p><strong>聚合模式</strong> — 由 <code class="docutils literal notranslate"><span class="pre">use_policy_gradient</span></code> 控制：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">False</span></code>（GKD OPD）：直接对 <code class="docutils literal notranslate"><span class="pre">distillation_losses</span></code> 反向传播。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">True</span></code>（PG OPD）：将 <code class="docutils literal notranslate"><span class="pre">-distillation_losses</span></code> 作为优势值，执行 PPO 风格的裁剪重要性采样。</p></li>
+</ul>
+</li>
+<li><p><strong>结合任务奖励。</strong>通过 <code class="docutils literal notranslate"><span class="pre">ppo_loss(...)</span></code>，根据 rollout 的任务奖励计算标准 PPO 策略损失。若 <code class="docutils literal notranslate"><span class="pre">use_task_rewards=False</span></code>，将其置零；否则最终损失为 <code class="docutils literal notranslate"><span class="pre">policy_loss</span> <span class="pre">+</span> <span class="pre">distillation_loss_coef</span> <span class="pre">*</span> <span class="pre">distill_loss</span></code>。</p></li>
+</ol>
+</li>
+</ol>
+<p>返回的标量损失由 <code class="docutils literal notranslate"><span class="pre">engine.train_batch</span></code> 用于反向传播。</p>
+</section>
+</section>
+<section id="files">
+<h2>文件<a class="headerlink" href="#files" title="Link to this heading"></a></h2>
+<section id="core-implementation">
+<h3><strong>核心实现</strong><a class="headerlink" href="#core-implementation" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">verl/experimental/teacher_loop/teacher_model.py</span></code> — <code class="docutils literal notranslate"><span class="pre">MultiTeacherModelManager</span></code> 和 <code class="docutils literal notranslate"><span class="pre">TeacherModelManager</span></code>；在专用教师资源池启动教师推理副本，公开逐教师的 <code class="docutils literal notranslate"><span class="pre">LLMServerClient</span></code> 工厂</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verl/experimental/teacher_loop/teacher_manager.py</span></code> — <code class="docutils literal notranslate"><span class="pre">AsyncTeacherLLMServerManager</span></code>；路由逐样本教师调用（单教师或多教师），构造教师采样参数</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verl/experimental/agent_loop/agent_loop.py</span></code> — <code class="docutils literal notranslate"><span class="pre">AgentLoopWorker._compute_teacher_logprobs</span></code>；从 <code class="docutils literal notranslate"><span class="pre">_agent_loop_postprocess</span></code> 分派逐样本教师调用，将 <code class="docutils literal notranslate"><span class="pre">teacher_logprobs</span></code> 打包进 rollout 输出</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verl/trainer/distillation/fsdp/losses.py</span></code> — FSDP 后端 <code class="docutils literal notranslate"><span class="pre">compute_forward_kl_topk</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verl/trainer/distillation/megatron/losses.py</span></code> — Megatron 后端 <code class="docutils literal notranslate"><span class="pre">compute_forward_kl_topk</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verl/workers/engine_workers.py</span></code> — <code class="docutils literal notranslate"><span class="pre">ActorRolloutRefWorker.init_model</span></code>；启用蒸馏时，将 <code class="docutils literal notranslate"><span class="pre">distillation_ppo_loss</span></code> 绑定为 actor 的 <code class="docutils literal notranslate"><span class="pre">loss_fn</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verl/workers/engine/{fsdp,megatron}/transformer_impl.py</span></code> — 训练引擎前向步骤；首先调用 <code class="docutils literal notranslate"><span class="pre">distillation_ppo_loss</span></code> 作为 logits 处理器（top-<span class="math notranslate nohighlight">\(k\)</span> 模式），随后再次调用作为最终损失</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verl/trainer/main_ppo.py</span></code> — <code class="docutils literal notranslate"><span class="pre">is_distillation_enabled</span></code> 门控；分配专用 <code class="docutils literal notranslate"><span class="pre">teacher_pool</span></code> 资源池</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verl/trainer/ppo/ray_trainer.py</span></code> — 构造 <code class="docutils literal notranslate"><span class="pre">MultiTeacherModelManager</span></code>，将其 <code class="docutils literal notranslate"><span class="pre">get_client()</span></code> 字典交给 <code class="docutils literal notranslate"><span class="pre">AgentLoopWorker(...</span> <span class="pre">teacher_client=...)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verl/workers/rollout/llm_server.py</span></code> — <code class="docutils literal notranslate"><span class="pre">LLMServerClient</span></code>，用于学生 rollout 和教师对数概率计算</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verl/workers/rollout/router.py</span></code> — 可插拔路由器（<code class="docutils literal notranslate"><span class="pre">GlobalRequestLoadBalancer</span></code>、<code class="docutils literal notranslate"><span class="pre">get_router_handle</span></code>），选择后端服务器</p></li>
+</ul>
+</section>
+<section id="configuration-files">
+<h3><strong>配置文件</strong><a class="headerlink" href="#configuration-files" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">verl/trainer/config/distillation/distillation.yaml</span></code> — <code class="docutils literal notranslate"><span class="pre">distillation.*</span></code> 配置树的 YAML 默认值</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verl/workers/config/distillation.py</span></code> — dataclass（数据类）配置模式（<code class="docutils literal notranslate"><span class="pre">DistillationConfig</span></code>、<code class="docutils literal notranslate"><span class="pre">DistillationLossConfig</span></code>、<code class="docutils literal notranslate"><span class="pre">DistillationTeacherModelConfig</span></code>）</p></li>
+</ul>
+</section>
+<section id="documentation">
+<h3><strong>文档</strong><a class="headerlink" href="#documentation" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">docs/algo/opd.md</span></code> — 本文档</p></li>
+</ul>
+</section>
+<section id="example-scripts">
+<h3><strong>示例脚本</strong><a class="headerlink" href="#example-scripts" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">examples/on_policy_distillation_trainer/README.md</span></code> — 脚本索引</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">examples/on_policy_distillation_trainer/run_qwen3_8b_fsdp.sh</span></code> — 文本、vLLM rollout、FSDP 学生、单教师</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">examples/on_policy_distillation_trainer/run_qwen3_8b_megatron.sh</span></code> — 文本、vLLM rollout、Megatron 学生、单教师</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">examples/on_policy_distillation_trainer/run_qwen3_vl_8b_fsdp.sh</span></code> — VL（视觉语言）学生/教师、vLLM rollout、FSDP 学生</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">examples/on_policy_distillation_trainer/run_qwen3_8b_mopd_fsdp.sh</span></code> — 多教师（gsm8k 文本 + geo3k 视觉语言），按 <code class="docutils literal notranslate"><span class="pre">data_source</span></code> 路由</p></li>
+</ul>
+</section>
+<section id="tests">
+<h3><strong>测试</strong><a class="headerlink" href="#tests" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">tests/workers/test_distillation_topk_symmetry_on_cpu.py</span></code> — top-k 损失对称性及重叠指标检查</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tests/utils/test_special_megatron_kl_loss_tp.py</span></code> — 张量并行下的 Megatron KL 损失和重叠指标</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tests/special_e2e/run_v1_separate_async_opd.sh</span></code> — 在 V1 separate_async 训练器上端到端多教师 OPD</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="dppo.html" class="btn btn-neutral float-left" title="Divergence Proximal Policy Optimization (DPPO)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="dro.html" class="btn btn-neutral float-right" title="Direct Reward Optimization" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024 ByteDance Seed Foundation MLSys Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

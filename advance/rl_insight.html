@@ -1,0 +1,446 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练 &mdash; verl  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=27552b18" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/runllm-widget.js?v=53011e60"></script>
+      <script src="../_static/js/resizable-sidebar.js?v=5610fd81"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="SkipManager: Skip everything in the RL pipeline." href="skip_manager.html" />
+    <link rel="prev" title="Trace Function Usage Instructions" href="rollout_trace.html" /> 
+<script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/advance/rl_insight.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../chinese-font.css"><script defer src="../offline.js"></script></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            verl
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">快速开始</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../start/install.html">安装</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">快速入门：在 GSM8K（小学数学题数据集）上进行 PPO（近端策略优化）训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/multinode.html">多节点训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/ray_debug_tutorial.html">Ray（分布式计算框架）调试教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/more_resources.html">更多资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/agentic_rl.html">Agentic RL（智能体强化学习）训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">编程指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../extend_guide.html">如何扩展 verl（大模型强化学习训练框架）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hybrid_flow.html">HybridFlow（混合流）编程指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../single_controller.html">The Design of <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">数据准备</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/prepare_data.html">准备后训练数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/reward_function.html">为数据集实现奖励函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">配置</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/config.html">配置说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/skypilot_examples.html">SkyPilot（集群任务管理工具）示例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">算法</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../algo/ppo.html">Proximal Policy Optimization（近端策略优化，PPO（近端策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/grpo.html">Group Relative Policy Optimization（组相对策略优化，GRPO（组相对策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dapo.html">实践方案：Decoupled Clip and Dynamic Sampling Policy Optimization（解耦裁剪与动态采样策略优化，DAPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/spin.html">实践方案：Self-Play Fine-Tuning（自博弈微调，SPIN）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/sppo.html">实践方案：Self-Play Preference Optimization（自博弈偏好优化，SPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/entropy.html">实践方案：熵机制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opo.html">On-Policy RL（强化学习） with Optimal Reward Baseline（使用最优奖励基线的同策略强化学习，OPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/baseline.html">算法基线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/gpg.html">GPG：Group Policy Gradient（组策略梯度）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr.html">Rollout Correction（策略采样分布修正）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr_math.html">Mathematical Formulations of Rollout Correction Methods in <code class="docutils literal notranslate"><span class="pre">verl</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/otb.html">Optimal Token Baseline（最优词元基线，OTB）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dppo.html">Divergence Proximal Policy Optimization（散度近端策略优化，DPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opd.html">On-Policy Distillation（同策略蒸馏，OPD）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dro.html">Direct Reward Optimization（直接奖励优化）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/torchtitan_workers.html">TorchTitan（PyTorch（深度学习框架） 原生大模型训练框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/sglang_worker.html">SGLang（大模型推理与服务框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/trtllm_worker.html">TensorRT-LLM（大模型推理优化框架） 后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">性能调优指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../perf/dpsk.html">训练 DeepSeek 671b</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dynamic_context_parallel.html">Dynamic Context Parallelism（动态上下文并行）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/best_practices.html">Verl LLM（大语言模型）最佳实践（DAPO（解耦裁剪与动态采样策略优化）+ Qwen3-235B（通义千问模型））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/perf_tuning.html">性能调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/rollout_kv_offload.html">通过 Mooncake-Store 卸载 Rollout KV Cache</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../README_vllm0.8.html">升级到 vLLM（大模型推理引擎）&gt;= 0.8</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/device_tuning.html">RL（强化学习）所需硬件资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/verl_profiler_system.html">verl（大模型强化学习训练框架） Profiler System（性能剖析系统）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/nsight_profiling.html">verl（大模型强化学习训练框架） 中的 NVIDIA（英伟达） Nsight Systems（系统性能剖析工具）profiling（性能剖析）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/torch_profiling.html">verl（大模型强化学习训练框架） 中的 PyTorch（深度学习框架） Profiling（性能剖析）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">添加新模型</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">低精度</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="checkpoint.html">使用 Checkpoint（检查点）支持容错训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rope.html">RoPE Scaling（旋转位置编码缩放）覆盖配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="attention_implementation.html">覆盖注意力实现</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ppo_lora.html">支持 LoRA（低秩适配）的 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/multiturn.html">多轮 Rollout（轨迹采样）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="placement.html">Ray（分布式计算框架）API（应用编程接口）设计教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dpo_extension.html">扩展到其他 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#when-to-use">适用场景</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#step-1-install-and-start-rl-insight">步骤 1：安装并启动 RL-Insight</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#install-monitor-services">安装监控服务</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#step-2-enable-rl-insight-in-verl">步骤 2：在 verl 中启用 RL-Insight</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#step-3-monitor-rollout-and-transferqueue-metrics">步骤 3：监控 Rollout 与 TransferQueue 指标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#step-4-add-hardware-metrics-optional">步骤 4：添加硬件指标（可选）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#view-dashboards">查看仪表盘</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#troubleshooting">故障排查</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#related-documentation">相关文档</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="agent_loop.html">Agent Loop（智能体运行循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reward_loop.html">Reward Loop（奖励计算循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="grafana_prometheus.html">使用 Prometheus（指标采集系统）和 Grafana（监控可视化平台）监控 Rollout（策略采样生成）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mtp.html">在 SFT（监督微调）/RL（强化学习）训练与推理中使用 MTP（多 token 预测）的指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="determinism.html">用于可复现 RL（强化学习）训练的完全确定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fsdp_turbo_backend.html">FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">硬件支持</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../hardware/multi_chip_support.html">多芯片支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ascend_tutorial/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/data.html">数据接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/single_controller.html">Single Controller（单控制器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/trainer.html">Trainer（训练器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/utils.html">工具函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">博客</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../blog/v0.7.html">verl（大模型强化学习训练框架） 0.7 发布博客</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">常见问题</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../faq/faq.html">常见问题</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">贡献</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/editing-agent-instructions.html">编辑 Agent Instructions（智能体指令）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发笔记</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/sandbox_fusion.html">Sandbox Fusion（代码沙箱服务）工具集成</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动端导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">verl</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/advance/rl_insight.md.txt" rel="nofollow"> 查看原文源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="use-rl-insight-to-monitor-training">
+<h1>使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练<a class="headerlink" href="#use-rl-insight-to-monitor-training" title="Link to this heading"></a></h1>
+<p>最后更新：07/15/2026。</p>
+<p><a class="reference external" href="https://github.com/verl-project/rl-insight">RL-Insight</a> 为 RL（强化学习）训练提供在线可观测性。在 verl（大模型强化学习训练框架） 中，它可接收训练器标量指标、异步 rollout（策略采样生成）引擎指标、TransferQueue（传输队列）指标以及 rollout 状态追踪，然后在 RL-Insight 服务器管理的 Grafana（监控可视化平台）仪表盘中展示。</p>
+<section id="when-to-use">
+<h2>适用场景<a class="headerlink" href="#when-to-use" title="Link to this heading"></a></h2>
+<p>希望用统一监控视图查看以下信息时，可使用 RL-Insight：</p>
+<ul class="simple">
+<li><p>奖励、损失和吞吐量等训练器指标</p></li>
+<li><p>异步 vLLM（大模型推理引擎）或 SGLang（大模型推理与服务框架）rollout 服务器指标</p></li>
+<li><p>启用 TransferQueue 时的 TransferQueue 指标</p></li>
+<li><p>rollout 生成前后的 RL 状态时间线</p></li>
+<li><p>CPU（中央处理器）、内存、网络和 Ascend NPU（昇腾神经网络处理器）硬件指标</p></li>
+</ul>
+</section>
+<section id="step-1-install-and-start-rl-insight">
+<h2>步骤 1：安装并启动 RL-Insight<a class="headerlink" href="#step-1-install-and-start-rl-insight" title="Link to this heading"></a></h2>
+<p>在监控服务器运行的环境中安装 RL-Insight，优先使用最新源码版本：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"git+https://github.com/verl-project/rl-insight.git"</span>
+</pre></div>
+</div>
+<p>或安装已发布的包：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"rl-insight&gt;=0.2.0"</span>
+</pre></div>
+</div>
+<section id="install-monitor-services">
+<h3>安装监控服务<a class="headerlink" href="#install-monitor-services" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">rl-insight</span> <span class="pre">server</span> <span class="pre">install</span></code> 将 Prometheus（指标采集系统）、Tempo（追踪存储系统）和 Grafana 下载到 <code class="docutils literal notranslate"><span class="pre">~/.rl-insight/services</span></code>。运行此命令的机器需要能够访问 <strong>GitHub（代码托管平台）发布资源</strong>以及 <strong><code class="docutils literal notranslate"><span class="pre">dl.grafana.com</span></code></strong>。</p>
+<p>如果该机器能够访问这些主机：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rl-insight<span class="w"> </span>server<span class="w"> </span>install
+rl-insight<span class="w"> </span>server<span class="w"> </span>start
+</pre></div>
+</div>
+<p>如果不能访问（在隔离或受限集群中很常见），请先在联网机器上下载归档文件，再复制到 RL-Insight 主机，从包含三个归档文件的本地目录安装。下面的 <code class="docutils literal notranslate"><span class="pre">/path/to/archives</span></code> 仅为示例路径，可使用任意目录，只要将这三个包放在同一个目录中。</p>
+<p><code class="docutils literal notranslate"><span class="pre">linux-amd64</span></code> 的默认下载 URL（安装器版本）：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>服务</p></th>
+<th class="head"><p>版本</p></th>
+<th class="head"><p>下载 URL</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Prometheus</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2.54.1</span></code></p></td>
+<td><p>https://github.com/prometheus/prometheus/releases/download/v2.54.1/prometheus-2.54.1.linux-amd64.tar.gz</p></td>
+</tr>
+<tr class="row-odd"><td><p>Tempo</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2.6.1</span></code></p></td>
+<td><p>https://github.com/grafana/tempo/releases/download/v2.6.1/tempo_2.6.1_linux_amd64.tar.gz</p></td>
+</tr>
+<tr class="row-even"><td><p>Grafana</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">13.0.0</span></code></p></td>
+<td><p>https://dl.grafana.com/oss/release/grafana-13.0.0.linux-amd64.tar.gz</p></td>
+</tr>
+</tbody>
+</table>
+<p>对于 <code class="docutils literal notranslate"><span class="pre">linux-arm64</span></code>，将文件名和 URL 中的 <code class="docutils literal notranslate"><span class="pre">amd64</span></code> 替换为 <code class="docutils literal notranslate"><span class="pre">arm64</span></code>（Tempo 在归档名中使用 <code class="docutils literal notranslate"><span class="pre">linux_arm64</span></code>）。文件名必须完全匹配。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rl-insight<span class="w"> </span>server<span class="w"> </span>install<span class="w"> </span>--local-archive<span class="w"> </span>/path/to/archives
+rl-insight<span class="w"> </span>server<span class="w"> </span>start
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">rl-insight</span> <span class="pre">server</span> <span class="pre">start</span></code> 打印检测到的服务器 IP、Grafana URL 和相关端点。后续步骤请使用该 IP。RL-Insight 默认使用：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>服务</p></th>
+<th class="head"><p>默认端口</p></th>
+<th class="head"><p>用途</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>RL-Insight 服务器</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">18080</span></code></p></td>
+<td><p>接收指标与追踪注册</p></td>
+</tr>
+<tr class="row-odd"><td><p>Prometheus</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">9090</span></code></p></td>
+<td><p>存储与查询指标</p></td>
+</tr>
+<tr class="row-even"><td><p>Tempo</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3200</span></code></p></td>
+<td><p>存储追踪</p></td>
+</tr>
+<tr class="row-odd"><td><p>Grafana</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3000</span></code></p></td>
+<td><p>显示仪表盘</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="step-2-enable-rl-insight-in-verl">
+<h2>步骤 2：在 verl 中启用 RL-Insight<a class="headerlink" href="#step-2-enable-rl-insight-in-verl" title="Link to this heading"></a></h2>
+<p>提交训练作业前，设置 RL-Insight 服务器地址。<code class="docutils literal notranslate"><span class="pre">&lt;server-ip&gt;</span></code> 必须是运行 <code class="docutils literal notranslate"><span class="pre">rl-insight</span> <span class="pre">server</span> <span class="pre">start</span></code> 的机器 IP（该命令打印的地址），且训练进程必须能够访问：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">RL_INSIGHT_SERVER_URL</span><span class="o">=</span><span class="s2">"http://&lt;server-ip&gt;:18080"</span>
+</pre></div>
+</div>
+<p>多节点 Ray（分布式计算框架）集群中，将该变量加入随 verl 作业提交的运行环境文件，通常为 <code class="docutils literal notranslate"><span class="pre">verl/trainer/runtime_env.yaml</span></code>。这会将 RL-Insight 服务器地址传递给每个节点上的 worker（工作进程）：</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">env_vars</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">RL_INSIGHT_SERVER_URL</span><span class="p">:</span><span class="w"> </span><span class="s">"http://&lt;server-ip&gt;:18080"</span>
+</pre></div>
+</div>
+<p>如果启动脚本通过 <code class="docutils literal notranslate"><span class="pre">ray</span> <span class="pre">job</span> <span class="pre">submit</span> <span class="pre">--runtime-env</span></code> 传入其他文件，请改为将变量加入那个文件。</p>
+<p>将 <code class="docutils literal notranslate"><span class="pre">rl_insight</span></code> 加入 <code class="docutils literal notranslate"><span class="pre">trainer.logger</span></code>。启用 <code class="docutils literal notranslate"><span class="pre">rl_insight</span></code> 时，verl 设置 <code class="docutils literal notranslate"><span class="pre">VERL_RL_INSIGHT_ENABLE=1</span></code>，并在所有使用它的进程中初始化 RL-Insight 客户端。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>verl.trainer.main_ppo<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>trainer.logger<span class="o">=</span><span class="s1">'["console","rl_insight"]'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>trainer.project_name<span class="o">=</span>verl<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>trainer.experiment_name<span class="o">=</span>ppo_rl_insight<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>...
+</pre></div>
+</div>
+<p>训练器标量指标通过日志后端自动上报到 RL-Insight。</p>
+</section>
+<section id="step-3-monitor-rollout-and-transferqueue-metrics">
+<h2>步骤 3：监控 Rollout 与 TransferQueue 指标<a class="headerlink" href="#step-3-monitor-rollout-and-transferqueue-metrics" title="Link to this heading"></a></h2>
+<p>对于 rollout 引擎和 TransferQueue 指标，请保持 rollout 统计开启，并公开 TransferQueue 指标端点：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>verl.trainer.main_ppo<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>trainer.logger<span class="o">=</span><span class="s1">'["console","rl_insight"]'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>actor_rollout_ref.rollout.disable_log_stats<span class="o">=</span>False<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>transfer_queue.metrics.enabled<span class="o">=</span>True<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>...
+</pre></div>
+</div>
+<p>rollout 副本或 TransferQueue 指标端点启动时，verl 将其注册到 RL-Insight。同时，对 vLLM 和 SGLang rollout worker 的生成路径添加 RL-Insight 状态追踪。</p>
+</section>
+<section id="step-4-add-hardware-metrics-optional">
+<h2>步骤 4：添加硬件指标（可选）<a class="headerlink" href="#step-4-add-hardware-metrics-optional" title="Link to this heading"></a></h2>
+<p>要监控 CPU、内存、网络或 Ascend NPU 指标，请按照 <a class="reference external" href="https://github.com/verl-project/rl-insight/blob/main/docs/monitor/hardware/index.md">RL-Insight Hardware Monitoring guide</a> 操作。该指南介绍如何安装或复用 exporter（指标导出器），并向 RL-Insight 注册其监控端点。</p>
+</section>
+<section id="view-dashboards">
+<h2>查看仪表盘<a class="headerlink" href="#view-dashboards" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>查看 <code class="docutils literal notranslate"><span class="pre">rl-insight</span> <span class="pre">server</span> <span class="pre">start</span></code> 的终端输出，打开打印的 Grafana URL。默认是 <code class="docutils literal notranslate"><span class="pre">http://&lt;server-ip&gt;:3000</span></code>，其中 <code class="docutils literal notranslate"><span class="pre">&lt;server-ip&gt;</span></code> 是 RL-Insight 主机。</p></li>
+<li><p>使用默认凭据登录：</p>
+<ul class="simple">
+<li><p>用户名：<code class="docutils literal notranslate"><span class="pre">admin</span></code></p></li>
+<li><p>密码：<code class="docutils literal notranslate"><span class="pre">admin</span></code></p></li>
+</ul>
+</li>
+<li><p>在左侧导航中打开 <strong>Dashboards（仪表盘）</strong>，再打开 <strong>RL-Insight</strong> 文件夹。</p></li>
+<li><p>选择与当前运行相符的仪表盘，例如：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">verl_trainer_v1_with_vllm_engine</span></code> 用于 vLLM rollout</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verl_trainer_v1_with_sglang_engine</span></code> 用于 SGLang rollout</p></li>
+</ul>
+</li>
+<li><p>训练仍在运行时，将时间范围设为近期窗口，例如 <strong>Last 5 minutes（最近 5 分钟）</strong> / <strong>Last 15 minutes（最近 15 分钟）</strong>。</p></li>
+</ol>
+<p>仪表盘应包含训练指标、rollout 指标、启用时的 TransferQueue 指标，以及 rollout 状态时间线。示例视图：</p>
+<p><strong>RL 状态时间线（同步模式）</strong></p>
+<p><img alt="sync timeline" src="https://github.com/mengchengTang/verl-data/raw/master/sync_timeline.png" /></p>
+<p><strong>RL 状态时间线（分离异步模式）</strong></p>
+<p><img alt="separate async timeline" src="https://github.com/mengchengTang/verl-data/raw/master/separate_async_timeline.png" /></p>
+<p><strong>跨副本推理引擎指标</strong></p>
+<p><img alt="infer engine metric of all replicas" src="https://github.com/mengchengTang/verl-data/raw/master/infer_engine_metric_of_all_replica.png" /></p>
+<p><strong>TransferQueue 指标</strong></p>
+<p><img alt="transfer queue metric" src="https://github.com/mengchengTang/verl-data/raw/master/transfer_queue_metric.png" /></p>
+<p><strong>CPU 硬件指标</strong></p>
+<p><img alt="CPU hardware metrics" src="https://github.com/mengchengTang/verl-data/blob/master/cpu%E6%8C%87%E6%A0%87.png?raw=1" /></p>
+</section>
+<section id="troubleshooting">
+<h2>故障排查<a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>训练器指标未出现时，检查 <code class="docutils literal notranslate"><span class="pre">trainer.logger</span></code> 是否包含 <code class="docutils literal notranslate"><span class="pre">rl_insight</span></code>，以及 <code class="docutils literal notranslate"><span class="pre">RL_INSIGHT_SERVER_URL</span></code> 是否指向运行 <code class="docutils literal notranslate"><span class="pre">rl-insight</span> <span class="pre">server</span> <span class="pre">start</span></code> 的机器。</p></li>
+<li><p>rollout 指标未出现时，检查是否设置 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.disable_log_stats=False</span></code>。</p></li>
+<li><p>TransferQueue 指标未出现时，检查是否设置 <code class="docutils literal notranslate"><span class="pre">transfer_queue.metrics.enabled=True</span></code>。</p></li>
+<li><p>如果 <code class="docutils literal notranslate"><span class="pre">server</span> <span class="pre">install</span></code> 下载包失败，请使用上文离线 <code class="docutils literal notranslate"><span class="pre">--local-archive</span></code> 路径。</p></li>
+</ul>
+<p>RL-Insight 服务器的更多安装细节见 <a class="reference external" href="https://github.com/verl-project/rl-insight/blob/main/docs/monitor/server_installation.md">RL-Insight server installation guide</a> 和 <a class="reference external" href="https://github.com/verl-project/rl-insight/blob/main/docs/monitor/quick_start.md">quick start</a>。</p>
+</section>
+<section id="related-documentation">
+<h2>相关文档<a class="headerlink" href="#related-documentation" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/verl-project/rl-insight/blob/main/docs/monitor/agent_loop_protocol.md">Agent Loop protocol</a></p></li>
+<li><p><a class="reference external" href="https://github.com/verl-project/uni-agent/blob/main/docs/source/concepts/rl-insight-integration.md">Uni-Agent RL-Insight instrumentation guide</a></p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="rollout_trace.html" class="btn btn-neutral float-left" title="Trace Function Usage Instructions" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="skip_manager.html" class="btn btn-neutral float-right" title="SkipManager: Skip everything in the RL pipeline." accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024 ByteDance Seed Foundation MLSys Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

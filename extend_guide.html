@@ -1,0 +1,523 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>如何扩展 verl（大模型强化学习训练框架） &mdash; verl  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=27552b18" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/js/runllm-widget.js?v=53011e60"></script>
+      <script src="_static/js/resizable-sidebar.js?v=5610fd81"></script>
+    <script src="_static/js/theme.js"></script>
+    <script src="_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="HybridFlow Programming Guide" href="hybrid_flow.html" />
+    <link rel="prev" title="Agentic RL Training" href="start/agentic_rl.html" /> 
+<script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/extend_guide.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="chinese-font.css"><script defer src="offline.js"></script></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            verl
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">快速开始</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="start/install.html">安装</a></li>
+<li class="toctree-l1"><a class="reference internal" href="start/quickstart.html">快速入门：在 GSM8K（小学数学题数据集）上进行 PPO（近端策略优化）训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="start/multinode.html">多节点训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="start/ray_debug_tutorial.html">Ray（分布式计算框架）调试教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="start/more_resources.html">更多资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="start/agentic_rl.html">Agentic RL（智能体强化学习）训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">编程指南</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">如何扩展 verl（大模型强化学习训练框架）</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#rl-researcher">RL（强化学习）研究者</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#how-do-i-extend-verl-to-support-my-own-reward-function">如何扩展 verl 以支持自己的奖励函数？</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#how-do-i-extend-verl-to-support-my-own-tool-calls">如何扩展 verl 以支持自己的工具调用？</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#toolagentloop-doesn-t-meet-my-requirements-how-do-i-extend-verl-to-support-my-own-agent-loop">ToolAgentLoop 不满足需求时，如何扩展 verl 支持自己的 agent Loop？</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#i-m-doing-async-training-how-do-i-customize-my-own-replay-buffer-sampling-strategy">异步训练时，如何自定义 replay buffer（经验回放缓冲区）的采样策略？</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#how-do-i-customize-sync-async-trainer-behavior">如何自定义同步/异步 trainer 的行为？</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#how-do-i-run-custom-code-when-the-trainer-checkpoints">如何在 trainer 保存检查点时运行自定义代码？</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#agent-framework-developer">智能体框架开发者</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#how-do-i-replace-verl-s-agentloopmanager-with-my-own-agent-framework">如何用自己的智能体框架替换 verl 的 AgentLoopManager？</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#i-want-to-train-my-model-with-claude-code-codex-trae-etc-how-do-i-integrate-these-agent-frameworks-in-blackbox">想用 Claude code/Codex/Trae 等训练模型，如何以 blackbox（黑盒）方式集成这些智能体框架？</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#training-inference-framework-developer">训练/推理框架开发者</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#i-m-an-inference-framework-developer-how-do-i-extend-verl-to-support-my-own-inference-framework">作为推理框架开发者，如何扩展 verl 支持自己的推理框架？</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#i-m-a-training-framework-developer-how-do-i-extend-verl-to-support-my-own-training-framework">作为训练框架开发者，如何扩展 verl 支持自己的训练框架？</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#i-m-a-hardware-vendor-how-do-i-extend-verl-to-support-my-own-chip">作为硬件厂商，如何扩展 verl 支持自己的芯片？</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="hybrid_flow.html">HybridFlow（混合流）编程指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="single_controller.html">The Design of <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">数据准备</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="preparation/prepare_data.html">准备后训练数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preparation/reward_function.html">为数据集实现奖励函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">配置</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="examples/config.html">配置说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/gsm8k_example.html">GSM8K 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/multi_modal_example.html">多模态示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/skypilot_examples.html">SkyPilot（集群任务管理工具）示例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">算法</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="algo/ppo.html">Proximal Policy Optimization（近端策略优化，PPO（近端策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algo/grpo.html">Group Relative Policy Optimization（组相对策略优化，GRPO（组相对策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algo/dapo.html">实践方案：Decoupled Clip and Dynamic Sampling Policy Optimization（解耦裁剪与动态采样策略优化，DAPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algo/spin.html">实践方案：Self-Play Fine-Tuning（自博弈微调，SPIN）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algo/sppo.html">实践方案：Self-Play Preference Optimization（自博弈偏好优化，SPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algo/entropy.html">实践方案：熵机制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algo/opo.html">On-Policy RL（强化学习） with Optimal Reward Baseline（使用最优奖励基线的同策略强化学习，OPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algo/baseline.html">算法基线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algo/gpg.html">GPG：Group Policy Gradient（组策略梯度）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algo/rollout_corr.html">Rollout Correction（策略采样分布修正）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algo/rollout_corr_math.html">Mathematical Formulations of Rollout Correction Methods in <code class="docutils literal notranslate"><span class="pre">verl</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="algo/otb.html">Optimal Token Baseline（最优词元基线，OTB）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algo/dppo.html">Divergence Proximal Policy Optimization（散度近端策略优化，DPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algo/opd.html">On-Policy Distillation（同策略蒸馏，OPD）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algo/dro.html">Direct Reward Optimization（直接奖励优化）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="workers/model_engine.html">Model Engine（模型引擎）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="workers/torchtitan_workers.html">TorchTitan（PyTorch（深度学习框架） 原生大模型训练框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="workers/sglang_worker.html">SGLang（大模型推理与服务框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="workers/trtllm_worker.html">TensorRT-LLM（大模型推理优化框架） 后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">性能调优指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="perf/dpsk.html">训练 DeepSeek 671b</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/dynamic_context_parallel.html">Dynamic Context Parallelism（动态上下文并行）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="perf/best_practices.html">Verl LLM（大语言模型）最佳实践（DAPO（解耦裁剪与动态采样策略优化）+ Qwen3-235B（通义千问模型））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="perf/perf_tuning.html">性能调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="perf/rollout_kv_offload.html">通过 Mooncake-Store 卸载 Rollout KV Cache</a></li>
+<li class="toctree-l1"><a class="reference internal" href="README_vllm0.8.html">升级到 vLLM（大模型推理引擎）&gt;= 0.8</a></li>
+<li class="toctree-l1"><a class="reference internal" href="perf/device_tuning.html">RL（强化学习）所需硬件资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="perf/verl_profiler_system.html">verl（大模型强化学习训练框架） Profiler System（性能剖析系统）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="perf/nsight_profiling.html">verl（大模型强化学习训练框架） 中的 NVIDIA（英伟达） Nsight Systems（系统性能剖析工具）profiling（性能剖析）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="perf/torch_profiling.html">verl（大模型强化学习训练框架） 中的 PyTorch（深度学习框架） Profiling（性能剖析）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">添加新模型</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">低精度</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="advance/checkpoint.html">使用 Checkpoint（检查点）支持容错训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/rope.html">RoPE Scaling（旋转位置编码缩放）覆盖配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/attention_implementation.html">覆盖注意力实现</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/ppo_lora.html">支持 LoRA（低秩适配）的 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sglang_multiturn/multiturn.html">多轮 Rollout（轨迹采样）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/placement.html">Ray（分布式计算框架）API（应用编程接口）设计教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/dpo_extension.html">扩展到其他 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/grafana_prometheus.html">使用 Prometheus（指标采集系统）和 Grafana（监控可视化平台）监控 Rollout（策略采样生成）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/mtp.html">在 SFT（监督微调）/RL（强化学习）训练与推理中使用 MTP（多 token 预测）的指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/determinism.html">用于可复现 RL（强化学习）训练的完全确定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/fsdp_turbo_backend.html">FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">硬件支持</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="hardware/multi_chip_support.html">多芯片支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ascend_tutorial/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api/data.html">数据接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/single_controller.html">Single Controller（单控制器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/trainer.html">Trainer（训练器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/utils.html">工具函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">博客</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="blog/v0.7.html">verl（大模型强化学习训练框架） 0.7 发布博客</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">常见问题</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="faq/faq.html">常见问题</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">贡献</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="contributing/editing-agent-instructions.html">编辑 Agent Instructions（智能体指令）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发笔记</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="sglang_multiturn/sandbox_fusion.html">Sandbox Fusion（代码沙箱服务）工具集成</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动端导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">verl</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">如何扩展 verl（大模型强化学习训练框架）</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/extend_guide.rst.txt" rel="nofollow"> 查看原文源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="how-to-extend-verl">
+<h1>如何扩展 verl（大模型强化学习训练框架）<a class="headerlink" href="#how-to-extend-verl" title="Link to this heading"></a></h1>
+<p>最后更新：08/24/2026。</p>
+<p>作者：<a class="reference external" href="https://github.com/wuxibin89">Xibin Wu</a></p>
+<section id="rl-researcher">
+<h2>RL（强化学习）研究者<a class="headerlink" href="#rl-researcher" title="Link to this heading"></a></h2>
+<section id="how-do-i-extend-verl-to-support-my-own-reward-function">
+<h3>如何扩展 verl 以支持自己的奖励函数？<a class="headerlink" href="#how-do-i-extend-verl-to-support-my-own-reward-function" title="Link to this heading"></a></h3>
+<p>verl 支持不同类型的奖励函数：</p>
+<ul class="simple">
+<li><p>基于规则的奖励：有 ground truth（标准答案）的数学、代码等任务。</p></li>
+<li><p>Discriminative reward model（DisRM，判别式奖励模型）</p></li>
+<li><p>Generative reward model（GenRM，生成式奖励模型）</p></li>
+<li><p>混合奖励：基于规则 + GenRM/DisRM。</p></li>
+</ul>
+<p>所有类型的奖励函数均支持用户自定义，详情参见：<a class="reference internal" href="advance/reward_loop.html"><span class="doc">Reward Loop（奖励计算循环）</span></a>。</p>
+</section>
+<section id="how-do-i-extend-verl-to-support-my-own-tool-calls">
+<h3>如何扩展 verl 以支持自己的工具调用？<a class="headerlink" href="#how-do-i-extend-verl-to-support-my-own-tool-calls" title="Link to this heading"></a></h3>
+<p>verl 内置 ReAct agent loop 实现：<a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/experimental/agent_loop/tool_agent_loop.py">ToolAgentLoop</a>。ToolAgentLoop 支持两种工具定义：</p>
+<ul class="simple">
+<li><p>无状态、基于函数的工具：使用 <code class="docutils literal notranslate"><span class="pre">&#64;function_tool</span></code> 装饰函数。</p></li>
+<li><p>有状态、基于类的工具：继承 <code class="docutils literal notranslate"><span class="pre">BaseTool</span></code> 并实现 <code class="docutils literal notranslate"><span class="pre">execute</span></code> 方法。</p></li>
+</ul>
+<p>定义工具后，可在配置中设置 tool agent loop：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>actor_rollout_ref.rollout.agent.default_agent_loop<span class="o">=</span>tool_agent
+actor_rollout_ref.rollout.multi_turn.format<span class="o">=</span>hermes<span class="w"> </span><span class="c1"># hermes,gpt-oss,qwen3_coder,etc.</span>
+actor_rollout_ref.rollout.multi_turn.function_tool_path<span class="o">=</span>path/to/your_tools.py<span class="w"> </span><span class="c1"># function-based tool path</span>
+actor_rollout_ref.rollout.multi_turn.tool_config_path<span class="o">=</span>path/to/your_tools.yaml<span class="w"> </span><span class="c1"># class-based tool path</span>
+</pre></div>
+</div>
+<p>更多详情参见：</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="sglang_multiturn/multiturn.html"><span class="doc">多轮 Rollout（轨迹采样）支持</span></a></p></li>
+<li><p><a class="reference internal" href="advance/agent_loop.html"><span class="doc">Agent Loop（智能体运行循环）</span></a></p></li>
+<li><p><a class="reference external" href="https://github.com/verl-project/verl/blob/main/examples/tutorial/agent_loop_get_started/agent_loop_tutorial.ipynb">Train ReAct agent with code sandbox</a></p></li>
+</ul>
+</section>
+<section id="toolagentloop-doesn-t-meet-my-requirements-how-do-i-extend-verl-to-support-my-own-agent-loop">
+<h3>ToolAgentLoop 不满足需求时，如何扩展 verl 支持自己的 agent Loop？<a class="headerlink" href="#toolagentloop-doesn-t-meet-my-requirements-how-do-i-extend-verl-to-support-my-own-agent-loop" title="Link to this heading"></a></h3>
+<p>若 ToolAgentLoop 不满足需求，可继承 <code class="docutils literal notranslate"><span class="pre">AgentLoopBase</span></code> 并实现 <code class="docutils literal notranslate"><span class="pre">run</span></code> 方法，自定义 agent loop。</p>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>用户负责在 <a class="reference external" href="https://qgallouedec-tito.hf.space/">TITO(token-in-token-out)</a> 中请求 LLM（大型语言模型） 服务器，务必遵循黄金规则：<strong>绝不重新编码已解码的 token（词元）</strong>。</p>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">MyAgentLoop</span><span class="p">(</span><span class="n">AgentLoopBase</span><span class="p">):</span>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sampling_params</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AgentLoopOutput</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Run agent loop to interact with LLM server and environment.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            sampling_params (Dict[str, Any]): LLM sampling params.</span>
+<span class="sd">            **kwargs: dataset fields from `verl.utils.dataset.RLHFDataset`.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            AgentLoopOutput: Agent loop output.</span>
+<span class="sd">        """</span>
+        <span class="o">...</span>
+</pre></div>
+</div>
+<p>定义 MyAgentLoop 后，可在配置中设置 agent loop 类：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>actor_rollout_ref.rollout.agent.agent_loop_config_path<span class="o">=</span>path/to/your_agent.yaml
+</pre></div>
+</div>
+<p>更多详情参见：<a class="reference internal" href="advance/agent_loop.html"><span class="doc">Agent Loop（智能体运行循环）</span></a>。</p>
+</section>
+<section id="i-m-doing-async-training-how-do-i-customize-my-own-replay-buffer-sampling-strategy">
+<h3>异步训练时，如何自定义 replay buffer（经验回放缓冲区）的采样策略？<a class="headerlink" href="#i-m-doing-async-training-how-do-i-customize-my-own-replay-buffer-sampling-strategy" title="Link to this heading"></a></h3>
+<p>异步训练中，智能体框架将生成轨迹流式写入 <code class="docutils literal notranslate"><span class="pre">TransferQueue</span></code>，trainer 使用 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/trainer/ppo/v1/replay_buffer.py">ReplayBuffer</a> 从 TransferQueue 采样一个批次用于训练。</p>
+<p>我们提供默认采样策略，但用户经常需按自身需求定制。可继承 <code class="docutils literal notranslate"><span class="pre">ReplayBuffer</span></code> 并实现 <code class="docutils literal notranslate"><span class="pre">sample</span></code> 方法。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">UserCustomReplayBuffer</span><span class="p">(</span><span class="n">ReplayBuffer</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sample</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">global_steps</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">partition_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">batch_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">KVBatchMeta</span><span class="p">,</span> <span class="nb">dict</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Sample a batch of data from the replay buffer.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            global_steps (int): Global steps of the current training.</span>
+<span class="sd">            partition_id (str): Partition of TransferQueue, e.g. "train" or "val".</span>
+<span class="sd">            batch_size (int, optional): Batch size.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            KVBatchMeta: A batch of data.</span>
+<span class="sd">            dict: Auxiliary metrics, e.g. off-policy staleness stats.</span>
+<span class="sd">        """</span>
+        <span class="o">...</span>
+</pre></div>
+</div>
+<p>定义 UserCustomReplayBuffer 后，可在配置中设置自定义 sampler（采样器）：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>trainer.v1.sampler.custom_sampler.path<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"path/to/your/sampler.py"</span>
+trainer.v1.sampler.custom_sampler.name<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"UserCustomReplayBuffer"</span>
+</pre></div>
+</div>
+</section>
+<section id="how-do-i-customize-sync-async-trainer-behavior">
+<h3>如何自定义同步/异步 trainer 的行为？<a class="headerlink" href="#how-do-i-customize-sync-async-trainer-behavior" title="Link to this heading"></a></h3>
+<p>用户可能想修改 trainer 的默认行为，例如：</p>
+<ul class="simple">
+<li><p>over-sampling（过采样）：采样轨迹数超过批次大小。</p></li>
+<li><p>dynamic filtering（动态过滤）：过滤组内响应全对或全错的样本。</p></li>
+</ul>
+<p>verl <a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/trainer/ppo/v1/trainer_base.py">v1 PPO trainer</a> 提供一组 hook（钩子），用于自定义 trainer 行为：</p>
+<ul class="simple">
+<li><p>on_init_end</p></li>
+<li><p>on_train_begin</p></li>
+<li><p>on_train_end</p></li>
+<li><p>on_validate_begin</p></li>
+<li><p>on_validate_end</p></li>
+<li><p>on_step_begin</p></li>
+<li><p>on_step_end</p></li>
+<li><p>on_sample_begin</p></li>
+<li><p>on_sample_end</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">sync</span></code>、<code class="docutils literal notranslate"><span class="pre">colocate_async</span></code> 和 <code class="docutils literal notranslate"><span class="pre">separate_async</span></code> trainer 也使用这些 hook，修改 model engine（模型引擎）、LLM（大语言模型）服务器和 checkpoint engine（检查点引擎）的行为。</p>
+</section>
+<section id="how-do-i-run-custom-code-when-the-trainer-checkpoints">
+<h3>如何在 trainer 保存检查点时运行自定义代码？<a class="headerlink" href="#how-do-i-run-custom-code-when-the-trainer-checkpoints" title="Link to this heading"></a></h3>
+<p>继承 <code class="docutils literal notranslate"><span class="pre">verl.trainer.ppo.checkpoint_callback.CheckpointCallback</span></code> 并覆盖 <code class="docutils literal notranslate"><span class="pre">on_save</span></code>（类似 <code class="docutils literal notranslate"><span class="pre">on_save</span></code> 事件，来自 <code class="docutils literal notranslate"><span class="pre">transformers</span></code> <code class="docutils literal notranslate"><span class="pre">TrainerCallback</span></code>），然后通过完全限定类名让 trainer 使用该类（该类必须能在 driver 中导入）：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>trainer.checkpoint_callback_class<span class="o">=</span>my_package.module.MyCheckpointCallback
+</pre></div>
+</div>
+<p>该 hook 在 v1 PPO（近端策略优化） trainer 每次保存检查点后于 driver（驱动进程）运行。完整语义参见 <a class="reference internal" href="advance/checkpoint.html#checkpoint-page"><span class="std std-ref">使用 Checkpoint（检查点）支持容错训练</span></a>。</p>
+</section>
+</section>
+<section id="agent-framework-developer">
+<h2>智能体框架开发者<a class="headerlink" href="#agent-framework-developer" title="Link to this heading"></a></h2>
+<section id="how-do-i-replace-verl-s-agentloopmanager-with-my-own-agent-framework">
+<h3>如何用自己的智能体框架替换 verl 的 AgentLoopManager？<a class="headerlink" href="#how-do-i-replace-verl-s-agentloopmanager-with-my-own-agent-framework" title="Link to this heading"></a></h3>
+<p>AgentLoopManager 是智能体框架的参考实现，设计为可由其他框架完全替换。可插入自己的框架，唯一要求是：</p>
+<ul class="simple">
+<li><p>实现非阻塞的 <code class="docutils literal notranslate"><span class="pre">generate_sequences</span></code> 方法。</p></li>
+<li><p>rollout（轨迹采样）完成后，将轨迹字段（如 <code class="docutils literal notranslate"><span class="pre">prompt_ids</span></code>、<code class="docutils literal notranslate"><span class="pre">response_ids</span></code>、<code class="docutils literal notranslate"><span class="pre">response_mask</span></code> 等）放入 <code class="docutils literal notranslate"><span class="pre">TransferQueue</span></code>。</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">MyAgentLoopManager</span><span class="p">:</span>
+    <span class="nd">@classmethod</span>
+    <span class="nd">@auto_await</span>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">create</span><span class="p">(</span>
+        <span class="bp">cls</span><span class="p">,</span>
+        <span class="n">config</span><span class="p">:</span> <span class="n">DictConfig</span><span class="p">,</span>
+        <span class="n">llm_client</span><span class="p">:</span> <span class="n">LLMServerClient</span><span class="p">,</span>
+        <span class="n">teacher_client</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">LLMServerClient</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">reward_loop_worker_handles</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ray</span><span class="o">.</span><span class="n">actor</span><span class="o">.</span><span class="n">ActorHandle</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Create agent loop manager.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            config (DictConfig): whole config for main entrypoint.</span>
+<span class="sd">            llm_client (LLMServerClient): Client for the LLM server.</span>
+<span class="sd">            teacher_client (dict[str, LLMServerClient]): Client for multiple teacher servers.</span>
+<span class="sd">            reward_loop_worker_handles (List[ray.actor.ActorHandle]): Actor handles for streaming reward computation.</span>
+<span class="sd">        """</span>
+        <span class="o">...</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">generate_sequences</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">prompts</span><span class="p">:</span> <span class="n">TensorDict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Add batch of prompts to agent framework for rollout without blocking. Agent framework should put trajectory</span>
+<span class="sd">        fields(e.g. prompt_ids, response_ids, response_mask, ...) into TransferQueue once rollout finished.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            prompts (TensorDict): batch of prompts from train or validation dataset.</span>
+<span class="sd">        """</span>
+        <span class="o">...</span>
+</pre></div>
+</div>
+<p>定义 MyAgentLoopManager 后，可在配置中设置 agent loop manager 类：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>+actor_rollout_ref.rollout.agent.agent_loop_manager_class<span class="o">=</span>my_package.module.MyAgentLoopManager
+</pre></div>
+</div>
+</section>
+<section id="i-want-to-train-my-model-with-claude-code-codex-trae-etc-how-do-i-integrate-these-agent-frameworks-in-blackbox">
+<h3>想用 Claude code/Codex/Trae 等训练模型，如何以 blackbox（黑盒）方式集成这些智能体框架？<a class="headerlink" href="#i-want-to-train-my-model-with-claude-code-codex-trae-etc-how-do-i-integrate-these-agent-frameworks-in-blackbox" title="Link to this heading"></a></h3>
+<p>我们启动了子项目 <a class="reference external" href="https://github.com/verl-project/uni-agent">verl-project/uni-agent</a>，提供 agent gateway（智能体网关）：</p>
+<ul class="simple">
+<li><p><strong>消息 API（应用编程接口）</strong>：提供兼容 OpenAI <code class="docutils literal notranslate"><span class="pre">/v1/chat/completions</span></code> 和 Anthropic <code class="docutils literal notranslate"><span class="pre">/v1/messages</span></code> 的 API。</p></li>
+<li><p><strong>Token-in-token-out（词元输入输出）</strong>：将 <code class="docutils literal notranslate"><span class="pre">user,tool</span></code> 消息编码为 token ID 并请求 LLM 服务器，解码响应 ID、解析工具并转为 <code class="docutils literal notranslate"><span class="pre">assistant</span></code> 消息。</p></li>
+<li><p><strong>轨迹跟踪</strong>：匹配消息前缀，前缀变化时创建新轨迹。</p></li>
+<li><p><strong>会话管理</strong>：管理多个活跃会话。</p></li>
+</ul>
+<p>更多详情参见：</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/verl-project/verl/issues/5790">Agent Gateway RFC</a></p></li>
+<li><p><a class="reference external" href="https://github.com/verl-project/uni-agent/tree/main/uni_agent/gateway">Agent Gateway Implementation</a></p></li>
+</ul>
+</section>
+</section>
+<section id="training-inference-framework-developer">
+<h2>训练/推理框架开发者<a class="headerlink" href="#training-inference-framework-developer" title="Link to this heading"></a></h2>
+<section id="i-m-an-inference-framework-developer-how-do-i-extend-verl-to-support-my-own-inference-framework">
+<h3>作为推理框架开发者，如何扩展 verl 支持自己的推理框架？<a class="headerlink" href="#i-m-an-inference-framework-developer-how-do-i-extend-verl-to-support-my-own-inference-framework" title="Link to this heading"></a></h3>
+<p>verl 提供环境变量 hook <code class="docutils literal notranslate"><span class="pre">VERL_USE_EXTERNAL_MODULES</span></code> 加载外部模块。可在自己的模块定义注册 hook 并设置环境变量，动态注册模块。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">RolloutReplica</span></code>：自定义 rollout replica（采样副本）类，定义如何启动自己的推理服务器。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ServerAdapter</span></code>：自定义 server adapter（服务器适配器）类，定义如何更新自己推理服务器的权重。</p></li>
+</ul>
+<p>例如，<a class="reference external" href="https://github.com/verl-project/vexact">verl-project/vexact</a> 通过以下方式集成 verl。vexact 在 <a class="reference external" href="https://github.com/verl-project/vexact/blob/main/vexact/integrations/verl/register.py">register.py</a> 定义注册 hook：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">_load_vexact_replica</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Lazy loader for VeXactReplica to avoid circular imports."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">vexact.integrations.verl.async_server</span><span class="w"> </span><span class="kn">import</span> <span class="n">VeXactReplica</span>
+
+    <span class="k">return</span> <span class="n">VeXactReplica</span>
+
+
+<span class="c1"># Register VeXact rollout replica (for server mode)</span>
+<span class="n">RolloutReplicaRegistry</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="s2">"vexact"</span><span class="p">,</span> <span class="n">_load_vexact_replica</span><span class="p">)</span>
+
+<span class="c1"># Register VeXact rollout base (for hybrid mode with device mesh)</span>
+<span class="n">_ROLLOUT_REGISTRY</span><span class="p">[(</span><span class="s2">"vexact"</span><span class="p">,</span> <span class="s2">"async"</span><span class="p">)]</span> <span class="o">=</span> <span class="s2">"vexact.integrations.verl.rollout.ServerAdapter"</span>
+</pre></div>
+</div>
+<p>用户可设置环境变量以加载 vexact：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">VERL_USE_EXTERNAL_MODULES</span><span class="o">=</span>vexact.integrations.verl.register
+</pre></div>
+</div>
+</section>
+<section id="i-m-a-training-framework-developer-how-do-i-extend-verl-to-support-my-own-training-framework">
+<h3>作为训练框架开发者，如何扩展 verl 支持自己的训练框架？<a class="headerlink" href="#i-m-a-training-framework-developer-how-do-i-extend-verl-to-support-my-own-training-framework" title="Link to this heading"></a></h3>
+<p>verl 提供统一训练引擎抽象 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/workers/engine/base.py">BaseEngine</a>，据此原生支持一些常用训练框架：</p>
+<ul class="simple">
+<li><p>FSDP（完全分片数据并行）: FSDP1/2+SP（序列并行）</p></li>
+<li><p>Megatron: DP（数据并行）+TP（张量并行）+CP（上下文并行）+EP（专家并行）+PP（流水线并行）</p></li>
+<li><p>VeOmni: FSDP2（第二代完全分片数据并行）+SP+EP</p></li>
+<li><p>TorchTitan: FSDP2+TP+CP+EP+PP</p></li>
+<li><p>Automodel: FSDP2+TP+CP+EP+PP</p></li>
+</ul>
+<p>希望集成 verl 的训练框架开发者，可继承 <code class="docutils literal notranslate"><span class="pre">BaseEngine</span></code> 并实现全部接口，然后像推理框架一样，通过 <code class="docutils literal notranslate"><span class="pre">VERL_USE_EXTERNAL_MODULES</span></code> 注册自己的训练引擎。</p>
+<p>例如，FlagOS 通过以下方式集成 verl。FlagOS 在 <a class="reference external" href="https://github.com/verl-project/verl-hardware-plugin/blob/main/verl_hardware_plugin/__init__.py">__init__.py</a> 定义注册 hook：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">verl_hardware_plugin.engines</span><span class="w"> </span><span class="kn">import</span> <span class="n">register_all_engines</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">verl_hardware_plugin.platforms</span><span class="w"> </span><span class="kn">import</span> <span class="n">register_all_platforms</span>
+
+<span class="n">register_all_platforms</span><span class="p">()</span>
+<span class="n">register_all_engines</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>用户可设置环境变量以加载自己的训练框架：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">VERL_USE_EXTERNAL_MODULES</span><span class="o">=</span>verl_hardware_plugin
+</pre></div>
+</div>
+<p>更多详情参见：<a class="reference internal" href="workers/model_engine.html"><span class="doc">Model Engine（模型引擎）</span></a></p>
+</section>
+<section id="i-m-a-hardware-vendor-how-do-i-extend-verl-to-support-my-own-chip">
+<h3>作为硬件厂商，如何扩展 verl 支持自己的芯片？<a class="headerlink" href="#i-m-a-hardware-vendor-how-do-i-extend-verl-to-support-my-own-chip" title="Link to this heading"></a></h3>
+<p>verl 主分支原生支持 NVIDIA（英伟达） GPU（图形处理器）、Huawei Ascend NPU（华为昇腾神经网络处理器）、AMD GPU，并提供统一插件系统支持其他硬件平台。</p>
+<p>更多详情参见：</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="hardware/multi_chip_support.html"><span class="doc">Multi-chip Support</span></a></p></li>
+<li><p><a class="reference external" href="https://github.com/verl-project/verl-hardware-plugin">verl-project/verl-hardware-plugin</a>：用于 MLU、XPU、MetaX 等的外部硬件插件。</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="start/agentic_rl.html" class="btn btn-neutral float-left" title="Agentic RL Training" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="hybrid_flow.html" class="btn btn-neutral float-right" title="HybridFlow Programming Guide" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024 ByteDance Seed Foundation MLSys Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

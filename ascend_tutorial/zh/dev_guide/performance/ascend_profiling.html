@@ -1,0 +1,764 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profiling采集指导 &mdash; verl  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=27552b18" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../../_static/js/runllm-widget.js?v=53011e60"></script>
+      <script src="../../../../_static/js/resizable-sidebar.js?v=5610fd81"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <script src="../../../../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="NPU 常见问题解答" href="../../faq/faq.html" />
+    <link rel="prev" title="昇腾性能调优指南" href="perf_tuning_on_ascend.html" /> 
+<script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/ascend_tutorial/zh/dev_guide/performance/ascend_profiling.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../../../../chinese-font.css"><script defer src="../../../../offline.js"></script></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            verl
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">快速开始</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../start/install.html">安装</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../start/quickstart.html">快速入门：在 GSM8K（小学数学题数据集）上进行 PPO（近端策略优化）训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../start/multinode.html">多节点训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../start/ray_debug_tutorial.html">Ray（分布式计算框架）调试教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../start/more_resources.html">更多资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../start/agentic_rl.html">Agentic RL（智能体强化学习）训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">编程指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../extend_guide.html">如何扩展 verl（大模型强化学习训练框架）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../hybrid_flow.html">HybridFlow（混合流）编程指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../single_controller.html">The Design of <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">数据准备</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../preparation/prepare_data.html">准备后训练数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../preparation/reward_function.html">为数据集实现奖励函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">配置</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/config.html">配置说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/gsm8k_example.html">GSM8K 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/multi_modal_example.html">多模态示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/skypilot_examples.html">SkyPilot（集群任务管理工具）示例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">算法</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/ppo.html">Proximal Policy Optimization（近端策略优化，PPO（近端策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/grpo.html">Group Relative Policy Optimization（组相对策略优化，GRPO（组相对策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/dapo.html">实践方案：Decoupled Clip and Dynamic Sampling Policy Optimization（解耦裁剪与动态采样策略优化，DAPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/spin.html">实践方案：Self-Play Fine-Tuning（自博弈微调，SPIN）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/sppo.html">实践方案：Self-Play Preference Optimization（自博弈偏好优化，SPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/entropy.html">实践方案：熵机制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/opo.html">On-Policy RL（强化学习） with Optimal Reward Baseline（使用最优奖励基线的同策略强化学习，OPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/baseline.html">算法基线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/gpg.html">GPG：Group Policy Gradient（组策略梯度）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/rollout_corr.html">Rollout Correction（策略采样分布修正）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/rollout_corr_math.html">Mathematical Formulations of Rollout Correction Methods in <code class="docutils literal notranslate"><span class="pre">verl</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/otb.html">Optimal Token Baseline（最优词元基线，OTB）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/dppo.html">Divergence Proximal Policy Optimization（散度近端策略优化，DPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/opd.html">On-Policy Distillation（同策略蒸馏，OPD）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/dro.html">Direct Reward Optimization（直接奖励优化）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/model_engine.html">Model Engine（模型引擎）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/torchtitan_workers.html">TorchTitan（PyTorch（深度学习框架） 原生大模型训练框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/sglang_worker.html">SGLang（大模型推理与服务框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/trtllm_worker.html">TensorRT-LLM（大模型推理优化框架） 后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">性能调优指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/dpsk.html">训练 DeepSeek 671b</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/dynamic_context_parallel.html">Dynamic Context Parallelism（动态上下文并行）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/best_practices.html">Verl LLM（大语言模型）最佳实践（DAPO（解耦裁剪与动态采样策略优化）+ Qwen3-235B（通义千问模型））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/perf_tuning.html">性能调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/rollout_kv_offload.html">通过 Mooncake-Store 卸载 Rollout KV Cache</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../README_vllm0.8.html">升级到 vLLM（大模型推理引擎）&gt;= 0.8</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/device_tuning.html">RL（强化学习）所需硬件资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/verl_profiler_system.html">verl（大模型强化学习训练框架） Profiler System（性能剖析系统）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/nsight_profiling.html">verl（大模型强化学习训练框架） 中的 NVIDIA（英伟达） Nsight Systems（系统性能剖析工具）profiling（性能剖析）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/torch_profiling.html">verl（大模型强化学习训练框架） 中的 PyTorch（深度学习框架） Profiling（性能剖析）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">添加新模型</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">低精度</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/checkpoint.html">使用 Checkpoint（检查点）支持容错训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/rope.html">RoPE Scaling（旋转位置编码缩放）覆盖配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/attention_implementation.html">覆盖注意力实现</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/ppo_lora.html">支持 LoRA（低秩适配）的 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../sglang_multiturn/multiturn.html">多轮 Rollout（轨迹采样）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/placement.html">Ray（分布式计算框架）API（应用编程接口）设计教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/dpo_extension.html">扩展到其他 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/grafana_prometheus.html">使用 Prometheus（指标采集系统）和 Grafana（监控可视化平台）监控 Rollout（策略采样生成）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/mtp.html">在 SFT（监督微调）/RL（强化学习）训练与推理中使用 MTP（多 token 预测）的指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/determinism.html">用于可复现 RL（强化学习）训练的完全确定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/fsdp_turbo_backend.html">FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">硬件支持</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../hardware/multi_chip_support.html">多芯片支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../README.html">Ascend 使用教程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_start/dockerfile_build_guidance.html">昇腾镜像说明</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_start/install_guidance.html">昇腾安装指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_start/quick_start.html">昇腾快速上手说明</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_start/install_guidance_950.html">昇腾安装指南(Ascend 950PR&amp;DT系列产品)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../feature_support/ascend_backend_features.html">昇腾后端特性指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../feature_support/npu_advance_features.html">NPU 高级特性指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model_support/model_and_algorithm_support.html">NPU 模型与算法支持情况</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/ascend_retool_best_practice.html">昇腾 ReTool 最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/ascend_sglang_best_practices.html">昇腾 SGLang 最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/ascend_vllm_best_practices.html">昇腾 vLLM 最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/dapo_multi_model_optimization_practice.html">DAPO 模型优化实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/gspo_optimization_practice.html">NPU Qwen3-32B GSPO 优化实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/multi-machine_task_startup_practice.html">多机任务拉起操作指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/qwen3_5_megatron_npu.html">Qwen3.5 Megatron NPU 使用指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_dev/evaluation.html">模型评测</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_dev/parameter_and_metrics.html">训练配置参数与指标说明</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_dev/transfer_to_npu_guide.html">模型迁移至 NPU 指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../precision_analysis/precision_alignment.html">精度对齐指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ascend_performance_analysis_guide.html">昇腾性能分析指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="perf_tuning_on_ascend.html">昇腾性能调优指南</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Profiling采集指导</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1">配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id3">示例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id7">快速开始</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id12">可视化</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id13">进阶指南：精细化采集</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../faq/faq.html">NPU 常见问题解答</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contribution_guide/ascend_ci_guide.html">NPU-CI 添加指导</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../en/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/data.html">数据接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/single_controller.html">Single Controller（单控制器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/trainer.html">Trainer（训练器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/utils.html">工具函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">博客</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../blog/v0.7.html">verl（大模型强化学习训练框架） 0.7 发布博客</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">常见问题</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../faq/faq.html">常见问题</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">贡献</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../contributing/editing-agent-instructions.html">编辑 Agent Instructions（智能体指令）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发笔记</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../sglang_multiturn/sandbox_fusion.html">Sandbox Fusion（代码沙箱服务）工具集成</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动端导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">verl</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+      <li class="breadcrumb-item active">Profiling采集指导</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/ascend_tutorial/zh/dev_guide/performance/ascend_profiling.rst.txt" rel="nofollow"> 查看原文源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="profiling">
+<h1>Profiling采集指导<a class="headerlink" href="#profiling" title="Link to this heading"></a></h1>
+<p>最后更新：07/13/2026。</p>
+<p>这是一份在昇腾设备上基于FSDP或MindSpeed(Megatron)后端，使用GRPO或DAPO算法进行数据采集的教程。</p>
+<section id="id1">
+<h2>配置<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>使用两级profile设置来控制数据采集</p>
+<ul class="simple">
+<li><p>全局采集控制：使用verl/trainer/config/ppo_trainer.yaml(FSDP)，或verl/trainer/config/ppo_megatron_trainer.yaml(MindSpeed)中的配置项控制采集的模式和步数。</p></li>
+<li><p>角色profile控制：通过每个角色中的配置项控制采集等参数。</p></li>
+</ul>
+<section id="id2">
+<h3>全局采集控制<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<p>通过 ppo_trainer.yaml 中的参数控制采集步数和模式：</p>
+<ul class="simple">
+<li><p>global_profiler: 控制采集的rank和模式</p>
+<ul>
+<li><p>tool: 使用的采集工具，选项有 nsys、npu、torch、torch_memory。</p>
+<ul>
+<li><p>nsys: NVIDIA 官方的系统级性能分析工具。</p></li>
+<li><p>npu: 华为昇腾（Ascend）芯片的原生性能分析工具。</p></li>
+<li><p>torch: PyTorch 框架内置的性能分析器。</p></li>
+<li><p>torch_memory: PyTorch 的显存轨迹分析器（基于显存历史快照功能）。</p></li>
+</ul>
+</li>
+<li><p>steps: 此参数可以设置为包含采集步数的列表，例如 [2, 4]，表示将采集第2步和第4步。如果设置为 null，则不进行采集。</p></li>
+<li><p>save_path: 保存采集数据的路径。默认值为 “outputs/profile”。</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="profiler">
+<h3>角色profiler控制<a class="headerlink" href="#profiler" title="Link to this heading"></a></h3>
+<p>在每个角色的 <code class="docutils literal notranslate"><span class="pre">profiler</span></code> 字段中，您可以控制该角色的采集模式。</p>
+<ul class="simple">
+<li><p>enable: 是否为此角色启用性能分析。</p></li>
+<li><p>all_ranks: 是否从所有rank收集数据。</p></li>
+<li><p>ranks: 要收集数据的rank列表。如果为空，则不收集数据。</p></li>
+<li><p>tool_config: 此角色使用的性能分析工具的配置。</p></li>
+</ul>
+<p>通过每个角色的 <code class="docutils literal notranslate"><span class="pre">profiler.tool_config.npu</span></code> 中的参数控制具体采集行为：</p>
+<ul class="simple">
+<li><p>level: 采集级别——选项有 level_none、level0、level1 和 level2</p>
+<ul>
+<li><p>level_none: 禁用所有基于级别的数据采集（关闭 profiler_level）。</p></li>
+<li><p>level0: 采集高级应用数据、底层NPU数据和NPU上的算子执行详情。在权衡数据量和分析能力后，level0是推荐的默认配置。</p></li>
+<li><p>level1: 在level0基础上增加CANN层AscendCL数据和NPU上的AI Core性能指标。</p></li>
+<li><p>level2: 在level1基础上增加CANN层Runtime数据和AI CPU指标。</p></li>
+</ul>
+</li>
+<li><p>contents: 控制采集内容的选项列表，例如
+npu、cpu、memory、shapes、module、stack。</p>
+<ul>
+<li><p>npu: 是否采集设备端性能数据。</p></li>
+<li><p>cpu: 是否采集主机端性能数据。</p></li>
+<li><p>memory: 是否启用内存分析。</p></li>
+<li><p>shapes: 是否记录张量形状。</p></li>
+<li><p>module: 是否记录框架层Python调用栈信息。相较于stack，更推荐使用module记录调用栈信息，因其产生的性能膨胀更低。</p></li>
+<li><p>stack: 是否记录算子调用栈信息。</p></li>
+</ul>
+</li>
+<li><p>analysis: 是否启用自动数据解析。</p></li>
+<li><p>discrete: 是否使用离散模式。</p></li>
+<li><p>profile_token_start：仅在 rollout role 下生效，用于指定 rollout 解码阶段的采集起始 response token；参数合法时生效（从 0 开始，满足 <code class="docutils literal notranslate"><span class="pre">profile_token_end</span> <span class="pre">&gt;</span> <span class="pre">profile_token_start</span></code>，且区间在 response 长度内）。</p></li>
+<li><p>profile_token_end：仅在 rollout role 下生效，用于指定 rollout 解码阶段的采集结束 response token（右边界不包含）；参数合法时生效（从 0 开始，满足 <code class="docutils literal notranslate"><span class="pre">profile_token_end</span> <span class="pre">&gt;</span> <span class="pre">profile_token_start</span></code>，且区间在 response 长度内）。</p></li>
+</ul>
+</section>
+</section>
+<section id="id3">
+<h2>示例<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<section id="id4">
+<h3>禁用采集<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">global_profiler</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">steps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w"> </span><span class="c1"># disable profile</span>
+</pre></div>
+</div>
+</section>
+<section id="id5">
+<h3>端到端采集<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">global_profiler</span><span class="p">:</span>
+<span class="w">   </span><span class="nt">steps</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">2</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">5</span><span class="p p-Indicator">]</span>
+<span class="w">   </span><span class="nt">save_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./outputs/profile</span>
+<span class="nt">actor_rollout_ref</span><span class="p">:</span>
+<span class="w">   </span><span class="nt">actor</span><span class="p">:</span><span class="w">  </span><span class="c1"># 设置 actor role 的 profiler 采集配置参数</span>
+<span class="w">      </span><span class="nt">profiler</span><span class="p">:</span>
+<span class="w">         </span><span class="nt">enable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+<span class="w">         </span><span class="nt">all_ranks</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+<span class="w">         </span><span class="nt">tool_config</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">npu</span><span class="p">:</span>
+<span class="w">               </span><span class="nt">discrete</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+<span class="w">               </span><span class="nt">contents</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">npu</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">cpu</span><span class="p p-Indicator">]</span><span class="w">  </span><span class="c1"># 控制采集列表，默认cpu、npu，可配置memory、shapes、module等</span>
+</pre></div>
+</div>
+</section>
+<section id="id6">
+<h3>训练和推理阶段分离<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">global_profiler</span><span class="p">:</span>
+<span class="w">   </span><span class="nt">steps</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">2</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">5</span><span class="p p-Indicator">]</span>
+<span class="w">   </span><span class="nt">save_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./outputs/profile</span>
+<span class="nt">actor_rollout_ref</span><span class="p">:</span>
+<span class="w">   </span><span class="nt">actor</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">profiler</span><span class="p">:</span>
+<span class="w">         </span><span class="nt">enable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span><span class="w">  </span><span class="c1"># 设置为 True 以采集训练阶段</span>
+<span class="w">         </span><span class="nt">all_ranks</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span>
+<span class="w">         </span><span class="nt">ranks</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0</span><span class="p p-Indicator">]</span><span class="w">  </span><span class="c1"># 全局 Rank 0</span>
+<span class="w">         </span><span class="nt">tool_config</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">npu</span><span class="p">:</span>
+<span class="w">               </span><span class="nt">discrete</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+<span class="w">               </span><span class="nt">contents</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">npu</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">cpu</span><span class="p p-Indicator">]</span>
+<span class="w">   </span><span class="nt">rollout</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">profiler</span><span class="p">:</span>
+<span class="w">         </span><span class="nt">enable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span><span class="w">  </span><span class="c1"># 设置为 True 以采集推理阶段</span>
+<span class="w">         </span><span class="nt">all_ranks</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span>
+<span class="w">         </span><span class="nt">ranks</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0</span><span class="p p-Indicator">]</span><span class="w">  </span><span class="c1"># 全局 GPU rank；会被映射到拥有该 rank 的推理实例（replica）</span>
+<span class="w">         </span><span class="nt">tool_config</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">npu</span><span class="p">:</span>
+<span class="w">               </span><span class="nt">discrete</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span><span class="w">  </span><span class="c1"># Agent Loop 模式下必须开启离散模式</span>
+<span class="w">               </span><span class="c1"># 可选：轻量化采集推理数据，按 response token 区间采集；不设置 start/stop 时采集整个 rollout 阶段</span>
+<span class="w">               </span><span class="nt">profile_token_start</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">30</span>
+<span class="w">               </span><span class="nt">profile_token_end</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">60</span>
+<span class="w">   </span><span class="c1"># ref follow actor settings</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id7">
+<h2>快速开始<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<section id="id8">
+<h3>禁用采集<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>global_profiler.steps<span class="o">=</span>null
+</pre></div>
+</div>
+</section>
+<section id="id9">
+<h3>端到端采集<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>global_profiler.tool<span class="o">=</span>npu
+global_profiler.steps<span class="o">=</span><span class="s2">"[1, 2, 5]"</span><span class="w"> </span><span class="c1"># 采集步数</span>
+global_profiler.save_path<span class="o">=</span>./outputs/profile
+actor_rollout_ref.actor.profiler.enable<span class="o">=</span>True
+actor_rollout_ref.actor.profiler.all_ranks<span class="o">=</span>False
+actor_rollout_ref.actor.profiler.ranks<span class="o">=</span><span class="s2">"[0]"</span><span class="w"> </span><span class="c1"># 只采集rank0</span>
+actor_rollout_ref.actor.profiler.tool_config.npu.discrete<span class="o">=</span>True<span class="w"> </span><span class="c1"># 推荐使用离散模式，各阶段数据分开存储</span>
+actor_rollout_ref.actor.profiler.tool_config.npu.contents<span class="o">=</span><span class="s2">"['npu','cpu']"</span><span class="w"> </span><span class="c1"># 控制采集列表，默认cpu、npu，可配置memory、shapes、module等</span>
+actor_rollout_ref.actor.profiler.tool_config.npu.level<span class="o">=</span>level1
+actor_rollout_ref.actor.profiler.tool_config.npu.analysis<span class="o">=</span>False<span class="w"> </span><span class="c1"># 禁用自动数据解析</span>
+<span class="c1"># rollout &amp; ref follow actor settings</span>
+</pre></div>
+</div>
+</section>
+<section id="id10">
+<h3>轻量化采集推理数据<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>global_profiler.tool<span class="o">=</span>npu
+global_profiler.steps<span class="o">=</span><span class="s2">"[1, 2, 5]"</span><span class="w"> </span><span class="c1"># 采集步数</span>
+global_profiler.save_path<span class="o">=</span>./outputs/profile
+actor_rollout_ref.actor.profiler.enable<span class="o">=</span>True
+actor_rollout_ref.actor.profiler.all_ranks<span class="o">=</span>False
+actor_rollout_ref.actor.profiler.ranks<span class="o">=</span><span class="s2">"[0]"</span><span class="w"> </span><span class="c1"># 只采集rank0</span>
+actor_rollout_ref.actor.profiler.tool_config.npu.discrete<span class="o">=</span>True<span class="w"> </span><span class="c1"># 推荐使用离散模式，各阶段数据分开存储</span>
+actor_rollout_ref.actor.profiler.tool_config.npu.contents<span class="o">=</span><span class="s2">"['npu','cpu']"</span><span class="w"> </span><span class="c1"># 控制采集列表，默认cpu、npu，可配置memory、shapes、module等</span>
+actor_rollout_ref.actor.profiler.tool_config.npu.level<span class="o">=</span>level1
+actor_rollout_ref.actor.profiler.tool_config.npu.analysis<span class="o">=</span>False<span class="w"> </span><span class="c1"># 禁用自动数据解析</span>
+
+actor_rollout_ref.rollout.profiler.enable<span class="o">=</span>True
+actor_rollout_ref.rollout.profiler.all_ranks<span class="o">=</span>False
+actor_rollout_ref.rollout.profiler.ranks<span class="o">=</span><span class="s2">"[0]"</span><span class="w"> </span><span class="c1"># 只采集rank0</span>
+<span class="c1"># 可选：轻量化采集推理数据，按 response token 区间采集；不设置 start/stop 时采集整个 rollout 阶段</span>
+actor_rollout_ref.rollout.profiler.tool_config.npu.profile_token_start<span class="o">=</span><span class="m">30</span>
+actor_rollout_ref.rollout.profiler.tool_config.npu.profile_token_end<span class="o">=</span><span class="m">60</span>
+<span class="c1"># ref follow actor settings</span>
+</pre></div>
+</div>
+<p><strong>Agent Loop 模式说明</strong>：</p>
+<p>在 <a class="reference external" href="../../../../advance/agent_loop.html">Agent Loop（智能体运行循环）</a> 模式下，Rollout 阶段的性能数据 <strong>必须使用离散模式</strong> 采集，此时 Profiler 由推理引擎后端触发。</p>
+<ol class="arabic simple">
+<li><p>Rank 定义：Rollout 配置中的 ranks 为全局 GPU rank（与训练角色一致）。由于每个 rollout 实例（replica）跨越 <code class="docutils literal notranslate"><span class="pre">world_size</span> <span class="pre">=</span> <span class="pre">tensor_model_parallel_size</span> <span class="pre">*</span> <span class="pre">data_parallel_size</span> <span class="pre">*</span> <span class="pre">pipeline_model_parallel_size</span></code> 个 GPU，每个指定的 rank 会被映射到拥有它的实例（<code class="docutils literal notranslate"><span class="pre">replica</span> <span class="pre">=</span> <span class="pre">rank</span> <span class="pre">//</span> <span class="pre">world_size</span></code>），并对整个实例进行采集；例如 <code class="docutils literal notranslate"><span class="pre">tp=8</span></code> 时，<code class="docutils literal notranslate"><span class="pre">ranks:</span> <span class="pre">[0,</span> <span class="pre">8]</span></code> 会采集持有全局 rank 0 和 8 的实例（即 replica 0 和 replica 1）。</p></li>
+<li><p>推理引擎支持：当前支持vLLM和SGLang引擎，无需额外设置。具体说明如下：</p>
+<ul class="simple">
+<li><p>vLLM 引擎：自动采集 AsyncLLM 调度栈及推理进程性能数据。不支持设置 analysis（默认不解析，需离线解析）和 profiler_level（默认 level1）。</p></li>
+<li><p>SGLang 引擎：自动采集推理进程性能数据。不支持 contents 中的 memory 配置项。不支持设置 analysis（默认解析）和 profiler_level（默认 level0）。</p></li>
+</ul>
+</li>
+</ol>
+<p><strong>Fully Async Policy（完全异步策略）模式说明</strong>：</p>
+<ol class="arabic simple">
+<li><p>在 <a class="reference external" href="https://verl.readthedocs.io/en/latest/advance/fully_async.html">Fully Async Policy</a> 模式下，<cite>global_profiler.steps</cite> 代表每一轮`update_weights`后的`step`，这点和同步模式下保持同步，而非单轮的`mini-batch step`。</p></li>
+<li><p>因为复用AgentLoop采集能力，因此在 <a class="reference external" href="https://verl.readthedocs.io/en/latest/advance/fully_async.html">Fully Async Policy</a> 模式下的注意事项和AgentLoop相同。</p></li>
+</ol>
+</section>
+</section>
+<section id="id12">
+<h2>可视化<a class="headerlink" href="#id12" title="Link to this heading"></a></h2>
+<p>采集后的数据存放在用户设置的save_path下，可通过 <a class="reference external" href="https://www.hiascend.com/document/detail/zh/mindstudio/latest/GUI_baseddevelopmenttool/MindStudioInsight/docs/zh/install_guide/mindstudio_insight_install_guide.md">MindStudio Insight</a> 工具进行可视化。</p>
+<p>另外在Linux环境下，MindStudio Insight工具提供了 <a class="reference external" href="https://www.hiascend.com/document/detail/zh/mindstudio/latest/GUI_baseddevelopmenttool/MindStudioInsight/docs/zh/install_guide/mindstudio_insight_install_guide.md">JupyterLab插件</a> 形态，提供更直观和交互性强的操作界面。JupyterLab插件优势如下：</p>
+<ul class="simple">
+<li><p>无缝集成：支持在Jupyter环境中直接运行MindStudio Insight工具，无需切换平台，无需拷贝服务器上的数据，实现数据即采即用。</p></li>
+<li><p>快速启动：通过JupyterLab的命令行或图形界面，可快速启动MindStudio Insight工具。</p></li>
+<li><p>运行流畅：在Linux环境下，通过JupyterLab环境启动MindStudio Insight，相较于整包通信，有效解决了运行卡顿问题，操作体验显著提升。</p></li>
+<li><p>远程访问：支持远程启动MindStudio Insight，可通过本地浏览器远程连接服务直接进行可视化分析，缓解了大模型训练或推理数据上传和下载的困难。</p></li>
+</ul>
+<p>如果analysis参数设置为False，采集之后需要进行离线解析：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch_npu</span>
+<span class="c1"># profiler_path请设置为"localhost.localdomain_&lt;PID&gt;_&lt;timestamp&gt;_ascend_pt"目录的上一级目录</span>
+<span class="n">torch_npu</span><span class="o">.</span><span class="n">profiler</span><span class="o">.</span><span class="n">profiler</span><span class="o">.</span><span class="n">analyse</span><span class="p">(</span><span class="n">profiler_path</span><span class="o">=</span><span class="n">profiler_path</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="id13">
+<h2>进阶指南：精细化采集<a class="headerlink" href="#id13" title="Link to this heading"></a></h2>
+<section id="id14">
+<h3>背景与挑战<a class="headerlink" href="#id14" title="Link to this heading"></a></h3>
+<p>上述基于配置文件的采集方式虽然便捷，但在 <strong>长序列 (Long Context)</strong> 或 <strong>大全局批量 (Large Global Batch Size)</strong> 的训练场景中面临挑战。
+在一个完整的训练步 (Step) 内，模型计算呈现出高频次、重复性的特征：</p>
+<ol class="arabic simple">
+<li><p>Rollout 阶段：序列生成 (Generate Sequence) 是一个自回归过程，涉及成千上万次 Decoder 模型的前向计算。</p></li>
+<li><p>Training 阶段：为了控制显存峰值，verl 通常采用 Micro-Batch 策略，将庞大的数据流切分为多个微批次进行计算。</p>
+<ul class="simple">
+<li><p>compute_log_prob (Actor/Ref)：涉及多轮纯前向传播。</p></li>
+<li><p>update_policy (Actor/Critic)：涉及多轮前向与反向传播。</p></li>
+</ul>
+</li>
+</ol>
+<p>这种特性会导致全量 Profiling 产生海量且重复的算子记录。如下图所示：</p>
+<img alt="全量 Profiling 产生海量重复算子记录示意图" src="https://raw.githubusercontent.com/mengchengTang/verl-data/master/verl_ascend_profiler.png" />
+<p>即使使用了 <code class="docutils literal notranslate"><span class="pre">discrete</span></code> 模式，单个阶段的性能数据文件仍可能达到数 TB，导致 <strong>解析失败</strong> 或 <strong>可视化工具卡顿</strong>。</p>
+</section>
+<section id="id15">
+<h3>解决方案：关键路径采样<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
+<p>为了解决上述问题，我们可以采用 <strong>关键路径采样</strong> 策略：基于 <a class="reference external" href="https://www.hiascend.com/document/detail/zh/Pytorch/latest/apiref/customapi/docs/zh/custom_APIs/torch_npu-profiler/torch_npu-profiler-profile.md">torch_npu.profiler</a> 提供的API接口，直接修改 Python 源码，仅采集具有代表性的数据片段（如特定 Decode Step 或首个 Micro-Batch）。</p>
+<blockquote>
+<div><p><strong>重要提示</strong></p>
+<ol class="arabic simple">
+<li><p>本章节涉及直接修改源码。建议修改前备份文件，调试完成后恢复。</p></li>
+<li><p>使用代码插桩采集时，请务必在 <code class="docutils literal notranslate"><span class="pre">ppo_trainer.yaml</span></code> 或 <code class="docutils literal notranslate"><span class="pre">ppo_megatron_trainer.yaml</span></code> 中**禁用全局采集** (<code class="docutils literal notranslate"><span class="pre">global_profiler:</span> <span class="pre">steps:</span> <span class="pre">null</span></code>)，以避免 Profiler 冲突。</p></li>
+</ol>
+</div></blockquote>
+</section>
+<section id="id16">
+<h3>1. 添加脚本控制采集粒度<a class="headerlink" href="#id16" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">PROFILE_STEP</span><span class="o">=</span><span class="m">2</span><span class="w"> </span><span class="c1"># 采集指定步数</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">ROLLOUT_PROFILE</span><span class="o">=</span><span class="nb">true</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">UPDATE_PROFILE</span><span class="o">=</span><span class="nb">true</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">WITH_MODULES</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="c1"># 采集python调用栈</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">WITH_STACK</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="c1"># 采集算子调用栈</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">WITH_MEMORY</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="c1"># 采集内存</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">WITH_SHAPE</span><span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="c1"># 采集张量形状</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">PROFILE_RANKS</span><span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="c1"># 采集rank0</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">UPDATE_PROFILE_PATH</span><span class="o">=</span><span class="s2">"./outputs/update_profile"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">ROLLOUT_PROFILE_PATH</span><span class="o">=</span><span class="s2">"./outputs/rollout_profile"</span>
+</pre></div>
+</div>
+</section>
+<section id="rollout">
+<h3>2. Rollout 阶段精细化采集<a class="headerlink" href="#rollout" title="Link to this heading"></a></h3>
+<p>对于 vLLM 或 SGLang 推理引擎，我们可以通过控制 <code class="docutils literal notranslate"><span class="pre">schedule</span></code> 参数来控制采集模型在特定token的前向传播性能数据。</p>
+<p><strong>vLLM 引擎</strong></p>
+<ul class="simple">
+<li><p><strong>参考版本</strong>：vLLM v0.18.0, vLLM-Ascend v0.18.1</p></li>
+<li><p><strong>修改文件</strong>：<code class="docutils literal notranslate"><span class="pre">vllm-ascend/vllm_ascend/worker/worker.py</span></code></p></li>
+</ul>
+<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="w"> </span>   class NPUWorker(WorkerBase):
+
+<span class="w"> </span>       def __init__(self, *args, **kwargs):
+<span class="w"> </span>           # ... existing code ...
+
+<span class="gi">+           # profile采集</span>
+<span class="gi">+           import os</span>
+<span class="gi">+           import torch_npu</span>
+<span class="gi">+           if os.environ.get('ROLLOUT_PROFILE', "false") == "true":</span>
+<span class="gi">+               # Initialize profiler</span>
+<span class="gi">+               import torch_npu</span>
+<span class="gi">+               experimental_config = torch_npu.profiler._ExperimentalConfig(</span>
+<span class="gi">+                   profiler_level=torch_npu.profiler.ProfilerLevel.Level1,</span>
+<span class="gi">+               )</span>
+<span class="gi">+               self.profiler_npu = torch_npu.profiler.profile(</span>
+<span class="gi">+                   activities=[torch_npu.profiler.ProfilerActivity.CPU, torch_npu.profiler.ProfilerActivity.NPU],</span>
+<span class="gi">+                   with_modules=os.environ.get('WITH_MODULES', "false") == "true",</span>
+<span class="gi">+                   profile_memory=os.environ.get('WITH_MEMORY', "false") == "true",</span>
+<span class="gi">+                   record_shapes=os.environ.get('WITH_SHAPE', "false") == "true",</span>
+<span class="gi">+                   with_stack=os.environ.get('WITH_STACK', "false") == "true",</span>
+<span class="gi">+                   experimental_config=experimental_config,</span>
+<span class="gi">+                   # 跳过前29步，warmup一步，采集30步，重复1次。</span>
+<span class="gi">+                   schedule=torch_npu.profiler.schedule(wait=29, warmup=1, active=30, repeat=1),</span>
+<span class="gi">+                   on_trace_ready=torch_npu.profiler.tensorboard_trace_handler(os.environ.get('ROLLOUT_PROFILE_PATH'), analyse_flag=True)  # 采集数据保存路径，是否在线解析</span>
+<span class="gi">+               )</span>
+<span class="gi">+               self.profiler_npu.start()</span>
+
+<span class="w"> </span>           # ... existing code ...
+
+<span class="w"> </span>       def execute_model(self, scheduler_output=None, intermediate_tensors=None, **kwargs):
+<span class="w"> </span>           # ... existing code ...
+<span class="w"> </span>           output = self.model_runner.execute_model(scheduler_output,
+<span class="w"> </span>                                               intermediate_tensors)
+
+<span class="gi">+           import os</span>
+<span class="gi">+           if os.environ.get('ROLLOUT_PROFILE', "false") == "true":</span>
+<span class="gi">+               self.profiler_npu.step()  # 驱动 schedule，对部分decode step进行采集</span>
+
+<span class="w"> </span>           # ... existing code ...
+</pre></div>
+</div>
+<p><strong>SGLang 引擎</strong></p>
+<ul class="simple">
+<li><p><strong>参考版本</strong>：SGLang master 分支</p></li>
+<li><p><strong>修改文件</strong>：<code class="docutils literal notranslate"><span class="pre">sglang/python/sglang/srt/model_executor/model_runner.py</span></code></p></li>
+</ul>
+<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="w"> </span>   # ... existing imports ...
+<span class="gi">+   import torch_npu</span>
+
+<span class="w"> </span>   class ModelRunner:
+
+<span class="w"> </span>       def __init__(self, *args, **kwargs):
+<span class="w"> </span>           # ... existing init code ...
+
+<span class="gi">+           # profile采集</span>
+<span class="gi">+           import os</span>
+<span class="gi">+           import torch_npu</span>
+<span class="gi">+           if os.environ.get('ROLLOUT_PROFILE', "false") == "true":</span>
+<span class="gi">+               # Initialize profiler</span>
+<span class="gi">+               import torch_npu</span>
+<span class="gi">+               experimental_config = torch_npu.profiler._ExperimentalConfig(</span>
+<span class="gi">+                   profiler_level=torch_npu.profiler.ProfilerLevel.Level1,</span>
+<span class="gi">+               )</span>
+<span class="gi">+               self.profiler_npu = torch_npu.profiler.profile(</span>
+<span class="gi">+                   activities=[torch_npu.profiler.ProfilerActivity.CPU, torch_npu.profiler.ProfilerActivity.NPU],</span>
+<span class="gi">+                   with_modules=os.environ.get('WITH_MODULES', "false") == "true",</span>
+<span class="gi">+                   profile_memory=os.environ.get('WITH_MEMORY', "false") == "true",</span>
+<span class="gi">+                   record_shapes=os.environ.get('WITH_SHAPE', "false") == "true",</span>
+<span class="gi">+                   with_stack=os.environ.get('WITH_STACK', "false") == "true",</span>
+<span class="gi">+                   experimental_config=experimental_config,</span>
+<span class="gi">+                   # 跳过前29步，warmup一步，采集30步，重复1次。</span>
+<span class="gi">+                   schedule=torch_npu.profiler.schedule(wait=29, warmup=1, active=30, repeat=1),</span>
+<span class="gi">+                   on_trace_ready=torch_npu.profiler.tensorboard_trace_handler(os.environ.get('ROLLOUT_PROFILE_PATH'), analyse_flag=True)  # 采集数据保存路径，是否在线解析</span>
+<span class="gi">+               )</span>
+<span class="gi">+               self.profiler_npu.start()</span>
+
+<span class="w"> </span>       def forward(self, forward_batch, **kwargs):
+<span class="w"> </span>           # ... existing code ...
+
+<span class="gi">+           import os</span>
+<span class="gi">+           if os.environ.get('ROLLOUT_PROFILE', "false") == "true":</span>
+<span class="gi">+               self.profiler_npu.step()  # 驱动 schedule，对部分decode step进行采集</span>
+
+<span class="w"> </span>           return output
+</pre></div>
+</div>
+</section>
+<section id="update-policy-actor-critic">
+<h3>3. update_policy (Actor &amp; Critic) 阶段精细化采集<a class="headerlink" href="#update-policy-actor-critic" title="Link to this heading"></a></h3>
+<p>Update 阶段包含前向和反向传播。统一模型引擎下，mini-batch 循环由
+<code class="docutils literal notranslate"><span class="pre">verl/workers/engine_workers.py</span></code> 中的 <code class="docutils literal notranslate"><span class="pre">TrainingWorker.train_mini_batch</span></code>
+驱动，它会对每个 mini-batch 调用 <code class="docutils literal notranslate"><span class="pre">train_batch</span></code>。</p>
+<p><strong>FSDP 后端</strong></p>
+<p>FSDP 后端支持设置对 Mini-Batch 和 Micro-Batch 的粒度进行采集。
+Mini-Batch 级别请插桩 <code class="docutils literal notranslate"><span class="pre">TrainingWorker.train_mini_batch</span></code>；
+Micro-Batch 级别请插桩 FSDP 引擎的 <code class="docutils literal notranslate"><span class="pre">forward_backward_batch</span></code> 中的
+micro-batch 循环。</p>
+<ul class="simple">
+<li><p><strong>修改文件</strong>：<code class="docutils literal notranslate"><span class="pre">verl/workers/engine_workers.py</span></code>
+（<code class="docutils literal notranslate"><span class="pre">TrainingWorker.train_mini_batch</span></code>，Mini-Batch 粒度）或
+<code class="docutils literal notranslate"><span class="pre">verl/workers/engine/fsdp/transformer_impl.py</span></code>
+（<code class="docutils literal notranslate"><span class="pre">FSDPEngineWithLMHead.forward_backward_batch</span></code>，Micro-Batch 粒度）</p></li>
+</ul>
+<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="w"> </span>   class TrainingWorker(Worker, DistProfilerExtension):
+
+<span class="w"> </span>       def __init__(self, config: TrainingWorkerConfig):
+<span class="w"> </span>           # ...
+<span class="gi">+           self.step = 1</span>
+
+<span class="w"> </span>       def train_mini_batch(self, data: TensorDict) -&gt; TensorDict:
+<span class="w"> </span>          # ...
+
+<span class="gi">+          import os</span>
+<span class="gi">+          import torch_npu</span>
+<span class="gi">+          if self.step == int(os.environ.get('PROFILE_STEP', 1)) and os.environ.get('UPDATE_PROFILE', "false") == "true":</span>
+<span class="gi">+              # 准备 profiler</span>
+<span class="gi">+              experimental_config = torch_npu.profiler._ExperimentalConfig(</span>
+<span class="gi">+                  profiler_level=torch_npu.profiler.ProfilerLevel.Level1,</span>
+<span class="gi">+              )</span>
+<span class="gi">+              self.prof_npu = torch_npu.profiler.profile(</span>
+<span class="gi">+                  activities=[torch_npu.profiler.ProfilerActivity.CPU, torch_npu.profiler.ProfilerActivity.NPU],</span>
+<span class="gi">+                  with_modules=os.environ.get('WITH_MODULES', "false") == "true",</span>
+<span class="gi">+                  profile_memory=os.environ.get('WITH_MEMORY', "false") == "true",</span>
+<span class="gi">+                  record_shapes=os.environ.get('WITH_SHAPE', "false") == "true",</span>
+<span class="gi">+                  with_stack=os.environ.get('WITH_STACK', "false") == "true",</span>
+<span class="gi">+                  experimental_config=experimental_config,</span>
+<span class="gi">+                  # 仅采集第一个 Mini Batch（包含所有 Micro-Batch 的计算和一次优化器更新）</span>
+<span class="gi">+                  schedule=torch_npu.profiler.schedule(wait=0, warmup=0, active=1, repeat=1),</span>
+<span class="gi">+                  on_trace_ready=torch_npu.profiler.tensorboard_trace_handler(os.environ.get('UPDATE_PROFILE_PATH'), analyse_flag=True)</span>
+<span class="gi">+              )</span>
+<span class="gi">+              if str(torch.distributed.get_rank()) in os.environ.get('PROFILE_RANKS', "0").split(','):</span>
+<span class="gi">+                  self.prof_npu.start()</span>
+
+<span class="w"> </span>          for batch_idx, mini_batch_td in enumerate(dataloader):
+<span class="w"> </span>              # ... 内部调用 self.train_batch(mini_batch_td)，后者在引擎内部
+<span class="w"> </span>              # 对每个 micro-batch 执行 Forward &amp; Backward，并完成一次优化器更新 ...
+<span class="w"> </span>              actor_output = self.train_batch(mini_batch_td)
+
+<span class="gi">+              if self.step == int(os.environ.get('PROFILE_STEP', 1)) and os.environ.get('UPDATE_PROFILE', "false") == "true":</span>
+<span class="gi">+                  # 驱动 schedule，对mini batch进行采集，如果想对micro batch进行，则将self.prof_npu.step()移动到micro_batch的循环内</span>
+<span class="gi">+                  if str(torch.distributed.get_rank()) in os.environ.get('PROFILE_RANKS', "0").split(','):</span>
+<span class="gi">+                      self.prof_npu.step()</span>
+<span class="gi">+          # 此mini batch结束</span>
+<span class="gi">+          self.step += 1</span>
+</pre></div>
+</div>
+<p><strong>Megatron 后端</strong></p>
+<p>Megatron 后端支持以 Mini-Batch 的粒度进行采集，入口同样是
+<code class="docutils literal notranslate"><span class="pre">TrainingWorker.train_mini_batch</span></code>：Megatron 引擎内部会调用 Megatron 的
+流水并行 forward/backward 调度并执行一次优化器 step。</p>
+<ul class="simple">
+<li><p><strong>修改文件</strong>：<code class="docutils literal notranslate"><span class="pre">verl/workers/engine_workers.py</span></code>
+（<code class="docutils literal notranslate"><span class="pre">TrainingWorker.train_mini_batch</span></code>）—— 与上方 FSDP 代码片段完全一致，
+建议将输出目录改名（例如 <code class="docutils literal notranslate"><span class="pre">./outputs/megatron_actor_update_profile</span></code>）
+以区分不同后端的 trace。</p></li>
+</ul>
+</section>
+<section id="compute-log-prob-actor-ref">
+<h3>4. compute_log_prob (Actor &amp; Ref) 阶段精细化采集<a class="headerlink" href="#compute-log-prob-actor-ref" title="Link to this heading"></a></h3>
+<p>该阶段计算新旧策略的概率分布。统一模型引擎下，actor 和 ref 的 log-prob
+计算都走 <code class="docutils literal notranslate"><span class="pre">TrainingWorker.infer_batch</span></code>，最终分发到对应后端引擎的
+<code class="docutils literal notranslate"><span class="pre">BaseEngine.infer_batch</span></code> 上。</p>
+<p><strong>FSDP 后端</strong></p>
+<p>FSDP 后端允许在 Micro-Batch 级别进行精细控制，可在 FSDP 引擎 forward 过程
+的 micro-batch 循环内插桩。</p>
+<ul class="simple">
+<li><p><strong>修改文件</strong>：<code class="docutils literal notranslate"><span class="pre">verl/workers/engine/fsdp/transformer_impl.py</span></code>
+（<code class="docutils literal notranslate"><span class="pre">FSDPEngineWithLMHead.forward_backward_batch</span></code> / <code class="docutils literal notranslate"><span class="pre">forward_step</span></code>）</p></li>
+</ul>
+<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="w"> </span>   # ... 引入依赖 ...
+<span class="gi">+   import torch_npu</span>
+
+<span class="w"> </span>   class FSDPEngineWithLMHead(FSDPEngine):
+
+<span class="w"> </span>       def forward_backward_batch(self, data: TensorDict, loss_function, forward_only=False):
+
+<span class="gi">+           role = "Ref" if forward_only and not self.optimizer_config else "Actor"</span>
+<span class="gi">+           # 准备 profiler (配置同上，略)</span>
+<span class="gi">+           experimental_config = torch_npu.profiler._ExperimentalConfig(...)</span>
+<span class="gi">+           self.prof_npu = torch_npu.profiler.profile(</span>
+<span class="gi">+               # ...  (配置同上，略)</span>
+<span class="gi">+               # wait=0, warmup=0, active=1: 直接采集第一个 micro-batch</span>
+<span class="gi">+               schedule=torch_npu.profiler.schedule(wait=0, warmup=0, active=1, repeat=1),</span>
+<span class="gi">+               on_trace_ready=torch_npu.profiler.tensorboard_trace_handler(f"./outputs/{role}_compute_log_prob", analyse_flag=True)</span>
+<span class="gi">+           )</span>
+
+<span class="gi">+           # forward_backward_batch 被 ref 和 actor 共用，通过 role 标志位区分；</span>
+<span class="gi">+           # 如需采集 actor_compute_log_prob，可改为 role == "Actor":</span>
+<span class="gi">+           if role == "Ref":</span>
+<span class="gi">+               self.prof_npu.start()</span>
+
+<span class="w"> </span>           for micro_batch in micro_batches:
+
+<span class="w"> </span>               # ... 原始计算逻辑 ...
+<span class="w"> </span>               with torch.no_grad():
+<span class="w"> </span>                   output = self.forward_step(micro_batch, loss_function, forward_only=True)
+
+<span class="gi">+                   # 驱动 schedule，对micro batch进行采集</span>
+<span class="gi">+                   if role == "Ref":</span>
+<span class="gi">+                       self.prof_npu.step()</span>
+
+<span class="w"> </span>               # ...
+</pre></div>
+</div>
+<p><strong>Megatron 后端</strong></p>
+<p>Megatron 后端的 Micro-Batch 调度由 Megatron 的流水并行
+<code class="docutils literal notranslate"><span class="pre">forward_backward_func</span></code> 内部管理，暂不支持通过简单的代码插桩进行
+Micro-Batch 级别的精细化采集。建议使用全局 profiler 配置进行采集。</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="perf_tuning_on_ascend.html" class="btn btn-neutral float-left" title="昇腾性能调优指南" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../faq/faq.html" class="btn btn-neutral float-right" title="NPU 常见问题解答" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024 ByteDance Seed Foundation MLSys Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

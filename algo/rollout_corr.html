@@ -1,0 +1,1973 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rollout Correction（策略采样分布修正） &mdash; verl  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=27552b18" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/runllm-widget.js?v=53011e60"></script>
+      <script src="../_static/js/resizable-sidebar.js?v=5610fd81"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Mathematical Formulations of Rollout Correction Methods in verl" href="rollout_corr_math.html" />
+    <link rel="prev" title="GPG: Group Policy Gradient" href="gpg.html" /> 
+<script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/algo/rollout_corr.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../chinese-font.css"><script defer src="../offline.js"></script></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            verl
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">快速开始</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../start/install.html">安装</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">快速入门：在 GSM8K（小学数学题数据集）上进行 PPO（近端策略优化）训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/multinode.html">多节点训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/ray_debug_tutorial.html">Ray（分布式计算框架）调试教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/more_resources.html">更多资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/agentic_rl.html">Agentic RL（智能体强化学习）训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">编程指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../extend_guide.html">如何扩展 verl（大模型强化学习训练框架）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hybrid_flow.html">HybridFlow（混合流）编程指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../single_controller.html">The Design of <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">数据准备</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/prepare_data.html">准备后训练数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/reward_function.html">为数据集实现奖励函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">配置</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/config.html">配置说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/skypilot_examples.html">SkyPilot（集群任务管理工具）示例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">算法</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ppo.html">Proximal Policy Optimization（近端策略优化，PPO（近端策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="grpo.html">Group Relative Policy Optimization（组相对策略优化，GRPO（组相对策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dapo.html">实践方案：Decoupled Clip and Dynamic Sampling Policy Optimization（解耦裁剪与动态采样策略优化，DAPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spin.html">实践方案：Self-Play Fine-Tuning（自博弈微调，SPIN）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sppo.html">实践方案：Self-Play Preference Optimization（自博弈偏好优化，SPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="entropy.html">实践方案：熵机制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="opo.html">On-Policy RL（强化学习） with Optimal Reward Baseline（使用最优奖励基线的同策略强化学习，OPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="baseline.html">算法基线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gpg.html">GPG：Group Policy Gradient（组策略梯度）</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Rollout Correction（策略采样分布修正）</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#bibtex-citation">BibTeX（文献引用格式）引用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#blog-series">博客系列</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#overview">概述</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#key-design-principle-separation-of-is-weights-and-rejection-sampling">关键设计原则：分离 IS 权重与拒绝采样</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#quick-start-using-verified-presets">快速开始：使用已验证预设</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#python-api">Python（编程语言）API（应用编程接口）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#yaml-configuration-advanced">YAML（配置文件格式）配置（高级）</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#files">文件</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#core-implementation"><strong>核心实现</strong></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#configuration-files"><strong>配置文件</strong></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#documentation"><strong>文档</strong></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#example-scripts"><strong>示例脚本</strong></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tests"><strong>测试</strong></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#configuration-parameters">配置参数</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#rollout-is-str-or-null"><code class="docutils literal notranslate"><span class="pre">rollout_is</span></code> (str or null)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#rollout-is-threshold-str-or-float"><code class="docutils literal notranslate"><span class="pre">rollout_is_threshold</span></code> (str or float)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#rollout-is-batch-normalize-bool"><code class="docutils literal notranslate"><span class="pre">rollout_is_batch_normalize</span></code> (bool)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#rollout-rs-str-or-null"><code class="docutils literal notranslate"><span class="pre">rollout_rs</span></code> (str or null)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#rollout-rs-threshold-str-float-or-null"><code class="docutils literal notranslate"><span class="pre">rollout_rs_threshold</span></code> (str, float, or null)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#score-centering-bool"><code class="docutils literal notranslate"><span class="pre">score_centering</span></code> (bool)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#understanding-the-framework-components-and-combinations">理解框架：组件与组合</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#key-components">关键组件</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#preset-configuration-guide">预设配置指南</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#understanding-the-presets">理解预设</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#available-preset-methods">可用预设方法</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#other-supported-combinations-manual-configuration-required">其他受支持的组合（需要手动配置）</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#decoupled-mode-with-token-level-importance-sampling-decoupled-token-is">1. Decoupled Mode with Token-level Importance Sampling (<code class="docutils literal notranslate"><span class="pre">decoupled_token_is</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#decoupled-mode-with-sequence-level-importance-sampling-decoupled-seq-is">2. Decoupled Mode with Sequence-level Importance Sampling (<code class="docutils literal notranslate"><span class="pre">decoupled_seq_is</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#decoupled-mode-with-sequence-level-is-rejection-sampling-decoupled-seq-is-rs">3. Decoupled Mode with Sequence-level IS + Rejection Sampling (<code class="docutils literal notranslate"><span class="pre">decoupled_seq_is_rs</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#bypass-mode-with-ppo-clip-bypass-ppo-clip">6. Bypass Mode with PPO-clip (<code class="docutils literal notranslate"><span class="pre">bypass_ppo_clip</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#reinforce-with-is-bypass-pg-is">7. REINFORCE with IS (<code class="docutils literal notranslate"><span class="pre">bypass_pg_is</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#score-centering-bypass-pg-sc-bypass-pg-token-tis-sc-bypass-pg-token-icepop-sc">8. Score centering (<code class="docutils literal notranslate"><span class="pre">bypass_pg_sc</span></code>, <code class="docutils literal notranslate"><span class="pre">bypass_pg_token_tis_sc</span></code>, <code class="docutils literal notranslate"><span class="pre">bypass_pg_token_icepop_sc</span></code>)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#additional-useful-configurations-not-exposed-as-presets">其他实用配置（尚未提供预设）</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#token-is-token-rs-token-is-rs">1. Token IS + Token RS (<code class="docutils literal notranslate"><span class="pre">token_is_rs</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pure-token-rs-token-rs">2. Pure Token RS (<code class="docutils literal notranslate"><span class="pre">token_rs</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pure-sequence-rs-seq-rs">3. Pure Sequence RS (<code class="docutils literal notranslate"><span class="pre">seq_rs</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#summary-how-is-weights-are-processed">汇总：IS 权重如何处理</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#operation-modes">运行模式</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#operating-modes-and-configuration">运行模式与配置</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#operating-mode-details">运行模式详解</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#decoupled-mode-three-policies">Decoupled 模式（三个策略）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bypass-mode-two-policies">Bypass 模式（两个策略）</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#is-rs-aggregation-levels-orthogonal-to-operating-mode">IS/RS 聚合层级（独立于运行模式）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#key-insights">关键认识</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#example-workflow">工作流示例</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#usage">使用方法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#basic-setup">基本配置</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#additional-configurations-for-bypass-mode">旁路模式的附加配置</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#metrics">指标</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#core-is-weight-metrics"><strong>核心 IS 权重指标</strong></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#effective-sample-size"><strong>有效样本量</strong></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#threshold-exceedance-metrics"><strong>超出阈值的指标</strong></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#sequence-level-metrics-for-sequence-aggregation"><strong>Sequence-Level Metrics</strong> (for sequence aggregation)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#rejection-sampling-metrics-when-rollout-rs-is-enabled"><strong>Rejection Sampling Metrics</strong> (when <code class="docutils literal notranslate"><span class="pre">rollout_rs</span></code> is enabled)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#off-policy-diagnostic-metrics-training-vs-rollout-policy"><strong>Off-Policy Diagnostic Metrics</strong> (Training vs Rollout Policy)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#example-accessing-metrics-in-code"><strong>示例：在代码中访问指标</strong></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#example-monitoring-metrics-during-training"><strong>示例：训练期间监测指标</strong></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#example-conditional-alerting-based-on-metrics"><strong>示例：基于指标进行条件告警</strong></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#running-examples">运行示例</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#configuration-examples">配置示例</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#example-1-is-weights-only-token-level">示例 1：仅 IS 权重（Token 级）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#example-2-rejection-sampling-only-no-is-weights">示例 2：仅拒绝采样（无 IS 权重）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#example-3-both-is-and-rs-token-rs">示例 3：同时使用 IS 和 RS（Token RS）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#example-5-bypass-mode-with-ppo-clip-default">示例 5：使用 PPO-clip 的旁路模式（默认）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#example-6-bypass-mode-with-reinforce">示例 6：使用 REINFORCE 的旁路模式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#example-7-bypass-mode-with-ppo-clip-rejection-sampling">示例 7：使用 PPO-clip + 拒绝采样的旁路模式</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#troubleshooting">故障排查</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#issue-high-spread-in-is-weights">问题：IS 权重分布过于分散</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#issue-mean-is-weight-far-from-1-0">问题：平均 IS 权重远离 1.0</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#debugging-visualizing-metrics">调试：可视化指标</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#performance-impact">性能影响</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#testing">测试</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#additional-resources">更多资源</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#summary">概述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#references">参考资料</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="rollout_corr_math.html">Mathematical Formulations of Rollout Correction Methods in <code class="docutils literal notranslate"><span class="pre">verl</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="otb.html">Optimal Token Baseline（最优词元基线，OTB）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dppo.html">Divergence Proximal Policy Optimization（散度近端策略优化，DPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="opd.html">On-Policy Distillation（同策略蒸馏，OPD）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dro.html">Direct Reward Optimization（直接奖励优化）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/torchtitan_workers.html">TorchTitan（PyTorch（深度学习框架） 原生大模型训练框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/sglang_worker.html">SGLang（大模型推理与服务框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/trtllm_worker.html">TensorRT-LLM（大模型推理优化框架） 后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">性能调优指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../perf/dpsk.html">训练 DeepSeek 671b</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_context_parallel.html">Dynamic Context Parallelism（动态上下文并行）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/best_practices.html">Verl LLM（大语言模型）最佳实践（DAPO（解耦裁剪与动态采样策略优化）+ Qwen3-235B（通义千问模型））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/perf_tuning.html">性能调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/rollout_kv_offload.html">通过 Mooncake-Store 卸载 Rollout KV Cache</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../README_vllm0.8.html">升级到 vLLM（大模型推理引擎）&gt;= 0.8</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/device_tuning.html">RL（强化学习）所需硬件资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/verl_profiler_system.html">verl（大模型强化学习训练框架） Profiler System（性能剖析系统）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/nsight_profiling.html">verl（大模型强化学习训练框架） 中的 NVIDIA（英伟达） Nsight Systems（系统性能剖析工具）profiling（性能剖析）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/torch_profiling.html">verl（大模型强化学习训练框架） 中的 PyTorch（深度学习框架） Profiling（性能剖析）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">添加新模型</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">低精度</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/checkpoint.html">使用 Checkpoint（检查点）支持容错训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rope.html">RoPE Scaling（旋转位置编码缩放）覆盖配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/attention_implementation.html">覆盖注意力实现</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/ppo_lora.html">支持 LoRA（低秩适配）的 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/multiturn.html">多轮 Rollout（轨迹采样）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/placement.html">Ray（分布式计算框架）API（应用编程接口）设计教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dpo_extension.html">扩展到其他 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/grafana_prometheus.html">使用 Prometheus（指标采集系统）和 Grafana（监控可视化平台）监控 Rollout（策略采样生成）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/mtp.html">在 SFT（监督微调）/RL（强化学习）训练与推理中使用 MTP（多 token 预测）的指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/determinism.html">用于可复现 RL（强化学习）训练的完全确定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_turbo_backend.html">FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">硬件支持</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../hardware/multi_chip_support.html">多芯片支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ascend_tutorial/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/data.html">数据接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/single_controller.html">Single Controller（单控制器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/trainer.html">Trainer（训练器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/utils.html">工具函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">博客</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../blog/v0.7.html">verl（大模型强化学习训练框架） 0.7 发布博客</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">常见问题</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../faq/faq.html">常见问题</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">贡献</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/editing-agent-instructions.html">编辑 Agent Instructions（智能体指令）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发笔记</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/sandbox_fusion.html">Sandbox Fusion（代码沙箱服务）工具集成</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动端导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">verl</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Rollout Correction（策略采样分布修正）</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/algo/rollout_corr.md.txt" rel="nofollow"> 查看原文源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="rollout-correction">
+<h1>Rollout Correction（策略采样分布修正）<a class="headerlink" href="#rollout-correction" title="Link to this heading"></a></h1>
+<p><strong>作者：</strong> <a class="reference external" href="https://richardli.xyz/">Yingru Li</a></p>
+<p>最后更新：09/23/2026。</p>
+<hr class="docutils" />
+<blockquote>
+<div><p><strong>📖 文档结构</strong></p>
+<ul class="simple">
+<li><p><strong>本文档</strong> — 实用指南：配置、预设和故障排查</p></li>
+<li><p><strong><a class="reference internal" href="rollout_corr_math.html"><span class="std std-doc">Mathematical Formulations</span></a></strong> — 理论基础、推导和算法细节</p></li>
+</ul>
+<p>实现请从本文开始，理论与设计依据请参阅数学文档。</p>
+</div></blockquote>
+<hr class="docutils" />
+<p>本文全面介绍 verl（大模型强化学习训练框架） 中 Rollout Correction 的实现。</p>
+<p><strong>命名说明</strong>：此功能称为 “Rollout Correction”，以体现完整功能：importance sampling（重要性采样，以概率比修正不同分布样本，IS）权重和 rejection sampling（拒绝采样，按条件筛除样本，RS）。内部变量 <code class="docutils literal notranslate"><span class="pre">rollout_is_weights</span></code> 保留原名，因为它专指 IS 权重组件。</p>
+<section id="bibtex-citation">
+<h2>BibTeX（文献引用格式）引用<a class="headerlink" href="#bibtex-citation" title="Link to this heading"></a></h2>
+<div class="highlight-bibtex notranslate"><div class="highlight"><pre><span></span><span class="nc">@online</span><span class="p">{</span><span class="nl">liu-li-2025-rl-collapse</span><span class="p">,</span>
+<span class="w">  </span><span class="na">title</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{When Speed Kills Stability: Demystifying {RL} Collapse from the Training-Inference Mismatch}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">author</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Liu, Jiacai and Li, Yingru and Fu, Yuqian and Wang, Jiawei and Liu, Qian and Shen, Yu}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">year</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{2025}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">month</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nv">sep</span><span class="p">,</span>
+<span class="w">  </span><span class="na">url</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{https://richardli.xyz/rl-collapse}</span>
+<span class="p">}</span>
+
+<span class="nc">@article</span><span class="p">{</span><span class="nl">li2025trust</span><span class="p">,</span>
+<span class="w">  </span><span class="na">title</span><span class="p">=</span><span class="s">{Trust Region Masking for Long-Horizon LLM Reinforcement Learning}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">author</span><span class="p">=</span><span class="s">{Li, Yingru and Liu, Jiacai and Xu, Jiawei and Tong, Yuxuan and Li, Ziniu and Liu, Qian and Wang, Baoxiang}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">journal</span><span class="p">=</span><span class="s">{arXiv preprint arXiv:2512.23075}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">year</span><span class="p">=</span><span class="s">{2025}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="blog-series">
+<h2>博客系列<a class="headerlink" href="#blog-series" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>主要博客文章：https://richardli.xyz/rl-collapse</p></li>
+<li><p><a class="reference external" href="https://richardli.xyz/rl-collapse-1">Part 1: Why Mismatch Breaks LLM-RL</a>（使用 TV distance（总变差距离）分析偏差、χ²-divergence（卡方散度）分析方差的框架）</p></li>
+<li><p><a class="reference external" href="https://richardli.xyz/rl-collapse-2">Part 2: The Gradient Estimator Trials</a>（token（文本词元）级与序列级修正的偏差—方差取舍）</p></li>
+<li><p><a class="reference external" href="https://richardli.xyz/rl-collapse-3">Part 3: When Math Meets Reality—Toxic Tails and Length Traps</a>（为何选择拒绝而非裁剪，以及几何平均级 RS）</p></li>
+<li><p>最新论文：https://arxiv.org/abs/2512.23075</p></li>
+</ul>
+</section>
+<section id="overview">
+<h2>概述<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>Rollout Correction 为 RL（强化学习）训练中的<strong>一般 off-policy（异策略）问题</strong>提供统一框架。任何数据采集分布不同于训练分布的场景，都可能受益于这些方法。</p>
+<p><strong>常见 off-policy 场景：</strong></p>
+<ol class="arabic simple">
+<li><p><strong>策略不匹配</strong>（实现差异）</p>
+<ul class="simple">
+<li><p>不同精度：FP8（8 位浮点数）、FP16（16 位浮点数）、BF16（16 位脑浮点数）、FP32（32 位浮点数）</p></li>
+<li><p>不同后端：vLLM（大模型推理引擎）、SGLang（大模型推理与服务框架）、FSDP（完全分片数据并行）、Megatron（大规模模型训练框架）</p></li>
+<li><p>即使权重相同，实现也不同</p></li>
+</ul>
+</li>
+<li><p><strong>时间滞后</strong>（模型陈旧）</p>
+<ul class="simple">
+<li><p>训练已推进，rollout 仍使用较旧检查点</p></li>
+<li><p>异步 rollout worker（工作进程）使用陈旧参数</p></li>
+<li><p>在分布式/异步 RL 系统中很常见</p></li>
+</ul>
+</li>
+<li><p><strong>Replay Buffers（经验回放缓冲区）</strong></p>
+<ul class="simple">
+<li><p>使用较早迭代中的历史轨迹训练</p></li>
+<li><p>来自不同策略版本的经验回放</p></li>
+<li><p>数据增强或重采样策略</p></li>
+</ul>
+</li>
+<li><p><strong>Off-Policy 算法</strong></p>
+<ul class="simple">
+<li><p>根据专家示范进行行为克隆</p></li>
+<li><p>DAPO（解耦裁剪与动态采样策略优化，使用辅助策略数据）</p></li>
+<li><p>任何使用不同策略轨迹的算法</p></li>
+</ul>
+</li>
+<li><p><strong>数据质量过滤</strong></p>
+<ul class="simple">
+<li><p>对采集的数据重新加权或过滤</p></li>
+<li><p>使用修改后的分布进行偏好学习</p></li>
+<li><p>存在分布偏移的课程学习</p></li>
+</ul>
+</li>
+</ol>
+<p>这些 off-policy 差距可能导致训练不稳定和策略坍缩。Rollout Correction 使用 IS 权重和 RS，修正数据采集与训练之间的任何分布偏移。</p>
+<p><strong>关于常见实现错误的重要说明：</strong></p>
+<p>许多 LLM（大型语言模型）-RL（大语言模型强化学习）实现错误使用 PPO（近端策略优化）：<strong>忽略实际 rollout 策略</strong> π_rollout，并假定训练参考策略 π_old 就是行为策略。当 π_rollout ≠ π_old 时，这在数学上不正确（在 LLM-RL 中，rollout 与训练的精度/后端不同，使这种情况很常见）。</p>
+<p><strong>这不是 PPO 本身的问题</strong> — PPO 本身在数学上正确，问题在于朴素实现错误假设 π_old = π_rollout。</p>
+<p>博客文章 <a class="reference external" href="https://richardli.xyz/rl-collapse">“When Speed Kills Stability: Demystifying RL Collapse from the Training-Inference Mismatch”</a> 指出了这一导致 RL 训练坍缩的关键实现错误，并促使开发此 rollout 修正框架。</p>
+<p><strong>数学上正确的方法：</strong></p>
+<ul class="simple">
+<li><p><strong>Decoupled mode（解耦模式）</strong>：三个策略（π_rollout, π_old, π_θ），使用 IS 从 π_rollout 修正到 π_old</p></li>
+<li><p><strong>Bypass mode（旁路模式）</strong>：两个策略（π_rollout = π_old, π_θ），使用实际 rollout 策略作为 PPO 锚点</p></li>
+<li><p><strong>Bypass + Policy Gradient（旁路加策略梯度）模式</strong>：两个策略（π_rollout, π_θ），使用 IS/RS 修正，不进行 PPO 裁剪</p></li>
+</ul>
+<p>详细说明见 <a class="reference internal" href="rollout_corr_math.html#37-common-implementation-mistake"><span class="std std-ref">Mathematical Formulations</span></a>。</p>
+<section id="key-design-principle-separation-of-is-weights-and-rejection-sampling">
+<h3>关键设计原则：分离 IS 权重与拒绝采样<a class="headerlink" href="#key-design-principle-separation-of-is-weights-and-rejection-sampling" title="Link to this heading"></a></h3>
+<p>实现清晰地分离两种相互独立的机制：</p>
+<ol class="arabic simple">
+<li><p><strong>IS 权重</strong>（<code class="docutils literal notranslate"><span class="pre">rollout_is_weights</span></code>）：通过连续重新加权修正梯度</p>
+<ul class="simple">
+<li><p>策略比率：π_old/π_rollout（解耦）或 π_θ/π_rollout（旁路）</p></li>
+<li><p><strong>设置防溢出边界</strong>：截限至 [exp(-20), exp(20)] ≈ [2e-9, 5e8]，避免溢出</p>
+<ul>
+<li><p>Token 级：限制逐 token 比率</p></li>
+<li><p>序列级：限制比率乘积（广播到所有 token）</p></li>
+</ul>
+</li>
+<li><p><strong>截断</strong>：通过 <code class="docutils literal notranslate"><span class="pre">.clamp(max=rollout_is_threshold)</span></code> 限制上界（TIS，Truncated Importance Sampling（截断重要性采样））</p></li>
+<li><p><strong>填充处置零</strong>：乘以 response_mask，将填充位置置零</p></li>
+<li><p>用于对策略梯度加权（降低方差）</p></li>
+</ul>
+</li>
+<li><p><strong>拒绝采样</strong>（<code class="docutils literal notranslate"><span class="pre">modified_response_mask</span></code>）：通过二值过滤排除离群值</p>
+<ul class="simple">
+<li><p>创建二值掩码：1 = 保留，0 = 拒绝</p></li>
+<li><p>拒绝 IS 比率不在 [lower_threshold, upper_threshold] 内的 token/序列</p></li>
+<li><p>修改 response_mask，将被拒绝样本排除出训练</p></li>
+</ul>
+</li>
+</ol>
+<p>这种分离确保：</p>
+<ul class="simple">
+<li><p>✅ IS 权重提供连续重新加权（降低方差）</p></li>
+<li><p>✅ 拒绝采样提供硬过滤（移除极端离群值）</p></li>
+<li><p>✅ 两种机制可独立或同时启用</p></li>
+<li><p>✅ 防溢出边界在所有情况下避免数值溢出</p></li>
+</ul>
+</section>
+</section>
+<section id="quick-start-using-verified-presets">
+<h2>快速开始：使用已验证预设<a class="headerlink" href="#quick-start-using-verified-presets" title="Link to this heading"></a></h2>
+<p><strong>新增</strong>：现在提供带类型的配置，以及常见场景下已验证的预设。这些预设已在多种模型和训练场景中，经过数万 GPU（图形处理器）小时验证。</p>
+<section id="python-api">
+<h3>Python（编程语言）API（应用编程接口）<a class="headerlink" href="#python-api" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">verl.trainer.config.algorithm</span><span class="w"> </span><span class="kn">import</span> <span class="n">RolloutCorrectionConfig</span>
+
+<span class="c1"># === Decoupled PPO mode (3 policies: π_rollout, π_old, π_θ) ===</span>
+<span class="c1"># IS weights correct for gap between π_old and π_rollout</span>
+<span class="n">config</span> <span class="o">=</span> <span class="n">RolloutCorrectionConfig</span><span class="o">.</span><span class="n">decoupled_token_is</span><span class="p">()</span>           <span class="c1"># Token-TIS</span>
+<span class="n">config</span> <span class="o">=</span> <span class="n">RolloutCorrectionConfig</span><span class="o">.</span><span class="n">decoupled_seq_is</span><span class="p">()</span>             <span class="c1"># Seq-TIS</span>
+<span class="n">config</span> <span class="o">=</span> <span class="n">RolloutCorrectionConfig</span><span class="o">.</span><span class="n">decoupled_seq_is_rs</span><span class="p">()</span>          <span class="c1"># Seq-MIS</span>
+<span class="n">config</span> <span class="o">=</span> <span class="n">RolloutCorrectionConfig</span><span class="o">.</span><span class="n">decoupled_geo_rs</span><span class="p">()</span>             <span class="c1"># Geo-RS (ratio mode)</span>
+<span class="n">config</span> <span class="o">=</span> <span class="n">RolloutCorrectionConfig</span><span class="o">.</span><span class="n">decoupled_geo_rs_token_tis</span><span class="p">()</span>   <span class="c1"># Geo-RS + Token-TIS</span>
+
+<span class="c1"># === K3 KL Estimator presets (more stable for small KL) ===</span>
+<span class="n">config</span> <span class="o">=</span> <span class="n">RolloutCorrectionConfig</span><span class="o">.</span><span class="n">decoupled_k3_rs</span><span class="p">()</span>              <span class="c1"># K3-RS only</span>
+<span class="n">config</span> <span class="o">=</span> <span class="n">RolloutCorrectionConfig</span><span class="o">.</span><span class="n">decoupled_k3_rs_token_tis</span><span class="p">()</span>    <span class="c1"># K3-RS + Token-TIS</span>
+
+<span class="c1"># === Bypass PPO mode (2 policies: π_rollout = π_old, π_θ) - fast ===</span>
+<span class="c1"># PPO ratio handles IS, so no explicit IS weights needed</span>
+<span class="n">config</span> <span class="o">=</span> <span class="n">RolloutCorrectionConfig</span><span class="o">.</span><span class="n">bypass_ppo_clip</span><span class="p">()</span>              <span class="c1"># PPO-clip only</span>
+<span class="n">config</span> <span class="o">=</span> <span class="n">RolloutCorrectionConfig</span><span class="o">.</span><span class="n">bypass_ppo_clip_geo_rs</span><span class="p">()</span>       <span class="c1"># PPO-clip + Geo-RS</span>
+<span class="n">config</span> <span class="o">=</span> <span class="n">RolloutCorrectionConfig</span><span class="o">.</span><span class="n">bypass_ppo_clip_k3_rs</span><span class="p">()</span>        <span class="c1"># PPO-clip + K3-RS</span>
+
+<span class="c1"># === Bypass PG mode (2 policies, no PPO clipping) - fast ===</span>
+<span class="c1"># IS weights computed on-the-fly as π_θ / π_rollout</span>
+<span class="n">config</span> <span class="o">=</span> <span class="n">RolloutCorrectionConfig</span><span class="o">.</span><span class="n">bypass_pg_is</span><span class="p">()</span>                 <span class="c1"># Seq-TIS + PG</span>
+<span class="n">config</span> <span class="o">=</span> <span class="n">RolloutCorrectionConfig</span><span class="o">.</span><span class="n">bypass_pg_geo_rs</span><span class="p">()</span>             <span class="c1"># Geo-RS + PG</span>
+<span class="n">config</span> <span class="o">=</span> <span class="n">RolloutCorrectionConfig</span><span class="o">.</span><span class="n">bypass_pg_geo_rs_token_tis</span><span class="p">()</span>   <span class="c1"># Geo-RS + Token-TIS + PG</span>
+
+<span class="c1"># === Bypass PG mode + score centering (arXiv 2609.20807) ===</span>
+<span class="n">config</span> <span class="o">=</span> <span class="n">RolloutCorrectionConfig</span><span class="o">.</span><span class="n">bypass_pg_sc</span><span class="p">()</span>                 <span class="c1"># PG + score centering</span>
+<span class="n">config</span> <span class="o">=</span> <span class="n">RolloutCorrectionConfig</span><span class="o">.</span><span class="n">bypass_pg_token_tis_sc</span><span class="p">()</span>       <span class="c1"># PG + token-TIS + score centering</span>
+<span class="n">config</span> <span class="o">=</span> <span class="n">RolloutCorrectionConfig</span><span class="o">.</span><span class="n">bypass_pg_token_icepop_sc</span><span class="p">()</span>    <span class="c1"># PG + token-IcePop + score centering</span>
+
+<span class="c1"># === Other ===</span>
+<span class="n">config</span> <span class="o">=</span> <span class="n">RolloutCorrectionConfig</span><span class="o">.</span><span class="n">disabled</span><span class="p">()</span>             <span class="c1"># Metrics only (no correction)</span>
+</pre></div>
+</div>
+</section>
+<section id="yaml-configuration-advanced">
+<h3>YAML（配置文件格式）配置（高级）<a class="headerlink" href="#yaml-configuration-advanced" title="Link to this heading"></a></h3>
+<p>高级定制或基于 YAML 的配置：</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">algorithm</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">rollout_correction</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">rollout_is</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">token</span><span class="w"> </span><span class="c1"># IS weights: "token", "sequence", or null</span>
+<span class="w">    </span><span class="nt">rollout_is_threshold</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.0</span><span class="w"> </span><span class="c1"># TIS upper bound, or "0.5_5.0" for IcePop</span>
+<span class="w">    </span><span class="nt">rollout_is_batch_normalize</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w"> </span><span class="c1"># Batch normalize IS weights to mean=1.0</span>
+<span class="w">    </span><span class="nt">rollout_rs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w"> </span><span class="c1"># Rejection sampling: comma-separated canonical options (e.g. "token_k1,seq_max_k2")</span>
+<span class="w">    </span><span class="nt">rollout_rs_threshold</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w"> </span><span class="c1"># Threshold spec: float(s) or "lower_upper" string(s)</span>
+<span class="w">    </span><span class="nt">bypass_mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w"> </span><span class="c1"># Skip old_log_prob computation (sets π_old = π_rollout)</span>
+<span class="w">    </span><span class="nt">loss_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ppo_clip</span><span class="w"> </span><span class="c1"># Loss type in bypass mode: "ppo_clip" (default) or "reinforce"</span>
+<span class="w">    </span><span class="nt">score_centering</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w"> </span><span class="c1"># Subtract the sampler's expected score (bypass + reinforce only)</span>
+
+<span class="c1"># REQUIRED: Enable log prob calculation</span>
+<span class="nt">actor_rollout_ref</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">rollout</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">calculate_log_probs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">topk_log_probs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">128</span><span class="w"> </span><span class="c1"># Sampler top-k log-probs per token, required by score_centering</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="files">
+<h2>文件<a class="headerlink" href="#files" title="Link to this heading"></a></h2>
+<section id="core-implementation">
+<h3><strong>核心实现</strong><a class="headerlink" href="#core-implementation" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">verl/trainer/ppo/rollout_corr_helper.py</span></code> — 包含 <code class="docutils literal notranslate"><span class="pre">compute_rollout_correction_and_rejection_mask()</span></code> 和 <code class="docutils literal notranslate"><span class="pre">compute_offpolicy_metrics()</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verl/trainer/ppo/core_algos.py</span></code> — Rollout Correction 与 PPO 和 REINFORCE（蒙特卡洛策略梯度算法）模式的集成（<code class="docutils literal notranslate"><span class="pre">compute_policy_loss_bypass_mode()</span></code>、<code class="docutils literal notranslate"><span class="pre">compute_policy_loss_reinforce()</span></code>）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verl/trainer/ppo/ray_trainer.py</span></code> — Bypass 模式实现（跳过 <code class="docutils literal notranslate"><span class="pre">old_log_prob</span></code> 计算）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verl/workers/utils/losses.py</span></code> — <code class="docutils literal notranslate"><span class="pre">ppo_loss</span></code> 损失函数，连接到 actor（策略模型）的 <code class="docutils literal notranslate"><span class="pre">TrainingWorker</span></code>，通过 <code class="docutils literal notranslate"><span class="pre">verl.workers.engine_workers.ActorRolloutRefWorker.init_model</span></code> 实现</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verl/trainer/ppo/core_algos.py</span></code> — <code class="docutils literal notranslate"><span class="pre">&#64;register_policy_loss(&quot;bypass_mode&quot;)</span></code> 策略损失，调用 <code class="docutils literal notranslate"><span class="pre">compute_rollout_correction_and_rejection_mask</span></code> 并输出 off-policy 指标</p></li>
+</ul>
+</section>
+<section id="configuration-files">
+<h3><strong>配置文件</strong><a class="headerlink" href="#configuration-files" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">verl/trainer/config/algorithm.py</span></code> — <code class="docutils literal notranslate"><span class="pre">RolloutCorrectionConfig</span></code> 中的 Rollout Correction 参数</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verl/workers/config/actor.py</span></code> — <code class="docutils literal notranslate"><span class="pre">PolicyLossConfig</span></code> 中的 Rollout Correction 参数</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verl/trainer/config/actor/actor.yaml</span></code> — Rollout Correction 配置部分</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verl/trainer/config/ppo_trainer.yaml</span></code> — 带 Rollout Correction 的算法配置</p></li>
+</ul>
+</section>
+<section id="documentation">
+<h3><strong>文档</strong><a class="headerlink" href="#documentation" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">docs/examples/config.rst</span></code> — 配置参数说明</p></li>
+</ul>
+</section>
+<section id="example-scripts">
+<h3><strong>示例脚本</strong><a class="headerlink" href="#example-scripts" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">recipe/dapo/run_dapo_qwen2.5_32b_rollout_corr.sh</span></code> — 带 Rollout Correction 的 DAPO 示例</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">examples/rollout_correction/run_qwen2_5_7b_fsdp.sh</span></code> — 基础示例</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">examples/rollout_correction/run_qwen2_5_7b_fsdp_multi_rs.sh</span></code> — 多重 RS 示例</p></li>
+</ul>
+</section>
+<section id="tests">
+<h3><strong>测试</strong><a class="headerlink" href="#tests" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">tests/trainer/ppo/test_rollout_corr.py</span></code> — IS/RS 机制的单元测试</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tests/trainer/ppo/test_rollout_corr_integration.py</span></code> — 集成测试</p></li>
+</ul>
+</section>
+</section>
+<section id="configuration-parameters">
+<h2>配置参数<a class="headerlink" href="#configuration-parameters" title="Link to this heading"></a></h2>
+<p>所有参数均位于 <code class="docutils literal notranslate"><span class="pre">algorithm.rollout_correction</span></code> 下：</p>
+<section id="rollout-is-str-or-null">
+<h3><code class="docutils literal notranslate"><span class="pre">rollout_is</span></code>（str 或 null）<a class="headerlink" href="#rollout-is-str-or-null" title="Link to this heading"></a></h3>
+<p>重要性采样权重聚合层级：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">null</span></code> = 不计算 IS 权重（仅指标模式）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;token&quot;</span></code>：逐 token IS 权重</p>
+<ul>
+<li><p><strong>Decoupled 模式</strong>：ρ_t = π_old(t)/π_rollout(t)</p></li>
+<li><p><strong>Bypass/纯 IS 模式</strong>：ρ_t = π_θ(t)/π_rollout(t)</p></li>
+<li><p>每个 token 独立截断</p></li>
+<li><p>典型阈值：1.5 - 5.0</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;sequence&quot;</span></code>：逐序列权重 ρ_seq = ∏_t ρ_t</p>
+<ul>
+<li><p>跨序列乘法聚合</p></li>
+<li><p>典型阈值：2.0 - 10.0</p></li>
+</ul>
+</li>
+</ul>
+<p>所有 IS 权重均限制在防溢出范围 [exp(-20), exp(20)] ≈ [2e-9, 5e8]</p>
+</section>
+<section id="rollout-is-threshold-str-or-float">
+<h3><code class="docutils literal notranslate"><span class="pre">rollout_is_threshold</span></code>（str 或 float）<a class="headerlink" href="#rollout-is-threshold-str-or-float" title="Link to this heading"></a></h3>
+<p>IS 加权的阈值设置，默认：<code class="docutils literal notranslate"><span class="pre">2.0</span></code></p>
+<ul class="simple">
+<li><p>单个浮点数或浮点数字符串：通过 <code class="docutils literal notranslate"><span class="pre">.clamp(max=rollout_is_threshold)</span></code> 实现 TIS</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;lower_upper&quot;</span></code> 字符串，例如 <code class="docutils literal notranslate"><span class="pre">&quot;0.5_5.0&quot;</span></code>：IcePop（区间外权重置零的采样修正），将 <code class="docutils literal notranslate"><span class="pre">[lower,</span> <span class="pre">upper]</span></code> 之外的权重置零</p></li>
+<li><p>应用于 IS 权重，以降低方差</p></li>
+<li><p>与拒绝采样分离（后者由 <code class="docutils literal notranslate"><span class="pre">rollout_rs</span></code> 参数控制）</p></li>
+<li><p>不同于 <code class="docutils literal notranslate"><span class="pre">rollout_rs</span></code>，IcePop 不修改 <code class="docutils literal notranslate"><span class="pre">response_mask</span></code>，仅改变 IS 系数</p></li>
+</ul>
+</section>
+<section id="rollout-is-batch-normalize-bool">
+<h3><code class="docutils literal notranslate"><span class="pre">rollout_is_batch_normalize</span></code>（bool）<a class="headerlink" href="#rollout-is-batch-normalize-bool" title="Link to this heading"></a></h3>
+<p>对 IS 权重应用批次归一化，默认：<code class="docutils literal notranslate"><span class="pre">False</span></code></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">True</span></code>：将 IS 权重归一化，使每个批次内 mean=1.0</p>
+<ul>
+<li><p><strong>Token 级 IS</strong>：对所有 token 权重归一化</p></li>
+<li><p><strong>序列级 IS</strong>：对序列均值归一化（每条序列一个权重）</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">False</span></code>：使用原始的截断后 IS 权重</p></li>
+<li><p>确保每批次平均权重为 1.0，降低方差</p></li>
+<li><p>截断之后应用，以保留截断语义</p></li>
+<li><p>仅影响 IS 权重值，不影响拒绝采样</p></li>
+</ul>
+</section>
+<section id="rollout-rs-str-or-null">
+<h3><code class="docutils literal notranslate"><span class="pre">rollout_rs</span></code>（str 或 null）<a class="headerlink" href="#rollout-rs-str-or-null" title="Link to this heading"></a></h3>
+<p>拒绝采样聚合模式。提供逗号分隔的字符串（空格可选），使用 <code class="docutils literal notranslate"><span class="pre">rollout_corr_helper</span></code> 中实现的标准选项：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">token_k1</span></code>：token 级拒绝，使用 <code class="docutils literal notranslate"><span class="pre">-log</span> <span class="pre">r</span></code> 边界（比率阈值按 <code class="docutils literal notranslate"><span class="pre">lower_upper</span></code> 提供）。示例：<code class="docutils literal notranslate"><span class="pre">&quot;0.6_1.4&quot;</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">token_k2</span></code>：token 级拒绝，使用 <code class="docutils literal notranslate"><span class="pre">0.5</span> <span class="pre">*</span> <span class="pre">(log</span> <span class="pre">r)^2</span></code>（仅上界）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">token_k3</span></code>：token 级拒绝，使用 <code class="docutils literal notranslate"><span class="pre">exp(log</span> <span class="pre">r)</span> <span class="pre">-</span> <span class="pre">1</span> <span class="pre">-</span> <span class="pre">log</span> <span class="pre">r</span></code>（仅上界）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">seq_sum_k1</span></code>：序列级拒绝，使用 <code class="docutils literal notranslate"><span class="pre">-log</span> <span class="pre">r</span></code> 之和（比率边界）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">seq_sum_k2</span></code>：序列级拒绝，使用 <code class="docutils literal notranslate"><span class="pre">0.5</span> <span class="pre">*</span> <span class="pre">(log</span> <span class="pre">r)^2</span></code> 之和（仅上界）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">seq_sum_k3</span></code>：序列级拒绝，使用 <code class="docutils literal notranslate"><span class="pre">exp(log</span> <span class="pre">r)</span> <span class="pre">-</span> <span class="pre">1</span> <span class="pre">-</span> <span class="pre">log</span> <span class="pre">r</span></code> 之和（仅上界）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">seq_mean_k1</span></code>：序列级拒绝，使用 <code class="docutils literal notranslate"><span class="pre">-log</span> <span class="pre">r</span></code> 均值（比率边界）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">seq_mean_k2</span></code>：序列级拒绝，使用 <code class="docutils literal notranslate"><span class="pre">0.5</span> <span class="pre">*</span> <span class="pre">(log</span> <span class="pre">r)^2</span></code> 均值（仅上界）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">seq_mean_k3</span></code>：序列级拒绝，使用 <code class="docutils literal notranslate"><span class="pre">exp(log</span> <span class="pre">r)</span> <span class="pre">-</span> <span class="pre">1</span> <span class="pre">-</span> <span class="pre">log</span> <span class="pre">r</span></code> 均值（仅上界）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">seq_max_k2</span></code>：序列级拒绝，使用 <code class="docutils literal notranslate"><span class="pre">0.5</span> <span class="pre">*</span> <span class="pre">(log</span> <span class="pre">r)^2</span></code> 最大值（仅上界）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">seq_max_k3</span></code>：序列级拒绝，使用 <code class="docutils literal notranslate"><span class="pre">exp(log</span> <span class="pre">r)</span> <span class="pre">-</span> <span class="pre">1</span> <span class="pre">-</span> <span class="pre">log</span> <span class="pre">r</span></code> 最大值（仅上界）</p></li>
+</ul>
+</section>
+<section id="rollout-rs-threshold-str-float-or-null">
+<h3><code class="docutils literal notranslate"><span class="pre">rollout_rs_threshold</span></code>（str、float 或 null）<a class="headerlink" href="#rollout-rs-threshold-str-float-or-null" title="Link to this heading"></a></h3>
+<p>拒绝采样阈值设置。</p>
+<ul class="simple">
+<li><p>为<strong>每个选项提供一项</strong>，以逗号分隔。仅提供一项时，该项广播到所有选项。</p></li>
+<li><p><strong>K1 KL（Kullback–Leibler 散度）模式（<code class="docutils literal notranslate"><span class="pre">*k1</span></code>）</strong>：使用 <code class="docutils literal notranslate"><span class="pre">&quot;lower_upper&quot;</span></code> 字符串（如 <code class="docutils literal notranslate"><span class="pre">&quot;0.7_1.3&quot;</span></code>）。提供浮点数时表示仅指定上界，下界默认为其倒数。</p></li>
+<li><p><strong>K2/K3 KL 模式（<code class="docutils literal notranslate"><span class="pre">*k2</span></code>/<code class="docutils literal notranslate"><span class="pre">*k3</span></code>）</strong>：提供正的上界（浮点数或数字字符串）。</p></li>
+<li><p>设为 <code class="docutils literal notranslate"><span class="pre">null</span></code> 可完全禁用阈值（仅在 <code class="docutils literal notranslate"><span class="pre">rollout_rs</span></code> 为 null 时有效）。</p></li>
+</ul>
+</section>
+<section id="score-centering-bool">
+<h3><code class="docutils literal notranslate"><span class="pre">score_centering</span></code>（bool）<a class="headerlink" href="#score-centering-bool" title="Link to this heading"></a></h3>
+<p>从各 token 分数中减去采样器下的期望分数（<a class="reference external" href="https://arxiv.org/abs/2609.20807">Marek &amp; Ryabinin, 2026</a>），默认：<code class="docutils literal notranslate"><span class="pre">False</span></code></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">True</span></code>：精确移除训练与推理之间的漂移项；on-policy（同策略）时不执行操作</p></li>
+<li><p>需要 <code class="docutils literal notranslate"><span class="pre">bypass_mode=True</span></code> 和 <code class="docutils literal notranslate"><span class="pre">loss_type=&quot;reinforce&quot;</span></code>（否则抛出 <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>）</p></li>
+<li><p>要求 <code class="docutils literal notranslate"><span class="pre">rollout_is</span></code> 为 <code class="docutils literal notranslate"><span class="pre">None</span></code> 或 <code class="docutils literal notranslate"><span class="pre">&quot;token&quot;</span></code>（抛出 <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>，若为 <code class="docutils literal notranslate"><span class="pre">&quot;sequence&quot;</span></code>），并需要 <code class="docutils literal notranslate"><span class="pre">rollout_is_batch_normalize=False</span></code></p></li>
+<li><p>需要 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.topk_log_probs</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>（采样器 top-k（概率最高 k 项）对数概率，仅 vLLM）</p></li>
+<li><p>仅支持 FSDP actor；不兼容 <code class="docutils literal notranslate"><span class="pre">use_fused_kernels</span></code> 和蒸馏；仅支持单轮 agent loop（智能体运行循环）</p></li>
+</ul>
+</section>
+</section>
+<section id="understanding-the-framework-components-and-combinations">
+<h2>理解框架：组件与组合<a class="headerlink" href="#understanding-the-framework-components-and-combinations" title="Link to this heading"></a></h2>
+<p>rollout 修正框架由可灵活组合的<strong>相互独立组件</strong>构成。理解这些组件有助于为具体场景选择合适配置。</p>
+<section id="key-components">
+<h3>关键组件<a class="headerlink" href="#key-components" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p><strong>运行模式</strong>（配置部分：<a class="reference internal" href="#operation-modes"><span class="xref myst">运行模式</span></a>）</p>
+<ul class="simple">
+<li><p><strong>Decoupled</strong>：三个策略（π_rollout, π_old, π_θ），单独计算 π_old</p></li>
+<li><p><strong>Bypass</strong>：两个策略（π_rollout = π_old, π_θ），跳过 π_old 计算</p></li>
+</ul>
+</li>
+<li><p><strong>损失函数</strong>（Bypass 模式下由 <code class="docutils literal notranslate"><span class="pre">loss_type</span></code> 控制）</p>
+<ul class="simple">
+<li><p><strong>PPO-clip</strong>（<code class="docutils literal notranslate"><span class="pre">loss_type=&quot;ppo_clip&quot;</span></code>，默认）：PPO 裁剪目标（比率处理 IS）</p></li>
+<li><p><strong>REINFORCE</strong>（<code class="docutils literal notranslate"><span class="pre">loss_type=&quot;reinforce&quot;</span></code>）：使用显式 IS 权重的策略梯度（无裁剪）</p></li>
+</ul>
+</li>
+<li><p><strong>IS/RS 聚合层级</strong></p>
+<ul class="simple">
+<li><p><strong>Token</strong>：逐 token 的 IS 权重/拒绝</p></li>
+<li><p><strong>序列</strong>：序列级的 IS 权重/拒绝</p></li>
+</ul>
+</li>
+</ol>
+<p>详细理论见 <a class="reference internal" href="rollout_corr_math.html#3-algorithmic-components-and-combinations"><span class="std std-ref">Mathematical Formulations</span></a>。</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="preset-configuration-guide">
+<h2>预设配置指南<a class="headerlink" href="#preset-configuration-guide" title="Link to this heading"></a></h2>
+<p>本节详细介绍如何选择与使用已验证预设。每个预设都是针对常见场景优化的特定组件组合。</p>
+<section id="understanding-the-presets">
+<h3>理解预设<a class="headerlink" href="#understanding-the-presets" title="Link to this heading"></a></h3>
+<section id="available-preset-methods">
+<h4>可用预设方法<a class="headerlink" href="#available-preset-methods" title="Link to this heading"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>预设方法</p></th>
+<th class="head"><p>估计器</p></th>
+<th class="head"><p>模式</p></th>
+<th class="head"><p>IS 层级</p></th>
+<th class="head"><p>RS 层级</p></th>
+<th class="head"><p>性质</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Decoupled PPO 模式</strong>（3 个策略：π_rollout, π_old, π_θ）</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">decoupled_token_is()</span></code></p></td>
+<td><p>Token-TIS</p></td>
+<td><p>Decoupled</p></td>
+<td><p>token</p></td>
+<td><p>-</p></td>
+<td><p>Token 级 IS 权重</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">decoupled_seq_is()</span></code></p></td>
+<td><p>Seq-TIS</p></td>
+<td><p>Decoupled</p></td>
+<td><p>sequence</p></td>
+<td><p>-</p></td>
+<td><p>序列级 IS 权重</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">decoupled_seq_is_rs()</span></code></p></td>
+<td><p>Seq-MIS（序列级掩码重要性采样）</p></td>
+<td><p>Decoupled</p></td>
+<td><p>sequence</p></td>
+<td><p>sequence</p></td>
+<td><p>序列 IS + seq_sum_k1 RS</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">decoupled_geo_rs()</span></code></p></td>
+<td><p>Geo-RS（几何平均级拒绝采样）</p></td>
+<td><p>Decoupled</p></td>
+<td><p>-</p></td>
+<td><p>sequence</p></td>
+<td><p>几何平均级 RS（seq_mean_k1）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">decoupled_geo_rs_token_tis()</span></code></p></td>
+<td><p>Geo-RS-Token-TIS</p></td>
+<td><p>Decoupled</p></td>
+<td><p>token</p></td>
+<td><p>sequence</p></td>
+<td><p>几何平均级 RS + token IS</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>K3 KL 估计器</strong>（KL 较小时更稳定）</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">decoupled_k3_rs()</span></code></p></td>
+<td><p>K3-RS</p></td>
+<td><p>Decoupled</p></td>
+<td><p>-</p></td>
+<td><p>sequence</p></td>
+<td><p>seq_mean_k3 RS</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">decoupled_k3_rs_token_tis()</span></code></p></td>
+<td><p>K3-RS-Token-TIS</p></td>
+<td><p>Decoupled</p></td>
+<td><p>token</p></td>
+<td><p>sequence</p></td>
+<td><p>seq_mean_k3 RS + token IS</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Bypass 模式（PPO-clip）</strong>（2 个策略；比率处理 IS，RS 掩蔽离群值）</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bypass_ppo_clip()</span></code></p></td>
+<td><p>-</p></td>
+<td><p>Bypass (PPO-clip)</p></td>
+<td><p>-</p></td>
+<td><p>-</p></td>
+<td><p>仅 PPO-clip</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bypass_ppo_clip_geo_rs()</span></code></p></td>
+<td><p>Geo-RS（几何平均级拒绝采样）</p></td>
+<td><p>Bypass (PPO-clip)</p></td>
+<td><p>-</p></td>
+<td><p>sequence</p></td>
+<td><p>PPO-clip + Geo-RS</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bypass_ppo_clip_k3_rs()</span></code></p></td>
+<td><p>K3-RS</p></td>
+<td><p>Bypass (PPO-clip)</p></td>
+<td><p>-</p></td>
+<td><p>sequence</p></td>
+<td><p>PPO-clip + K3-RS</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Bypass 模式（REINFORCE）</strong>（2 个策略；显式 IS 权重，不进行 PPO 裁剪）</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bypass_pg_is()</span></code></p></td>
+<td><p>Seq-TIS</p></td>
+<td><p>Bypass (REINFORCE)</p></td>
+<td><p>sequence</p></td>
+<td><p>-</p></td>
+<td><p>使用显式 IS 的 REINFORCE</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bypass_pg_geo_rs()</span></code></p></td>
+<td><p>Geo-RS（几何平均级拒绝采样）</p></td>
+<td><p>Bypass (REINFORCE)</p></td>
+<td><p>-</p></td>
+<td><p>sequence</p></td>
+<td><p>使用 Geo-RS 的 REINFORCE</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bypass_pg_geo_rs_token_tis()</span></code></p></td>
+<td><p>Geo-RS-Token-TIS</p></td>
+<td><p>Bypass (REINFORCE)</p></td>
+<td><p>token</p></td>
+<td><p>sequence</p></td>
+<td><p>REINFORCE + Geo-RS + token IS</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>其他</strong></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">disabled()</span></code></p></td>
+<td><p>-</p></td>
+<td><p>-</p></td>
+<td><p>-</p></td>
+<td><p>-</p></td>
+<td><p>仅指标，无修正</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>说明：</strong></p>
+<ul class="simple">
+<li><p><strong>Bypass 模式</strong>设置 π_old = π_rollout，并通过 <code class="docutils literal notranslate"><span class="pre">loss_type</span></code> 选择损失函数：</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;ppo_clip&quot;</span></code>（默认）：PPO 裁剪目标，其中 ratio = π_θ/π_rollout 已处理 IS</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;reinforce&quot;</span></code>：REINFORCE，使用 π_θ/π_rollout 作为显式 IS 权重</p></li>
+</ul>
+</li>
+<li><p>两种损失均可受益于拒绝采样（RS），通过掩码排除分布外样本。</p></li>
+<li><p>所有估计器（Token-TIS、Seq-TIS、Seq-MIS、Geo-RS 等）都兼容 Decoupled 与 Bypass 模式。</p></li>
+</ul>
+</section>
+<section id="other-supported-combinations-manual-configuration-required">
+<h4>其他受支持的组合（需要手动配置）<a class="headerlink" href="#other-supported-combinations-manual-configuration-required" title="Link to this heading"></a></h4>
+<p><strong>无预设方法的其他受支持组合：</strong></p>
+<ul class="simple">
+<li><p>Token IS + Token RS：token 级 IS 权重 + token 级 RS 掩码</p></li>
+<li><p>纯 token RS：仅 token 级 RS，无 IS 权重</p></li>
+<li><p>纯序列 RS：仅序列级 RS，无 IS 权重</p></li>
+</ul>
+<p>手动配置见 <a class="reference internal" href="#additional-useful-configurations-not-exposed-as-presets"><span class="xref myst">detailed configuration examples below</span></a>。</p>
+<p><strong>关键性质：</strong></p>
+<ul class="simple">
+<li><p>任意聚合层级（token/序列）都可用于解耦或旁路模式</p></li>
+<li><p>实现完整支持所有组合</p></li>
+<li><p>拒绝采样独立于 IS 加权</p></li>
+<li><p>纯 RS（<code class="docutils literal notranslate"><span class="pre">bypass_pg_rs</span></code>）使用旁路加几何平均级 RS，并设 <code class="docutils literal notranslate"><span class="pre">loss_type=&quot;reinforce&quot;</span></code>（无 IS 权重）</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="decoupled-mode-with-token-level-importance-sampling-decoupled-token-is">
+<h3>1. 使用 Token 级重要性采样的 Decoupled 模式（<code class="docutils literal notranslate"><span class="pre">decoupled_token_is</span></code>）<a class="headerlink" href="#decoupled-mode-with-token-level-importance-sampling-decoupled-token-is" title="Link to this heading"></a></h3>
+<p><strong>配置：</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">config</span> <span class="o">=</span> <span class="n">RolloutCorrectionConfig</span><span class="o">.</span><span class="n">decoupled_token_is</span><span class="p">(</span><span class="n">threshold</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>组件：</strong></p>
+<ul class="simple">
+<li><p><strong>运行模式</strong>：Decoupled（3 个策略）</p></li>
+<li><p><strong>损失</strong>：带裁剪的 PPO（仅针对第二项漂移修正）</p></li>
+<li><p><strong>IS 聚合</strong>：token 级</p></li>
+<li><p><strong>RS</strong>：无（可单独添加）</p></li>
+</ul>
+<p><strong>等价 YAML：</strong></p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">algorithm</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">rollout_correction</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">rollout_is</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">token</span>
+<span class="w">    </span><span class="nt">rollout_is_threshold</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.0</span>
+<span class="w">    </span><span class="nt">rollout_rs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">bypass_mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w"> </span><span class="c1"># Decoupled mode</span>
+</pre></div>
+</div>
+<p><strong>性质：</strong></p>
+<ul class="simple">
+<li><p>每个 token 独立截断</p></li>
+<li><p>方差低于序列级（构成乘积的各个比率分别受限）</p></li>
+<li><p>典型阈值：1.5 - 5.0</p></li>
+</ul>
+<p><strong>理论：</strong>见 <a class="reference internal" href="rollout_corr_math.html#331-token-level-aggregation"><span class="std std-ref">rollout_corr_math.md §3.3.1</span></a></p>
+</section>
+<hr class="docutils" />
+<section id="decoupled-mode-with-sequence-level-importance-sampling-decoupled-seq-is">
+<h3>2. 使用序列级重要性采样的 Decoupled 模式（<code class="docutils literal notranslate"><span class="pre">decoupled_seq_is</span></code>）<a class="headerlink" href="#decoupled-mode-with-sequence-level-importance-sampling-decoupled-seq-is" title="Link to this heading"></a></h3>
+<p><strong>也称为：Seq-TIS（序列级截断 IS）</strong></p>
+<p><strong>配置：</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">config</span> <span class="o">=</span> <span class="n">RolloutCorrectionConfig</span><span class="o">.</span><span class="n">decoupled_seq_is</span><span class="p">(</span><span class="n">threshold</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>组件：</strong></p>
+<ul class="simple">
+<li><p><strong>运行模式</strong>：Decoupled（3 个策略）</p></li>
+<li><p><strong>损失</strong>：带裁剪的 PPO（仅针对第二项漂移修正）</p></li>
+<li><p><strong>IS 聚合</strong>：序列级（Seq-TIS）</p></li>
+<li><p><strong>RS</strong>：无（可单独添加）</p></li>
+</ul>
+<p><strong>等价 YAML：</strong></p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">algorithm</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">rollout_correction</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">rollout_is</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sequence</span>
+<span class="w">    </span><span class="nt">rollout_is_threshold</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.0</span>
+<span class="w">    </span><span class="nt">rollout_rs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">bypass_mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w"> </span><span class="c1"># Decoupled mode</span>
+</pre></div>
+</div>
+<p><strong>性质：</strong></p>
+<ul class="simple">
+<li><p>跨序列乘法聚合</p></li>
+<li><p>比 token 级更容易受到离群值影响</p></li>
+<li><p>典型阈值：2.0 - 10.0（高于 token 级）</p></li>
+</ul>
+<p><strong>理论：</strong>见 <a class="reference internal" href="rollout_corr_math.html#332-sequence-level-aggregation"><span class="std std-ref">rollout_corr_math.md §3.3.2</span></a></p>
+</section>
+<hr class="docutils" />
+<section id="decoupled-mode-with-sequence-level-is-rejection-sampling-decoupled-seq-is-rs">
+<h3>3. 使用序列级 IS 与拒绝采样的 Decoupled 模式（<code class="docutils literal notranslate"><span class="pre">decoupled_seq_is_rs</span></code>）<a class="headerlink" href="#decoupled-mode-with-sequence-level-is-rejection-sampling-decoupled-seq-is-rs" title="Link to this heading"></a></h3>
+<p><strong>也称为：Seq-MIS（序列级掩码 IS）</strong></p>
+<p><strong>配置：</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">config</span> <span class="o">=</span> <span class="n">RolloutCorrectionConfig</span><span class="o">.</span><span class="n">decoupled_seq_is_rs</span><span class="p">(</span><span class="n">is_threshold</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">rs_threshold</span><span class="o">=</span><span class="s2">"0.5_2.0"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>组件：</strong></p>
+<ul class="simple">
+<li><p><strong>运行模式</strong>：Decoupled（3 个策略）</p></li>
+<li><p><strong>损失</strong>：带裁剪的 PPO（仅针对第二项漂移修正）</p></li>
+<li><p><strong>IS 聚合</strong>：序列级（Seq-TIS）</p></li>
+<li><p><strong>RS</strong>：序列级拒绝（Seq-MIS）</p></li>
+</ul>
+<p><strong>等价 YAML：</strong></p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">algorithm</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">rollout_correction</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">rollout_is</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sequence</span>
+<span class="w">    </span><span class="nt">rollout_is_threshold</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.0</span>
+<span class="w">    </span><span class="nt">rollout_rs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">seq_sum_k1</span>
+<span class="w">    </span><span class="nt">rollout_rs_threshold</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.5_2.0</span>
+<span class="w">    </span><span class="nt">bypass_mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w"> </span><span class="c1"># Decoupled mode</span>
+</pre></div>
+</div>
+<p><strong>性质：</strong></p>
+<ul class="simple">
+<li><p>双重机制：IS 重新加权（Seq-TIS）+ 拒绝过滤（Seq-MIS）</p></li>
+<li><p>有效样本量较低（拒绝离群值）</p></li>
+<li><p>适用于严重的 off-policy 差距，或分布尾部“有毒”（无效/对抗样本）的情况</p></li>
+</ul>
+<p><strong>何时应选择 Seq-MIS 而不是 Seq-TIS：</strong></p>
+<ul class="simple">
+<li><p><strong>Seq-TIS（仅裁剪）</strong>：最大化信息效率，从全部样本提取信号。适用于数据干净、不匹配程度适中的情况。</p></li>
+<li><p><strong>Seq-MIS（拒绝）</strong>：最大化稳健性，充当硬信赖域过滤器。适用于不匹配严重，或高权重样本很可能无效而非有效信号的情况。</p></li>
+</ul>
+<p><strong>理论：</strong>见 <a class="reference internal" href="rollout_corr_math.html#35-rejection-sampling-rs"><span class="std std-ref">rollout_corr_math.md §3.5</span></a></p>
+</section>
+<hr class="docutils" />
+<section id="bypass-mode-with-ppo-clip-bypass-ppo-clip">
+<h3>6. 使用 PPO-clip 的 Bypass 模式（<code class="docutils literal notranslate"><span class="pre">bypass_ppo_clip</span></code>）<a class="headerlink" href="#bypass-mode-with-ppo-clip-bypass-ppo-clip" title="Link to this heading"></a></h3>
+<p><strong>配置：</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">config</span> <span class="o">=</span> <span class="n">RolloutCorrectionConfig</span><span class="o">.</span><span class="n">bypass_ppo_clip</span><span class="p">()</span>
+</pre></div>
+</div>
+<p><strong>组件：</strong></p>
+<ul class="simple">
+<li><p><strong>运行模式</strong>：Bypass（2 个策略：π_rollout = π_old, π_θ）</p></li>
+<li><p><strong>损失</strong>：PPO-clip（比率处理 IS，无显式 IS 权重）</p></li>
+<li><p><strong>IS 聚合</strong>：无（PPO 比率处理）</p></li>
+<li><p><strong>RS</strong>：无</p></li>
+</ul>
+<p><strong>等价 YAML：</strong></p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">rollout_correction</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">rollout_is</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">  </span><span class="nt">rollout_rs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">  </span><span class="nt">bypass_mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">loss_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ppo_clip</span>
+</pre></div>
+</div>
+<p><strong>性质：</strong></p>
+<ul class="simple">
+<li><p>Bypass 模式下的 PPO 裁剪目标</p></li>
+<li><p>PPO ratio = π_θ/π_rollout 已处理 IS（无需显式 IS 权重）</p></li>
+<li><p>跳过 <code class="docutils literal notranslate"><span class="pre">actor.compute_log_prob()</span></code> 前向计算（2 个策略而非 3 个）</p></li>
+<li><p>无拒绝采样；使用 <code class="docutils literal notranslate"><span class="pre">bypass_ppo_clip_geo_rs()</span></code> 启用 RS</p></li>
+</ul>
+<p><strong>配置要求：</strong></p>
+<ul class="simple">
+<li><p>设置 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.calculate_log_probs:</span> <span class="pre">true</span></code></p></li>
+</ul>
+<p><strong>Bypass 模式的额外要求：</strong></p>
+<ul class="simple">
+<li><p>设置 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.use_rollout_log_probs:</span> <span class="pre">true</span></code></p></li>
+<li><p>设置 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.policy_loss.loss_mode:</span> <span class="pre">bypass_mode</span></code></p></li>
+<li><p>通过 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.policy_loss.rollout_correction</span></code> 设置 rollout 修正配置</p></li>
+</ul>
+<p><strong>理论：</strong>见 <a class="reference internal" href="rollout_corr_math.html#312-bypass-mode-two-policies"><span class="std std-ref">rollout_corr_math.md §3.1.2</span></a></p>
+</section>
+<hr class="docutils" />
+<section id="reinforce-with-is-bypass-pg-is">
+<h3>7. 使用 IS 的 REINFORCE（<code class="docutils literal notranslate"><span class="pre">bypass_pg_is</span></code>）<a class="headerlink" href="#reinforce-with-is-bypass-pg-is" title="Link to this heading"></a></h3>
+<p><strong>配置：</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">config</span> <span class="o">=</span> <span class="n">RolloutCorrectionConfig</span><span class="o">.</span><span class="n">bypass_pg_is</span><span class="p">(</span><span class="n">threshold</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>组件：</strong></p>
+<ul class="simple">
+<li><p><strong>运行模式</strong>：Bypass（2 个策略：π_rollout, π_θ）</p></li>
+<li><p><strong>损失</strong>：REINFORCE（显式 IS 权重的策略梯度，无 PPO 裁剪）</p></li>
+<li><p><strong>IS 聚合</strong>：序列级</p></li>
+<li><p><strong>RS</strong>：无</p></li>
+</ul>
+<p><strong>等价 YAML：</strong></p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">rollout_correction</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">rollout_is</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sequence</span>
+<span class="w">  </span><span class="nt">rollout_is_threshold</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.0</span>
+<span class="w">  </span><span class="nt">rollout_rs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">  </span><span class="nt">bypass_mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">loss_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reinforce</span><span class="w"> </span><span class="c1"># REINFORCE with explicit IS weights</span>
+</pre></div>
+</div>
+<p><strong>性质：</strong></p>
+<ul class="simple">
+<li><p>带显式 IS 权重的 REINFORCE 损失（无 PPO 裁剪）</p></li>
+<li><p>单次前向计算（跳过 old_log_prob 计算）</p></li>
+<li><p>在损失函数中即时计算 IS 权重</p></li>
+</ul>
+<p><strong>理论：</strong>见 <a class="reference internal" href="rollout_corr_math.html#322-policy-gradient-loss-with-isrs-correction"><span class="std std-ref">rollout_corr_math.md §3.2.2</span></a></p>
+</section>
+<hr class="docutils" />
+<section id="score-centering-bypass-pg-sc-bypass-pg-token-tis-sc-bypass-pg-token-icepop-sc">
+<h3>8. Score centering（对数概率梯度中心化）（<code class="docutils literal notranslate"><span class="pre">bypass_pg_sc</span></code>、<code class="docutils literal notranslate"><span class="pre">bypass_pg_token_tis_sc</span></code>、<code class="docutils literal notranslate"><span class="pre">bypass_pg_token_icepop_sc</span></code>）<a class="headerlink" href="#score-centering-bypass-pg-sc-bypass-pg-token-tis-sc-bypass-pg-token-icepop-sc" title="Link to this heading"></a></h3>
+<p><strong>配置：</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">config</span> <span class="o">=</span> <span class="n">RolloutCorrectionConfig</span><span class="o">.</span><span class="n">bypass_pg_sc</span><span class="p">()</span>                 <span class="c1"># REINFORCE + score centering</span>
+<span class="n">config</span> <span class="o">=</span> <span class="n">RolloutCorrectionConfig</span><span class="o">.</span><span class="n">bypass_pg_token_tis_sc</span><span class="p">(</span><span class="n">threshold</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)</span>                          <span class="c1"># + token-TIS</span>
+<span class="n">config</span> <span class="o">=</span> <span class="n">RolloutCorrectionConfig</span><span class="o">.</span><span class="n">bypass_pg_token_icepop_sc</span><span class="p">(</span><span class="n">threshold</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">threshold_lower</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>  <span class="c1"># + token-IcePop</span>
+</pre></div>
+</div>
+<p><strong>组件：</strong></p>
+<ul class="simple">
+<li><p><strong>运行模式</strong>：Bypass（2 个策略：π_rollout, π_θ）</p></li>
+<li><p><strong>损失</strong>：REINFORCE（显式 IS 权重的策略梯度，无 PPO 裁剪）</p></li>
+<li><p><strong>IS 聚合</strong>：无，或 token 级（TIS / IcePop）</p></li>
+<li><p><strong>RS</strong>：无</p></li>
+<li><p><strong>Score centering</strong>：从损失所用的逐 token score（对数概率梯度）中，减去它在采样器分布下的期望</p></li>
+</ul>
+<p><strong>等价 YAML：</strong></p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">algorithm</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">rollout_correction</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">bypass_mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">loss_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reinforce</span>
+<span class="w">    </span><span class="nt">rollout_is</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">token</span><span class="w">        </span><span class="c1"># or null for plain score centering</span>
+<span class="w">    </span><span class="nt">rollout_is_threshold</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.0</span>
+<span class="w">    </span><span class="nt">score_centering</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</pre></div>
+</div>
+<p><strong>性质：</strong></p>
+<ul class="simple">
+<li><p>精确移除训练与推理不匹配引入的策略梯度漂移项 <code class="docutils literal notranslate"><span class="pre">E_q[R]</span> <span class="pre">*</span> <span class="pre">E_q[∇log</span> <span class="pre">p]</span></code>，无需额外超参数</p></li>
+<li><p>on-policy（π_θ = π_rollout）时不执行操作</p></li>
+<li><p>通过对已加权的 score 中心化，与 token 级 TIS / IcePop 组合</p></li>
+<li><p>论文报告其在采样器量化下保持稳定</p></li>
+<li><p>训练器仅评估采样器每个 token 的 top-<code class="docutils literal notranslate"><span class="pre">k</span></code> 头部对数概率；尾部使用训练器尾部分布建模，并缩放到采样器尾部概率总量</p></li>
+</ul>
+<p><strong>理论：</strong>见 <a class="reference external" href="https://arxiv.org/abs/2609.20807">Marek &amp; Ryabinin, 2026</a>。</p>
+<p><strong>额外要求：</strong></p>
+<ul>
+<li><p>设置 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.calculate_log_probs:</span> <span class="pre">true</span></code> 和 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.topk_log_probs:</span> <span class="pre">128</span></code>（仅 vLLM rollout；<code class="docutils literal notranslate"><span class="pre">k=128</span></code> 与论文一致，<code class="docutils literal notranslate"><span class="pre">k=32</span></code> 也一致）</p></li>
+<li><p>设置 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.temperature</span></code> &gt; 0、<code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.top_p:</span> <span class="pre">1.0</span></code>、<code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.top_k:</span> <span class="pre">-1</span></code></p></li>
+<li><p>设置 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.policy_loss.loss_mode:</span> <span class="pre">bypass_mode</span></code>，并将 <code class="docutils literal notranslate"><span class="pre">bypass_mode</span></code>、<code class="docutils literal notranslate"><span class="pre">loss_type</span></code>、<code class="docutils literal notranslate"><span class="pre">rollout_is</span></code>、<code class="docutils literal notranslate"><span class="pre">rollout_is_threshold</span></code>、<code class="docutils literal notranslate"><span class="pre">score_centering</span></code> 从 <code class="docutils literal notranslate"><span class="pre">algorithm.rollout_correction</span></code> 同步设置到 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.policy_loss.rollout_correction</span></code>：</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">actor_rollout_ref</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">actor</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">policy_loss</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">loss_mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bypass_mode</span>
+<span class="w">      </span><span class="nt">rollout_correction</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">bypass_mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">        </span><span class="nt">loss_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reinforce</span>
+<span class="w">        </span><span class="nt">rollout_is</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">token</span>
+<span class="w">        </span><span class="nt">rollout_is_threshold</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.0</span>
+<span class="w">        </span><span class="nt">score_centering</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</pre></div>
+</div>
+</li>
+<li><p>设置 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.use_fused_kernels:</span> <span class="pre">false</span></code>（不兼容融合内核）</p></li>
+<li><p>仅支持带 FSDP actor 的 v1 训练器（<code class="docutils literal notranslate"><span class="pre">trainer.use_v1:</span> <span class="pre">true</span></code>）；仅支持单轮 agent loop</p></li>
+<li><p>内存：主控进程中，每个填充后的提示词及回复位置占 <code class="docutils literal notranslate"><span class="pre">8k</span></code> 字节（<code class="docutils literal notranslate"><span class="pre">k=128</span></code>：每位置 1 KB）</p></li>
+<li><p>训练器以每块 4096 个位置评估头部对数概率，fp32 工作区约为 <code class="docutils literal notranslate"><span class="pre">4096</span> <span class="pre">×</span> <span class="pre">vocab</span> <span class="pre">×</span> <span class="pre">4</span></code> 字节</p></li>
+<li><p>指标：<code class="docutils literal notranslate"><span class="pre">actor/sc_correction</span></code>、<code class="docutils literal notranslate"><span class="pre">actor/sc_sampler_head_mass</span></code>、<code class="docutils literal notranslate"><span class="pre">actor/sc_train_head_mass</span></code></p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="additional-useful-configurations-not-exposed-as-presets">
+<h2>其他实用配置（尚未提供预设）<a class="headerlink" href="#additional-useful-configurations-not-exposed-as-presets" title="Link to this heading"></a></h2>
+<p>这些配置<strong>完全受支持</strong>，但尚无便捷的预设方法。</p>
+<section id="token-is-token-rs-token-is-rs">
+<h3>1. Token IS + Token RS（<code class="docutils literal notranslate"><span class="pre">token_is_rs</span></code>）<a class="headerlink" href="#token-is-token-rs-token-is-rs" title="Link to this heading"></a></h3>
+<p>token 级 IS 权重与 token 级 RS 掩码。</p>
+<p><strong>Python：</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">config</span> <span class="o">=</span> <span class="n">RolloutCorrectionConfig</span><span class="p">(</span>
+    <span class="n">rollout_is</span><span class="o">=</span><span class="s2">"token"</span><span class="p">,</span>
+    <span class="n">rollout_is_threshold</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span>
+    <span class="n">rollout_rs</span><span class="o">=</span><span class="s2">"token_k1"</span><span class="p">,</span>
+    <span class="n">rollout_rs_threshold</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>性质：</strong>逐 token IS 权重 + 逐 token RS 掩码。</p>
+</section>
+<section id="pure-token-rs-token-rs">
+<h3>2. 纯 Token RS（<code class="docutils literal notranslate"><span class="pre">token_rs</span></code>）<a class="headerlink" href="#pure-token-rs-token-rs" title="Link to this heading"></a></h3>
+<p>仅 token 级 RS，无 IS 权重。</p>
+<p><strong>Python：</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">config</span> <span class="o">=</span> <span class="n">RolloutCorrectionConfig</span><span class="p">(</span>
+    <span class="n">rollout_is</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">rollout_rs</span><span class="o">=</span><span class="s2">"token_k1"</span><span class="p">,</span>
+    <span class="n">rollout_rs_threshold</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>性质：</strong>token 级 RS 掩码，无 IS 重新加权。</p>
+</section>
+<section id="pure-sequence-rs-seq-rs">
+<h3>3. 纯序列 RS（<code class="docutils literal notranslate"><span class="pre">seq_rs</span></code>）<a class="headerlink" href="#pure-sequence-rs-seq-rs" title="Link to this heading"></a></h3>
+<p>仅序列级 RS，无 IS 权重。</p>
+<p><strong>Python：</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">config</span> <span class="o">=</span> <span class="n">RolloutCorrectionConfig</span><span class="p">(</span>
+    <span class="n">rollout_is</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">rollout_rs</span><span class="o">=</span><span class="s2">"seq_sum_k1"</span><span class="p">,</span>
+    <span class="n">rollout_rs_threshold</span><span class="o">=</span><span class="s2">"0.5_2.0"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>性质：</strong>序列级 RS 掩码，无 IS 重新加权。</p>
+</section>
+<hr class="docutils" />
+<section id="summary-how-is-weights-are-processed">
+<h3>汇总：IS 权重如何处理<a class="headerlink" href="#summary-how-is-weights-are-processed" title="Link to this heading"></a></h3>
+<p>IS 权重（<code class="docutils literal notranslate"><span class="pre">rollout_is_weights</span></code>）经过固定处理流程：</p>
+<p><strong>阶段 1：防溢出边界</strong></p>
+<ul class="simple">
+<li><p>Token 级：每个 token 的 <code class="docutils literal notranslate"><span class="pre">exp(clamp(log_ratio,</span> <span class="pre">-20,</span> <span class="pre">20))</span></code> → 将各 token 限制在 [2e-9, 5e8]</p></li>
+<li><p>序列级：<code class="docutils literal notranslate"><span class="pre">exp(clamp(sum(log_ratio),</span> <span class="pre">-20,</span> <span class="pre">20))</span></code> → 将乘积限制在 [2e-9, 5e8]，广播到所有 token</p></li>
+</ul>
+<p><strong>阶段 2：截断（降低方差）</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">.clamp(max=rollout_is_threshold)</span></code> → 将权重限制在上阈值（TIS：Truncated Importance Sampling）</p></li>
+<li><p>不进行下界截断（保留小权重的无偏性）</p></li>
+</ul>
+<p><strong>阶段 3：填充置零（正确聚合）</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">weights</span> <span class="pre">*</span> <span class="pre">response_mask</span></code> → 将填充位置置零</p></li>
+</ul>
+<p><strong>阶段 4：可选批次归一化</strong></p>
+<ul class="simple">
+<li><p>若 <code class="docutils literal notranslate"><span class="pre">rollout_is_batch_normalize=True</span></code>：将批次内权重归一化为 mean=1.0</p></li>
+<li><p>截断后应用，以保留截断语义</p></li>
+</ul>
+<p><strong>拒绝采样（独立机制）</strong></p>
+<p>拒绝采样修改 <code class="docutils literal notranslate"><span class="pre">response_mask</span></code>（不是权重），通过 <code class="docutils literal notranslate"><span class="pre">compute_rollout_rejection_mask()</span></code> 实现：</p>
+<ul class="simple">
+<li><p>独立计算限制在防溢出边界内的比率</p></li>
+<li><p>创建二值掩码：不在 [lower_threshold, upper_threshold] 内的 token/序列 → 0（拒绝）</p></li>
+<li><p>修改后的掩码用于损失聚合</p></li>
+</ul>
+</section>
+</section>
+<section id="operation-modes">
+<h2>运行模式<a class="headerlink" href="#operation-modes" title="Link to this heading"></a></h2>
+<p>框架提供<strong>两种运行模式</strong>来计算 π_old，可与不同损失函数组合。</p>
+<section id="operating-modes-and-configuration">
+<h3>运行模式与配置<a class="headerlink" href="#operating-modes-and-configuration" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>配置</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">bypass_mode</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">loss_type</span></code></p></th>
+<th class="head"><p>运行模式</p></th>
+<th class="head"><p>损失函数</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Decoupled</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>N/A</p></td>
+<td><p>Decoupled</p></td>
+<td><p>PPO</p></td>
+<td><p>单独计算 <code class="docutils literal notranslate"><span class="pre">old_log_prob</span></code>，通过 <code class="docutils literal notranslate"><span class="pre">actor.compute_log_prob()</span></code> 实现</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Bypass + PPO-clip</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;ppo_clip&quot;</span></code>（默认）</p></td>
+<td><p>Bypass</p></td>
+<td><p>PPO-clip</p></td>
+<td><p>PPO 裁剪目标（比率处理 IS）</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Bypass + REINFORCE</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;reinforce&quot;</span></code></p></td>
+<td><p>Bypass</p></td>
+<td><p>REINFORCE</p></td>
+<td><p>显式 IS 权重的策略梯度（无 PPO 裁剪）</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="operating-mode-details">
+<h3>运行模式详解<a class="headerlink" href="#operating-mode-details" title="Link to this heading"></a></h3>
+<section id="decoupled-mode-three-policies">
+<h4>Decoupled 模式（三个策略）<a class="headerlink" href="#decoupled-mode-three-policies" title="Link to this heading"></a></h4>
+<p><strong>策略设置：</strong></p>
+<ul class="simple">
+<li><p>π_rollout：行为策略（数据采集）</p></li>
+<li><p>π_old：Proximal policy（近端策略，在训练 epoch（数据遍历轮次）开始时通过 <code class="docutils literal notranslate"><span class="pre">actor.compute_log_prob()</span></code> 计算）</p></li>
+<li><p>π_θ：当前策略（正在更新）</p></li>
+</ul>
+<p><strong>配置：</strong> <code class="docutils literal notranslate"><span class="pre">bypass_mode</span> <span class="pre">=</span> <span class="pre">false</span></code></p>
+<p><strong>性质：</strong></p>
+<ul class="simple">
+<li><p>✅ 实现批次大小不变性</p></li>
+<li><p>✅ 分别修正 Drift 1（rollout→old）和 Drift 2（old→current）</p></li>
+<li><p>✅ 高效利用陈旧数据</p></li>
+<li><p>❌ 需要额外前向计算（<code class="docutils literal notranslate"><span class="pre">actor.compute_log_prob()</span></code>）</p></li>
+</ul>
+<p><strong>理论：</strong>见 <a class="reference internal" href="rollout_corr_math.html#311-decoupled-mode-three-policies"><span class="std std-ref">rollout_corr_math.md §3.1.1</span></a></p>
+</section>
+<section id="bypass-mode-two-policies">
+<h4>Bypass 模式（两个策略）<a class="headerlink" href="#bypass-mode-two-policies" title="Link to this heading"></a></h4>
+<p><strong>策略设置：</strong></p>
+<ul class="simple">
+<li><p>π_rollout：行为策略（数据采集）</p></li>
+<li><p>π_old = π_rollout：近端策略等于行为策略</p></li>
+<li><p>π_θ：当前策略（正在更新）</p></li>
+</ul>
+<p><strong>配置：</strong> <code class="docutils literal notranslate"><span class="pre">bypass_mode</span> <span class="pre">=</span> <span class="pre">true</span></code></p>
+<p><strong>性质：</strong></p>
+<ul class="simple">
+<li><p>✅ 跳过 <code class="docutils literal notranslate"><span class="pre">actor.compute_log_prob()</span></code> 调用（更快）</p></li>
+<li><p>✅ 通过 IS/RS 处理 off-policy 修正（使用带 IS/RS 的策略梯度时）</p></li>
+<li><p>✅ 使用两个策略而非三个（π_rollout = π_old）</p></li>
+<li><p>⚠️ 不将近端策略与行为策略分离（与解耦模式不同）</p></li>
+</ul>
+<p><strong>理论：</strong>见 <a class="reference internal" href="rollout_corr_math.html#312-bypass-mode-two-policies"><span class="std std-ref">rollout_corr_math.md §3.1.2</span></a></p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="is-rs-aggregation-levels-orthogonal-to-operating-mode">
+<h3>IS/RS 聚合层级（独立于运行模式）<a class="headerlink" href="#is-rs-aggregation-levels-orthogonal-to-operating-mode" title="Link to this heading"></a></h3>
+<p>聚合层级可<strong>独立于</strong>运行模式选择。任何聚合层级都可用于解耦或旁路模式。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">rollout_is</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">rollout_rs</span></code></p></th>
+<th class="head"><p>行为</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
+<td><p><strong>禁用</strong>：不计算、不记录指标、不拒绝样本</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;token_k1&quot;</span></code>、<code class="docutils literal notranslate"><span class="pre">&quot;seq_sum_k1&quot;</span></code>、<code class="docutils literal notranslate"><span class="pre">&quot;seq_mean_k1&quot;</span></code>、<code class="docutils literal notranslate"><span class="pre">&quot;seq_max_k2&quot;</span></code> 等</p></td>
+<td><p><strong>仅拒绝采样</strong>：计算指标，不进行权重校正，启用 rejection sampling（拒绝采样）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;token&quot;</span></code> 或 <code class="docutils literal notranslate"><span class="pre">&quot;sequence&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
+<td><p><strong>仅 IS（重要性采样）权重</strong>：启用权重校正，不进行拒绝采样</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;token&quot;</span></code> 或 <code class="docutils literal notranslate"><span class="pre">&quot;sequence&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;token_k1&quot;</span></code>、<code class="docutils literal notranslate"><span class="pre">&quot;seq_sum_k1&quot;</span></code>、<code class="docutils literal notranslate"><span class="pre">&quot;seq_mean_k1&quot;</span></code>、<code class="docutils literal notranslate"><span class="pre">&quot;seq_max_k2&quot;</span></code> 等</p></td>
+<td><p><strong>完整校正</strong>：同时启用权重校正和拒绝采样</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="key-insights">
+<h3>关键认识<a class="headerlink" href="#key-insights" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>✅ 任何 IS/RS（拒绝采样）聚合层级（token（词元）/序列/几何均值）均可用于<strong>任一</strong>解耦模式或旁路模式</p></li>
+<li><p>✅ 可以<strong>仅使用拒绝采样</strong>而不进行 IS 权重校正（<code class="docutils literal notranslate"><span class="pre">rollout_is=null,</span> <span class="pre">rollout_rs=&quot;token_k1&quot;</span></code>）</p></li>
+<li><p>✅ 可以<strong>仅使用 IS 权重</strong>而不拒绝离群样本（<code class="docutils literal notranslate"><span class="pre">rollout_is=&quot;token&quot;,</span> <span class="pre">rollout_rs=null</span></code>）</p></li>
+<li><p>✅ 可以<strong>同时使用两者</strong>（<code class="docutils literal notranslate"><span class="pre">rollout_is=&quot;token&quot;,</span> <span class="pre">rollout_rs=&quot;token_k1&quot;</span></code>）</p></li>
+<li><p>✅ 可以<strong>仅监测指标</strong>而不进行任何校正：将两者均设为 <code class="docutils literal notranslate"><span class="pre">null</span></code>，但仍提供 rollout_log_probs</p></li>
+</ul>
+<p><strong>理论：</strong>聚合层级的详细说明见 <a class="reference internal" href="rollout_corr_math.html#33-isrs-aggregation-levels"><span class="std std-ref">rollout_corr_math.md §3.3</span></a>。</p>
+</section>
+<section id="example-workflow">
+<h3>工作流示例<a class="headerlink" href="#example-workflow" title="Link to this heading"></a></h3>
+<p><strong>推荐：旁路模式</strong></p>
+<p>此工作流采用旁路模式以提高效率。</p>
+<ol class="arabic">
+<li><p><strong>先仅监测指标</strong>，以了解 off-policy（异策略）差距：</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="w"> </span><span class="nt">rollout_correction</span><span class="p">:</span>
+<span class="w">   </span><span class="nt">rollout_is</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">   </span><span class="nt">rollout_rs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">   </span><span class="nt">bypass_mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w"> </span><span class="c1"># Bypass mode (recommended)</span>
+<span class="w">   </span><span class="nt">loss_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ppo_clip</span><span class="w"> </span><span class="c1"># Default: PPO clipped objective</span>
+</pre></div>
+</div>
+<p>监测 <code class="docutils literal notranslate"><span class="pre">rollout_corr/kl</span></code>、<code class="docutils literal notranslate"><span class="pre">rollout_corr/log_ppl_abs_diff</span></code>、<code class="docutils literal notranslate"><span class="pre">rollout_corr/chi2_token</span></code>，以评估异策略差距。</p>
+</li>
+<li><p>如果发现离群样本比例较高，<strong>启用拒绝采样</strong>：</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="w"> </span><span class="nt">rollout_correction</span><span class="p">:</span>
+<span class="w">   </span><span class="nt">rollout_is</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">   </span><span class="nt">rollout_rs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sequence</span><span class="w"> </span><span class="c1"># or "geometric" for higher sensitivity</span>
+<span class="w">   </span><span class="nt">rollout_rs_threshold</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.0</span>
+<span class="w">   </span><span class="nt">bypass_mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w"> </span><span class="c1"># Bypass mode</span>
+<span class="w">   </span><span class="nt">loss_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ppo_clip</span><span class="w"> </span><span class="c1"># or "reinforce" for explicit IS weights</span>
+</pre></div>
+</div>
+<p>这样会将离群样本排除在训练之外，而不修改梯度。</p>
+</li>
+<li><p>熟悉指标后，<strong>启用完整 IS 校正</strong>（使用 REINFORCE（策略梯度算法）损失）：</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="w"> </span><span class="nt">rollout_correction</span><span class="p">:</span>
+<span class="w">   </span><span class="nt">rollout_is</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sequence</span><span class="w"> </span><span class="c1"># Recommended: unbiased, suitable for most cases</span>
+<span class="w">   </span><span class="nt">rollout_is_threshold</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.0</span>
+<span class="w">   </span><span class="nt">rollout_rs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sequence</span><span class="w"> </span><span class="c1"># or "geometric" for more aggressive filtering</span>
+<span class="w">   </span><span class="nt">rollout_rs_threshold</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.0</span>
+<span class="w">   </span><span class="nt">bypass_mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w"> </span><span class="c1"># Bypass mode</span>
+<span class="w">   </span><span class="nt">loss_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reinforce</span><span class="w"> </span><span class="c1"># REINFORCE with explicit IS weights</span>
+</pre></div>
+</div>
+</li>
+</ol>
+<p><strong>旁路模式的优势：</strong></p>
+<ul class="simple">
+<li><p>✅ 跳过开销较大的 <code class="docutils literal notranslate"><span class="pre">actor.compute_log_prob()</span></code> 前向传播（速度更快）</p></li>
+<li><p>✅ <code class="docutils literal notranslate"><span class="pre">loss_type</span></code> 控制损失函数：“ppo_clip”（默认）或“reinforce”</p></li>
+<li><p>✅ PPO-clip：通过概率比处理 IS（无显式权重），并应用 RS 掩码</p></li>
+<li><p>✅ REINFORCE：即时计算显式 IS 权重（π_θ / π_rollout）</p></li>
+<li><p>✅ 两种损失类型均支持所有 IS/RS 组合</p></li>
+</ul>
+</section>
+</section>
+<section id="usage">
+<h2>使用方法<a class="headerlink" href="#usage" title="Link to this heading"></a></h2>
+<section id="basic-setup">
+<h3>基本配置<a class="headerlink" href="#basic-setup" title="Link to this heading"></a></h3>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">algorithm</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">rollout_correction</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">rollout_is</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">token</span><span class="w"> </span><span class="c1"># Enable IS weights at token level</span>
+<span class="w">    </span><span class="nt">rollout_is_threshold</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.0</span><span class="w"> </span><span class="c1"># Threshold for IS weights</span>
+<span class="w">    </span><span class="nt">rollout_rs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w"> </span><span class="c1"># No rejection sampling</span>
+
+<span class="nt">actor_rollout_ref</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">rollout</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">calculate_log_probs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w"> </span><span class="c1"># Required!</span>
+</pre></div>
+</div>
+</section>
+<section id="additional-configurations-for-bypass-mode">
+<h3>旁路模式的附加配置<a class="headerlink" href="#additional-configurations-for-bypass-mode" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>设置 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.use_rollout_log_probs:</span> <span class="pre">true</span></code></p></li>
+<li><p>设置 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.policy_loss.loss_mode:</span> <span class="pre">bypass_mode</span></code></p></li>
+<li><p>通过 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.policy_loss.rollout_correction</span></code> 设置 rollout 修正配置</p></li>
+</ul>
+</section>
+<section id="metrics">
+<h3>指标<a class="headerlink" href="#metrics" title="Link to this heading"></a></h3>
+<p>日志中所有指标均带有 <code class="docutils literal notranslate"><span class="pre">rollout_corr/</span></code> 前缀。例如，<code class="docutils literal notranslate"><span class="pre">rollout_is_mean</span></code> 显示为 <code class="docutils literal notranslate"><span class="pre">rollout_corr/rollout_is_mean</span></code>。</p>
+<p>这些指标涵盖以下两类：</p>
+<ul class="simple">
+<li><p><strong>诊断指标</strong>：KL divergence（KL 散度）、困惑度差异（衡量异策略差距）</p></li>
+<li><p><strong>校正统计</strong>：IS 权重、拒绝率（衡量所应用的校正）</p></li>
+</ul>
+<section id="core-is-weight-metrics">
+<h4><strong>核心 IS 权重指标</strong><a class="headerlink" href="#core-is-weight-metrics" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">rollout_is_mean</span></code></strong>：所有有效 token 的平均重要性采样权重</p>
+<ul>
+<li><p>接近 1.0 表示异策略差距很小</p></li>
+</ul>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">rollout_is_std</span></code></strong>：IS 权重的标准差</p>
+<ul>
+<li><p>值越高，表示 IS 权重的方差越大</p></li>
+</ul>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">rollout_is_min</span></code></strong>：观察到的最小 IS 权重</p>
+<ul>
+<li><p>表示权重最低的 token/序列</p></li>
+<li><p>对于序列/几何均值：根据未裁剪的对数空间概率比计算（真实最小值）</p></li>
+<li><p>对于 token：根据受安全边界约束的权重计算</p></li>
+</ul>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">rollout_is_max</span></code></strong>：观察到的最大 IS 权重</p>
+<ul>
+<li><p>表示权重最高的 token/序列</p></li>
+<li><p>对于序列/几何均值：根据未裁剪的对数空间概率比计算（应用安全边界前的真实最大值）</p></li>
+<li><p>对于 token：根据受安全边界约束的权重计算（阈值裁剪前）</p></li>
+<li><p>与 <code class="docutils literal notranslate"><span class="pre">rollout_is_threshold</span></code> 比较以了解截断的影响</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="effective-sample-size">
+<h4><strong>有效样本量</strong><a class="headerlink" href="#effective-sample-size" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">rollout_is_eff_sample_size</span></code></strong>：IS 加权后的有效样本量</p>
+<ul>
+<li><p><strong>公式</strong>：<code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">mean(weights²)</span></code>，其中权重已归一化</p></li>
+<li><p><strong>范围</strong>：0.0 至 1.0（相对于原始批次的比例）</p></li>
+<li><p>值越低，表示权重集中在越少的样本上</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="threshold-exceedance-metrics">
+<h4><strong>超出阈值的指标</strong><a class="headerlink" href="#threshold-exceedance-metrics" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">rollout_is_ratio_fraction_high</span></code></strong>：超过上限阈值的权重比例</p>
+<ul>
+<li><p>表示高值端发生截断/掩蔽的频率</p></li>
+<li><p>对于序列/几何均值：根据未裁剪的对数空间概率比计算（真实超限情况）</p></li>
+<li><p>对于 token：根据受安全边界约束的权重计算（阈值裁剪前）</p></li>
+</ul>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">rollout_is_ratio_fraction_low</span></code></strong>：低于下限阈值（1/upper_threshold）的权重比例</p>
+<ul>
+<li><p>用于显示低于倒数阈值的权重数量的诊断指标</p></li>
+<li><p>对于序列/几何均值：根据未裁剪的对数空间概率比计算（真实超限情况）</p></li>
+<li><p>对于 token：根据受安全边界约束的权重计算（截断前）</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="sequence-level-metrics-for-sequence-aggregation">
+<h4><strong>序列级指标</strong>（用于序列聚合）<a class="headerlink" href="#sequence-level-metrics-for-sequence-aggregation" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">rollout_is_seq_mean</span></code></strong>：序列级平均 IS 权重</p>
+<ul>
+<li><p>进行序列级聚合时应与 <code class="docutils literal notranslate"><span class="pre">rollout_is_mean</span></code> 一致</p></li>
+</ul>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">rollout_is_seq_std</span></code></strong>：序列级 IS 权重的标准差</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">rollout_is_seq_min</span></code></strong>：最小序列级 IS 权重</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">rollout_is_seq_max</span></code></strong>：最大序列级 IS 权重</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">rollout_is_seq_max_deviation</span></code></strong>：序列级相对于 1.0 的最大绝对偏差</p>
+<ul>
+<li><p>表示最坏情况下的序列异策略差距</p></li>
+</ul>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">rollout_is_seq_fraction_high</span></code></strong>：超过上限阈值的序列比例</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">rollout_is_seq_fraction_low</span></code></strong>：低于下限阈值的序列比例</p></li>
+</ul>
+</section>
+<section id="rejection-sampling-metrics-when-rollout-rs-is-enabled">
+<h4><strong>拒绝采样指标</strong>（启用 <code class="docutils literal notranslate"><span class="pre">rollout_rs</span></code> 时）<a class="headerlink" href="#rejection-sampling-metrics-when-rollout-rs-is-enabled" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">rollout_rs_masked_fraction</span></code></strong>：通过拒绝采样拒绝的 token 比例</p>
+<ul>
+<li><p><strong>重要说明</strong>：拒绝采样会修改 <code class="docutils literal notranslate"><span class="pre">response_mask</span></code>（将被拒绝的 token 设为 0）</p></li>
+<li><p><strong>与 IS 权重独立</strong>：IS 权重仍会被截断；拒绝是独立的过滤步骤</p></li>
+<li><p>仅在启用 <code class="docutils literal notranslate"><span class="pre">rollout_rs</span></code> 时存在（token/序列/几何均值）</p></li>
+</ul>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">rollout_rs_seq_masked_fraction</span></code></strong>：至少包含一个被拒绝 token 的序列比例</p>
+<ul>
+<li><p>表示拒绝采样在序列级的影响</p></li>
+<li><p>Token 级 RS：只要任一 token 超出 [lower, upper]，就拒绝该序列</p></li>
+<li><p>序列级 RS：根据序列级概率比拒绝或接受整个序列</p></li>
+<li><p>几何均值 RS：根据几何均值拒绝或接受整个序列</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="off-policy-diagnostic-metrics-training-vs-rollout-policy">
+<h4><strong>异策略诊断指标</strong>（训练策略与 rollout（采样生成）策略）<a class="headerlink" href="#off-policy-diagnostic-metrics-training-vs-rollout-policy" title="Link to this heading"></a></h4>
+<p><strong>术语说明：</strong>这些指标使用“training”指代训练参考策略，使用“rollout”指代 π_rollout（用于数据收集的行为策略）。</p>
+<ul class="simple">
+<li><p><strong>解耦模式</strong>：“training” = π_old（在训练 epoch（轮次）开始时计算）</p></li>
+<li><p><strong>旁路/纯 IS 模式</strong>：“training” = π_θ（当前正在训练的策略）</p></li>
+</ul>
+<p>在旁路/纯 IS 模式下，指标直接衡量 π_θ 与 π_rollout 之间的偏移。</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">training_ppl</span></code></strong>：训练参考策略的困惑度（解耦模式中为 π_old，旁路/纯 IS 模式中为 π_θ）</p>
+<ul>
+<li><p><strong>公式</strong>：<code class="docutils literal notranslate"><span class="pre">exp(-mean(log_probs))</span></code></p></li>
+<li><p>值越低，表示模型置信度越高</p></li>
+</ul>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">rollout_ppl</span></code></strong>：rollout 策略 π_rollout 的困惑度（例如 vLLM BF16）</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">ppl_ratio</span></code></strong>：训练 PPL（困惑度）与 rollout PPL 的比值</p>
+<ul>
+<li><p><strong>公式</strong>：<code class="docutils literal notranslate"><span class="pre">exp(mean(log(training_ppl</span> <span class="pre">/</span> <span class="pre">rollout_ppl)))</span></code></p></li>
+<li><p><strong>含义</strong>：&gt; 1.0 表示训练策略的置信度低于 rollout 策略</p></li>
+</ul>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">training_log_ppl</span></code></strong>：训练策略的对数困惑度</p>
+<ul>
+<li><p>有助于识别趋势（线性尺度）</p></li>
+</ul>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">rollout_log_ppl</span></code></strong>：rollout 策略的对数困惑度</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">log_ppl_diff</span></code></strong>：对数困惑度的平均差值</p>
+<ul>
+<li><p><strong>公式</strong>：<code class="docutils literal notranslate"><span class="pre">mean(log_ppl_rollout</span> <span class="pre">-</span> <span class="pre">log_ppl_training)</span></code></p></li>
+<li><p>符号表示哪个策略的置信度更高</p></li>
+</ul>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">log_ppl_abs_diff</span></code></strong>：平均绝对对数困惑度差值</p>
+<ul>
+<li><p>异策略差距的大小，不区分方向</p></li>
+</ul>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">log_ppl_diff_max</span></code></strong>：各序列中的最大对数困惑度差值</p>
+<ul>
+<li><p>识别最坏情况的序列</p></li>
+</ul>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">log_ppl_diff_min</span></code></strong>：各序列中的最小对数困惑度差值</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">kl</span></code></strong>：KL 散度 KL(π_rollout || π_training)</p>
+<ul>
+<li><p><strong>公式</strong>：<code class="docutils literal notranslate"><span class="pre">mean(log_prob_rollout</span> <span class="pre">-</span> <span class="pre">log_prob_training)</span></code></p></li>
+<li><p><strong>说明</strong>：可能为负（rollout 的置信度较低）</p></li>
+</ul>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">k3_kl</span></code></strong>：K3 散度（期望等于 KL(π_rollout || π_training)）</p>
+<ul>
+<li><p><strong>公式</strong>：<code class="docutils literal notranslate"><span class="pre">mean(exp(log_ratio)</span> <span class="pre">-</span> <span class="pre">log_ratio</span> <span class="pre">-</span> <span class="pre">1)</span></code></p></li>
+<li><p>比直接计算 KL 更稳定（每个 token 均非负）</p></li>
+<li><p>始终 &gt;= 0</p></li>
+</ul>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">chi2_token</span></code></strong>：token 级卡方散度</p>
+<ul>
+<li><p><strong>公式</strong>：<code class="docutils literal notranslate"><span class="pre">mean(ratio²)</span> <span class="pre">-</span> <span class="pre">1</span></code>，其中 ratio = π_training/π_rollout</p></li>
+<li><p>衡量 IS 权重分布的二阶矩</p></li>
+<li><p>始终非负</p></li>
+</ul>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">chi2_seq</span></code></strong>：序列级卡方散度</p>
+<ul>
+<li><p><strong>公式</strong>：<code class="docutils literal notranslate"><span class="pre">mean((∏_t</span> <span class="pre">ratio_t)²)</span> <span class="pre">-</span> <span class="pre">1</span></code></p></li>
+<li><p>IS 权重的序列级二阶矩</p></li>
+<li><p>比 token 级卡方散度更敏感</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="example-accessing-metrics-in-code">
+<h4><strong>示例：在代码中访问指标</strong><a class="headerlink" href="#example-accessing-metrics-in-code" title="Link to this heading"></a></h4>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Metrics are returned from compute_rollout_correction_and_rejection_mask</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">verl.trainer.ppo.rollout_corr_helper</span><span class="w"> </span><span class="kn">import</span> <span class="n">compute_rollout_correction_and_rejection_mask</span>
+
+<span class="c1"># Returns 3 values (weights, modified_response_mask, metrics)</span>
+<span class="n">weights_proto</span><span class="p">,</span> <span class="n">modified_response_mask</span><span class="p">,</span> <span class="n">metrics</span> <span class="o">=</span> <span class="n">compute_rollout_correction_and_rejection_mask</span><span class="p">(</span>
+    <span class="n">old_log_prob</span><span class="o">=</span><span class="n">training_log_probs</span><span class="p">,</span>      <span class="c1"># from training policy</span>
+    <span class="n">rollout_log_prob</span><span class="o">=</span><span class="n">rollout_log_probs</span><span class="p">,</span>   <span class="c1"># from rollout policy</span>
+    <span class="n">response_mask</span><span class="o">=</span><span class="n">response_mask</span><span class="p">,</span>
+    <span class="n">rollout_is</span><span class="o">=</span><span class="s2">"token"</span><span class="p">,</span>  <span class="c1"># Enable IS weights at token level</span>
+    <span class="n">rollout_is_threshold</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span>
+    <span class="n">rollout_rs</span><span class="o">=</span><span class="s2">"token_k1"</span><span class="p">,</span>
+    <span class="n">rollout_rs_threshold</span><span class="o">=</span><span class="s2">"0.5_2.0"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># Extract IS weights (processed, zeroed at padding)</span>
+<span class="n">is_weights</span> <span class="o">=</span> <span class="n">weights_proto</span><span class="o">.</span><span class="n">batch</span><span class="p">[</span><span class="s2">"rollout_is_weights"</span><span class="p">]</span>
+
+<span class="c1"># IS weights processing (with IS enabled at token level):</span>
+<span class="c1"># 1. Safety-bounded: exp(clamp(log_ratio, -20, 20)) per token</span>
+<span class="c1"># 2. Truncated: .clamp(max=2.0) to cap extreme weights</span>
+<span class="c1"># 3. Zeroed at padding positions</span>
+<span class="c1"># Note: Truncation is ALWAYS applied to IS weights (TIS: Truncated Importance Sampling)</span>
+
+<span class="c1"># modified_response_mask has rejection applied (since rollout_rs="token_k1"):</span>
+<span class="c1"># 1. RS rejection: tokens outside [0.5, 2.0] masked to 0 via response_mask</span>
+<span class="c1"># Note: RS and IS are separate mechanisms - both can be enabled independently</span>
+
+<span class="c1"># All metrics have 'rollout_corr/' prefix</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Mean IS weight: </span><span class="si">{</span><span class="n">metrics</span><span class="p">[</span><span class="s1">'rollout_corr/rollout_is_mean'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Effective sample size: </span><span class="si">{</span><span class="n">metrics</span><span class="p">[</span><span class="s1">'rollout_corr/rollout_is_eff_sample_size'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"RS masked fraction: </span><span class="si">{</span><span class="n">metrics</span><span class="p">[</span><span class="s1">'rollout_corr/rollout_rs_masked_fraction'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"KL divergence: </span><span class="si">{</span><span class="n">metrics</span><span class="p">[</span><span class="s1">'rollout_corr/kl'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># Check IS weights for valid tokens (non-padding)</span>
+<span class="n">valid_weights</span> <span class="o">=</span> <span class="n">is_weights</span><span class="p">[</span><span class="n">response_mask</span><span class="o">.</span><span class="n">bool</span><span class="p">()]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">✓ IS weights min (valid tokens): </span><span class="si">{</span><span class="n">valid_weights</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✓ IS weights max (valid tokens): </span><span class="si">{</span><span class="n">valid_weights</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✓ All valid IS weights &gt; 0: </span><span class="si">{</span><span class="p">(</span><span class="n">valid_weights</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✓ IS weights are capped at threshold: </span><span class="si">{</span><span class="p">(</span><span class="n">valid_weights</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">2.0</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># Check rejection via response_mask</span>
+<span class="n">rejected_tokens</span> <span class="o">=</span> <span class="p">(</span><span class="n">response_mask</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">modified_response_mask</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">✓ Rejected </span><span class="si">{</span><span class="n">rejected_tokens</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2"> tokens via response_mask"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✓ Rejection sampling modifies response_mask (separate from IS weight truncation)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✓ IS weights are always truncated to [0, threshold] after safety bounding"</span><span class="p">)</span>
+
+<span class="c1"># Check for warning conditions</span>
+<span class="k">if</span> <span class="n">metrics</span><span class="p">[</span><span class="s1">'rollout_corr/rollout_is_mean'</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">0.5</span> <span class="ow">or</span> <span class="n">metrics</span><span class="p">[</span><span class="s1">'rollout_corr/rollout_is_mean'</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">2.0</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⚠️  Warning: Mean IS weight far from 1.0, significant off-policy gap detected"</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">metrics</span><span class="p">[</span><span class="s1">'rollout_corr/rollout_is_eff_sample_size'</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">0.3</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⚠️  Warning: Low effective sample size, high weight concentration"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="example-monitoring-metrics-during-training">
+<h4><strong>示例：训练期间监测指标</strong><a class="headerlink" href="#example-monitoring-metrics-during-training" title="Link to this heading"></a></h4>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># In your training loop</span>
+<span class="k">for</span> <span class="n">epoch</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_epochs</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">batch_idx</span><span class="p">,</span> <span class="n">batch</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">dataloader</span><span class="p">):</span>
+        <span class="c1"># ... rollout phase ...</span>
+
+        <span class="c1"># Compute IS weights and get metrics</span>
+        <span class="n">rollout_corr_config</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">algorithm</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"rollout_correction"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">rollout_corr_config</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">weights_proto</span><span class="p">,</span> <span class="n">modified_response_mask</span><span class="p">,</span> <span class="n">metrics</span> <span class="o">=</span> <span class="n">compute_rollout_correction_and_rejection_mask</span><span class="p">(</span>
+                <span class="n">old_log_prob</span><span class="o">=</span><span class="n">batch</span><span class="o">.</span><span class="n">old_log_prob</span><span class="p">,</span>
+                <span class="n">rollout_log_prob</span><span class="o">=</span><span class="n">batch</span><span class="o">.</span><span class="n">rollout_log_prob</span><span class="p">,</span>
+                <span class="n">response_mask</span><span class="o">=</span><span class="n">batch</span><span class="o">.</span><span class="n">response_mask</span><span class="p">,</span>
+                <span class="n">rollout_is</span><span class="o">=</span><span class="n">rollout_corr_config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"rollout_is"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+                <span class="n">rollout_is_threshold</span><span class="o">=</span><span class="n">rollout_corr_config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"rollout_is_threshold"</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">),</span>
+                <span class="n">rollout_rs</span><span class="o">=</span><span class="n">rollout_corr_config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"rollout_rs"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+                <span class="n">rollout_rs_threshold</span><span class="o">=</span><span class="n">rollout_corr_config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"rollout_rs_threshold"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+            <span class="p">)</span>
+
+        <span class="c1"># Log to tensorboard/wandb</span>
+        <span class="k">for</span> <span class="n">metric_name</span><span class="p">,</span> <span class="n">metric_value</span> <span class="ow">in</span> <span class="n">metrics</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">log_scalar</span><span class="p">(</span><span class="n">metric_name</span><span class="p">,</span> <span class="n">metric_value</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="n">global_step</span><span class="p">)</span>
+
+        <span class="c1"># IMPORTANT: Update batch response_mask with rejection applied</span>
+        <span class="n">batch</span><span class="o">.</span><span class="n">response_mask</span> <span class="o">=</span> <span class="n">modified_response_mask</span>
+
+        <span class="c1"># Use IS weights in training (always safety-bounded, zeroed at padding)</span>
+        <span class="n">is_weights</span> <span class="o">=</span> <span class="n">weights_proto</span><span class="o">.</span><span class="n">batch</span><span class="p">[</span><span class="s2">"rollout_is_weights"</span><span class="p">]</span>
+        <span class="c1"># ... apply weights to policy gradient ...</span>
+</pre></div>
+</div>
+</section>
+<section id="example-conditional-alerting-based-on-metrics">
+<h4><strong>示例：基于指标进行条件告警</strong><a class="headerlink" href="#example-conditional-alerting-based-on-metrics" title="Link to this heading"></a></h4>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">check_rollout_correction_health</span><span class="p">(</span><span class="n">metrics</span><span class="p">,</span> <span class="n">config</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Check if Rollout Correction metrics indicate healthy training."""</span>
+    <span class="n">warnings</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="c1"># Check mean IS weight</span>
+    <span class="n">mean_weight</span> <span class="o">=</span> <span class="n">metrics</span><span class="p">[</span><span class="s1">'rollout_corr/rollout_is_mean'</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">mean_weight</span> <span class="o">&lt;</span> <span class="mf">0.5</span> <span class="ow">or</span> <span class="n">mean_weight</span> <span class="o">&gt;</span> <span class="mf">2.0</span><span class="p">:</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Mean IS weight </span><span class="si">{</span><span class="n">mean_weight</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> is far from 1.0"</span><span class="p">)</span>
+
+    <span class="c1"># Check effective sample size</span>
+    <span class="n">ess</span> <span class="o">=</span> <span class="n">metrics</span><span class="p">[</span><span class="s1">'rollout_corr/rollout_is_eff_sample_size'</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">ess</span> <span class="o">&lt;</span> <span class="mf">0.3</span><span class="p">:</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Effective sample size </span><span class="si">{</span><span class="n">ess</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> is too low"</span><span class="p">)</span>
+
+    <span class="c1"># Check standard deviation</span>
+    <span class="n">std</span> <span class="o">=</span> <span class="n">metrics</span><span class="p">[</span><span class="s1">'rollout_corr/rollout_is_std'</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">std</span> <span class="o">&gt;</span> <span class="mf">1.0</span><span class="p">:</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"IS weight std </span><span class="si">{</span><span class="n">std</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> is too high"</span><span class="p">)</span>
+
+    <span class="c1"># Check KL divergence</span>
+    <span class="n">kl</span> <span class="o">=</span> <span class="n">metrics</span><span class="p">[</span><span class="s1">'rollout_corr/kl'</span><span class="p">]</span>
+    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">kl</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">0.1</span><span class="p">:</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"KL divergence </span><span class="si">{</span><span class="n">kl</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> indicates significant off-policy gap"</span><span class="p">)</span>
+
+    <span class="c1"># Check chi-squared divergence</span>
+    <span class="k">if</span> <span class="s1">'rollout_corr/chi2_token'</span> <span class="ow">in</span> <span class="n">metrics</span><span class="p">:</span>
+        <span class="n">chi2_token</span> <span class="o">=</span> <span class="n">metrics</span><span class="p">[</span><span class="s1">'rollout_corr/chi2_token'</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">chi2_token</span> <span class="o">&gt;</span> <span class="mf">1.0</span><span class="p">:</span>
+            <span class="n">warnings</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Chi-squared divergence (token) </span><span class="si">{</span><span class="n">chi2_token</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> indicates severe distribution shift"</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">warnings</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"⚠️  Rollout Correction Health Warnings:"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">warning</span> <span class="ow">in</span> <span class="n">warnings</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  - </span><span class="si">{</span><span class="n">warning</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ Rollout Correction metrics look healthy"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">True</span>
+
+<span class="c1"># Use in training</span>
+<span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">metrics</span> <span class="o">=</span> <span class="n">compute_rollout_correction_and_rejection_mask</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+<span class="n">is_healthy</span> <span class="o">=</span> <span class="n">check_rollout_correction_health</span><span class="p">(</span><span class="n">metrics</span><span class="p">,</span> <span class="n">config</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="ow">not</span> <span class="n">is_healthy</span><span class="p">:</span>
+    <span class="c1"># Consider adjusting config or investigating issues</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Consider:"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"  - Tightening rollout_is_threshold"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"  - Switching to geometric aggregation level"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"  - Checking if rollout and training policies are too different"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="running-examples">
+<h3>运行示例<a class="headerlink" href="#running-examples" title="Link to this heading"></a></h3>
+<p>从基本的 token 级截断配置开始：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bash<span class="w"> </span>examples/rollout_correction/run_qwen2_5_7b_fsdp.sh
+</pre></div>
+</div>
+<p>监测 1–2 个 epoch 的指标后再调整参数。</p>
+</section>
+</section>
+<section id="configuration-examples">
+<h2>配置示例<a class="headerlink" href="#configuration-examples" title="Link to this heading"></a></h2>
+<section id="example-1-is-weights-only-token-level">
+<h3>示例 1：仅 IS 权重（Token 级）<a class="headerlink" href="#example-1-is-weights-only-token-level" title="Link to this heading"></a></h3>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">algorithm</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">rollout_correction</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">rollout_is</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">token</span>
+<span class="w">    </span><span class="nt">rollout_is_threshold</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.0</span>
+<span class="w">    </span><span class="nt">rollout_rs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w"> </span><span class="c1"># No rejection sampling</span>
+</pre></div>
+</div>
+</section>
+<section id="example-2-rejection-sampling-only-no-is-weights">
+<h3>示例 2：仅拒绝采样（无 IS 权重）<a class="headerlink" href="#example-2-rejection-sampling-only-no-is-weights" title="Link to this heading"></a></h3>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">algorithm</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">rollout_correction</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">rollout_is</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w"> </span><span class="c1"># No IS weights</span>
+<span class="w">    </span><span class="nt">rollout_rs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">token_k1</span>
+<span class="w">    </span><span class="nt">rollout_rs_threshold</span><span class="p">:</span><span class="w"> </span><span class="s">"0.5_2.0"</span>
+</pre></div>
+</div>
+</section>
+<section id="example-3-both-is-and-rs-token-rs">
+<h3>示例 3：同时使用 IS 和 RS（Token RS）<a class="headerlink" href="#example-3-both-is-and-rs-token-rs" title="Link to this heading"></a></h3>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">algorithm</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">rollout_correction</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">rollout_is</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">token</span>
+<span class="w">    </span><span class="nt">rollout_is_threshold</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.0</span>
+<span class="w">    </span><span class="nt">rollout_rs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">token_k1</span>
+<span class="w">    </span><span class="nt">rollout_rs_threshold</span><span class="p">:</span><span class="w"> </span><span class="s">"0.5_2.0"</span>
+</pre></div>
+</div>
+</section>
+<section id="example-5-bypass-mode-with-ppo-clip-default">
+<h3>示例 5：使用 PPO-clip 的旁路模式（默认）<a class="headerlink" href="#example-5-bypass-mode-with-ppo-clip-default" title="Link to this heading"></a></h3>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">algorithm</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">rollout_correction</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">rollout_is</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">token</span>
+<span class="w">    </span><span class="nt">rollout_is_threshold</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.0</span>
+<span class="w">    </span><span class="nt">rollout_rs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">token_k1</span>
+<span class="w">    </span><span class="nt">rollout_rs_threshold</span><span class="p">:</span><span class="w"> </span><span class="s">"0.5_2.0"</span>
+<span class="w">    </span><span class="nt">bypass_mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w"> </span><span class="c1"># Skip old_log_prob computation</span>
+<span class="w">    </span><span class="nt">loss_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ppo_clip</span><span class="w"> </span><span class="c1"># PPO clipped objective (default)</span>
+</pre></div>
+</div>
+<p><strong>跳过开销较大的 <code class="docutils literal notranslate"><span class="pre">actor.compute_log_prob()</span></code> 前向传播。PPO 概率比 = π_θ/π_rollout，用于处理 IS。</strong></p>
+</section>
+<section id="example-6-bypass-mode-with-reinforce">
+<h3>示例 6：使用 REINFORCE 的旁路模式<a class="headerlink" href="#example-6-bypass-mode-with-reinforce" title="Link to this heading"></a></h3>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">rollout_correction</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">rollout_is</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sequence</span><span class="w"> </span><span class="c1"># Explicit IS correction in loss</span>
+<span class="w">  </span><span class="nt">rollout_is_threshold</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.0</span>
+<span class="w">  </span><span class="nt">rollout_rs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w"> </span><span class="c1"># Optional: can add rejection sampling</span>
+<span class="w">  </span><span class="nt">bypass_mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">loss_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reinforce</span><span class="w"> </span><span class="c1"># REINFORCE with explicit IS weights</span>
+</pre></div>
+</div>
+<p><strong>无 PPO 裁剪，采用带 IS 校正的纯策略梯度</strong></p>
+</section>
+<section id="example-7-bypass-mode-with-ppo-clip-rejection-sampling">
+<h3>示例 7：使用 PPO-clip + 拒绝采样的旁路模式<a class="headerlink" href="#example-7-bypass-mode-with-ppo-clip-rejection-sampling" title="Link to this heading"></a></h3>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">rollout_correction</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">rollout_is</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sequence</span><span class="w"> </span><span class="c1"># Computed for metrics</span>
+<span class="w">  </span><span class="nt">rollout_is_threshold</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.0</span>
+<span class="w">  </span><span class="nt">rollout_rs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">seq_max_k2</span><span class="w"> </span><span class="c1"># Sequence max χ²/2 guard</span>
+<span class="w">  </span><span class="nt">rollout_rs_threshold</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.5</span>
+<span class="w">  </span><span class="nt">bypass_mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">loss_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ppo_clip</span><span class="w"> </span><span class="c1"># PPO clipped objective (IS handled by ratio)</span>
+</pre></div>
+</div>
+<p><strong>PPO 裁剪配合拒绝采样。通过 PPO 概率比处理 IS（无显式 IS 权重）。</strong></p>
+</section>
+</section>
+<section id="troubleshooting">
+<h2>故障排查<a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h2>
+<section id="issue-high-spread-in-is-weights">
+<h3>问题：IS 权重分布过于分散<a class="headerlink" href="#issue-high-spread-in-is-weights" title="Link to this heading"></a></h3>
+<p><strong>表现：</strong><code class="docutils literal notranslate"><span class="pre">rollout_is_std</span></code> &gt; 1.0，<code class="docutils literal notranslate"><span class="pre">rollout_is_eff_sample_size</span></code> &lt; 0.3</p>
+<p><strong>解决方法：</strong></p>
+<ol class="arabic simple">
+<li><p>从 <code class="docutils literal notranslate"><span class="pre">sequence</span></code> 切换为 <code class="docutils literal notranslate"><span class="pre">geometric</span></code> 级</p></li>
+<li><p>收紧阈值</p></li>
+<li><p>确认 rollout 与训练策略差异不过大</p></li>
+</ol>
+</section>
+<section id="issue-mean-is-weight-far-from-1-0">
+<h3>问题：平均 IS 权重远离 1.0<a class="headerlink" href="#issue-mean-is-weight-far-from-1-0" title="Link to this heading"></a></h3>
+<p><strong>表现：</strong><code class="docutils literal notranslate"><span class="pre">rollout_is_mean</span></code> &lt; 0.5 或 &gt; 2.0</p>
+<p><strong>解决方法：</strong></p>
+<ol class="arabic simple">
+<li><p>确认已设置 <code class="docutils literal notranslate"><span class="pre">calculate_log_probs=True</span></code></p></li>
+<li><p>检查 rollout_log_probs 是否正确传递</p></li>
+<li><p>检查是否存在系统性分布偏移</p></li>
+</ol>
+</section>
+<section id="debugging-visualizing-metrics">
+<h3>调试：可视化指标<a class="headerlink" href="#debugging-visualizing-metrics" title="Link to this heading"></a></h3>
+<p><strong>示例：绘制 IS 权重分布</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_is_metrics</span><span class="p">(</span><span class="n">metrics_history</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Plot rollout IS metrics over training steps."""</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+
+    <span class="c1"># Plot 1: Mean IS weight over time</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">metrics_history</span><span class="p">[</span><span class="s1">'rollout_corr/rollout_is_mean'</span><span class="p">])</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'r'</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'--'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Ideal'</span><span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'Mean IS Weight'</span><span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'Step'</span><span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+
+    <span class="c1"># Plot 2: Effective sample size</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">metrics_history</span><span class="p">[</span><span class="s1">'rollout_corr/rollout_is_eff_sample_size'</span><span class="p">])</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'g'</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'--'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Good'</span><span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'r'</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'--'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Warning'</span><span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'Effective Sample Size'</span><span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'Step'</span><span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+
+    <span class="c1"># Plot 3: KL divergence over time</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">metrics_history</span><span class="p">[</span><span class="s1">'rollout_corr/kl'</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s1">'KL'</span><span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">metrics_history</span><span class="p">[</span><span class="s1">'rollout_corr/k3_kl'</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s1">'K3 KL'</span><span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'g'</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'--'</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'KL Divergence'</span><span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'Step'</span><span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+
+    <span class="c1"># Plot 4: PPL ratio over time</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">metrics_history</span><span class="p">[</span><span class="s1">'rollout_corr/ppl_ratio'</span><span class="p">])</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'r'</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'--'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Ideal'</span><span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'PPL Ratio (Training/Rollout)'</span><span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'Step'</span><span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+
+    <span class="c1"># Plot 5: Chi-squared divergence</span>
+    <span class="k">if</span> <span class="s1">'rollout_corr/chi2_token'</span> <span class="ow">in</span> <span class="n">metrics_history</span><span class="p">:</span>
+        <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">metrics_history</span><span class="p">[</span><span class="s1">'rollout_corr/chi2_token'</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Token-level'</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s1">'rollout_corr/chi2_seq'</span> <span class="ow">in</span> <span class="n">metrics_history</span><span class="p">:</span>
+            <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">metrics_history</span><span class="p">[</span><span class="s1">'rollout_corr/chi2_seq'</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Seq-level'</span><span class="p">)</span>
+        <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'r'</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'--'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Warning'</span><span class="p">)</span>
+        <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'Chi-squared Divergence'</span><span class="p">)</span>
+        <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'Step'</span><span class="p">)</span>
+        <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s1">'off'</span><span class="p">)</span>
+
+    <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s1">'rollout_is_metrics.png'</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Saved plot to rollout_is_metrics.png"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>示例：训练期间收集指标</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Collect metrics over time</span>
+<span class="n">metrics_history</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">'rollout_corr/rollout_is_mean'</span><span class="p">:</span> <span class="p">[],</span>
+    <span class="s1">'rollout_corr/rollout_is_eff_sample_size'</span><span class="p">:</span> <span class="p">[],</span>
+    <span class="s1">'rollout_corr/kl'</span><span class="p">:</span> <span class="p">[],</span>
+    <span class="s1">'rollout_corr/k3_kl'</span><span class="p">:</span> <span class="p">[],</span>
+    <span class="s1">'rollout_corr/ppl_ratio'</span><span class="p">:</span> <span class="p">[],</span>
+    <span class="s1">'rollout_corr/chi2_token'</span><span class="p">:</span> <span class="p">[],</span>
+    <span class="s1">'rollout_corr/chi2_seq'</span><span class="p">:</span> <span class="p">[],</span>
+<span class="p">}</span>
+
+<span class="c1"># In training loop</span>
+<span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_steps</span><span class="p">):</span>
+    <span class="c1"># ... compute IS weights and rejection mask ...</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">metrics</span> <span class="o">=</span> <span class="n">compute_rollout_correction_and_rejection_mask</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+
+    <span class="c1"># Store metrics</span>
+    <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">metrics_history</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">metrics</span><span class="p">:</span>
+            <span class="n">metrics_history</span><span class="p">[</span><span class="n">key</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">metrics</span><span class="p">[</span><span class="n">key</span><span class="p">])</span>
+
+    <span class="c1"># Plot every 100 steps</span>
+    <span class="k">if</span> <span class="n">step</span> <span class="o">%</span> <span class="mi">100</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">plot_is_metrics</span><span class="p">(</span><span class="n">metrics_history</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="performance-impact">
+<h2>性能影响<a class="headerlink" href="#performance-impact" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>内存开销</strong>：约占模型内存的 1%</p></li>
+<li><p><strong>计算开销</strong>：1–3%，取决于层级</p></li>
+<li><p><strong>训练稳定性</strong>：存在异策略差距时显著提高</p></li>
+</ul>
+</section>
+<section id="testing">
+<h2>测试<a class="headerlink" href="#testing" title="Link to this heading"></a></h2>
+<p>运行测试套件，验证各项功能正常：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Basic unit tests</span>
+python<span class="w"> </span>tests/trainer/ppo/test_rollout_corr.py
+
+<span class="c1"># Integration tests (if pytest is available)</span>
+pytest<span class="w"> </span>tests/trainer/ppo/test_rollout_corr_integration.py<span class="w"> </span>-v
+</pre></div>
+</div>
+<p>预期输出：所有测试通过 ✓</p>
+</section>
+<section id="additional-resources">
+<h2>更多资源<a class="headerlink" href="#additional-resources" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>实现</strong>：<code class="docutils literal notranslate"><span class="pre">verl/trainer/ppo/rollout_corr_helper.py</span></code></p></li>
+<li><p><strong>示例</strong>：<code class="docutils literal notranslate"><span class="pre">examples/rollout_correction/</span></code></p></li>
+<li><p><strong>DAPO 示例</strong>：<code class="docutils literal notranslate"><span class="pre">recipe/dapo/run_dapo_qwen2.5_32b_rollout_corr.sh</span></code></p></li>
+</ul>
+</section>
+<section id="summary">
+<h2>概述<a class="headerlink" href="#summary" title="Link to this heading"></a></h2>
+<p>Rollout Correction（采样校正）为处理 RL（强化学习）中的一般异策略问题提供统一框架：</p>
+<ul class="simple">
+<li><p>✅ 校正数据收集与训练之间的任何分布偏移</p></li>
+<li><p>✅ 支持多种场景：策略不匹配、策略陈旧、经验回放缓冲区、异策略算法</p></li>
+<li><p>✅ 通过安全边界和拒绝机制保证数值稳定性</p></li>
+<li><p>✅ 全面的诊断：KL、困惑度、χ² 散度</p></li>
+<li><p>✅ 灵活支持从 token 级到序列级的聚合方法</p></li>
+<li><p>✅ 内存高效的实现</p></li>
+</ul>
+</section>
+<section id="references">
+<h2>参考资料<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong><a class="reference internal" href="rollout_corr_math.html"><span class="std std-doc">Mathematical Formulations</span></a></strong> —— 所有 rollout 校正方法的详细数学理论与推导</p></li>
+<li><p><a class="reference external" href="https://fengyao.notion.site/off-policy-rl">Your Efficient RL Framework Secretly Brings You Off-Policy RL Training</a></p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="gpg.html" class="btn btn-neutral float-left" title="GPG: Group Policy Gradient" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="rollout_corr_math.html" class="btn btn-neutral float-right" title="Mathematical Formulations of Rollout Correction Methods in verl" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024 ByteDance Seed Foundation MLSys Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

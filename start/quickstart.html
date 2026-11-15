@@ -1,0 +1,386 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>快速入门：在 GSM8K（小学数学题数据集）上进行 PPO（近端策略优化）训练 &mdash; verl  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=27552b18" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/runllm-widget.js?v=53011e60"></script>
+      <script src="../_static/js/resizable-sidebar.js?v=5610fd81"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Multinode Training" href="multinode.html" />
+    <link rel="prev" title="Installation" href="install.html" /> 
+<script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/start/quickstart.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../chinese-font.css"><script defer src="../offline.js"></script></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            verl
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">快速开始</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="install.html">安装</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">快速入门：在 GSM8K（小学数学题数据集）上进行 PPO（近端策略优化）训练</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#introduction">简介</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#dataset-introduction">数据集介绍</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#step-1-prepare-the-dataset">步骤 1：准备数据集</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#step-2-download-a-model-for-post-training">步骤 2：下载用于后训练的模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#step-3-perform-ppo-training-with-the-instruct-model">步骤 3：使用指令模型进行 PPO 训练</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="multinode.html">多节点训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ray_debug_tutorial.html">Ray（分布式计算框架）调试教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="more_resources.html">更多资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="agentic_rl.html">Agentic RL（智能体强化学习）训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">编程指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../extend_guide.html">如何扩展 verl（大模型强化学习训练框架）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hybrid_flow.html">HybridFlow（混合流）编程指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../single_controller.html">The Design of <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">数据准备</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/prepare_data.html">准备后训练数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/reward_function.html">为数据集实现奖励函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">配置</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/config.html">配置说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/skypilot_examples.html">SkyPilot（集群任务管理工具）示例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">算法</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../algo/ppo.html">Proximal Policy Optimization（近端策略优化，PPO（近端策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/grpo.html">Group Relative Policy Optimization（组相对策略优化，GRPO（组相对策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dapo.html">实践方案：Decoupled Clip and Dynamic Sampling Policy Optimization（解耦裁剪与动态采样策略优化，DAPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/spin.html">实践方案：Self-Play Fine-Tuning（自博弈微调，SPIN）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/sppo.html">实践方案：Self-Play Preference Optimization（自博弈偏好优化，SPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/entropy.html">实践方案：熵机制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opo.html">On-Policy RL（强化学习） with Optimal Reward Baseline（使用最优奖励基线的同策略强化学习，OPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/baseline.html">算法基线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/gpg.html">GPG：Group Policy Gradient（组策略梯度）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr.html">Rollout Correction（策略采样分布修正）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr_math.html">Mathematical Formulations of Rollout Correction Methods in <code class="docutils literal notranslate"><span class="pre">verl</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/otb.html">Optimal Token Baseline（最优词元基线，OTB）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dppo.html">Divergence Proximal Policy Optimization（散度近端策略优化，DPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opd.html">On-Policy Distillation（同策略蒸馏，OPD）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dro.html">Direct Reward Optimization（直接奖励优化）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/torchtitan_workers.html">TorchTitan（PyTorch（深度学习框架） 原生大模型训练框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/sglang_worker.html">SGLang（大模型推理与服务框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/trtllm_worker.html">TensorRT-LLM（大模型推理优化框架） 后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">性能调优指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../perf/dpsk.html">训练 DeepSeek 671b</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_context_parallel.html">Dynamic Context Parallelism（动态上下文并行）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/best_practices.html">Verl LLM（大语言模型）最佳实践（DAPO（解耦裁剪与动态采样策略优化）+ Qwen3-235B（通义千问模型））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/perf_tuning.html">性能调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/rollout_kv_offload.html">通过 Mooncake-Store 卸载 Rollout KV Cache</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../README_vllm0.8.html">升级到 vLLM（大模型推理引擎）&gt;= 0.8</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/device_tuning.html">RL（强化学习）所需硬件资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/verl_profiler_system.html">verl（大模型强化学习训练框架） Profiler System（性能剖析系统）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/nsight_profiling.html">verl（大模型强化学习训练框架） 中的 NVIDIA（英伟达） Nsight Systems（系统性能剖析工具）profiling（性能剖析）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/torch_profiling.html">verl（大模型强化学习训练框架） 中的 PyTorch（深度学习框架） Profiling（性能剖析）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">添加新模型</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">低精度</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/checkpoint.html">使用 Checkpoint（检查点）支持容错训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rope.html">RoPE Scaling（旋转位置编码缩放）覆盖配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/attention_implementation.html">覆盖注意力实现</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/ppo_lora.html">支持 LoRA（低秩适配）的 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/multiturn.html">多轮 Rollout（轨迹采样）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/placement.html">Ray（分布式计算框架）API（应用编程接口）设计教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dpo_extension.html">扩展到其他 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/grafana_prometheus.html">使用 Prometheus（指标采集系统）和 Grafana（监控可视化平台）监控 Rollout（策略采样生成）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/mtp.html">在 SFT（监督微调）/RL（强化学习）训练与推理中使用 MTP（多 token 预测）的指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/determinism.html">用于可复现 RL（强化学习）训练的完全确定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_turbo_backend.html">FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">硬件支持</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../hardware/multi_chip_support.html">多芯片支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ascend_tutorial/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/data.html">数据接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/single_controller.html">Single Controller（单控制器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/trainer.html">Trainer（训练器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/utils.html">工具函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">博客</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../blog/v0.7.html">verl（大模型强化学习训练框架） 0.7 发布博客</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">常见问题</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../faq/faq.html">常见问题</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">贡献</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/editing-agent-instructions.html">编辑 Agent Instructions（智能体指令）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发笔记</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/sandbox_fusion.html">Sandbox Fusion（代码沙箱服务）工具集成</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动端导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">verl</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">快速入门：在 GSM8K（小学数学题数据集）上进行 PPO（近端策略优化）训练</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/start/quickstart.rst.txt" rel="nofollow"> 查看原文源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="quickstart-ppo-training-on-gsm8k-dataset">
+<span id="quickstart"></span><h1>快速入门：在 GSM8K（小学数学题数据集）上进行 PPO（近端策略优化）训练<a class="headerlink" href="#quickstart-ppo-training-on-gsm8k-dataset" title="Link to this heading"></a></h1>
+<p>使用 GSM8K 数据集对 LLM（大型语言模型）进行后训练。</p>
+<section id="introduction">
+<h2>简介<a class="headerlink" href="#introduction" title="Link to this heading"></a></h2>
+<p>本示例使用基于函数的奖励，训练 LLM 完成 <a class="reference external" href="hf_dataset_gsm8k">GSM8k（小学数学题数据集）</a> 任务。<a class="footnote-reference brackets" href="#id3" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a></p>
+<p>前置条件：</p>
+<ul class="simple">
+<li><p>按照安装指南，安装最新版本的 <code class="docutils literal notranslate"><span class="pre">verl</span></code> 及其依赖。推荐使用 docker（容器平台）镜像。</p></li>
+<li><p>一块至少有 24 GB HBM（高带宽显存）的 GPU（图形处理器）</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">说明</p>
+<p>以下 <code class="docutils literal notranslate"><span class="pre">python3</span></code> 命令假定解释器环境中已有 verl（大模型强化学习训练框架），例如某个 docker 镜像，或已激活的 <code class="docutils literal notranslate"><span class="pre">.venv</span></code>（项目虚拟环境）。使用 uv（Python 包与环境管理工具）工作流时，无需单独安装：在仓库根目录运行这些命令，并加上 <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span></code> 前缀；首次使用时，它会构建 <code class="docutils literal notranslate"><span class="pre">.venv</span></code>，构建依据是已提交的 <code class="docutils literal notranslate"><span class="pre">uv.lock</span></code>：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>UV_RUN="uv run --frozen --all-packages --extra vllm --extra fsdp"
+$UV_RUN python3 examples/data_preprocess/gsm8k.py --local_save_dir ~/data/gsm8k
+$UV_RUN python3 -m verl.trainer.main_ppo ... \
+    ray_kwargs.ray_init.runtime_env.py_executable="${UV_RUN}"
+</pre></div>
+</div>
+<p>最后一项覆盖配置会让 Ray（分布式计算框架）在同一环境中启动 TaskRunner（任务运行器）和每个 worker actor（有状态工作进程）；<code class="docutils literal notranslate"><span class="pre">examples/</span></code> 脚本会替你设置该配置。完整 uv 工作流见 <a class="reference internal" href="install.html"><span class="doc">安装</span></a>。</p>
+</div>
+</section>
+<section id="dataset-introduction">
+<h2>数据集介绍<a class="headerlink" href="#dataset-introduction" title="Link to this heading"></a></h2>
+<p>GSM8k 是一个数学题数据集，提示词是一道小学数学题，要求 LLM 模型解答该题。下面是一个示例：</p>
+<p>Prompt（提示词）</p>
+<blockquote>
+<div><p>Katy 用糖（以茶匙计）和水（以杯计）按 7:13 的比例冲咖啡。糖的茶匙数与水的杯数合计为 120，求她用了多少茶匙糖。</p>
+</div></blockquote>
+<p>解答</p>
+<blockquote>
+<div><p>冲咖啡所用材料的总份数是 7+13 = &lt;&lt;7+13=20&gt;&gt;20。糖的茶匙数占 7/20，因此用了 7/20<em>120 = &lt;&lt;7/20</em>120=42&gt;&gt;42 #### 42</p>
+</div></blockquote>
+</section>
+<section id="step-1-prepare-the-dataset">
+<h2>步骤 1：准备数据集<a class="headerlink" href="#step-1-prepare-the-dataset" title="Link to this heading"></a></h2>
+<p>我们将数据集预处理为 parquet（列式数据文件格式），以便（1）包含计算 RL（强化学习）奖励所需的字段，以及（2）加快读取速度。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>examples/data_preprocess/gsm8k.py<span class="w"> </span>--local_save_dir<span class="w"> </span>~/data/gsm8k
+</pre></div>
+</div>
+</section>
+<section id="step-2-download-a-model-for-post-training">
+<h2>步骤 2：下载用于后训练的模型<a class="headerlink" href="#step-2-download-a-model-for-post-training" title="Link to this heading"></a></h2>
+<p>本示例从 <code class="docutils literal notranslate"><span class="pre">Qwen2.5-0.5B-Instruct</span></code> 模型开始。</p>
+<p>如果希望在 RL 前进行 SFT（监督微调），更多详情请参阅 <a class="reference internal" href="../examples/gsm8k_example.html"><span class="doc">Complete GSM8K Example</span></a>、<a class="reference external" href="https://github.com/verl-project/verl/blob/main/examples/sft/gsm8k">sft directory</a> 和 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/trainer/sft_trainer.py">SFT Trainer</a>。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import transformers; transformers.pipeline('text-generation', model='Qwen/Qwen2.5-0.5B-Instruct')"</span>
+</pre></div>
+</div>
+</section>
+<section id="step-3-perform-ppo-training-with-the-instruct-model">
+<h2>步骤 3：使用指令模型进行 PPO 训练<a class="headerlink" href="#step-3-perform-ppo-training-with-the-instruct-model" title="Link to this heading"></a></h2>
+<p><strong>奖励模型/函数</strong></p>
+<p>我们使用预定义的基于规则的奖励模型。如解答所示，我们要求模型在 4 个“#”后输出最终答案。通过正则表达式匹配，分别从参考解答和模型输出中提取最终答案。正确答案的奖励为 1，错误答案为 0.0，没有答案为 0。</p>
+<p>更多详情请参阅 <a class="reference external" href="https://github.com/verl-project/verl/blob/v0.4.1/verl/utils/reward_score/gsm8k.py">verl/utils/reward_score/gsm8k.py</a>。</p>
+<p><strong>训练脚本</strong></p>
+<p>现在使用上述数据集和模型运行 PPO 训练。<a class="footnote-reference brackets" href="#id4" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a></p>
+<p>根据数据集和模型的名称或路径，设置 <code class="docutils literal notranslate"><span class="pre">data.train_files</span></code>、<code class="docutils literal notranslate"><span class="pre">data.val_files</span></code>、<code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.path</span></code> 和 <code class="docutils literal notranslate"><span class="pre">critic.model.path</span></code>。可以设置 <code class="docutils literal notranslate"><span class="pre">VERL_USE_MODELSCOPE=True</span></code>，从 <a class="reference external" href="https://www.modelscope.cn">modelscope</a>（模型与工具平台）下载模型，而非 <a class="reference external" href="https://huggingface.co">huggingface</a>（模型与工具平台）。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">PYTHONUNBUFFERED</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>verl.trainer.main_ppo<span class="w"> </span><span class="se">\</span>
+<span class="w"> </span>data.train_files<span class="o">=</span><span class="nv">$HOME</span>/data/gsm8k/train.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w"> </span>data.val_files<span class="o">=</span><span class="nv">$HOME</span>/data/gsm8k/test.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w"> </span>data.train_batch_size<span class="o">=</span><span class="m">256</span><span class="w"> </span><span class="se">\</span>
+<span class="w"> </span>data.max_prompt_length<span class="o">=</span><span class="m">512</span><span class="w"> </span><span class="se">\</span>
+<span class="w"> </span>data.max_response_length<span class="o">=</span><span class="m">512</span><span class="w"> </span><span class="se">\</span>
+<span class="w"> </span>actor_rollout_ref.model.path<span class="o">=</span>Qwen/Qwen2.5-0.5B-Instruct<span class="w"> </span><span class="se">\</span>
+<span class="w"> </span>actor_rollout_ref.actor.optim.lr<span class="o">=</span>1e-6<span class="w"> </span><span class="se">\</span>
+<span class="w"> </span>actor_rollout_ref.actor.ppo_mini_batch_size<span class="o">=</span><span class="m">64</span><span class="w"> </span><span class="se">\</span>
+<span class="w"> </span>actor_rollout_ref.actor.ppo_micro_batch_size_per_gpu<span class="o">=</span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
+<span class="w"> </span>actor_rollout_ref.rollout.name<span class="o">=</span>vllm<span class="w"> </span><span class="se">\</span>
+<span class="w"> </span>actor_rollout_ref.rollout.log_prob_micro_batch_size_per_gpu<span class="o">=</span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+<span class="w"> </span>actor_rollout_ref.rollout.tensor_model_parallel_size<span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w"> </span>actor_rollout_ref.rollout.gpu_memory_utilization<span class="o">=</span><span class="m">0</span>.4<span class="w"> </span><span class="se">\</span>
+<span class="w"> </span>actor_rollout_ref.ref.log_prob_micro_batch_size_per_gpu<span class="o">=</span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
+<span class="w"> </span>critic.optim.lr<span class="o">=</span>1e-5<span class="w"> </span><span class="se">\</span>
+<span class="w"> </span>critic.model.path<span class="o">=</span>Qwen/Qwen2.5-0.5B-Instruct<span class="w"> </span><span class="se">\</span>
+<span class="w"> </span>critic.ppo_micro_batch_size_per_gpu<span class="o">=</span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
+<span class="w"> </span>algorithm.kl_ctrl.kl_coef<span class="o">=</span><span class="m">0</span>.001<span class="w"> </span><span class="se">\</span>
+<span class="w"> </span>trainer.logger<span class="o">=</span>console<span class="w"> </span><span class="se">\</span>
+<span class="w"> </span>trainer.val_before_train<span class="o">=</span>False<span class="w"> </span><span class="se">\</span>
+<span class="w"> </span>trainer.n_gpus_per_node<span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w"> </span>trainer.nnodes<span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w"> </span>trainer.save_freq<span class="o">=</span><span class="m">10</span><span class="w"> </span><span class="se">\</span>
+<span class="w"> </span>trainer.test_freq<span class="o">=</span><span class="m">10</span><span class="w"> </span><span class="se">\</span>
+<span class="w"> </span>trainer.total_epochs<span class="o">=</span><span class="m">15</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tee<span class="w"> </span>verl_demo.log
+</pre></div>
+</div>
+<p>预期会看到以下日志，表明训练正在进行。关键指标 <code class="docutils literal notranslate"><span class="pre">val/test_score/openai/gsm8k</span></code> 每隔 <code class="docutils literal notranslate"><span class="pre">trainer.test_freq</span></code> 步计算一次：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>step:0<span class="w"> </span>-<span class="w"> </span>timing/gen:21.470<span class="w"> </span>-<span class="w"> </span>timing/ref:4.360<span class="w"> </span>-<span class="w"> </span>timing/values:5.800<span class="w"> </span>-<span class="w"> </span>actor/reward_kl_penalty:0.000<span class="w"> </span>-<span class="w"> </span>actor/reward_kl_penalty_coeff:0.001<span class="w"> </span>-<span class="w"> </span>timing/adv:0.109<span class="w"> </span>-<span class="w"> </span>timing/update_critic:15.664<span class="w"> </span>-<span class="w"> </span>critic/vf_loss:14.947<span class="w"> </span>-<span class="w"> </span>critic/vf_clipfrac:0.000<span class="w"> </span>-<span class="w"> </span>critic/vpred_mean:-2.056<span class="w"> </span>-<span class="w"> </span>critic/grad_norm:1023.278<span class="w"> </span>-<span class="w"> </span>critic/lr<span class="o">(</span>1e-4<span class="o">)</span>:0.100<span class="w"> </span>-<span class="w"> </span>timing/update_actor:20.314<span class="w"> </span>-<span class="w"> </span>actor/entropy_loss:0.433<span class="w"> </span>-<span class="w"> </span>actor/pg_loss:-0.005<span class="w"> </span>-<span class="w"> </span>actor/pg_clipfrac:0.000<span class="w"> </span>-<span class="w"> </span>actor/ppo_kl:0.000<span class="w"> </span>-<span class="w"> </span>actor/grad_norm:1.992<span class="w"> </span>-<span class="w"> </span>actor/lr<span class="o">(</span>1e-4<span class="o">)</span>:0.010<span class="w"> </span>-<span class="w"> </span>critic/score/mean:0.004<span class="w"> </span>-<span class="w"> </span>critic/score/max:1.000<span class="w"> </span>-<span class="w"> </span>critic/score/min:0.000<span class="w"> </span>-<span class="w"> </span>critic/rewards/mean:0.004<span class="w"> </span>-<span class="w"> </span>critic/rewards/max:1.000<span class="w"> </span>-<span class="w"> </span>critic/rewards/min:0.000<span class="w"> </span>-<span class="w"> </span>critic/advantages/mean:-0.000<span class="w"> </span>-<span class="w"> </span>critic/advantages/max:2.360<span class="w"> </span>-<span class="w"> </span>critic/advantages/min:-2.280<span class="w"> </span>-<span class="w"> </span>critic/returns/mean:0.003<span class="w"> </span>-<span class="w"> </span>critic/returns/max:0.000<span class="w"> </span>-<span class="w"> </span>critic/returns/min:0.000<span class="w"> </span>-<span class="w"> </span>critic/values/mean:-2.045<span class="w"> </span>-<span class="w"> </span>critic/values/max:9.500<span class="w"> </span>-<span class="w"> </span>critic/values/min:-14.000<span class="w"> </span>-<span class="w"> </span>response_length/mean:239.133<span class="w"> </span>-<span class="w"> </span>response_length/max:256.000<span class="w"> </span>-<span class="w"> </span>response_length/min:77.000<span class="w"> </span>-<span class="w"> </span>prompt_length/mean:104.883<span class="w"> </span>-<span class="w"> </span>prompt_length/max:175.000<span class="w"> </span>-<span class="w"> </span>prompt_length/min:68.000
+step:1<span class="w"> </span>-<span class="w"> </span>timing/gen:23.020<span class="w"> </span>-<span class="w"> </span>timing/ref:4.322<span class="w"> </span>-<span class="w"> </span>timing/values:5.953<span class="w"> </span>-<span class="w"> </span>actor/reward_kl_penalty:0.000<span class="w"> </span>-<span class="w"> </span>actor/reward_kl_penalty:0.001<span class="w"> </span>-<span class="w"> </span>timing/adv:0.118<span class="w"> </span>-<span class="w"> </span>timing/update_critic:15.646<span class="w"> </span>-<span class="w"> </span>critic/vf_loss:18.472<span class="w"> </span>-<span class="w"> </span>critic/vf_clipfrac:0.384<span class="w"> </span>-<span class="w"> </span>critic/vpred_mean:1.038<span class="w"> </span>-<span class="w"> </span>critic/grad_norm:942.924<span class="w"> </span>-<span class="w"> </span>critic/lr<span class="o">(</span>1e-4<span class="o">)</span>:0.100<span class="w"> </span>-<span class="w"> </span>timing/update_actor:20.526<span class="w"> </span>-<span class="w"> </span>actor/entropy_loss:0.440<span class="w"> </span>-<span class="w"> </span>actor/pg_loss:0.000<span class="w"> </span>-<span class="w"> </span>actor/pg_clipfrac:0.002<span class="w"> </span>-<span class="w"> </span>actor/ppo_kl:0.000<span class="w"> </span>-<span class="w"> </span>actor/grad_norm:2.060<span class="w"> </span>-<span class="w"> </span>actor/lr<span class="o">(</span>1e-4<span class="o">)</span>:0.010<span class="w"> </span>-<span class="w"> </span>critic/score/mean:0.000<span class="w"> </span>-<span class="w"> </span>critic/score/max:0.000<span class="w"> </span>-<span class="w"> </span>critic/score/min:0.000<span class="w"> </span>-<span class="w"> </span>critic/rewards/mean:0.000<span class="w"> </span>-<span class="w"> </span>critic/rewards/max:0.000<span class="w"> </span>-<span class="w"> </span>critic/rewards/min:0.000<span class="w"> </span>-<span class="w"> </span>critic/advantages/mean:0.000<span class="w"> </span>-<span class="w"> </span>critic/advantages/max:2.702<span class="w"> </span>-<span class="w"> </span>critic/advantages/min:-2.616<span class="w"> </span>-<span class="w"> </span>critic/returns/mean:0.000<span class="w"> </span>-<span class="w"> </span>critic/returns/max:0.000<span class="w"> </span>-<span class="w"> </span>critic/returns/min:0.000<span class="w"> </span>-<span class="w"> </span>critic/values/mean:-2.280<span class="w"> </span>-<span class="w"> </span>critic/values/max:11.000<span class="w"> </span>-<span class="w"> </span>critic/values/min:-16.000<span class="w"> </span>-<span class="w"> </span>response_length/mean:232.242<span class="w"> </span>-<span class="w"> </span>response_length/max:256.000<span class="w"> </span>-<span class="w"> </span>response_length/min:91.000<span class="w"> </span>-<span class="w"> </span>prompt_length/mean:102.398<span class="w"> </span>-<span class="w"> </span>prompt_length/max:185.000<span class="w"> </span>-<span class="w"> </span>prompt_length/min:70.000
+</pre></div>
+</div>
+<p>完整的训练和验证日志请参阅 <code class="docutils literal notranslate"><span class="pre">Algorithm</span> <span class="pre">Baselines</span></code> 页面。</p>
+<p>checkpoint（训练检查点）默认保存在以下目录：<code class="docutils literal notranslate"><span class="pre">checkpoints/${trainer.project_name}/${trainer.experiment_name}</span></code>。可以使用 <code class="docutils literal notranslate"><span class="pre">verl.model_merger</span></code> 模块，将保存的 checkpoint 合并为 huggingface 模型，例如：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>verl.model_merger<span class="w"> </span>merge<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--backend<span class="w"> </span>fsdp<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--local_dir<span class="w"> </span>checkpoints/<span class="si">${</span><span class="nv">trainer</span><span class="p">.project_name</span><span class="si">}</span>/<span class="si">${</span><span class="nv">trainer</span><span class="p">.experiment_name</span><span class="si">}</span>/global_step_1/actor<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--target_dir<span class="w"> </span>checkpoints/<span class="si">${</span><span class="nv">trainer</span><span class="p">.project_name</span><span class="si">}</span>/<span class="si">${</span><span class="nv">trainer</span><span class="p">.experiment_name</span><span class="si">}</span>/global_step_1/actor/huggingface
+</pre></div>
+</div>
+<p>有关 checkpoint 和模型合并的更多详情，请参阅 <a class="reference internal" href="../advance/checkpoint.html#checkpoint-page"><span class="std std-ref">使用 Checkpoint（检查点）支持容错训练</span></a>。</p>
+<p>要启用 <code class="docutils literal notranslate"><span class="pre">wandb</span></code>（实验跟踪工具）跟踪实验，请设置以下配置：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>trainer.logger<span class="o">=</span><span class="s1">'["console","wandb"]'</span><span class="w"> </span><span class="se">\</span>
+trainer.project_name<span class="o">=</span><span class="nv">$YOUR_PROJECT_NAME</span><span class="w"> </span><span class="se">\</span>
+trainer.experiment_name<span class="o">=</span><span class="nv">$YOUR_RUN_NAME</span><span class="w"> </span><span class="se">\</span>
+</pre></div>
+</div>
+<p>如果 HBM 小于 32GB 时遇到显存不足的问题，启用以下配置可能有所帮助：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>actor_rollout_ref.actor.ppo_micro_batch_size_per_gpu<span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+critic.ppo_micro_batch_size_per_gpu<span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+</pre></div>
+</div>
+<p>完整配置集的详细说明和性能调优建议，请参阅 <a class="reference internal" href="../examples/config.html#config-explain-page"><span class="std std-ref">配置说明</span></a>。</p>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="id3" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>原始论文（<a class="reference external" href="https://arxiv.org/pdf/2110.14168">https://arxiv.org/pdf/2110.14168</a>）主要关注训练一个验证器（奖励模型），通过 Best-of-N sampling（从 N 个候选样本中择优采样）解决数学题。本示例则使用基于规则的奖励模型训练 RL agent（强化学习智能体）。</p>
+</aside>
+<aside class="footnote brackets" id="id4" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">2</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://github.com/verl-project/verl/tree/main/examples/ppo_trainer">examples/ppo_trainer</a> 目录中提供了更多使用 FSDP（完全分片数据并行）和 Megatron-LM（大规模语言模型训练框架）后端的训练脚本示例。</p>
+</aside>
+</aside>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="install.html" class="btn btn-neutral float-left" title="Installation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="multinode.html" class="btn btn-neutral float-right" title="Multinode Training" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024 ByteDance Seed Foundation MLSys Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

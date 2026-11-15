@@ -1,0 +1,480 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verl LLM（大语言模型）最佳实践（DAPO（解耦裁剪与动态采样策略优化）+ Qwen3-235B（通义千问模型）） &mdash; verl  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=27552b18" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+      <script src="../_static/js/runllm-widget.js?v=53011e60"></script>
+      <script src="../_static/js/resizable-sidebar.js?v=5610fd81"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Performance Tuning Guide" href="perf_tuning.html" />
+    <link rel="prev" title="Dynamic Context Parallelism" href="../advance/dynamic_context_parallel.html" /> 
+<script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/perf/best_practices.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../chinese-font.css"><script defer src="../offline.js"></script></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            verl
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">快速开始</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../start/install.html">安装</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">快速入门：在 GSM8K（小学数学题数据集）上进行 PPO（近端策略优化）训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/multinode.html">多节点训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/ray_debug_tutorial.html">Ray（分布式计算框架）调试教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/more_resources.html">更多资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/agentic_rl.html">Agentic RL（智能体强化学习）训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">编程指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../extend_guide.html">如何扩展 verl（大模型强化学习训练框架）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hybrid_flow.html">HybridFlow（混合流）编程指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../single_controller.html">The Design of <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">数据准备</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/prepare_data.html">准备后训练数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/reward_function.html">为数据集实现奖励函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">配置</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/config.html">配置说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/skypilot_examples.html">SkyPilot（集群任务管理工具）示例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">算法</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../algo/ppo.html">Proximal Policy Optimization（近端策略优化，PPO（近端策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/grpo.html">Group Relative Policy Optimization（组相对策略优化，GRPO（组相对策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dapo.html">实践方案：Decoupled Clip and Dynamic Sampling Policy Optimization（解耦裁剪与动态采样策略优化，DAPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/spin.html">实践方案：Self-Play Fine-Tuning（自博弈微调，SPIN）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/sppo.html">实践方案：Self-Play Preference Optimization（自博弈偏好优化，SPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/entropy.html">实践方案：熵机制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opo.html">On-Policy RL（强化学习） with Optimal Reward Baseline（使用最优奖励基线的同策略强化学习，OPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/baseline.html">算法基线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/gpg.html">GPG：Group Policy Gradient（组策略梯度）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr.html">Rollout Correction（策略采样分布修正）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr_math.html">Mathematical Formulations of Rollout Correction Methods in <code class="docutils literal notranslate"><span class="pre">verl</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/otb.html">Optimal Token Baseline（最优词元基线，OTB）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dppo.html">Divergence Proximal Policy Optimization（散度近端策略优化，DPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opd.html">On-Policy Distillation（同策略蒸馏，OPD）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dro.html">Direct Reward Optimization（直接奖励优化）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/torchtitan_workers.html">TorchTitan（PyTorch（深度学习框架） 原生大模型训练框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/sglang_worker.html">SGLang（大模型推理与服务框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/trtllm_worker.html">TensorRT-LLM（大模型推理优化框架） 后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">性能调优指南</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="dpsk.html">训练 DeepSeek 671b</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_context_parallel.html">Dynamic Context Parallelism（动态上下文并行）</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Verl LLM（大语言模型）最佳实践（DAPO（解耦裁剪与动态采样策略优化）+ Qwen3-235B（通义千问模型））</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#purpose">目的</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#optimization-objectives">优化目标</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#dapo-objective">DAPO 目标</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#grpo-objective">GRPO 目标</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#notation-overview">符号概览</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#parameter-reference">参数参考</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="perf_tuning.html">性能调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rollout_kv_offload.html">通过 Mooncake-Store 卸载 Rollout KV Cache</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../README_vllm0.8.html">升级到 vLLM（大模型推理引擎）&gt;= 0.8</a></li>
+<li class="toctree-l1"><a class="reference internal" href="device_tuning.html">RL（强化学习）所需硬件资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verl_profiler_system.html">verl（大模型强化学习训练框架） Profiler System（性能剖析系统）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="nsight_profiling.html">verl（大模型强化学习训练框架） 中的 NVIDIA（英伟达） Nsight Systems（系统性能剖析工具）profiling（性能剖析）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="torch_profiling.html">verl（大模型强化学习训练框架） 中的 PyTorch（深度学习框架） Profiling（性能剖析）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">添加新模型</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">低精度</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/checkpoint.html">使用 Checkpoint（检查点）支持容错训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rope.html">RoPE Scaling（旋转位置编码缩放）覆盖配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/attention_implementation.html">覆盖注意力实现</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/ppo_lora.html">支持 LoRA（低秩适配）的 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/multiturn.html">多轮 Rollout（轨迹采样）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/placement.html">Ray（分布式计算框架）API（应用编程接口）设计教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dpo_extension.html">扩展到其他 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/grafana_prometheus.html">使用 Prometheus（指标采集系统）和 Grafana（监控可视化平台）监控 Rollout（策略采样生成）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/mtp.html">在 SFT（监督微调）/RL（强化学习）训练与推理中使用 MTP（多 token 预测）的指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/determinism.html">用于可复现 RL（强化学习）训练的完全确定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_turbo_backend.html">FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">硬件支持</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../hardware/multi_chip_support.html">多芯片支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ascend_tutorial/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/data.html">数据接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/single_controller.html">Single Controller（单控制器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/trainer.html">Trainer（训练器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/utils.html">工具函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">博客</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../blog/v0.7.html">verl（大模型强化学习训练框架） 0.7 发布博客</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">常见问题</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../faq/faq.html">常见问题</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">贡献</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/editing-agent-instructions.html">编辑 Agent Instructions（智能体指令）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发笔记</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/sandbox_fusion.html">Sandbox Fusion（代码沙箱服务）工具集成</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动端导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">verl</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Verl LLM（大语言模型）最佳实践（DAPO（解耦裁剪与动态采样策略优化）+ Qwen3-235B（通义千问模型））</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/perf/best_practices.rst.txt" rel="nofollow"> 查看原文源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="verl-llm-best-practices-dapo-qwen3-235b">
+<h1>Verl LLM（大语言模型）最佳实践（DAPO（解耦裁剪与动态采样策略优化）+ Qwen3-235B（通义千问模型））<a class="headerlink" href="#verl-llm-best-practices-dapo-qwen3-235b" title="Link to this heading"></a></h1>
+<p>最后更新：11/03/2025。</p>
+<section id="purpose">
+<h2>目的<a class="headerlink" href="#purpose" title="Link to this heading"></a></h2>
+<p>本指南以 Qwen3-235B 上的 DAPO 训练为实例，解释优化目标中的每个参数，映射至 Verl 配置，并分享经过实践验证的建议，让你能为自己的工作负载推导合理设置。</p>
+<div class="admonition note">
+<p class="admonition-title">说明</p>
+<ol class="arabic simple">
+<li><p>仅覆盖复现这里 DAPO 实验所需的参数子集。完整列表参见 Verl 源码树中的 <code class="docutils literal notranslate"><span class="pre">config</span></code> 组件：<a class="reference external" href="https://github.com/verl-project/verl/tree/main/verl/trainer/config">https://github.com/verl-project/verl/tree/main/verl/trainer/config</a></p></li>
+<li><p>PPO（近端策略优化）和 GRPO（组相对策略优化）引入 KL（Kullback–Leibler 散度） 约束策略，因此下文说明包含这一设置。可将这里所有配置看作添加 KL 惩罚的 DAPO 流水线。</p></li>
+</ol>
+</div>
+</section>
+<section id="optimization-objectives">
+<h2>优化目标<a class="headerlink" href="#optimization-objectives" title="Link to this heading"></a></h2>
+<section id="dapo-objective">
+<h3>DAPO 目标<a class="headerlink" href="#dapo-objective" title="Link to this heading"></a></h3>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\mathcal{J}_{\mathrm{DAPO}}(\theta)= &amp; \mathbb{E}_{(q, a) \sim \mathcal{D},\left\{o_i\right\}_{i=1}^G \sim \pi_{\theta_{\text {old }}}(\cdot \mid q)} \
+ {\left[\frac{1}{\sum_{i=1}^G\left|o_i\right|} \sum_{i=1}^G \sum_{t=1}^{\left|o_i\right|} \min \left(r_{i, t}(\theta) \hat{A}_{i, t}, \operatorname{clip}\left(r_{i, t}(\theta), 1-\varepsilon_{\text {low }}, 1+\varepsilon_{\text {high }}\right) \hat{A}_{i, t}\right)\right] } \\
+\end{aligned}\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[\text { s.t. } \quad 0&lt;\mid\left\{o_i \mid \text { is_equivalent }\left(a, o_i\right)\right\} \mid&lt;G,\]</div>
+<div class="math notranslate nohighlight">
+\[\text {where} \quad r_{i, t}(\theta)=\frac{\pi_\theta\left(o_{i, t} \mid q, o_{i,&lt;t}\right)}{\pi_{\theta_{\text {old }}}\left(o_{i, t} \mid q, o_{i,&lt;t}\right)}, \quad \hat{A}_{i, t}=\frac{R_i-\operatorname{mean}\left(\left\{R_i\right\}_{i=1}^G\right)}{\operatorname{std}\left(\left\{R_i\right\}_{i=1}^G\right)}\]</div>
+</section>
+<section id="grpo-objective">
+<h3>GRPO 目标<a class="headerlink" href="#grpo-objective" title="Link to this heading"></a></h3>
+<div class="math notranslate nohighlight">
+\[\begin{aligned}
+\mathcal{J}_{G R P O}(\theta) &amp; =\mathbb{E}_{q \sim P(Q),\left\{o_i\right\}_{i=1}^G \sim \pi_{\theta_{\text {old }}}(O \mid q)} \
+\frac{1}{G} \sum_{i=1}^G \frac{1}{\left|o_i\right|} \sum_{t=1}^{\left|o_i\right|}\left\{\min \left[\frac{\pi_\theta\left(o_{i, t} \mid q, o_{i,&lt;t}\right)}{\pi_{\theta_{\text {old }}}\left(o_{i, t} \mid q, o_{i,&lt;t}\right)} \hat{A}_{i, t}, \operatorname{clip}\left(\frac{\pi_\theta\left(o_{i, t} \mid q, o_{i,&lt;t}\right)}{\pi_{\theta_{\text {old }}}\left(o_{i, t} \mid q, o_{i,&lt;t}\right)}, 1-\varepsilon, 1+\varepsilon\right) \hat{A}_{i, t}\right]-\beta \mathbb{D}_{K L}\left[\pi_\theta \| \pi_{r e f}\right]\right\},
+\end{aligned}\]</div>
+</section>
+</section>
+<section id="notation-overview">
+<h2>符号概览<a class="headerlink" href="#notation-overview" title="Link to this heading"></a></h2>
+<dl class="simple">
+<dt><span class="math notranslate nohighlight">\((q,a)\sim D\)</span></dt><dd><ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(D\)</span> 表示训练数据集。每个样本中，<span class="math notranslate nohighlight">\(q\)</span> 为输入 prompt（数学任务中即问题），<span class="math notranslate nohighlight">\(a\)</span> 为目标输出，通常是不含中间推理步骤的最终答案。</p></li>
+</ul>
+</dd>
+<dt><span class="math notranslate nohighlight">\(G\)</span></dt><dd><ul class="simple">
+<li><p>组大小。每个 prompt 采样 <span class="math notranslate nohighlight">\(G\)</span> 个独立响应。</p></li>
+</ul>
+</dd>
+<dt><span class="math notranslate nohighlight">\(\theta\)</span></dt><dd><ul class="simple">
+<li><p>Actor（策略模型）参数。</p></li>
+</ul>
+</dd>
+<dt><span class="math notranslate nohighlight">\(\pi\)</span></dt><dd><ul class="simple">
+<li><p>采样策略，包含 rollout（轨迹采样）后端（vLLM（大模型推理引擎）、sglang 等）及全部生成超参数。LLM 自回归生成 token，rollout 占主要运行时间，因此后端专属调优至关重要。</p></li>
+</ul>
+</dd>
+<dt><span class="math notranslate nohighlight">\(\pi_\theta\)</span></dt><dd><ul class="simple">
+<li><p>将 <span class="math notranslate nohighlight">\(\pi\)</span> 以参数 <span class="math notranslate nohighlight">\(\theta\)</span> 实例化后得到的 actor 策略。</p></li>
+</ul>
+</dd>
+<dt><span class="math notranslate nohighlight">\(\hat{A}_{i,t}\)</span></dt><dd><ul class="simple">
+<li><p>组内第 <span class="math notranslate nohighlight">\(i\)</span> 个样本在时间步 <span class="math notranslate nohighlight">\(t\)</span> 的 advantage（优势）。</p></li>
+</ul>
+</dd>
+<dt><span class="math notranslate nohighlight">\(R_i\)</span></dt><dd><ul class="simple">
+<li><p>分配给组内第 <span class="math notranslate nohighlight">\(i\)</span> 个样本的奖励。</p></li>
+</ul>
+</dd>
+<dt><span class="math notranslate nohighlight">\(\mathbb{D}_{KL}\)</span></dt><dd><ul class="simple">
+<li><p>两个策略之间的 KL divergence（KL 散度）。</p></li>
+</ul>
+</dd>
+<dt><span class="math notranslate nohighlight">\(\beta\)</span></dt><dd><ul class="simple">
+<li><p>KL 项的权重系数。</p></li>
+</ul>
+</dd>
+<dt><span class="math notranslate nohighlight">\(\pi_{old}\)</span></dt><dd><ul class="simple">
+<li><p>冻结的“旧”策略，每 <span class="math notranslate nohighlight">\(\texttt{train_batch_size}\)</span> 个样本后更新。</p></li>
+</ul>
+</dd>
+<dt><span class="math notranslate nohighlight">\(\pi_{ref}\)</span></dt><dd><ul class="simple">
+<li><p>用于计算 KL 散度的参考策略。</p></li>
+</ul>
+</dd>
+<dt><span class="math notranslate nohighlight">\(o_i, |o_i|\)</span></dt><dd><ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(o_i\)</span> 为第 <span class="math notranslate nohighlight">\(i\)</span> 个 prompt 的生成输出序列；<span class="math notranslate nohighlight">\(|o_i|\)</span> 为其 token 长度。</p></li>
+</ul>
+</dd>
+<dt><span class="math notranslate nohighlight">\(\pi_\theta(o_{i,t} \mid q_i, o_{i,&lt;t})\)</span></dt><dd><ul class="simple">
+<li><p>生成 token <span class="math notranslate nohighlight">\(o_{i,t}\)</span> 的概率，时间步为 <span class="math notranslate nohighlight">\(t\)</span>，条件为 prompt <span class="math notranslate nohighlight">\(q_i\)</span>、先前生成前缀及参数 <span class="math notranslate nohighlight">\(\theta\)</span>。实际中，rollout 引擎先生成完整响应，再为各模型拼接 prompt 与输出；通过 attention mask（注意力掩码）一次计算所有 token 概率。</p></li>
+</ul>
+</dd>
+<dt><span class="math notranslate nohighlight">\(\varepsilon_{low}\)</span> 和 <span class="math notranslate nohighlight">\(\varepsilon_{high}\)</span></dt><dd><ul class="simple">
+<li><p>重要性采样的裁剪下限和上限。DAPO 采用 clip-higher 策略，上限与下限不同，以防策略更新过大。</p></li>
+</ul>
+</dd>
+</dl>
+</section>
+<section id="parameter-reference">
+<h2>参数参考<a class="headerlink" href="#parameter-reference" title="Link to this heading"></a></h2>
+<dl class="simple">
+<dt><span class="math notranslate nohighlight">\((q,a)\sim D\)</span></dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">data.train_files</span></code> / <code class="docutils literal notranslate"><span class="pre">data.val_files</span></code>：训练与验证数据集，须存为 <code class="docutils literal notranslate"><span class="pre">.parquet</span></code>。使用 <code class="docutils literal notranslate"><span class="pre">examples/data_preprocess</span></code> 下的转换脚本，并确保 <code class="docutils literal notranslate"><span class="pre">data_source</span></code> 实现匹配的奖励函数。也可复用 HuggingFace（模型与工具平台） 数据集 <code class="docutils literal notranslate"><span class="pre">BytedTsinghua-SIA/DAPO-Math-17k</span></code>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data.prompt_key</span></code>：prompt 的列名。没有更清晰的数据模式时保留默认 <code class="docutils literal notranslate"><span class="pre">prompt</span></code>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data.max_prompt_length</span></code>：prompt 长度上限，覆盖语料中最长 prompt；若长尾样本使值过大，可降低并结合 <code class="docutils literal notranslate"><span class="pre">data.truncation</span></code>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data.truncation</span></code>：过长输入的处理策略（左截断/右截断/报错）。<code class="docutils literal notranslate"><span class="pre">left</span></code> 适用于多数运行。若日志中 <code class="docutils literal notranslate"><span class="pre">clip_ratio</span></code> 很大且指标差，增大 <code class="docutils literal notranslate"><span class="pre">data.max_prompt_length</span></code> 或清理数据。需严格验证时设为 <code class="docutils literal notranslate"><span class="pre">error</span></code>。</p></li>
+</ul>
+</dd>
+<dt><span class="math notranslate nohighlight">\(G\)</span></dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.n</span></code>：每个 prompt 的生成数。典型值：GRPO 64、DAPO 16。</p></li>
+</ul>
+</dd>
+<dt><span class="math notranslate nohighlight">\(\theta\)</span></dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.path</span></code>：兼容 HuggingFace 格式的 actor 检查点路径。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.use_mbridge</span></code>：保持此选项为 <code class="docutils literal notranslate"><span class="pre">True</span></code>。Megatron 引擎使用 <a class="reference external" href="https://github.com/NVIDIA-NeMo/Megatron-Bridge">Megatron-Bridge</a> 构建模型和转换 HuggingFace 权重。设置 <code class="docutils literal notranslate"><span class="pre">use_dist_checkpointing=True</span></code> 保存或加载 Megatron 模型分片。优化器、学习率调度器和 RNG 状态始终采用分布式检查点。参见 <a class="reference internal" href="../advance/checkpoint.html#checkpoint-page"><span class="std std-ref">使用 Checkpoint（检查点）支持容错训练</span></a>。</p></li>
+</ul>
+</dd>
+<dt><span class="math notranslate nohighlight">\(\pi\)</span></dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.name</span></code>：rollout 后端。Verl 当前支持 <code class="docutils literal notranslate"><span class="pre">vllm</span></code> 和 <code class="docutils literal notranslate"><span class="pre">sglang</span></code>，按基础设施进行基准测试和调优。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.response_length</span></code> / <code class="docutils literal notranslate"><span class="pre">data.max_response_length</span></code>：最大生成 token 数（rollout 设置优先）。值越大质量越好，但更耗显存、延迟更高。监控 <code class="docutils literal notranslate"><span class="pre">clip_ratio</span></code>，高于 0.1 通常表示截断过多。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.gpu_memory_utilization</span></code>：rollout 的 GPU（图形处理器） 显存使用目标。尽量提高且避免 OOM（内存不足）；启用参数/梯度/优化器卸载时，常用 0.8–0.9。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.tensor_model_parallel_size</span></code>：推理引擎 TP（张量并行）度。确保 <code class="docutils literal notranslate"><span class="pre">(memory_per_gpu</span> <span class="pre">*</span> <span class="pre">gpu_memory_utilization</span> <span class="pre">*</span> <span class="pre">TP)</span> <span class="pre">&gt;</span> <span class="pre">2</span> <span class="pre">*</span> <span class="pre">model_parameters</span></code>（bf16/fp16）。逐步增大 TP 以扩展 KV cache 容量，同时注意通信成本，尤其 TP &gt; 8 时。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.temperature</span></code> / <code class="docutils literal notranslate"><span class="pre">top_p</span></code> / <code class="docutils literal notranslate"><span class="pre">top_k</span></code>：rollout 采样选项。保持足够随机性；<code class="docutils literal notranslate"><span class="pre">temperature=1.0</span></code>、<code class="docutils literal notranslate"><span class="pre">top_p=1.0</span></code>、<code class="docutils literal notranslate"><span class="pre">top_k=-1</span></code> 是合理默认值。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.val_kwargs.temperature</span></code> / <code class="docutils literal notranslate"><span class="pre">top_p</span></code> / <code class="docutils literal notranslate"><span class="pre">top_k</span></code> / <code class="docutils literal notranslate"><span class="pre">do_sample</span></code> / <code class="docutils literal notranslate"><span class="pre">n</span></code>：验证采样选项。设置 <code class="docutils literal notranslate"><span class="pre">temperature</span> <span class="pre">&gt;</span> <span class="pre">0</span></code> 避免重复思维链。小测试集（如 AIME24）可提高 <code class="docutils literal notranslate"><span class="pre">n</span></code>（常用 64）降低方差。可从 <code class="docutils literal notranslate"><span class="pre">temperature=1.0</span></code>、<code class="docutils literal notranslate"><span class="pre">top_p=0.7</span></code>、<code class="docutils literal notranslate"><span class="pre">top_k=-1</span></code>、<code class="docutils literal notranslate"><span class="pre">do_sample=True</span></code>、<code class="docutils literal notranslate"><span class="pre">n=1</span></code> 开始，再按需增大 <code class="docutils literal notranslate"><span class="pre">n</span></code>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">+actor_rollout_ref.rollout.engine_kwargs.vllm.*</span></code> / <code class="docutils literal notranslate"><span class="pre">+actor_rollout_ref.rollout.engine_kwargs.sglang.*</span></code>：通过 <code class="docutils literal notranslate"><span class="pre">+</span></code> 语法注入的额外后端选项。准确语义见后端文档。某些开关（如 <code class="docutils literal notranslate"><span class="pre">pipeline_parallel_size</span></code>）可能尚不支持；TP=32 时，<code class="docutils literal notranslate"><span class="pre">enable_expert_parallel=True</span></code> 甚至可能拖慢 DeepSeek-V3 rollout，因此应认真测试。</p></li>
+</ul>
+</dd>
+<dt><span class="math notranslate nohighlight">\(\pi_\theta\)</span></dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">data.train_batch_size</span></code>：每次训练迭代的总批次大小。每次 rollout 产生 <code class="docutils literal notranslate"><span class="pre">train_batch_size</span> <span class="pre">*</span> <span class="pre">n</span></code> 个样本。增大可减少 rollout 次数，但会增加 off-policy（异策略）偏移。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.ppo_mini_batch_size</span></code>：每次优化步骤的 mini-batch 大小，按标准深度学习工作负载方式调节。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.ppo_micro_batch_size_per_gpu</span></code>：一组 GPU 每次前向处理的样本数（Megatron 组包含 TP * PP（流水线并行） * CP（上下文并行） 张 GPU）。不超过 <code class="docutils literal notranslate"><span class="pre">ppo_mini_batch_size</span></code>，并在显存允许范围内尽量大。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.use_dynamic_bsz</span></code>：启用动态批次大小，以适配序列长度并提高吞吐量。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.log_prob_max_token_len_per_gpu</span></code>：动态批处理下计算对数概率时每张 GPU 的最大 token 数。至少设为 <code class="docutils literal notranslate"><span class="pre">max_prompt_length</span> <span class="pre">+</span> <span class="pre">max_response_length</span></code> 的倍数，避免截断。</p></li>
+<li><p>Megatron 并行参数（<code class="docutils literal notranslate"><span class="pre">pipeline_model_parallel_size</span></code> / <code class="docutils literal notranslate"><span class="pre">tensor_model_parallel_size</span></code> / <code class="docutils literal notranslate"><span class="pre">expert_model_parallel_size</span></code> / <code class="docutils literal notranslate"><span class="pre">expert_tensor_parallel_size</span></code> / <code class="docutils literal notranslate"><span class="pre">context_parallel_size</span></code>）：平衡 PP/TP/EP（专家并行）/ETP/CP 以匹配显存和网络限制。bf16/fp16 中每个参数约 <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">/</span> <span class="pre">TP</span></code> 字节；保留 FP32 主权重或不卸载优化器时，还需为 Adam 预留 4–8 字节。激活随 <code class="docutils literal notranslate"><span class="pre">micro_batch_size</span> <span class="pre">×</span> <span class="pre">sequence_length</span> <span class="pre">×</span> <span class="pre">hidden_size</span></code> 增长，可通过梯度检查点、动态批次或卸载缓解。优先增加 TP，必要时添加 PP，用 CP 扩展序列容量，MoE（混合专家模型） 模型中 EP/ETP 与 TP 对齐，受限集群中尽量减小 DP（数据并行） 并结合卸载。始终匹配硬件拓扑和通信成本。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.use_fused_kernels</span></code>：为支持的模型启用 Verl fused kernels（融合算子），进一步提升性能。</p></li>
+</ul>
+</dd>
+<dt><span class="math notranslate nohighlight">\(\hat{A}_{i,t}\)</span></dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">algorithm.adv_estimator</span></code>：优势估计器。DAPO/GRPO 设为 <code class="docutils literal notranslate"><span class="pre">grpo</span></code>。</p></li>
+</ul>
+</dd>
+<dt><span class="math notranslate nohighlight">\(R_i\)</span></dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">reward_model.reward_manager</span></code>：奖励聚合策略。DAPO 使用 <code class="docutils literal notranslate"><span class="pre">dapo</span></code>，GRPO 使用 <code class="docutils literal notranslate"><span class="pre">naive</span></code>。</p></li>
+</ul>
+</dd>
+<dt><span class="math notranslate nohighlight">\(D_{KL}\)</span></dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">algorithm.use_kl_in_reward</span></code>：是否在奖励中添加 KL 项。PPO 为 <code class="docutils literal notranslate"><span class="pre">True</span></code>，GRPO 和 DAPO 为 <code class="docutils literal notranslate"><span class="pre">False</span></code>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.use_kl_loss</span></code>：是否包含 KL 损失项。PPO 为 <code class="docutils literal notranslate"><span class="pre">False</span></code>，GRPO 为 <code class="docutils literal notranslate"><span class="pre">True</span></code>，DAPO 为 <code class="docutils literal notranslate"><span class="pre">False</span></code>。</p></li>
+</ul>
+</dd>
+<dt><span class="math notranslate nohighlight">\(\beta\)</span></dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.kl_loss_coef</span></code>：KL 损失权重，从约 0.001 开始。较大值抑制 reward hacking（奖励投机），但减少探索。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">algorithm.kl_ctrl.kl_coef</span></code>：奖励内的 KL 系数，按可容忍散度调整。</p></li>
+</ul>
+</dd>
+<dt><span class="math notranslate nohighlight">\(\pi_{old}\)</span></dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.log_prob_use_dynamic_bsz</span></code>：旧策略计算对数概率时启用动态批处理。推荐。</p></li>
+</ul>
+</dd>
+<dt><span class="math notranslate nohighlight">\(\pi_{ref}\)</span></dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.ref.log_prob_use_dynamic_bsz</span></code>：为参考策略启用动态批处理。推荐。</p></li>
+<li><p>参考模型的 Megatron 并行设置：保持 <code class="docutils literal notranslate"><span class="pre">pipeline_model_parallel_size</span></code>、<code class="docutils literal notranslate"><span class="pre">tensor_model_parallel_size</span></code>、<code class="docutils literal notranslate"><span class="pre">expert_model_parallel_size</span></code>、<code class="docutils literal notranslate"><span class="pre">expert_tensor_parallel_size</span></code> 和 <code class="docutils literal notranslate"><span class="pre">context_parallel_size</span></code> 与 actor 同步。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.ref.megatron.param_offload</span></code>：actor 卸载参数时，也将参考参数卸载至 CPU（中央处理器）。即使没有梯度或优化器状态，设置一致也有助于容量规划。</p></li>
+</ul>
+</dd>
+<dt><span class="math notranslate nohighlight">\(o_i\)</span> / <span class="math notranslate nohighlight">\(|o_i|\)</span></dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.loss_agg_mode</span></code>：损失聚合模式。token 级 <code class="docutils literal notranslate"><span class="pre">token-mean</span></code> 符合 Dr.GRPO 和 DAPO 建议；使用 <code class="docutils literal notranslate"><span class="pre">seq-mean-token-mean</span></code> 复现原始 GRPO 行为。</p></li>
+</ul>
+</dd>
+<dt><span class="math notranslate nohighlight">\(\pi_\theta(o_{i,t} \mid q_i,o_{i,&lt;t})\)</span></dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.log_prob_micro_batch_size_per_gpu</span></code> / <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.ref.log_prob_micro_batch_size_per_gpu</span></code>：计算 token 概率时的批次大小。rollout 引擎先生成输出，再为各模型拼接输入，因此需平衡显存与吞吐量。</p></li>
+</ul>
+</dd>
+<dt><span class="math notranslate nohighlight">\(\epsilon_{low}\)</span> / <span class="math notranslate nohighlight">\(\epsilon_{high}\)</span></dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.clip_ratio_low</span></code> / <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.clip_ratio_high</span></code>：重要性采样裁剪边界。DAPO 使用 <code class="docutils literal notranslate"><span class="pre">clip_ratio_low=0.2</span></code> 和 <code class="docutils literal notranslate"><span class="pre">clip_ratio_high=0.28</span></code>。</p></li>
+</ul>
+</dd>
+<dt>vLLM 推理优化</dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.enable_chunked_prefill</span></code>：启用 chunked prefill（分块预填充）提高 GPU 利用率（仅 vLLM）。结合 <code class="docutils literal notranslate"><span class="pre">max_num_batched_tokens</span></code> 调节。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.max_num_batched_tokens</span></code>：每批最大 token 数。实用经验为 <code class="docutils literal notranslate"><span class="pre">max(8192,</span> <span class="pre">max_prompt_length</span> <span class="pre">+</span> <span class="pre">max_response_length,</span> <span class="pre">max_model_len)</span></code>，详情见 vLLM 文档。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.enforce_eager</span></code>：禁用 CUDA（NVIDIA 的并行计算平台） graph（CUDA 图）。默认 vLLM 用图加速，但占额外显存（不受 <code class="docutils literal notranslate"><span class="pre">gpu_memory_utilization</span></code> 限制）；显存紧张时设为 <code class="docutils literal notranslate"><span class="pre">True</span></code>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.cudagraph_capture_sizes</span></code>：显式 CUDA graph capture（图捕获）批次大小。默认为 <code class="docutils literal notranslate"><span class="pre">null</span></code>；显存受限时尝试 <code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">2,</span> <span class="pre">4,</span> <span class="pre">8,</span> <span class="pre">16,</span> <span class="pre">32]</span></code>。</p></li>
+</ul>
+</dd>
+<dt>优化器设置</dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.optim.lr</span></code>：学习率，从约 <code class="docutils literal notranslate"><span class="pre">1e-5</span></code> 或 <code class="docutils literal notranslate"><span class="pre">1e-6</span></code> 开始。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.optim.lr_warmup_steps</span></code>：预热步数（如 10）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.optim.weight_decay</span></code>：权重衰减系数，通常 0.1。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.optim.clip_grad</span></code>：梯度裁剪阈值，通常 1。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">+actor_rollout_ref.actor.optim.override_optimizer_config.optimizer_offload_fraction</span></code>：CPU 上执行的优化器更新比例。DeepSeek 等大模型设为 1 并启用可获益。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">+actor_rollout_ref.actor.optim.override_optimizer_config.overlap_cpu_optimizer_d2h_h2d</span></code> / <code class="docutils literal notranslate"><span class="pre">+...use_precision_aware_optimizer</span></code> / <code class="docutils literal notranslate"><span class="pre">+...optimizer_cpu_offload</span></code>：混合优化器的配套开关，与 CPU 卸载一起启用。</p></li>
+</ul>
+</dd>
+<dt>Megatron 相关参数</dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.param_offload</span></code> / <code class="docutils literal notranslate"><span class="pre">optimizer_offload</span></code>：显存不足时将参数和优化器状态卸载至 CPU。参数卸载也会在 actor 不活跃时释放梯度缓冲区。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">+actor_rollout_ref.actor.megatron.override_transformer_config.recompute_method</span></code> / <code class="docutils literal notranslate"><span class="pre">recompute_granularity</span></code> / <code class="docutils literal notranslate"><span class="pre">recompute_num_layers</span></code>：梯度检查点控制项。启用（如 <code class="docutils literal notranslate"><span class="pre">uniform</span></code>、<code class="docutils literal notranslate"><span class="pre">full</span></code>、<code class="docutils literal notranslate"><span class="pre">1</span></code>）以计算换显存。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">+actor_rollout_ref.actor.megatron.override_transformer_config.moe_router_dtype</span></code> / <code class="docutils literal notranslate"><span class="pre">moe_shared_expert_overlap</span></code> / <code class="docutils literal notranslate"><span class="pre">moe_permute_fusion</span></code> / <code class="docutils literal notranslate"><span class="pre">moe_enable_deepep</span></code> / <code class="docutils literal notranslate"><span class="pre">moe_token_dispatcher_type</span></code>：推荐的 MoE 选项（示例值：<code class="docutils literal notranslate"><span class="pre">fp32</span></code>、<code class="docutils literal notranslate"><span class="pre">False</span></code>、<code class="docutils literal notranslate"><span class="pre">True</span></code>、<code class="docutils literal notranslate"><span class="pre">True</span></code>、<code class="docutils literal notranslate"><span class="pre">flex</span></code>），用于稳定性能。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">+actor_rollout_ref.actor.megatron.override_transformer_config.gradient_accumulation_fusion</span></code>：启用 fused gradient accumulation（融合梯度累积），进一步加速。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">+actor_rollout_ref.actor.megatron.override_transformer_config.account_for_embedding_in_pipeline_split</span></code> / <code class="docutils literal notranslate"><span class="pre">account_for_loss_in_pipeline_split</span></code> / <code class="docutils literal notranslate"><span class="pre">num_layers_in_last_pipeline_stage</span></code>：层数不能均分时的流水线并行调整。将 embedding（嵌入）和损失作为独立阶段，需要手动控制时设置 <code class="docutils literal notranslate"><span class="pre">num_layers_in_last_pipeline_stage</span></code>（0 或 <code class="docutils literal notranslate"><span class="pre">${LAST_LAYER}</span></code>）。</p></li>
+</ul>
+</dd>
+<dt>训练器</dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">trainer.logger</span></code>：日志后端。使用 <code class="docutils literal notranslate"><span class="pre">['console',</span> <span class="pre">'wandb']</span></code>；火山引擎机器学习平台使用 <code class="docutils literal notranslate"><span class="pre">['console',</span> <span class="pre">'vemlp_wandb']</span></code>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">trainer.project_name</span></code> / <code class="docutils literal notranslate"><span class="pre">trainer.experiment_name</span></code>：项目和实验的层级命名，便于快速定位运行。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">trainer.n_gpus_per_node</span></code> / <code class="docutils literal notranslate"><span class="pre">trainer.nnodes</span></code>：每节点 GPU 数和总节点数，与集群分配匹配。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">trainer.test_freq</span></code> / <code class="docutils literal notranslate"><span class="pre">trainer.save_freq</span></code> / <code class="docutils literal notranslate"><span class="pre">trainer.total_epochs</span></code>：评估间隔、检查点间隔和总 epoch 数，按 SLA（服务水平协议）配置。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">trainer.log_val_generations</span></code>：日志保存的验证样本数，从 10 开始按需调整。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">trainer.val_before_train</span></code>：需要基线检查点时，在训练前运行验证。</p></li>
+</ul>
+</dd>
+</dl>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../advance/dynamic_context_parallel.html" class="btn btn-neutral float-left" title="Dynamic Context Parallelism" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="perf_tuning.html" class="btn btn-neutral float-right" title="Performance Tuning Guide" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024 ByteDance Seed Foundation MLSys Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

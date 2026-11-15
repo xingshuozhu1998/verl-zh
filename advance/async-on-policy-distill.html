@@ -1,0 +1,579 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>实践方案：异步 On-Policy（同策略）知识蒸馏训练器 &mdash; verl  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=27552b18" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+      <script src="../_static/js/runllm-widget.js?v=53011e60"></script>
+      <script src="../_static/js/resizable-sidebar.js?v=5610fd81"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Dynamic Resource Scheduling for Fully-Async Training" href="dynamic_schedule.html" />
+    <link rel="prev" title="Recipe: Fully Async Policy Trainer" href="fully_async.html" /> 
+<script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/advance/async-on-policy-distill.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../chinese-font.css"><script defer src="../offline.js"></script></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            verl
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">快速开始</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../start/install.html">安装</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">快速入门：在 GSM8K（小学数学题数据集）上进行 PPO（近端策略优化）训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/multinode.html">多节点训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/ray_debug_tutorial.html">Ray（分布式计算框架）调试教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/more_resources.html">更多资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/agentic_rl.html">Agentic RL（智能体强化学习）训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">编程指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../extend_guide.html">如何扩展 verl（大模型强化学习训练框架）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hybrid_flow.html">HybridFlow（混合流）编程指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../single_controller.html">The Design of <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">数据准备</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/prepare_data.html">准备后训练数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/reward_function.html">为数据集实现奖励函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">配置</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/config.html">配置说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/skypilot_examples.html">SkyPilot（集群任务管理工具）示例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">算法</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../algo/ppo.html">Proximal Policy Optimization（近端策略优化，PPO（近端策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/grpo.html">Group Relative Policy Optimization（组相对策略优化，GRPO（组相对策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dapo.html">实践方案：Decoupled Clip and Dynamic Sampling Policy Optimization（解耦裁剪与动态采样策略优化，DAPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/spin.html">实践方案：Self-Play Fine-Tuning（自博弈微调，SPIN）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/sppo.html">实践方案：Self-Play Preference Optimization（自博弈偏好优化，SPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/entropy.html">实践方案：熵机制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opo.html">On-Policy RL（强化学习） with Optimal Reward Baseline（使用最优奖励基线的同策略强化学习，OPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/baseline.html">算法基线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/gpg.html">GPG：Group Policy Gradient（组策略梯度）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr.html">Rollout Correction（策略采样分布修正）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr_math.html">Mathematical Formulations of Rollout Correction Methods in <code class="docutils literal notranslate"><span class="pre">verl</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/otb.html">Optimal Token Baseline（最优词元基线，OTB）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dppo.html">Divergence Proximal Policy Optimization（散度近端策略优化，DPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opd.html">On-Policy Distillation（同策略蒸馏，OPD）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dro.html">Direct Reward Optimization（直接奖励优化）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/torchtitan_workers.html">TorchTitan（PyTorch（深度学习框架） 原生大模型训练框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/sglang_worker.html">SGLang（大模型推理与服务框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/trtllm_worker.html">TensorRT-LLM（大模型推理优化框架） 后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">性能调优指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../perf/dpsk.html">训练 DeepSeek 671b</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dynamic_context_parallel.html">Dynamic Context Parallelism（动态上下文并行）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/best_practices.html">Verl LLM（大语言模型）最佳实践（DAPO（解耦裁剪与动态采样策略优化）+ Qwen3-235B（通义千问模型））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/perf_tuning.html">性能调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/rollout_kv_offload.html">通过 Mooncake-Store 卸载 Rollout KV Cache</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../README_vllm0.8.html">升级到 vLLM（大模型推理引擎）&gt;= 0.8</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/device_tuning.html">RL（强化学习）所需硬件资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/verl_profiler_system.html">verl（大模型强化学习训练框架） Profiler System（性能剖析系统）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/nsight_profiling.html">verl（大模型强化学习训练框架） 中的 NVIDIA（英伟达） Nsight Systems（系统性能剖析工具）profiling（性能剖析）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/torch_profiling.html">verl（大模型强化学习训练框架） 中的 PyTorch（深度学习框架） Profiling（性能剖析）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">添加新模型</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#background">1. 背景</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#distillation-overview-and-objective">2. 蒸馏概述与目标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#efficient-system-design">3. 高效系统设计</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#schedulers-one-step-two-step-off-policy">3.1 调度器（One-Step / Two-Step Off-Policy，滞后一步/两步的异策略）</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#one-step-off-policy">3.1.1 One-Step-Off-Policy</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#two-step-off-policy">3.1.2 Two-Step-Off-Policy</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#weights-sync-between-actor-and-rollout">3.2 actor 与 rollout 之间的权重同步</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#high-level-data-control-flow">4. 总体数据流与控制流</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#key-components">5. 关键组件</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#onpolicydistilltrainer-ray-trainer-py">5.1 <code class="docutils literal notranslate"><span class="pre">OnPolicyDistillTrainer</span></code> (<code class="docutils literal notranslate"><span class="pre">ray_trainer.py</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#actor-worker-megatron">5.2 Actor Worker（Megatron）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#rollout-worker-vllm-sglang">5.3 Rollout Worker（vLLM / SGLang（大模型推理与服务框架））</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#teacher-service-teacher">5.4 Teacher Service (<code class="docutils literal notranslate"><span class="pre">teacher/</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#kl-loss-megatron-kl-loss-py">5.5 KL Loss (<code class="docutils literal notranslate"><span class="pre">megatron_kl_loss.py</span></code>)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#configuration-highlights-on-policy-distill-trainer-yaml">6. Configuration Highlights (<code class="docutils literal notranslate"><span class="pre">on_policy_distill_trainer.yaml</span></code>)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#dynamic-batch-size">动态批次大小</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#resource-guidelines">资源配置建议</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#usage-examples">7. 使用示例</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#launch-teacher-server">7.1 启动教师服务器</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#minimal-local-megatron-vllm-run">7.2 最小本地运行示例（Megatron + vLLM）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ray-job-submission-distilled-16b-example">7.3 Ray 作业提交（蒸馏 16B 示例）</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#metrics-monitoring">8. 指标与监控</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#extensibility-notes">9. 扩展说明</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#functional-support-summary">10. 功能支持汇总</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#quick-checklist-before-running">11. 运行前快速检查清单</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">低精度</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="checkpoint.html">使用 Checkpoint（检查点）支持容错训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rope.html">RoPE Scaling（旋转位置编码缩放）覆盖配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="attention_implementation.html">覆盖注意力实现</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ppo_lora.html">支持 LoRA（低秩适配）的 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/multiturn.html">多轮 Rollout（轨迹采样）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="placement.html">Ray（分布式计算框架）API（应用编程接口）设计教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dpo_extension.html">扩展到其他 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="agent_loop.html">Agent Loop（智能体运行循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reward_loop.html">Reward Loop（奖励计算循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="grafana_prometheus.html">使用 Prometheus（指标采集系统）和 Grafana（监控可视化平台）监控 Rollout（策略采样生成）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mtp.html">在 SFT（监督微调）/RL（强化学习）训练与推理中使用 MTP（多 token 预测）的指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="determinism.html">用于可复现 RL（强化学习）训练的完全确定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fsdp_turbo_backend.html">FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">硬件支持</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../hardware/multi_chip_support.html">多芯片支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ascend_tutorial/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/data.html">数据接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/single_controller.html">Single Controller（单控制器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/trainer.html">Trainer（训练器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/utils.html">工具函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">博客</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../blog/v0.7.html">verl（大模型强化学习训练框架） 0.7 发布博客</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">常见问题</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../faq/faq.html">常见问题</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">贡献</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/editing-agent-instructions.html">编辑 Agent Instructions（智能体指令）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发笔记</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/sandbox_fusion.html">Sandbox Fusion（代码沙箱服务）工具集成</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动端导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">verl</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/advance/async-on-policy-distill.md.txt" rel="nofollow"> 查看原文源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="recipe-async-on-policy-knowledge-distillation-trainer">
+<h1>实践方案：异步 On-Policy（同策略）知识蒸馏训练器<a class="headerlink" href="#recipe-async-on-policy-knowledge-distillation-trainer" title="Link to this heading"></a></h1>
+<p><strong>作者：</strong> Brilliant Hanabi, furunding</p>
+<p><strong>最后更新：</strong> 2025-11-08</p>
+<section id="background">
+<h2>1. 背景<a class="headerlink" href="#background" title="Link to this heading"></a></h2>
+<p>On-policy knowledge distillation（使用学生当前策略采样的同策略知识蒸馏，KD）利用学生当前策略生成的样本，训练学生策略模仿更强的教师。对于每次 on-policy rollout（同策略采样生成），教师返回柔性的 top-k（概率最高的 k 项）token（文本词元）分布，学生使用逐 token 的稀疏 KL（Kullback–Leibler 散度）目标进行优化，重点学习教师分布中的高概率模态。由于训练样本来自学生自身的状态分布，相比 off-policy distillation（使用非当前策略样本的异策略蒸馏）或 supervised fine-tuning（监督微调，SFT（监督微调）），KD 能减少分布失配，提高稳定性和样本效率。与强化学习相比，KD 提供密集、信息丰富的逐 token 目标，避免高方差的基于奖励优化和复杂的奖励设计，通常能更快收敛，也更易于扩展。近期侧重实证与实现的文章（例如 <a class="reference external" href="https://thinkingmachines.ai/blog/on-policy-distillation/">ThinkingMachines’ blog on on-policy distillation</a>）也表明，on-policy 蒸馏能够以显著低于许多其他方案的计算和数据需求，获得高质量的行为表现。</p>
+<p>基于 verl（大模型强化学习训练框架） 的 Ray（分布式计算框架）单控制器组件，我们最初构建了严格 on-policy 的 KD 流水线，rollout 生成、教师知识获取和策略优化同步推进。在实践中，这种同步设计效率很低：三个阶段必须互相等待，造成流水线空闲和 GPU（图形处理器）利用不足。为解决这一问题，我们扩展了 One-Step-Off Policy（滞后一步的异策略）流水线引入的异步调度器，使这些阶段相互重叠。这种重叠保留了相同的蒸馏目标，同时以部分严格的 on-policy 保证为代价，显著提高端到端吞吐量和硬件利用率。</p>
+</section>
+<section id="distillation-overview-and-objective">
+<h2>2. 蒸馏概述与目标<a class="headerlink" href="#distillation-overview-and-objective" title="Link to this heading"></a></h2>
+<p>本实践方案以 on-policy 知识蒸馏为核心：学生策略在当前策略生成的样本上向更强的教师学习。对于每个输入提示词，学生（actor，策略模型）生成回复；教师提供 top-k token 分布，学生按 token 学习匹配该分布。</p>
+<p>核心组件：</p>
+<ol class="arabic simple">
+<li><p>教师信号：每个有效 token 位置的 top-k 对数概率及 token 索引。</p></li>
+<li><p>学生目标：学生 logits（未归一化分数）与教师 top-k 分布之间的稀疏 token 级 KL 散度。</p></li>
+</ol>
+<p>目标：鼓励学生概率 <span class="math notranslate nohighlight">\(Q\)</span> 覆盖教师模态 <span class="math notranslate nohighlight">\(P\)</span>，使用在教师 top-k 分布支撑集上计算的逐 token <span class="math notranslate nohighlight">\(\mathrm{KL}(P\,\|\,Q)\)</span>。</p>
+</section>
+<section id="efficient-system-design">
+<h2>3. 高效系统设计<a class="headerlink" href="#efficient-system-design" title="Link to this heading"></a></h2>
+<section id="schedulers-one-step-two-step-off-policy">
+<h3>3.1 调度器（One-Step / Two-Step Off-Policy，滞后一步/两步的异策略）<a class="headerlink" href="#schedulers-one-step-two-step-off-policy" title="Link to this heading"></a></h3>
+<p>原始的串行 on-policy 蒸馏流程如下图所示。</p>
+<p><img alt="Zero-Step-Off Scheduler" src="https://raw.githubusercontent.com/eric-haibin-lin/verl-community/refs/heads/main/docs/zero-step-off-distill.png" /></p>
+<p>本实践方案支持可选调度器，使生成、教师查询和更新相互重叠，在不改变蒸馏目标的情况下提高吞吐量。</p>
+<section id="one-step-off-policy">
+<h4>3.1.1 One-Step-Off-Policy<a class="headerlink" href="#one-step-off-policy" title="Link to this heading"></a></h4>
+<p><img alt="One-Step-Off Scheduler" src="https://raw.githubusercontent.com/eric-haibin-lin/verl-community/refs/heads/main/docs/one-step-off-distill.png" /></p>
+<ul class="simple">
+<li><p>预热：2 步。</p></li>
+<li><p>重叠方式：actor 更新期间进行 rollout；获取教师信息期间同步权重。</p></li>
+<li><p>计时键：<code class="docutils literal notranslate"><span class="pre">sync_rollout_weights</span></code>、<code class="docutils literal notranslate"><span class="pre">wait_prev_gen</span></code>、<code class="docutils literal notranslate"><span class="pre">wait_prev_teacher</span></code>。</p></li>
+</ul>
+</section>
+<section id="two-step-off-policy">
+<h4>3.1.2 Two-Step-Off-Policy<a class="headerlink" href="#two-step-off-policy" title="Link to this heading"></a></h4>
+<p><img alt="Two-Step-Off Scheduler" src="https://raw.githubusercontent.com/eric-haibin-lin/verl-community/refs/heads/main/docs/two-step-off-distill.png" /></p>
+<ul class="simple">
+<li><p>预热：3 步。</p></li>
+<li><p>重叠方式：获取教师信息期间进行 rollout 和 actor 更新；穿插进行权重同步。</p></li>
+<li><p>计时键：<code class="docutils literal notranslate"><span class="pre">sync_rollout_weights</span></code>、<code class="docutils literal notranslate"><span class="pre">max(wait_prev_gen,</span> <span class="pre">wait_prev_prev_teacher)</span></code>。</p></li>
+</ul>
+<p>提示：当教师耗时远长于同步时，使用 <code class="docutils literal notranslate"><span class="pre">two_step_off</span></code>；若需要更简单的重叠方式，使用 <code class="docutils literal notranslate"><span class="pre">one_step_off</span></code>。</p>
+<p>实现细节：</p>
+<ul class="simple">
+<li><p>每个批次的输入：<code class="docutils literal notranslate"><span class="pre">teacher_topk_logps</span></code>、<code class="docutils literal notranslate"><span class="pre">teacher_topk_indices</span></code>、<code class="docutils literal notranslate"><span class="pre">attention_mask</span></code>（用于选择有效 token 位置）。</p></li>
+<li><p>损失注入：最后一个流水线阶段通过 logits 处理器计算 KL；前面的阶段保持不变。</p></li>
+<li><p>可选的动态微批次机制按密度对序列分组，以减少填充开销。</p></li>
+</ul>
+<p>流水线：</p>
+<ol class="arabic simple">
+<li><p>actor 参数通过 nccl（GPU 集合通信库）广播同步到 rollout worker（工作进程）组，存在少量延迟。</p></li>
+<li><p>Rollout worker（由 vLLM（大模型推理引擎）支持）异步生成序列（<code class="docutils literal notranslate"><span class="pre">async_generate_sequences</span></code>）。</p></li>
+<li><p>教师客户端服务（基于 ZeroMQ（消息通信库））为每条序列返回 top-k 对数概率和 token 索引（使用批量微请求），从而提供基于 KL 的指导。</p></li>
+<li><p>Megatron（大规模模型训练框架）的 actor 计算学生 logits 与教师 top-k 分布之间的 KL 散度（<code class="docutils literal notranslate"><span class="pre">megatron_kl_loss.py</span></code> 中的自定义内核支持 TP（张量并行））。</p></li>
+<li><p>调度策略（<code class="docutils literal notranslate"><span class="pre">one_step_off_scheduler</span></code>、<code class="docutils literal notranslate"><span class="pre">two_step_off_scheduler</span></code>）可使各阶段相互重叠（可选，用于提高吞吐量）：</p></li>
+</ol>
+</section>
+</section>
+<section id="weights-sync-between-actor-and-rollout">
+<h3>3.2 actor 与 rollout 之间的权重同步<a class="headerlink" href="#weights-sync-between-actor-and-rollout" title="Link to this heading"></a></h3>
+<p>我们最初沿用了 One-Step-Off-Policy 实践方案的权重同步路径：在所有 actor 和 rollout rank（分布式进程编号）之间使用 Ray 集合通信广播，并在 Megatron 端对参数分片执行 allgather（全体收集）。实践中，这成为主要瓶颈，因此我们进行了三项改进：</p>
+<ol class="arabic simple">
+<li><p>在 rollout 端批量加载：原先在 one-step-off-policy 方案中逐个传输张量，现在先准备一组参数张量，再一次性批量加载到 rollout 引擎。在我们的配置下，权重加载耗时因此缩短至约三分之一。</p></li>
+<li><p>在 actor 与 rollout 之间批量广播：原先在 one-step-off-policy 方案中逐个传输张量，现在先准备一组参数张量，再在 actor 与 rollout worker 之间执行一次批量广播。</p></li>
+<li><p>在 Megatron 中将 allgather 替换为 gather-to-root（收集到根进程）：将参数分片收集到 actor rank 0（而不是收集到每个进程），再由该根进程作为唯一来源向 rollout rank 广播。在前一项改进的基础上，第 2、3 项改进使同步阶段进一步提速约 4 倍。</p></li>
+</ol>
+</section>
+</section>
+<section id="high-level-data-control-flow">
+<h2>4. 总体数据流与控制流<a class="headerlink" href="#high-level-data-control-flow" title="Link to this heading"></a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Driver (TaskRunner)
+  ├─ Initialize Ray, tokenizer, datasets, worker groups
+  ├─ Build ResourcePoolManager (actor vs rollout GPU layouts)
+  ├─ Trainer.fit()
+      ├─ init_workers(): build actor + rollout groups, broadcast weight metadata, create nccl collective group
+      ├─ continuous_iterator(): epochs → batches
+      ├─ scheduler (see Section 6)
+        • _async_gen_next_batch(): optional weight sync + non-blocking rollout
+        • _async_get_teacher_knowledge(): submit teacher requests, store future
+        ├─ For each step:
+            • Sync rollout weights
+            • Retrieve (batch, gen_output, teacher_output) from futures
+            • Merge gen + teacher outputs → DataProto
+            • Compute metrics (response length stats, timing, throughput)
+            • Update actor (forward_backward_batch + KL loss + optimizer step)
+            • (Optional) save checkpoint
+</pre></div>
+</div>
+<blockquote>
+<div><p>说明：调度器是可选的，后文会作介绍；蒸馏目标与各阶段如何重叠无关。</p>
+</div></blockquote>
+</section>
+<section id="key-components">
+<h2>5. 关键组件<a class="headerlink" href="#key-components" title="Link to this heading"></a></h2>
+<section id="onpolicydistilltrainer-ray-trainer-py">
+<h3>5.1 <code class="docutils literal notranslate"><span class="pre">OnPolicyDistillTrainer</span></code> (<code class="docutils literal notranslate"><span class="pre">ray_trainer.py</span></code>)<a class="headerlink" href="#onpolicydistilltrainer-ray-trainer-py" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>创建 <code class="docutils literal notranslate"><span class="pre">GenerationBatchFuture</span></code> 对象，保存 rollout 和稍后获取教师信息的 future（异步结果对象）。</p></li>
+<li><p>增加调度、教师集成，以及修改后的指标输出（KL、耗时、MFU（模型浮点运算利用率））。</p></li>
+</ul>
+</section>
+<section id="actor-worker-megatron">
+<h3>5.2 Actor Worker（Megatron）<a class="headerlink" href="#actor-worker-megatron" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">OnPolicyDistillActor.update_policy()</span></code> 负责协调微批次的前向/反向计算。</p></li>
+<li><p>在流水线最后一个阶段的前向计算中，通过 <code class="docutils literal notranslate"><span class="pre">logits_processor</span></code> 注入 KL 损失。</p></li>
+</ul>
+</section>
+<section id="rollout-worker-vllm-sglang">
+<h3>5.3 Rollout Worker（vLLM / SGLang（大模型推理与服务框架））<a class="headerlink" href="#rollout-worker-vllm-sglang" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>纯推理模式（<code class="docutils literal notranslate"><span class="pre">init_model</span></code> 构建模型；不使用优化器）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">async_generate_sequences</span></code> 返回一个 Ray future，以支持阶段重叠。</p></li>
+</ul>
+</section>
+<section id="teacher-service-teacher">
+<h3>5.4 教师服务（<code class="docutils literal notranslate"><span class="pre">teacher/</span></code>）<a class="headerlink" href="#teacher-service-teacher" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>采用代理与 worker 架构（ZMQ REQ/REP，请求/回复模式），批量获取 top-k 信息。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TeacherClient.submit()</span></code> 返回一个 <code class="docutils literal notranslate"><span class="pre">Future</span></code>；聚合器组合微批次。</p></li>
+<li><p>可配置温度、最大 token 数以及仅回复模式。</p></li>
+</ul>
+</section>
+<section id="kl-loss-megatron-kl-loss-py">
+<h3>5.5 KL 损失（<code class="docutils literal notranslate"><span class="pre">megatron_kl_loss.py</span></code>）<a class="headerlink" href="#kl-loss-megatron-kl-loss-py" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>跨 TP 分片进行归一化，稳定地构造逐 token 概率。</p></li>
+<li><p>梯度为 (student_probs - teacher_sparse_probs)，再乘以上游梯度。</p></li>
+</ul>
+</section>
+</section>
+<section id="configuration-highlights-on-policy-distill-trainer-yaml">
+<h2>6. 配置要点（<code class="docutils literal notranslate"><span class="pre">on_policy_distill_trainer.yaml</span></code>）<a class="headerlink" href="#configuration-highlights-on-policy-distill-trainer-yaml" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>配置部分</p></th>
+<th class="head"><p>用途</p></th>
+<th class="head"><p>重要配置键</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>actor_rollout_ref.teacher</p></td>
+<td><p>教师服务器</p></td>
+<td><p>server_ip, server_port, n_server_workers</p></td>
+</tr>
+<tr class="row-odd"><td><p>trainer</p></td>
+<td><p>全局训练控制</p></td>
+<td><p>total_epochs, save_freq, scheduler (one_step_off</p></td>
+</tr>
+<tr class="row-even"><td><p>rollout</p></td>
+<td><p>rollout 的资源分配</p></td>
+<td><p>n_gpus_per_node, nnodes</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>请设置 <code class="docutils literal notranslate"><span class="pre">trainer.n_gpus_per_node</span></code>、<code class="docutils literal notranslate"><span class="pre">trainer.nnodes</span></code>、<code class="docutils literal notranslate"><span class="pre">rollout.n_gpus_per_node</span></code> 和 <code class="docutils literal notranslate"><span class="pre">rollout.nnodes</span></code>，以分配 GPU 资源。</strong></p>
+<section id="dynamic-batch-size">
+<h3>动态批次大小<a class="headerlink" href="#dynamic-batch-size" title="Link to this heading"></a></h3>
+<p>启用方式：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">actor_rollout_ref</span><span class="o">.</span><span class="n">actor</span><span class="o">.</span><span class="n">use_dynamic_bsz</span><span class="o">=</span><span class="kc">True</span>
+<span class="n">actor_rollout_ref</span><span class="o">.</span><span class="n">actor</span><span class="o">.</span><span class="n">max_token_len</span><span class="o">=</span><span class="mi">6000</span>  <span class="c1"># cap post-group token length</span>
+</pre></div>
+</div>
+<p>在序列长度不一致时提高利用率。</p>
+</section>
+<section id="resource-guidelines">
+<h3>资源配置建议<a class="headerlink" href="#resource-guidelines" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Actor 资源池：<code class="docutils literal notranslate"><span class="pre">trainer.nnodes</span> <span class="pre">*</span> <span class="pre">trainer.n_gpus_per_node</span></code> 个 GPU。</p></li>
+<li><p>Rollout 资源池：<code class="docutils literal notranslate"><span class="pre">rollout.nnodes</span> <span class="pre">*</span> <span class="pre">rollout.n_gpus_per_node</span></code> 个 GPU。</p></li>
+<li><p>确保教师服务器容量 ≈ <code class="docutils literal notranslate"><span class="pre">n_server_workers</span></code>，以避免停顿（监控 <code class="docutils literal notranslate"><span class="pre">wait_prev_teacher</span></code>）。</p></li>
+</ul>
+</section>
+</section>
+<section id="usage-examples">
+<h2>7. 使用示例<a class="headerlink" href="#usage-examples" title="Link to this heading"></a></h2>
+<section id="launch-teacher-server">
+<h3>7.1 启动教师服务器<a class="headerlink" href="#launch-teacher-server" title="Link to this heading"></a></h3>
+<p>开始训练前，需要有一个教师服务器提供 logp（对数概率）信息。</p>
+<p>我们提供了使用 vLLM 的简易教师服务器示例。它需要使用 <code class="docutils literal notranslate"><span class="pre">telnet</span></code> 检查代理状态，并用 <code class="docutils literal notranslate"><span class="pre">python</span></code> 命令运行。因此，如果没有安装 <code class="docutils literal notranslate"><span class="pre">telnet</span></code>，可以直接删除 <code class="docutils literal notranslate"><span class="pre">start_server.sh</span></code> 中的这些代码。此外，部分操作系统使用 <code class="docutils literal notranslate"><span class="pre">python3</span></code> 而不是 <code class="docutils literal notranslate"><span class="pre">python</span></code>，也需要相应修改。如果遇到端口冲突，还可以更改教师服务器的端口。</p>
+<p>vllm 后端有 3 个可设置的参数：<code class="docutils literal notranslate"><span class="pre">--tp-size</span></code>、<code class="docutils literal notranslate"><span class="pre">--n-logprobs</span></code> 和 <code class="docutils literal notranslate"><span class="pre">--ckpt-path</span></code>，位于 <code class="docutils literal notranslate"><span class="pre">start_server.sh</span></code> / <code class="docutils literal notranslate"><span class="pre">worker.py</span></code>。请在启动服务器前设置。</p>
+<p>我们还提供了简易的多节点教师服务器。可以使用 <code class="docutils literal notranslate"><span class="pre">start_server.sh</span></code> 启动主节点，使用 <code class="docutils literal notranslate"><span class="pre">join_server.sh</span></code> 启动从节点。请同样设置 <code class="docutils literal notranslate"><span class="pre">join_server.sh</span></code> 中的参数，尤其是主节点的 <code class="docutils literal notranslate"><span class="pre">$PROXY_IP</span></code> 和 <code class="docutils literal notranslate"><span class="pre">$PROXY_BACKEND_PORT</span></code>。</p>
+<p>训练时，学生会在 <code class="docutils literal notranslate"><span class="pre">recipe/gkd/megatron_kl_loss.py</span></code> 的第 83 行自动使用教师的 topk（n-logprobs）设置自己的 topk 参数，因此无需设置学生的 topk 参数。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>recipe/gkd/teacher
+bash<span class="w"> </span>start_server.sh
+<span class="c1"># Exports ports and launches proxy + worker (default vLLM backend)</span>
+</pre></div>
+</div>
+<p>验证方式：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>telnet<span class="w"> </span>localhost<span class="w"> </span><span class="m">15555</span>
+</pre></div>
+</div>
+</section>
+<section id="minimal-local-megatron-vllm-run">
+<h3>7.2 最小本地运行示例（Megatron + vLLM）<a class="headerlink" href="#minimal-local-megatron-vllm-run" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>recipe.gkd.main_gkd<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--config-path<span class="o">=</span>recipe/gkd/config<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--config-name<span class="o">=</span>on_policy_distill_trainer<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>actor_rollout_ref.model.path<span class="o">=</span>/path/to/MODEL<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>data.train_files<span class="o">=</span>/path/to/train.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>trainer.total_epochs<span class="o">=</span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>trainer.n_gpus_per_node<span class="o">=</span><span class="m">4</span><span class="w"> </span>rollout.n_gpus_per_node<span class="o">=</span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>actor_rollout_ref.teacher.server_ip<span class="o">=</span><span class="m">127</span>.0.0.1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>actor_rollout_ref.teacher.server_port<span class="o">=</span><span class="m">15555</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>trainer.scheduler<span class="o">=</span>one_step_off
+</pre></div>
+</div>
+<p>（需要一个正在运行的教师服务器。）</p>
+</section>
+<section id="ray-job-submission-distilled-16b-example">
+<h3>7.3 Ray 作业提交（蒸馏 16B 示例）<a class="headerlink" href="#ray-job-submission-distilled-16b-example" title="Link to this heading"></a></h3>
+<p>完整脚本见 <code class="docutils literal notranslate"><span class="pre">run_moonlight_dsv3_training.sh</span></code>，其中包括：</p>
+<ul class="simple">
+<li><p>分布式检查点路径设置（<code class="docutils literal notranslate"><span class="pre">dist_checkpointing_path</span></code>）</p></li>
+<li><p>专家并行规模设置（EP（专家并行）/ ETP（专家张量并行））</p></li>
+<li><p>动态批次大小设置</p></li>
+<li><p>使用滞后两步的异策略调度，实现更深度的阶段重叠。</p></li>
+</ul>
+<p>提交（调整路径后）：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bash<span class="w"> </span>recipe/gkd/run_moonlight_dsv3_training.sh
+</pre></div>
+</div>
+</section>
+</section>
+<section id="metrics-monitoring">
+<h2>8. 指标与监控<a class="headerlink" href="#metrics-monitoring" title="Link to this heading"></a></h2>
+<p>输出的指标包括（前缀可能不同）：</p>
+<ul class="simple">
+<li><p>耗时：<code class="docutils literal notranslate"><span class="pre">timing/wait_prev_gen</span></code>、<code class="docutils literal notranslate"><span class="pre">timing/sync_rollout_weights</span></code>、<code class="docutils literal notranslate"><span class="pre">timing/get_teacher_knowledge</span></code>、<code class="docutils literal notranslate"><span class="pre">timing/update_actor</span></code>。</p></li>
+<li><p>序列统计：<code class="docutils literal notranslate"><span class="pre">response_seq_len/*</span></code>（平均值、最大值、最小值、计数）。</p></li>
+<li><p>性能：<code class="docutils literal notranslate"><span class="pre">perf/mfu/actor</span></code>、<code class="docutils literal notranslate"><span class="pre">perf/max_memory_allocated_gb</span></code>、<code class="docutils literal notranslate"><span class="pre">perf/cpu_memory_used_gb</span></code>。</p></li>
+<li><p>蒸馏：<code class="docutils literal notranslate"><span class="pre">actor/kl_loss</span></code>、<code class="docutils literal notranslate"><span class="pre">actor/grad_norm</span></code>、<code class="docutils literal notranslate"><span class="pre">actor/lr</span></code>。</p></li>
+</ul>
+<p>解读提示：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">wait_prev_teacher</span></code> 较高 → 扩大 <code class="docutils literal notranslate"><span class="pre">n_server_workers</span></code>，分配更多教师 GPU 或减小每个请求的批次大小，也可以直接使用 <code class="docutils literal notranslate"><span class="pre">two_step_off</span></code>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">wait_prev_gen</span></code> 较高且长度一致 → 分配更多 rollout GPU。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sync_rollout_weights</span></code> 较高 → 检查 NCCL（多 GPU 集合通信库） 环境/网络拥塞，并尝试修改 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.update_weights_bucket_megabytes</span></code>。</p></li>
+</ul>
+</section>
+<section id="extensibility-notes">
+<h2>9. 扩展说明<a class="headerlink" href="#extensibility-notes" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>按相应接口新增调度器，返回 <code class="docutils literal notranslate"><span class="pre">(epoch,</span> <span class="pre">batch,</span> <span class="pre">gen_output,</span> <span class="pre">teacher_output,</span> <span class="pre">timing_dict)</span></code>。</p></li>
+<li><p>扩展 <code class="docutils literal notranslate"><span class="pre">teacher_utils.get_teacher_knowledge</span></code> 并修改 <code class="docutils literal notranslate"><span class="pre">logits_processor</span></code>，即可集成不同的蒸馏信号（如隐藏状态、中间推理 token）。</p></li>
+</ul>
+</section>
+<section id="functional-support-summary">
+<h2>10. 功能支持汇总<a class="headerlink" href="#functional-support-summary" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>类别</p></th>
+<th class="head"><p>支持情况</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>训练引擎</p></td>
+<td><p>Megatron</p></td>
+</tr>
+<tr class="row-odd"><td><p>Rollout 引擎</p></td>
+<td><p>vLLM</p></td>
+</tr>
+<tr class="row-even"><td><p>蒸馏信号</p></td>
+<td><p>教师 top-k 对数概率与索引</p></td>
+</tr>
+<tr class="row-odd"><td><p>调度</p></td>
+<td><p>one_step_off, two_step_off</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="quick-checklist-before-running">
+<h2>11. 运行前快速检查清单<a class="headerlink" href="#quick-checklist-before-running" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>教师服务器可访问（<code class="docutils literal notranslate"><span class="pre">telnet</span> <span class="pre">&lt;ip&gt;</span> <span class="pre">&lt;port&gt;</span></code>）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.path</span></code> 包含正确的 Megatron/HF（Hugging Face）配置文件。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">train_files</span></code> 指向与本方案数据集加载器兼容的 parquet（列式数据格式）数据集。</p></li>
+<li><p>已设置 NCCL 环境变量（见 <code class="docutils literal notranslate"><span class="pre">config/runtime_env.yaml</span></code>）。</p></li>
+</ul>
+<hr class="docutils" />
+<p>欢迎提交 issue（问题反馈）或 PR（拉取请求），扩展调度器变体、添加新蒸馏目标、扩大引擎支持范围，或进行其他改进。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="fully_async.html" class="btn btn-neutral float-left" title="Recipe: Fully Async Policy Trainer" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="dynamic_schedule.html" class="btn btn-neutral float-right" title="Dynamic Resource Scheduling for Fully-Async Training" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024 ByteDance Seed Foundation MLSys Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

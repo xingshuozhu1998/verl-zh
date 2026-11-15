@@ -1,0 +1,429 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>性能调优指南 &mdash; verl  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=27552b18" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+      <script src="../_static/js/runllm-widget.js?v=53011e60"></script>
+      <script src="../_static/js/resizable-sidebar.js?v=5610fd81"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Rollout KV Cache Offload via Mooncake-Store" href="rollout_kv_offload.html" />
+    <link rel="prev" title="Verl LLM Best Practices (DAPO + Qwen3-235B)" href="best_practices.html" /> 
+<script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/perf/perf_tuning.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../chinese-font.css"><script defer src="../offline.js"></script></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            verl
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">快速开始</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../start/install.html">安装</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">快速入门：在 GSM8K（小学数学题数据集）上进行 PPO（近端策略优化）训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/multinode.html">多节点训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/ray_debug_tutorial.html">Ray（分布式计算框架）调试教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/more_resources.html">更多资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/agentic_rl.html">Agentic RL（智能体强化学习）训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">编程指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../extend_guide.html">如何扩展 verl（大模型强化学习训练框架）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hybrid_flow.html">HybridFlow（混合流）编程指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../single_controller.html">The Design of <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">数据准备</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/prepare_data.html">准备后训练数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/reward_function.html">为数据集实现奖励函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">配置</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/config.html">配置说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/skypilot_examples.html">SkyPilot（集群任务管理工具）示例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">算法</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../algo/ppo.html">Proximal Policy Optimization（近端策略优化，PPO（近端策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/grpo.html">Group Relative Policy Optimization（组相对策略优化，GRPO（组相对策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dapo.html">实践方案：Decoupled Clip and Dynamic Sampling Policy Optimization（解耦裁剪与动态采样策略优化，DAPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/spin.html">实践方案：Self-Play Fine-Tuning（自博弈微调，SPIN）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/sppo.html">实践方案：Self-Play Preference Optimization（自博弈偏好优化，SPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/entropy.html">实践方案：熵机制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opo.html">On-Policy RL（强化学习） with Optimal Reward Baseline（使用最优奖励基线的同策略强化学习，OPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/baseline.html">算法基线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/gpg.html">GPG：Group Policy Gradient（组策略梯度）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr.html">Rollout Correction（策略采样分布修正）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr_math.html">Mathematical Formulations of Rollout Correction Methods in <code class="docutils literal notranslate"><span class="pre">verl</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/otb.html">Optimal Token Baseline（最优词元基线，OTB）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dppo.html">Divergence Proximal Policy Optimization（散度近端策略优化，DPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opd.html">On-Policy Distillation（同策略蒸馏，OPD）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dro.html">Direct Reward Optimization（直接奖励优化）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/torchtitan_workers.html">TorchTitan（PyTorch（深度学习框架） 原生大模型训练框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/sglang_worker.html">SGLang（大模型推理与服务框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/trtllm_worker.html">TensorRT-LLM（大模型推理优化框架） 后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">性能调优指南</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="dpsk.html">训练 DeepSeek 671b</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_context_parallel.html">Dynamic Context Parallelism（动态上下文并行）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="best_practices.html">Verl LLM（大语言模型）最佳实践（DAPO（解耦裁剪与动态采样策略优化）+ Qwen3-235B（通义千问模型））</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">性能调优指南</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#rollout-generation-tuning">Rollout 生成调优</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#enable-remove-padding-sequence-packing">启用移除填充（序列打包）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#batch-size-tuning">批次大小调优</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#batch-size-tuning-tips">批次大小调优技巧</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#tuning-for-dynamic-batch-size">动态批次大小调优</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#dynamic-batch-size-tuning-tips">动态批次大小调优技巧</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ulysses-sequence-parallel-for-long-context-training">用 Ulysses Sequence Parallel 进行长上下文训练</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ligerkernel-for-training-performance">用 LigerKernel 提升训练性能</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#forward-prefetch-in-fsdp-training-backend">FSDP 训练后端的前向预取</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#reduce-fsdp-gradient-synchronization-during-gradient-accumulation">减少梯度累积期间的 FSDP 梯度同步</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#migrating-to-fsdp2">迁移至 FSDP2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#memory-optimization-for-entropy-calculation-from-logits">从 logits 计算熵的显存优化</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="rollout_kv_offload.html">通过 Mooncake-Store 卸载 Rollout KV Cache</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../README_vllm0.8.html">升级到 vLLM（大模型推理引擎）&gt;= 0.8</a></li>
+<li class="toctree-l1"><a class="reference internal" href="device_tuning.html">RL（强化学习）所需硬件资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verl_profiler_system.html">verl（大模型强化学习训练框架） Profiler System（性能剖析系统）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="nsight_profiling.html">verl（大模型强化学习训练框架） 中的 NVIDIA（英伟达） Nsight Systems（系统性能剖析工具）profiling（性能剖析）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="torch_profiling.html">verl（大模型强化学习训练框架） 中的 PyTorch（深度学习框架） Profiling（性能剖析）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">添加新模型</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">低精度</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/checkpoint.html">使用 Checkpoint（检查点）支持容错训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rope.html">RoPE Scaling（旋转位置编码缩放）覆盖配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/attention_implementation.html">覆盖注意力实现</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/ppo_lora.html">支持 LoRA（低秩适配）的 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/multiturn.html">多轮 Rollout（轨迹采样）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/placement.html">Ray（分布式计算框架）API（应用编程接口）设计教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dpo_extension.html">扩展到其他 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/grafana_prometheus.html">使用 Prometheus（指标采集系统）和 Grafana（监控可视化平台）监控 Rollout（策略采样生成）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/mtp.html">在 SFT（监督微调）/RL（强化学习）训练与推理中使用 MTP（多 token 预测）的指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/determinism.html">用于可复现 RL（强化学习）训练的完全确定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_turbo_backend.html">FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">硬件支持</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../hardware/multi_chip_support.html">多芯片支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ascend_tutorial/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/data.html">数据接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/single_controller.html">Single Controller（单控制器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/trainer.html">Trainer（训练器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/utils.html">工具函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">博客</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../blog/v0.7.html">verl（大模型强化学习训练框架） 0.7 发布博客</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">常见问题</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../faq/faq.html">常见问题</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">贡献</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/editing-agent-instructions.html">编辑 Agent Instructions（智能体指令）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发笔记</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/sandbox_fusion.html">Sandbox Fusion（代码沙箱服务）工具集成</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动端导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">verl</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">性能调优指南</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/perf/perf_tuning.rst.txt" rel="nofollow"> 查看原文源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="performance-tuning-guide">
+<h1>性能调优指南<a class="headerlink" href="#performance-tuning-guide" title="Link to this heading"></a></h1>
+<p>最后更新：07/17/2025。</p>
+<p>作者：<a class="reference external" href="https://github.com/PeterSH6">Guangming Sheng</a>、<a class="reference external" href="https://github.com/CurryRice233">Jiali Zheng</a></p>
+<p>本节讨论如何优化 verl（大模型强化学习训练框架） 各阶段性能，包括：</p>
+<ol class="arabic simple">
+<li><p>Rollout 生成吞吐量。</p></li>
+<li><p>启用 <code class="docutils literal notranslate"><span class="pre">use_remove_padding=True</span></code> 实现 sequence packing（序列打包，即数据打包及移除填充）。</p></li>
+<li><p>前向和反向计算的批次大小调优。</p></li>
+<li><p>启用 <code class="docutils literal notranslate"><span class="pre">use_dynamic_bsz=True</span></code> 提高吞吐量。</p></li>
+<li><p>利用 Ulysses Sequence Parallel（序列并行）进行长上下文训练。</p></li>
+<li><p>用 LigerKernel 优化 SFT（监督微调）性能。</p></li>
+<li><p>FSDP（完全分片数据并行）训练后端的前向预取。</p></li>
+<li><p>减少梯度累积期间的 FSDP 梯度同步。</p></li>
+<li><p>从 logits（未归一化预测分数）计算熵的显存优化。</p></li>
+</ol>
+<section id="rollout-generation-tuning">
+<h2>Rollout 生成调优<a class="headerlink" href="#rollout-generation-tuning" title="Link to this heading"></a></h2>
+<p>verl 支持 vLLM（大模型推理引擎）、SGLang（大模型推理与服务框架）、TensorRT-LLM（大模型推理优化框架） 等 rollout 后端。</p>
+<p>以下为 vLLM rollout 调优的关键因素。调优前建议设置 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.disable_log_stats=False</span></code>，记录 rollout 统计。</p>
+<ul>
+<li><p>增大 <code class="docutils literal notranslate"><span class="pre">gpu_memory_utilization</span></code>。</p>
+<ul class="simple">
+<li><p>vLLM v0.7.0 及以上的实例只使用 <strong>总</strong>显存中 gpu_memory_utilization 指定的比例。</p></li>
+<li><p>SGLang 中，该值为模型权重及 KV cache（键值缓存）等 <strong>静态</strong>显存占空闲 GPU（图形处理器） 显存的比例。但剩余 (1-gpu_memory_utilization) 也会在推理中使用。</p></li>
+</ul>
+<p>未卸载模型参数和优化器状态时，比例过高可能导致 OOM（内存不足）。0.5–0.7 通常能兼顾高吞吐量和避免 OOM。</p>
+<p>注意：各推理引擎对 <code class="docutils literal notranslate"><span class="pre">gpu_memory_utilization</span></code> 定义不同，一个引擎中表现好的值可能使另一个引擎 OOM。</p>
+</li>
+<li><p>调整 <code class="docutils literal notranslate"><span class="pre">max_num_seqs</span></code> 或 <code class="docutils literal notranslate"><span class="pre">max_num_batched_tokens</span></code>。日志中 GPU 缓存利用率较低时，增大 <code class="docutils literal notranslate"><span class="pre">max_num_seqs</span></code> 或 <code class="docutils literal notranslate"><span class="pre">max_num_batched_tokens</span></code> 可增大解码阶段有效批次，每批允许更多并发请求。建议设置 <code class="docutils literal notranslate"><span class="pre">max_num_batched_tokens</span> <span class="pre">&gt;</span> <span class="pre">2048</span></code> 提高吞吐量。</p></li>
+<li><p>使用较小 <code class="docutils literal notranslate"><span class="pre">tensor_parallel_size</span></code>。GPU 资源允许时，较小 TP（张量并行）规模会启动更多 vLLM 副本。DP（数据并行）吞吐量可能更高，但 KVCache 消耗也增加，应平衡更多副本与显存占用。<a class="reference external" href="https://arxiv.org/pdf/2409.19256v2">HybridFlow paper</a> 第 8.4 节实验评估了此权衡。</p></li>
+<li><p>用 <code class="docutils literal notranslate"><span class="pre">cudagraph_capture_sizes</span></code> 平衡性能和显存。设置 <code class="docutils literal notranslate"><span class="pre">cudagraph_capture_sizes</span></code> 时，vLLM 尝试捕获不同批次大小的模型执行图。cudagraph 显存无法卸载到 CPU（中央处理器），actor 更新时仍留在 GPU。较小批次可避免 OOM，但略降吞吐量。必须设置 <code class="docutils literal notranslate"><span class="pre">enforce_eager=False</span></code> 才能使用 <code class="docutils literal notranslate"><span class="pre">cudagraph_capture_sizes</span></code>。</p></li>
+</ul>
+<p>Preemption（抢占）、Chunked-prefill（分块预填充）等更多调优详情参见 <a class="reference external" href="https://docs.vllm.ai/en/latest/configuration/optimization/">vLLM official tuning guide</a>。</p>
+<p>推荐 vLLM v0.8.3 及以上获得最佳性能。详情参见 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/docs/README_vllm0.8.md">https://github.com/verl-project/verl/blob/main/docs/README_vllm0.8.md</a>。</p>
+</section>
+<section id="enable-remove-padding-sequence-packing">
+<h2>启用移除填充（序列打包）<a class="headerlink" href="#enable-remove-padding-sequence-packing" title="Link to this heading"></a></h2>
+<p>FSDP 训练设置 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.use_remove_padding=True</span></code>，在模型前向前移除填充 token。使用 critic（价值模型）时也设置 <code class="docutils literal notranslate"><span class="pre">critic.model.use_remove_padding=True</span></code>。收益取决于训练批次中的填充量。</p>
+<p>未被 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/tests/models/test_transformer.py">tests/models/test_transformer.py</a> 覆盖的架构，可在其 <code class="docutils literal notranslate"><span class="pre">test_configs</span></code> 列表添加小型配置，并在 CUDA（NVIDIA 的并行计算平台） 或 NPU（神经网络处理器） 设备比较有填充和无填充的前向输出：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pytest<span class="w"> </span>-s<span class="w"> </span>tests/models/test_transformer.py
+</pre></div>
+</div>
+<p>测试提供初步数值比较。采用前，请按目标配置运行短训练，对比有填充路径的吞吐量与峰值显存。</p>
+</section>
+<section id="batch-size-tuning">
+<h2>批次大小调优<a class="headerlink" href="#batch-size-tuning" title="Link to this heading"></a></h2>
+<p>为提高经验准备（模型前向）与模型更新（actor/critic 前向/反向）的吞吐量，可能需针对不同计算调优 <code class="docutils literal notranslate"><span class="pre">*micro_batch_size_per_gpu</span></code>。</p>
+<p>verl 中设置批次大小的核心原则是：</p>
+<ul class="simple">
+<li><p><strong>算法指标</strong>（train batch size、PPO（近端策略优化） mini-batch size）为 <em>全局</em>值（单控制器视角），在各 Worker 中归一化。参见 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/workers/engine_workers.py">normalization code</a>。</p></li>
+<li><p><strong>性能相关参数</strong>（micro batch size、动态批次的最大 token 长度）为 <em>本地</em>参数，定义每张 GPU 的数据分配。参见 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/workers/engine_workers.py">normalization code</a>。</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">说明</p>
+<p>训练脚本请用 <code class="docutils literal notranslate"><span class="pre">*micro_batch_size_per_gpu</span></code> 替代 <code class="docutils literal notranslate"><span class="pre">*micro_batch_size</span></code>，无需考虑 <code class="docutils literal notranslate"><span class="pre">micro_batch_size</span></code> 归一化；<code class="docutils literal notranslate"><span class="pre">micro_batch_size</span></code> 将弃用。</p>
+</div>
+<section id="batch-size-tuning-tips">
+<h3>批次大小调优技巧<a class="headerlink" href="#batch-size-tuning-tips" title="Link to this heading"></a></h3>
+<p>可能需要调优 <code class="docutils literal notranslate"><span class="pre">*micro_batch_size_per_gpu</span></code> 加速训练。以下为建议：</p>
+<ol class="arabic">
+<li><p><strong>启用 gradient checkpointing（梯度检查点）</strong>：设置 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.enable_gradient_checkpointing=True</span></code> 和 <code class="docutils literal notranslate"><span class="pre">critic.model.enable_gradient_checkpointing=True</span></code>，通常允许更大微批次，有利于大 mini-batch 训练。</p></li>
+<li><p>尽量增大 <code class="docutils literal notranslate"><span class="pre">*micro_batch_size_per_gpu</span></code>，直到等于归一化的 <code class="docutils literal notranslate"><span class="pre">mini_batch_size</span></code>。</p></li>
+<li><p><strong>使用更大的仅前向参数</strong>：<code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.ref.log_prob_micro_batch_size_per_gpu</span></code>、<code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.log_prob_micro_batch_size_per_gpu</span></code>、<code class="docutils literal notranslate"><span class="pre">critic.forward_micro_batch_size_per_gpu</span></code> 等仅前向参数可大于（如 2 倍）<code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.ppo_micro_batch_size_per_gpu</span></code>、<code class="docutils literal notranslate"><span class="pre">critic.ppo_micro_batch_size_per_gpu</span></code> 等训练微批次大小。</p></li>
+<li><p><strong>允许 Critic 和奖励模型使用更大微批次</strong>：它们的微批次可大于 Actor，因为 actor 最后一层的词表大小大得多。</p></li>
+<li><p><strong>启用 activation offloading（激活卸载）</strong>：设置 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.enable_activation_offload=True</span></code> 和 <code class="docutils literal notranslate"><span class="pre">critic.model.enable_activation_offload=True</span></code>，通常结合梯度检查点获得更大微批次，目前仅支持 FSDP 后端。</p>
+<p>VeOmni 不支持此同步模式，会拒绝该标志；改用 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.veomni.enable_async_activation_offload=True</span></code>，将设备到主机及主机到设备的拷贝与计算重叠，而非阻塞。默认从模型 <code class="docutils literal notranslate"><span class="pre">_no_split_modules</span></code> 发现卸载模块；模型未声明或只需卸载部分层时，通过 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.veomni.activation_offload_modules=[model.layers.{*}]</span></code> 覆盖。空闲 pinned-host（锁页主机）缓冲区上限由 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.veomni.activation_offload_host_cache_limit_gb</span></code> 控制（默认 4.0 GB）。</p>
+</li>
+</ol>
+</section>
+</section>
+<section id="tuning-for-dynamic-batch-size">
+<h2>动态批次大小调优<a class="headerlink" href="#tuning-for-dynamic-batch-size" title="Link to this heading"></a></h2>
+<p>动态批次大小让模型在一次前向中处理相近数量的 token（实际批次大小不同），可显著提高训练效率、降低显存使用。</p>
+<p>在 actor、ref、critic、reward 中设置 <code class="docutils literal notranslate"><span class="pre">use_dynamic_bsz=True</span></code> 使用此技术。使用 <code class="docutils literal notranslate"><span class="pre">use_dynamic_bsz=True</span></code> 后无需调优 <code class="docutils literal notranslate"><span class="pre">*micro_batch_size_per_gpu</span></code>，改为调优以下参数：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.ppo_max_token_len_per_gpu</span></code>、<code class="docutils literal notranslate"><span class="pre">critic.ppo_max_token_len_per_gpu</span></code>：<code class="docutils literal notranslate"><span class="pre">update_policy</span></code> 和 <code class="docutils literal notranslate"><span class="pre">update_critic</span></code> 前向/反向处理的最大 token 数。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.ref.log_prob_max_token_len_per_gpu</span></code> 和 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.log_prob_max_token_len_per_gpu</span></code>：<code class="docutils literal notranslate"><span class="pre">compute_log_prob</span></code> 和 <code class="docutils literal notranslate"><span class="pre">compute_ref_log_prob</span></code> 前向处理的最大 token 数。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">critic.forward_micro_batch_size_per_gpu</span></code>、<code class="docutils literal notranslate"><span class="pre">reward_model.forward_micro_batch_size_per_gpu</span></code>：<code class="docutils literal notranslate"><span class="pre">compute_values</span></code>、<code class="docutils literal notranslate"><span class="pre">compute_rm_score</span></code> 前向处理的最大 token 数。</p></li>
+</ul>
+<section id="dynamic-batch-size-tuning-tips">
+<h3>动态批次大小调优技巧<a class="headerlink" href="#dynamic-batch-size-tuning-tips" title="Link to this heading"></a></h3>
+<p>调优以上参数的建议：</p>
+<ol class="arabic simple">
+<li><p><strong>增大</strong> <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.ppo_max_token_len_per_gpu</span></code>，至少为 2 x (max_prompt_length + max_response_length)。示例见 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/examples/ppo_trainer/run_qwen3_8b_fsdp.sh">run_qwen3_8b_fsdp.sh</a>。尝试继续增大获得更高吞吐量。</p></li>
+<li><p><strong>仅前向参数可更大</strong>：与非动态批次类似，仅前向 token 上限可超过前向/反向上限。</p></li>
+<li><p><strong>Critic 和奖励模型使用更高上限</strong>：可至少设为 Actor 上限的 2 倍。示例见 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/examples/ppo_trainer/run_qwen3_8b_fsdp.sh">run_qwen3_8b_fsdp.sh</a>。</p></li>
+</ol>
+</section>
+</section>
+<section id="ulysses-sequence-parallel-for-long-context-training">
+<h2>用 Ulysses Sequence Parallel 进行长上下文训练<a class="headerlink" href="#ulysses-sequence-parallel-for-long-context-training" title="Link to this heading"></a></h2>
+<p>在 actor、ref、critic、reward 中设置 <code class="docutils literal notranslate"><span class="pre">ulysses_sequence_parallel_size&gt;1</span></code> 使用此技术。</p>
+<p>支持不同模型采用不同 ulysses_sequence_parallel_size。</p>
+<p>训练长序列（&gt;32k）时，可能需减小 <code class="docutils literal notranslate"><span class="pre">*micro_batch_size_per_gpu</span></code> 和 <code class="docutils literal notranslate"><span class="pre">*max_token_len_per_gpu</span></code> 避免 OOM。</p>
+</section>
+<section id="ligerkernel-for-training-performance">
+<h2>用 LigerKernel 提升训练性能<a class="headerlink" href="#ligerkernel-for-training-performance" title="Link to this heading"></a></h2>
+<p>LigerKernel 提供融合 Triton 算子（RMSNorm、SwiGLU、RoPE），可提高训练吞吐量。支持 SFT 与 RL（强化学习）（PPO/GRPO（组相对策略优化））训练，包括视觉语言模型。</p>
+<ol class="arabic">
+<li><p>通过 <code class="docutils literal notranslate"><span class="pre">pip3</span> <span class="pre">install</span> <span class="pre">&quot;liger-kernel&gt;=0.8.2&quot;</span></code> 安装 Liger Kernel 0.8.2 及以上。在配置中设置 <code class="docutils literal notranslate"><span class="pre">use_liger</span></code>：</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">model</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">use_liger</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span><span class="w">  </span><span class="c1"># Enable LigerKernel</span>
+</pre></div>
+</div>
+</li>
+<li><p>默认为 <code class="docutils literal notranslate"><span class="pre">False</span></code>。启用时应用 Liger 融合 RMSNorm、SwiGLU、RoPE 算子。模型级 <code class="docutils literal notranslate"><span class="pre">fused_linear_cross_entropy</span></code> patch 仍禁用，因为 verl 通过 output-head（输出头）路径计算对数概率。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">use_liger</span></code> 兼容 <code class="docutils literal notranslate"><span class="pre">use_fused_kernels</span></code>。前者控制模型内部算子，后者控制输出头。将 <code class="docutils literal notranslate"><span class="pre">fused_kernel_options.impl_backend</span></code> 设为 <code class="docutils literal notranslate"><span class="pre">liger</span></code> 使用 Liger 融合缩放交叉熵，或保留默认 <code class="docutils literal notranslate"><span class="pre">torch</span></code> 后端使用原生分块 <code class="docutils literal notranslate"><span class="pre">FusedLinearForPPOFunction</span></code>。未安装 Liger 时，<code class="docutils literal notranslate"><span class="pre">liger</span></code> 后端回退至原生实现。</p></li>
+</ol>
+</section>
+<section id="forward-prefetch-in-fsdp-training-backend">
+<h2>FSDP 训练后端的前向预取<a class="headerlink" href="#forward-prefetch-in-fsdp-training-backend" title="Link to this heading"></a></h2>
+<p>训练阶段设置 <code class="docutils literal notranslate"><span class="pre">fsdp_config.forward_prefetch=True</span></code> 启用 FSDP 前向预取，例如 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.fsdp_config.forward_prefetch=True</span></code>。当前前向计算完成前预取下一次前向 all-gather（全收集），重叠通信与计算、提高效率。详情参见 <a class="reference external" href="https://docs.pytorch.org/docs/stable/fsdp.html#module-torch.distributed.fsdp">FSDP forward_prefetch</a> 文档。</p>
+<div class="admonition note">
+<p class="admonition-title">说明</p>
+<p>不支持反向预取，因为 <code class="docutils literal notranslate"><span class="pre">BACKWARD_POST</span></code> 策略可能在嵌套模块中错误预取。详情参见 <a class="reference external" href="https://github.com/pytorch/torchtitan/blob/main/docs/fsdp.md?plain=1#L70">FSDP documentation</a>。</p>
+</div>
+</section>
+<section id="reduce-fsdp-gradient-synchronization-during-gradient-accumulation">
+<h2>减少梯度累积期间的 FSDP 梯度同步<a class="headerlink" href="#reduce-fsdp-gradient-synchronization-during-gradient-accumulation" title="Link to this heading"></a></h2>
+<p>PPO mini-batch 分成多个 micro-batch 时，优化器只在最后微批次后更新，因此每个 mini-batch 只需同步一次梯度。默认 FSDP 引擎延后非最终微批次的同步，仅在最后反向前同步。actor 和 critic 均适用。</p>
+<p>每个 mini-batch 有 <span class="math notranslate nohighlight">\(M\)</span> 个 micro-batch 时，同步从 <span class="math notranslate nohighlight">\(M\)</span> 轮降至一轮，不会移除参数 all-gather。FSDP1（<code class="docutils literal notranslate"><span class="pre">no_sync</span></code>）及 FSDP2（第二代完全分片数据并行）（<code class="docutils literal notranslate"><span class="pre">set_requires_gradient_sync</span></code>）均实现此优化，优化器更新与每微批次同步在数值上相同。</p>
+<div class="admonition note">
+<p class="admonition-title">说明</p>
+<p>延迟同步会保留未分片梯度至最终微批次，大模型或长打包序列累积时可能显著提高峰值设备内存。内存余量有限时设 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.fsdp_config.use_no_sync_for_gradient_accumulation=False</span></code>（或对应 critic FSDP 设置），每个微批次后同步并重分片。仅前向不受影响。</p>
+</div>
+</section>
+<section id="migrating-to-fsdp2">
+<h2>迁移至 FSDP2<a class="headerlink" href="#migrating-to-fsdp2" title="Link to this heading"></a></h2>
+<p>FSDP2 比 FSDP1 有明显改进。据 <a class="reference external" href="https://arxiv.org/abs/2410.06511v1">PyTorch TorchTitan benchmarks</a>：</p>
+<ul class="simple">
+<li><p>平均 GPU 显存降低 7%。</p></li>
+<li><p>BF16 训练吞吐量提升 1.5%。</p></li>
+<li><p>与 DTensor 和逐参数分片的组合能力更好。</p></li>
+</ul>
+<p><strong>在 VERL 中启用 FSDP2：</strong></p>
+<blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Enable FSDP2 in actor configuration</span>
+<span class="n">actor_rollout_ref</span><span class="o">.</span><span class="n">actor</span><span class="o">.</span><span class="n">strategy</span><span class="o">=</span><span class="s2">"fsdp2"</span>
+</pre></div>
+</div>
+</div></blockquote>
+<div class="admonition note">
+<p class="admonition-title">说明</p>
+<p>FSDP2 要求 PyTorch（深度学习框架） 2.1+，推荐用于 transformer 架构模型。</p>
+</div>
+</section>
+<section id="memory-optimization-for-entropy-calculation-from-logits">
+<h2>从 logits 计算熵的显存优化<a class="headerlink" href="#memory-optimization-for-entropy-calculation-from-logits" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">logits</span></code> 张量（典型形状 <code class="docutils literal notranslate"><span class="pre">[bsz*seq_len,</span> <span class="pre">voc]</span></code>）可能耗用大量显存。使用 <code class="docutils literal notranslate"><span class="pre">compute_entropy_from_logits</span></code> 时，显存约 <code class="docutils literal notranslate"><span class="pre">[bsz*seq_len,</span> <span class="pre">voc]</span> <span class="pre">×</span> <span class="pre">(4</span> <span class="pre">bytes</span> <span class="pre">(float32)</span> <span class="pre">+</span> <span class="pre">2</span> <span class="pre">bytes</span> <span class="pre">(autocast</span> <span class="pre">for</span> <span class="pre">softmax+logsumexp)</span> <span class="pre">+</span> <span class="pre">1</span> <span class="pre">byte</span> <span class="pre">(softmax</span> <span class="pre">output))</span></code>。</p>
+<p>设置 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.ref.entropy_from_logits_with_chunking</span> <span class="pre">=</span> <span class="pre">True</span></code> 启用分块计算，降低峰值。仅在模型前向中按 <code class="docutils literal notranslate"><span class="pre">[chunk_size,</span> <span class="pre">voc]</span></code> 形状（如 2048）分块处理，而非完整序列长度。</p>
+<p>训练时标准梯度检查点（<code class="docutils literal notranslate"><span class="pre">enable_gradient_checkpointing=True</span></code>）不适用于熵计算。设置 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.entropy_checkpointing</span> <span class="pre">=</span> <span class="pre">True</span></code> 可专门对熵计算启用重计算，降低训练显存峰值。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="best_practices.html" class="btn btn-neutral float-left" title="Verl LLM Best Practices (DAPO + Qwen3-235B)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="rollout_kv_offload.html" class="btn btn-neutral float-right" title="Rollout KV Cache Offload via Mooncake-Store" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024 ByteDance Seed Foundation MLSys Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

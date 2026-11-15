@@ -1,0 +1,481 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>实践方案：Decoupled Clip and Dynamic Sampling Policy Optimization（解耦裁剪与动态采样策略优化，DAPO） &mdash; verl  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=27552b18" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+      <script src="../_static/js/runllm-widget.js?v=53011e60"></script>
+      <script src="../_static/js/resizable-sidebar.js?v=5610fd81"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Recipe: Self-Play Fine-Tuning (SPIN)" href="spin.html" />
+    <link rel="prev" title="Group Relative Policy Optimization (GRPO)" href="grpo.html" /> 
+<script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/algo/dapo.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../chinese-font.css"><script defer src="../offline.js"></script></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            verl
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">快速开始</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../start/install.html">安装</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">快速入门：在 GSM8K（小学数学题数据集）上进行 PPO（近端策略优化）训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/multinode.html">多节点训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/ray_debug_tutorial.html">Ray（分布式计算框架）调试教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/more_resources.html">更多资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/agentic_rl.html">Agentic RL（智能体强化学习）训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">编程指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../extend_guide.html">如何扩展 verl（大模型强化学习训练框架）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hybrid_flow.html">HybridFlow（混合流）编程指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../single_controller.html">The Design of <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">数据准备</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/prepare_data.html">准备后训练数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/reward_function.html">为数据集实现奖励函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">配置</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/config.html">配置说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/skypilot_examples.html">SkyPilot（集群任务管理工具）示例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">算法</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ppo.html">Proximal Policy Optimization（近端策略优化，PPO（近端策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="grpo.html">Group Relative Policy Optimization（组相对策略优化，GRPO（组相对策略优化））</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">实践方案：Decoupled Clip and Dynamic Sampling Policy Optimization（解耦裁剪与动态采样策略优化，DAPO）</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#quickstart">快速开始</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#reproduction-runs">复现运行</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#configuration">配置</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#separated-clip-epsilons-clip-higher">分离裁剪 Epsilon（裁剪参数）（-&gt; Clip-Higher）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dynamic-sampling-with-group-filtering">动态采样（带组过滤）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#flexible-loss-aggregation-mode-token-level-loss">灵活的损失聚合模式（-&gt; Token 级损失）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#overlong-reward-shaping">超长响应奖励塑形</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#faq">常见问题</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#where-is-the-overlong-filtering-in-the-paper">论文中的“Overlong Filtering（超长响应过滤）”在哪里？</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#what-s-the-difference-between-the-recipe-dapo-directory-in-the-main-branch-and-the-recipe-dapo-branch">What’s the difference between the <code class="docutils literal notranslate"><span class="pre">recipe/dapo</span></code> directory in the <code class="docutils literal notranslate"><span class="pre">main</span></code> branch and the <code class="docutils literal notranslate"><span class="pre">recipe/dapo</span></code> branch?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#why-can-t-i-produce-similar-results-after-modifications">为何修改后无法得到类似结果？</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="spin.html">实践方案：Self-Play Fine-Tuning（自博弈微调，SPIN）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sppo.html">实践方案：Self-Play Preference Optimization（自博弈偏好优化，SPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="entropy.html">实践方案：熵机制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="opo.html">On-Policy RL（强化学习） with Optimal Reward Baseline（使用最优奖励基线的同策略强化学习，OPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="baseline.html">算法基线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gpg.html">GPG：Group Policy Gradient（组策略梯度）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rollout_corr.html">Rollout Correction（策略采样分布修正）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rollout_corr_math.html">Mathematical Formulations of Rollout Correction Methods in <code class="docutils literal notranslate"><span class="pre">verl</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="otb.html">Optimal Token Baseline（最优词元基线，OTB）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dppo.html">Divergence Proximal Policy Optimization（散度近端策略优化，DPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="opd.html">On-Policy Distillation（同策略蒸馏，OPD）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dro.html">Direct Reward Optimization（直接奖励优化）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/torchtitan_workers.html">TorchTitan（PyTorch（深度学习框架） 原生大模型训练框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/sglang_worker.html">SGLang（大模型推理与服务框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/trtllm_worker.html">TensorRT-LLM（大模型推理优化框架） 后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">性能调优指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../perf/dpsk.html">训练 DeepSeek 671b</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_context_parallel.html">Dynamic Context Parallelism（动态上下文并行）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/best_practices.html">Verl LLM（大语言模型）最佳实践（DAPO（解耦裁剪与动态采样策略优化）+ Qwen3-235B（通义千问模型））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/perf_tuning.html">性能调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/rollout_kv_offload.html">通过 Mooncake-Store 卸载 Rollout KV Cache</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../README_vllm0.8.html">升级到 vLLM（大模型推理引擎）&gt;= 0.8</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/device_tuning.html">RL（强化学习）所需硬件资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/verl_profiler_system.html">verl（大模型强化学习训练框架） Profiler System（性能剖析系统）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/nsight_profiling.html">verl（大模型强化学习训练框架） 中的 NVIDIA（英伟达） Nsight Systems（系统性能剖析工具）profiling（性能剖析）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/torch_profiling.html">verl（大模型强化学习训练框架） 中的 PyTorch（深度学习框架） Profiling（性能剖析）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">添加新模型</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">低精度</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/checkpoint.html">使用 Checkpoint（检查点）支持容错训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rope.html">RoPE Scaling（旋转位置编码缩放）覆盖配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/attention_implementation.html">覆盖注意力实现</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/ppo_lora.html">支持 LoRA（低秩适配）的 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/multiturn.html">多轮 Rollout（轨迹采样）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/placement.html">Ray（分布式计算框架）API（应用编程接口）设计教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dpo_extension.html">扩展到其他 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/grafana_prometheus.html">使用 Prometheus（指标采集系统）和 Grafana（监控可视化平台）监控 Rollout（策略采样生成）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/mtp.html">在 SFT（监督微调）/RL（强化学习）训练与推理中使用 MTP（多 token 预测）的指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/determinism.html">用于可复现 RL（强化学习）训练的完全确定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_turbo_backend.html">FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">硬件支持</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../hardware/multi_chip_support.html">多芯片支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ascend_tutorial/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/data.html">数据接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/single_controller.html">Single Controller（单控制器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/trainer.html">Trainer（训练器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/utils.html">工具函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">博客</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../blog/v0.7.html">verl（大模型强化学习训练框架） 0.7 发布博客</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">常见问题</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../faq/faq.html">常见问题</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">贡献</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/editing-agent-instructions.html">编辑 Agent Instructions（智能体指令）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发笔记</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/sandbox_fusion.html">Sandbox Fusion（代码沙箱服务）工具集成</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动端导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">verl</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">实践方案：Decoupled Clip and Dynamic Sampling Policy Optimization（解耦裁剪与动态采样策略优化，DAPO）</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/algo/dapo.md.txt" rel="nofollow"> 查看原文源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="recipe-decoupled-clip-and-dynamic-sampling-policy-optimization-dapo">
+<h1>实践方案：Decoupled Clip and Dynamic Sampling Policy Optimization（解耦裁剪与动态采样策略优化，DAPO）<a class="headerlink" href="#recipe-decoupled-clip-and-dynamic-sampling-policy-optimization-dapo" title="Link to this heading"></a></h1>
+<p>最后更新：06/19/2025。</p>
+<blockquote>
+<div><p>开源算法实现与实验运行：<a class="reference external" href="https://tongyx361.github.io/">Yuxuan Tong</a>、<a class="reference external" href="https://hk.linkedin.com/in/guangming-sheng-b50640211">Guangming Sheng</a></p>
+</div></blockquote>
+<p>🏠 <a class="reference external" href="https://dapo-sia.github.io/">Homepage</a> | 📝 <a class="reference external" href="https://arxiv.org/abs/2503.14476">Paper&#64;arXiv</a> | 🤗 <a class="reference external" href="https://huggingface.co/collections/BytedTsinghua-SIA/dapo-67d7f1517ee33c8aed059da0">Datasets&amp;Models&#64;HF</a> | 🐱 <a class="reference external" href="https://github.com/verl-project/verl-recipe/tree/main/dapo">Code&#64;GitHub</a> | 🐱 <a class="reference external" href="https://github.com/BytedTsinghua-SIA/DAPO">Repo&#64;GitHub</a></p>
+<blockquote>
+<div><p>我们提出 <strong>D</strong>ecoupled Clip and Dynamic s<strong>A</strong>mpling <strong>P</strong>olicy <strong>O</strong>ptimization（解耦裁剪与动态采样策略优化，DAPO）算法。公开工作成果，使更广泛的研究社区与社会能够实际使用可扩展强化学习，共享这些进展。我们的系统基于优秀的 <a class="reference external" href="https://github.com/verl-project/verl">verl</a> 框架，感谢他们的工作！将 DAPO 训练应用于 Qwen2.5-32B 基础模型，在 AIME 2024 上超越此前最先进的 DeepSeek-R1-Zero-Qwen-32B，达到 <strong>50%</strong> 准确率，同时减少 <strong>50%</strong> 训练步数。</p>
+<p><img alt="dapo-main-result" src="https://dapo-sia.github.io/static/images/score.png" /></p>
+</div></blockquote>
+<section id="quickstart">
+<h2>快速入门<a class="headerlink" href="#quickstart" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p><strong>在 Ray（分布式执行框架）集群上</strong>准备数据集：</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bash<span class="w"> </span>prepare_dapo_data.sh<span class="w"> </span><span class="c1"># This downloads the datasets to ${HOME}/verl/data by default</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="2">
+<li><p><strong>从任意机器</strong>将任务提交到 Ray 集群：</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>verl<span class="w"> </span><span class="c1"># Repo root</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">RAY_ADDRESS</span><span class="o">=</span><span class="s2">"http://</span><span class="si">${</span><span class="nv">RAY_IP</span><span class="k">:-</span><span class="nv">localhost</span><span class="si">}</span><span class="s2">:8265"</span><span class="w"> </span><span class="c1"># The Ray cluster address to connect to</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">WORKING_DIR</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">PWD</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="c1"># The local directory to package to the Ray cluster</span>
+<span class="c1"># Set the runtime environment like env vars and pip packages for the Ray cluster in yaml</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">RUNTIME_ENV</span><span class="o">=</span><span class="s2">"./recipe/dapo/runtime_env.yaml"</span><span class="w"> </span><span class="c1"># This sets environment variables for the Ray cluster</span>
+bash<span class="w"> </span>recipe/dapo/run_dapo_qwen2.5_32b.sh<span class="w"> </span><span class="c1"># or other scripts</span>
+</pre></div>
+</div>
+</section>
+<section id="reproduction-runs">
+<h2>复现运行<a class="headerlink" href="#reproduction-runs" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>设置</p></th>
+<th class="head"><p>AIME 2024 准确率</p></th>
+<th class="head"><p>硬件</p></th>
+<th class="head"><p>镜像</p></th>
+<th class="head"><p>Commit（提交）</p></th>
+<th class="head"><p>环境变量</p></th>
+<th class="head"><p>训练脚本</p></th>
+<th class="head"><p>训练记录</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>DAPO</p></td>
+<td><p>52%</p></td>
+<td><p>16x8xH800</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hiyouga/verl:ngc-th2.6.0-cu126-vllm0.8.3-flashinfer0.2.2-cxx11abi0</span></code></p></td>
+<td><p><a class="reference external" href="https://github.com/verl-project/verl/tree/4f80e465c2ec79ab9c3c30ec74b9745de61d0490"><code class="docutils literal notranslate"><span class="pre">4f80e4</span></code></a></p></td>
+<td><p><a class="reference external" href="https://github.com/verl-project/verl/blob/4f80e465c2ec79ab9c3c30ec74b9745de61d0490/recipe/dapo/runtime_env.yaml">runtime_env.yaml</a></p></td>
+<td><p><a class="reference external" href="https://github.com/verl-project/verl/blob/4f80e465c2ec79ab9c3c30ec74b9745de61d0490/recipe/dapo/run_dapo_qwen2.5_32b.sh">run_dapo_qwen2.5_32b.sh</a></p></td>
+<td><p><a class="reference external" href="https://wandb.ai/verl-org/DAPO%20Reproduction%20on%20verl/workspace?nw=wmb4qxfht0n">W&amp;B</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>DAPO，不使用动态采样</p></td>
+<td><p>50%</p></td>
+<td><p>16x8xH800</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hiyouga/verl:ngc-th2.6.0-cu126-vllm0.8.3-flashinfer0.2.2-cxx11abi0</span></code></p></td>
+<td><p><a class="reference external" href="https://github.com/verl-project/verl/tree/4f80e465c2ec79ab9c3c30ec74b9745de61d0490"><code class="docutils literal notranslate"><span class="pre">4f80e4</span></code></a></p></td>
+<td><p><a class="reference external" href="https://github.com/verl-project/verl/blob/4f80e465c2ec79ab9c3c30ec74b9745de61d0490/recipe/dapo/runtime_env.yaml">runtime_env.yaml</a></p></td>
+<td><p><a class="reference external" href="https://github.com/verl-project/verl/blob/4f80e465c2ec79ab9c3c30ec74b9745de61d0490/recipe/dapo/run_dapo_wo_ds_qwen2.5_32b.sh">run_dapo_wo_ds_qwen2.5_32b.sh</a></p></td>
+<td><p><a class="reference external" href="https://wandb.ai/verl-org/DAPO%20Reproduction%20on%20verl/workspace?nw=wmb4qxfht0n">W&amp;B</a></p></td>
+</tr>
+<tr class="row-even"><td><p>DAPO，不使用 Token 级损失与动态采样</p></td>
+<td><p>44%</p></td>
+<td><p>16x8xH20</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hiyouga/verl:ngc-th2.5.1-cu120-vllm0.7.4-hotfix</span></code></p></td>
+<td><p><a class="reference external" href="https://github.com/verl-project/verl/tree/4f80e465c2ec79ab9c3c30ec74b9745de61d0490"><code class="docutils literal notranslate"><span class="pre">4f80e4</span></code></a></p></td>
+<td><p><a class="reference external" href="https://github.com/verl-project/verl/blob/4f80e465c2ec79ab9c3c30ec74b9745de61d0490/recipe/dapo/runtime_env.yaml">runtime_env.yaml</a></p></td>
+<td><p><a class="reference external" href="https://github.com/verl-project/verl/blob/4f80e465c2ec79ab9c3c30ec74b9745de61d0490/recipe/dapo/run_dapo_early_qwen2.5_32b.sh">run_dapo_early_qwen2.5_32b.sh</a></p></td>
+<td><p><a class="reference external" href="https://wandb.ai/verl-org/DAPO%20Reproduction%20on%20verl/workspace?nw=wmb4qxfht0n">W&amp;B</a></p></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<div><p>[!IMPORTANT]</p>
+<p><strong>📢 征集贡献！</strong></p>
+<p>欢迎提交复现运行结果与设置！</p>
+</div></blockquote>
+</section>
+<section id="configuration">
+<h2>配置<a class="headerlink" href="#configuration" title="Link to this heading"></a></h2>
+<section id="separated-clip-epsilons-clip-higher">
+<h3>分离裁剪 Epsilon（裁剪参数）（-&gt; Clip-Higher）<a class="headerlink" href="#separated-clip-epsilons-clip-higher" title="Link to this heading"></a></h3>
+<p>配置示例：</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">actor_rollout_ref</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">actor</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">clip_ratio_low</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.2</span>
+<span class="w">    </span><span class="nt">clip_ratio_high</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.28</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">clip_ratio_low</span></code> 与 <code class="docutils literal notranslate"><span class="pre">clip_ratio_high</span></code> 指定 DAPO 目标中的 <span class="math notranslate nohighlight">\(\varepsilon_{\text {low }}\)</span> 与 <span class="math notranslate nohighlight">\(\varepsilon_{\text {high }}\)</span>。</p>
+<p>核心相关代码：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pg_losses1</span> <span class="o">=</span> <span class="o">-</span><span class="n">advantages</span> <span class="o">*</span> <span class="n">ratio</span>
+<span class="n">pg_losses2</span> <span class="o">=</span> <span class="o">-</span><span class="n">advantages</span> <span class="o">*</span> <span class="n">torch</span><span class="o">.</span><span class="n">clamp</span><span class="p">(</span><span class="n">ratio</span><span class="p">,</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">cliprange_low</span><span class="p">,</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">cliprange_high</span><span class="p">)</span>
+<span class="n">pg_losses</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">pg_losses1</span><span class="p">,</span> <span class="n">pg_losses2</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="dynamic-sampling-with-group-filtering">
+<h3>动态采样（带组过滤）<a class="headerlink" href="#dynamic-sampling-with-group-filtering" title="Link to this heading"></a></h3>
+<p>配置示例：</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">data</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">gen_batch_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1536</span>
+<span class="w">  </span><span class="nt">train_batch_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">512</span>
+<span class="nt">algorithm</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">filter_groups</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">enable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+<span class="w">    </span><span class="nt">metric</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">acc</span><span class="w"> </span><span class="c1"># score / seq_reward / seq_final_reward / ...</span>
+<span class="w">    </span><span class="nt">max_num_gen_batches</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span><span class="w"> </span><span class="c1"># Non-positive values mean no upper limit</span>
+</pre></div>
+</div>
+<p>将 <code class="docutils literal notranslate"><span class="pre">filter_groups.enable</span></code> 设为 <code class="docutils literal notranslate"><span class="pre">True</span></code>，会过滤输出的 <code class="docutils literal notranslate"><span class="pre">metric</span></code> 全部相同的组。例如，对 <code class="docutils literal notranslate"><span class="pre">acc</span></code>，过滤输出准确率全为 1 或全为 0 的组。</p>
+<p>Trainer（训练器）重复采样 <code class="docutils literal notranslate"><span class="pre">gen_batch_size</span></code>，直到合格组数量足以满足 <code class="docutils literal notranslate"><span class="pre">train_batch_size</span></code>，或达到 <code class="docutils literal notranslate"><span class="pre">max_num_gen_batches</span></code> 指定的上限。</p>
+<p>核心相关代码：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">prompt_bsz</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">train_batch_size</span>
+<span class="k">if</span> <span class="n">num_prompt_in_batch</span> <span class="o">&lt;</span> <span class="n">prompt_bsz</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">num_prompt_in_batch</span><span class="si">=}</span><span class="s1"> &lt; </span><span class="si">{</span><span class="n">prompt_bsz</span><span class="si">=}</span><span class="s1">'</span><span class="p">)</span>
+    <span class="n">num_gen_batches</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="n">max_num_gen_batches</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">algorithm</span><span class="o">.</span><span class="n">filter_groups</span><span class="o">.</span><span class="n">max_num_gen_batches</span>
+    <span class="k">if</span> <span class="n">max_num_gen_batches</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">num_gen_batches</span> <span class="o">&lt;</span> <span class="n">max_num_gen_batches</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">num_gen_batches</span><span class="si">=}</span><span class="s1"> &lt; </span><span class="si">{</span><span class="n">max_num_gen_batches</span><span class="si">=}</span><span class="s1">. Keep generating...'</span><span class="p">)</span>
+        <span class="k">continue</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">num_gen_batches</span><span class="si">=}</span><span class="s1"> &gt;= </span><span class="si">{</span><span class="n">max_num_gen_batches</span><span class="si">=}</span><span class="s1">. Generated too many. Please check your data.'</span>
+        <span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="c1"># Align the batch</span>
+    <span class="n">traj_bsz</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">train_batch_size</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">actor_rollout_ref</span><span class="o">.</span><span class="n">rollout</span><span class="o">.</span><span class="n">n</span>
+    <span class="n">batch</span> <span class="o">=</span> <span class="n">batch</span><span class="p">[:</span><span class="n">traj_bsz</span><span class="p">]</span>
+</pre></div>
+</div>
+</section>
+<section id="flexible-loss-aggregation-mode-token-level-loss">
+<h3>灵活的损失聚合模式（-&gt; Token 级损失）<a class="headerlink" href="#flexible-loss-aggregation-mode-token-level-loss" title="Link to this heading"></a></h3>
+<p>配置示例：</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">actor_rollout_ref</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">actor</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">loss_agg_mode</span><span class="p">:</span><span class="w"> </span><span class="s">"token-mean"</span><span class="w"> </span><span class="c1"># / "seq-mean-token-sum" / "seq-mean-token-mean"</span>
+<span class="w">    </span><span class="c1"># NOTE: "token-mean" is the default behavior</span>
+</pre></div>
+</div>
+<p>将 <code class="docutils literal notranslate"><span class="pre">loss_agg_mode</span></code> 设为 <code class="docutils literal notranslate"><span class="pre">token-mean</span></code>，会对一个 mini-batch（小批次）中所有序列的所有 token（词元）的（策略梯度）损失求均值。</p>
+<p>核心相关代码：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">loss_agg_mode</span> <span class="o">==</span> <span class="s2">"token-mean"</span><span class="p">:</span>
+    <span class="n">loss</span> <span class="o">=</span> <span class="n">verl_F</span><span class="o">.</span><span class="n">masked_mean</span><span class="p">(</span><span class="n">loss_mat</span><span class="p">,</span> <span class="n">loss_mask</span><span class="p">)</span>
+<span class="k">elif</span> <span class="n">loss_agg_mode</span> <span class="o">==</span> <span class="s2">"seq-mean-token-sum"</span><span class="p">:</span>
+    <span class="n">seq_losses</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">loss_mat</span> <span class="o">*</span> <span class="n">loss_mask</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># token-sum</span>
+    <span class="n">loss</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">seq_losses</span><span class="p">)</span>  <span class="c1"># seq-mean</span>
+<span class="k">elif</span> <span class="n">loss_agg_mode</span> <span class="o">==</span> <span class="s2">"seq-mean-token-mean"</span><span class="p">:</span>
+    <span class="n">seq_losses</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">loss_mat</span> <span class="o">*</span> <span class="n">loss_mask</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">torch</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">loss_mask</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># token-mean</span>
+    <span class="n">loss</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">seq_losses</span><span class="p">)</span>  <span class="c1"># seq-mean</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Invalid loss_agg_mode: </span><span class="si">{</span><span class="n">loss_agg_mode</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="overlong-reward-shaping">
+<h3>超长响应奖励塑形<a class="headerlink" href="#overlong-reward-shaping" title="Link to this heading"></a></h3>
+<p>配置示例：</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">data</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">max_response_length</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20480</span><span class="w"> </span><span class="c1"># 16384 + 4096</span>
+<span class="nt">reward_model</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">overlong_buffer</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">enable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+<span class="w">    </span><span class="nt">len</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4096</span>
+<span class="w">    </span><span class="nt">penalty_factor</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+</pre></div>
+</div>
+<p>将 <code class="docutils literal notranslate"><span class="pre">overlong_buffer.enable</span></code> 设为 <code class="docutils literal notranslate"><span class="pre">True</span></code>，会惩罚长度过长、但仍在硬性上下文上限内的输出。</p>
+<p>具体而言，惩罚由 <code class="docutils literal notranslate"><span class="pre">0</span></code> 线性增加至 <code class="docutils literal notranslate"><span class="pre">overlong_buffer.penalty_factor</span></code>，对应输出长度超过 <code class="docutils literal notranslate"><span class="pre">max_response_length</span> <span class="pre">-</span> <span class="pre">overlong_buffer.len</span></code> 达 <code class="docutils literal notranslate"><span class="pre">0</span></code> 至 <code class="docutils literal notranslate"><span class="pre">overlong_buffer.len</span></code> 个 token。</p>
+<p>核心相关代码：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">overlong_buffer_cfg</span><span class="o">.</span><span class="n">enable</span><span class="p">:</span>
+    <span class="n">overlong_buffer_len</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">overlong_buffer_cfg</span><span class="o">.</span><span class="n">len</span>
+    <span class="n">expected_len</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_resp_len</span> <span class="o">-</span> <span class="n">overlong_buffer_len</span>
+    <span class="n">exceed_len</span> <span class="o">=</span> <span class="n">valid_response_length</span> <span class="o">-</span> <span class="n">expected_len</span>
+    <span class="n">overlong_penalty_factor</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">overlong_buffer_cfg</span><span class="o">.</span><span class="n">penalty_factor</span>
+    <span class="n">overlong_reward</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="o">-</span><span class="n">exceed_len</span> <span class="o">/</span> <span class="n">overlong_buffer_len</span> <span class="o">*</span> <span class="n">overlong_penalty_factor</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">reward</span> <span class="o">+=</span> <span class="n">overlong_reward</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="faq">
+<h2>常见问题<a class="headerlink" href="#faq" title="Link to this heading"></a></h2>
+<section id="where-is-the-overlong-filtering-in-the-paper">
+<h3>论文中的“Overlong Filtering（超长响应过滤）”在哪里？<a class="headerlink" href="#where-is-the-overlong-filtering-in-the-paper" title="Link to this heading"></a></h3>
+<p>论文中的大多数实验，包括性能最佳的实验，均未使用 Overlong Filtering，因为在正确学习最长输出方面，它与超长响应奖励塑形有一定重叠。因此这里未实现它。</p>
+</section>
+<section id="what-s-the-difference-between-the-recipe-dapo-directory-in-the-main-branch-and-the-recipe-dapo-branch">
+<h3><a class="reference external" href="https://github.com/verl-project/verl-recipe/tree/main/dapo">the <code class="docutils literal notranslate"><span class="pre">recipe/dapo</span></code> directory in the <code class="docutils literal notranslate"><span class="pre">main</span></code> branch</a>时，与 <a class="reference external" href="https://github.com/verl-project/verl-recipe/tree/main/dapo/recipe/dapo"><code class="docutils literal notranslate"><span class="pre">recipe/dapo</span></code> branch</a>有何区别？<a class="headerlink" href="#what-s-the-difference-between-the-recipe-dapo-directory-in-the-main-branch-and-the-recipe-dapo-branch" title="Link to this heading"></a></h3>
+<p><a class="reference external" href="https://github.com/verl-project/verl-recipe/tree/main/dapo/recipe/dapo">The <code class="docutils literal notranslate"><span class="pre">recipe/dapo</span></code> branch</a>用于<strong>原样复现</strong>，因此不会加入新功能。</p>
+<p><a class="reference external" href="https://github.com/verl-project/verl-recipe/tree/main/dapo">The <code class="docutils literal notranslate"><span class="pre">recipe/dapo</span></code> directory in the <code class="docutils literal notranslate"><span class="pre">main</span></code> branch</a>，展示如何扩展最新 <code class="docutils literal notranslate"><span class="pre">verl</span></code> 来实现算法实践方案，并会持续维护新功能。</p>
+</section>
+<section id="why-can-t-i-produce-similar-results-after-modifications">
+<h3>为何修改后无法得到类似结果？<a class="headerlink" href="#why-can-t-i-produce-similar-results-after-modifications" title="Link to this heading"></a></h3>
+<p>目前 RL（强化学习）基础设施仍存在固有的不稳健性，我们仍在努力改进。</p>
+<p>强烈建议每次只修改一项。</p>
+<p>这里也列出一些已知问题：</p>
+<ol class="arabic simple">
+<li><p>启用 CUDA（NVIDIA 的并行计算平台） graph（GPU（图形处理器） 计算图）（<code class="docutils literal notranslate"><span class="pre">enforce_eager=False</span></code>）可能导致模型性能下降，原因仍在调查。</p></li>
+</ol>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="grpo.html" class="btn btn-neutral float-left" title="Group Relative Policy Optimization (GRPO)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="spin.html" class="btn btn-neutral float-right" title="Recipe: Self-Play Fine-Tuning (SPIN)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024 ByteDance Seed Foundation MLSys Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

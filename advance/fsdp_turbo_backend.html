@@ -1,0 +1,416 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端 &mdash; verl  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=27552b18" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/runllm-widget.js?v=53011e60"></script>
+      <script src="../_static/js/resizable-sidebar.js?v=5610fd81"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Multi-Chip Support" href="../hardware/multi_chip_support.html" />
+    <link rel="prev" title="Full Determinism for Reproducible RL Training" href="determinism.html" /> 
+<script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/advance/fsdp_turbo_backend.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../chinese-font.css"><script defer src="../offline.js"></script></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            verl
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">快速开始</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../start/install.html">安装</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">快速入门：在 GSM8K（小学数学题数据集）上进行 PPO（近端策略优化）训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/multinode.html">多节点训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/ray_debug_tutorial.html">Ray（分布式计算框架）调试教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/more_resources.html">更多资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/agentic_rl.html">Agentic RL（智能体强化学习）训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">编程指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../extend_guide.html">如何扩展 verl（大模型强化学习训练框架）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hybrid_flow.html">HybridFlow（混合流）编程指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../single_controller.html">The Design of <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">数据准备</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/prepare_data.html">准备后训练数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/reward_function.html">为数据集实现奖励函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">配置</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/config.html">配置说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/skypilot_examples.html">SkyPilot（集群任务管理工具）示例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">算法</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../algo/ppo.html">Proximal Policy Optimization（近端策略优化，PPO（近端策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/grpo.html">Group Relative Policy Optimization（组相对策略优化，GRPO（组相对策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dapo.html">实践方案：Decoupled Clip and Dynamic Sampling Policy Optimization（解耦裁剪与动态采样策略优化，DAPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/spin.html">实践方案：Self-Play Fine-Tuning（自博弈微调，SPIN）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/sppo.html">实践方案：Self-Play Preference Optimization（自博弈偏好优化，SPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/entropy.html">实践方案：熵机制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opo.html">On-Policy RL（强化学习） with Optimal Reward Baseline（使用最优奖励基线的同策略强化学习，OPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/baseline.html">算法基线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/gpg.html">GPG：Group Policy Gradient（组策略梯度）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr.html">Rollout Correction（策略采样分布修正）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr_math.html">Mathematical Formulations of Rollout Correction Methods in <code class="docutils literal notranslate"><span class="pre">verl</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/otb.html">Optimal Token Baseline（最优词元基线，OTB）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dppo.html">Divergence Proximal Policy Optimization（散度近端策略优化，DPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opd.html">On-Policy Distillation（同策略蒸馏，OPD）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dro.html">Direct Reward Optimization（直接奖励优化）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/torchtitan_workers.html">TorchTitan（PyTorch（深度学习框架） 原生大模型训练框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/sglang_worker.html">SGLang（大模型推理与服务框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/trtllm_worker.html">TensorRT-LLM（大模型推理优化框架） 后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">性能调优指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../perf/dpsk.html">训练 DeepSeek 671b</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dynamic_context_parallel.html">Dynamic Context Parallelism（动态上下文并行）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/best_practices.html">Verl LLM（大语言模型）最佳实践（DAPO（解耦裁剪与动态采样策略优化）+ Qwen3-235B（通义千问模型））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/perf_tuning.html">性能调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/rollout_kv_offload.html">通过 Mooncake-Store 卸载 Rollout KV Cache</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../README_vllm0.8.html">升级到 vLLM（大模型推理引擎）&gt;= 0.8</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/device_tuning.html">RL（强化学习）所需硬件资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/verl_profiler_system.html">verl（大模型强化学习训练框架） Profiler System（性能剖析系统）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/nsight_profiling.html">verl（大模型强化学习训练框架） 中的 NVIDIA（英伟达） Nsight Systems（系统性能剖析工具）profiling（性能剖析）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/torch_profiling.html">verl（大模型强化学习训练框架） 中的 PyTorch（深度学习框架） Profiling（性能剖析）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">添加新模型</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">低精度</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="checkpoint.html">使用 Checkpoint（检查点）支持容错训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rope.html">RoPE Scaling（旋转位置编码缩放）覆盖配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="attention_implementation.html">覆盖注意力实现</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ppo_lora.html">支持 LoRA（低秩适配）的 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/multiturn.html">多轮 Rollout（轨迹采样）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="placement.html">Ray（分布式计算框架）API（应用编程接口）设计教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dpo_extension.html">扩展到其他 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="agent_loop.html">Agent Loop（智能体运行循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reward_loop.html">Reward Loop（奖励计算循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="grafana_prometheus.html">使用 Prometheus（指标采集系统）和 Grafana（监控可视化平台）监控 Rollout（策略采样生成）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mtp.html">在 SFT（监督微调）/RL（强化学习）训练与推理中使用 MTP（多 token 预测）的指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="determinism.html">用于可复现 RL（强化学习）训练的完全确定性</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#configuration">配置</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#distributed-plan">分布式规划</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-level-sharding-plans">模块级分片规划</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#memory-plan">内存规划</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-patches-and-cp-function-patches">模块补丁与 CP 函数补丁</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#offload-policy">卸载策略</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#context-parallelism-constraints">上下文并行限制</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#gradient-clipping-with-mixed-meshes">混合网格下的梯度裁剪</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#example-scripts">示例脚本</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#source-of-truth">权威实现位置</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">硬件支持</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../hardware/multi_chip_support.html">多芯片支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ascend_tutorial/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/data.html">数据接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/single_controller.html">Single Controller（单控制器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/trainer.html">Trainer（训练器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/utils.html">工具函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">博客</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../blog/v0.7.html">verl（大模型强化学习训练框架） 0.7 发布博客</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">常见问题</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../faq/faq.html">常见问题</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">贡献</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/editing-agent-instructions.html">编辑 Agent Instructions（智能体指令）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发笔记</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/sandbox_fusion.html">Sandbox Fusion（代码沙箱服务）工具集成</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动端导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">verl</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/advance/fsdp_turbo_backend.rst.txt" rel="nofollow"> 查看原文源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="fsdp-turbo-backend">
+<h1>FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端<a class="headerlink" href="#fsdp-turbo-backend" title="Link to this heading"></a></h1>
+<p>最后更新：08/31/2026。</p>
+<p>FSDP-Turbo（<code class="docutils literal notranslate"><span class="pre">fsdp_turbo</span></code>）是基于 <a class="reference external" href="https://gitcode.com/Ascend/FSDPTurbo.git">fsdp-turbo</a> 库构建的高性能 FSDP（完全分片数据并行）训练后端。它扩展 verl（大模型强化学习训练框架） 的 FSDP 引擎系列（<code class="docutils literal notranslate"><span class="pre">fsdp</span></code>、<code class="docutils literal notranslate"><span class="pre">fsdp2</span></code>），原生支持混合并行，在一个 <code class="docutils literal notranslate"><span class="pre">DeviceMesh</span></code> 上结合完全分片数据并行、EP（专家并行）和 CP（上下文并行）。</p>
+<p>该后端可用于 Ascend NPU（昇腾神经网络处理器）和 NVIDIA（英伟达） GPU（图形处理器）。需要在相关 shell（命令行解释器）脚本中导出 <code class="docutils literal notranslate"><span class="pre">fsdp_turbo</span></code> 的 python 路径，即 export PYTHONPATH=/your_path/FSDPTurbo:$PYTHONPATH</p>
+<section id="configuration">
+<h2>配置<a class="headerlink" href="#configuration" title="Link to this heading"></a></h2>
+<p>通过设置 <code class="docutils literal notranslate"><span class="pre">strategy=fsdp_turbo</span></code> 选择此后端：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>actor_rollout_ref.actor.strategy<span class="o">=</span>fsdp_turbo
+actor_rollout_ref.ref.strategy<span class="o">=</span>fsdp_turbo
+</pre></div>
+</div>
+<p>turbo 专属的并行和内存选项位于 <code class="docutils literal notranslate"><span class="pre">fsdp_config.turbo_config</span></code> 下。完整配置模式定义于 <code class="docutils literal notranslate"><span class="pre">verl/trainer/config/engine/fsdp.yaml</span></code>。</p>
+<section id="distributed-plan">
+<h3>分布式规划<a class="headerlink" href="#distributed-plan" title="Link to this heading"></a></h3>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">turbo_config</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">distributed</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">fully_shard_parallel_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">16</span><span class="w">   </span><span class="c1"># FSDP group size</span>
+<span class="w">    </span><span class="nt">tensor_parallel_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span><span class="w">         </span><span class="c1"># reserved, keep 1</span>
+<span class="w">    </span><span class="nt">expert_parallel_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8</span><span class="w">         </span><span class="c1"># EP group size (MoE only)</span>
+<span class="w">    </span><span class="nt">expert_fully_shard_parallel_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">    </span><span class="nt">ulysses_parallel_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span><span class="w">        </span><span class="c1"># CP / Ulysses SP size</span>
+<span class="w">    </span><span class="nt">fsdp_plan</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">param_dtype</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bf16</span>
+<span class="w">      </span><span class="nt">reduce_dtype</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fp32</span>
+<span class="w">      </span><span class="nt">output_dtype</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bf16</span>
+<span class="w">      </span><span class="nt">fsdp_implementation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">native</span>
+<span class="w">      </span><span class="nt">num_to_forward_prefetch</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">      </span><span class="nt">num_to_backward_prefetch</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+</pre></div>
+</div>
+<p>关键字段：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">fully_shard_parallel_size</span></code> — 共享一组参数分片的 rank（分布式进程编号）数量（FSDP 网格）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">expert_parallel_size</span></code> — MoE（混合专家模型）专家分布覆盖的 rank 数量。稠密模型设为 <code class="docutils literal notranslate"><span class="pre">1</span></code>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ulysses_parallel_size</span></code> — 上下文并行规模。大于 1 时，序列沿注意力头维度切分，并通过 all-to-all（全互换通信）收集。</p></li>
+</ul>
+</section>
+<section id="module-level-sharding-plans">
+<h3>模块级分片规划<a class="headerlink" href="#module-level-sharding-plans" title="Link to this heading"></a></h3>
+<p>FSDP-Turbo 接受显式的模块通配模式，控制哪些子模块被分片、安装钩子或重计算。模式使用 <code class="docutils literal notranslate"><span class="pre">{*}</span></code> 表示整数索引：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>+actor_rollout_ref.actor.fsdp_config.turbo_config.distributed.fsdp_plan.apply_modules<span class="o">=</span><span class="s1">'{model.language_model.layers.{*}:{},lm_head:{}}'</span>
++actor_rollout_ref.actor.fsdp_config.turbo_config.distributed.fsdp_plan.hook_modules<span class="o">=</span><span class="s2">"['model.language_model.layers.{*}']"</span>
++actor_rollout_ref.actor.fsdp_config.turbo_config.distributed.ep_plan.apply_modules<span class="o">=</span><span class="s2">"['model.language_model.layers.{*}.mlp.experts']"</span>
++actor_rollout_ref.actor.fsdp_config.turbo_config.distributed.ep_plan.dispatcher<span class="o">=</span>fused
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">fsdp_plan.apply_modules</span></code> — 使用 FSDP 封装的模块。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fsdp_plan.hook_modules</span></code> — 由 Turbo 管理前向钩子的模块（重计算重叠所需）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ep_plan.apply_modules</span></code> — 参数在 EP 组间切分的模块（通常是 MoE 专家容器）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ep_plan.dispatcher</span></code> — <code class="docutils literal notranslate"><span class="pre">eager</span></code>（默认）或 <code class="docutils literal notranslate"><span class="pre">fused</span></code>。NPU 上使用 <code class="docutils literal notranslate"><span class="pre">fused</span></code>，以更好地重叠 all-to-all 通信。</p></li>
+</ul>
+</section>
+<section id="memory-plan">
+<h3>内存规划<a class="headerlink" href="#memory-plan" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>+actor_rollout_ref.actor.fsdp_config.turbo_config.memory.recompute<span class="o">=</span>True
++actor_rollout_ref.actor.fsdp_config.turbo_config.memory.recompute_plan<span class="o">=</span><span class="s2">"['model.language_model.layers.{*}','model.visual.blocks.{*}']"</span>
+</pre></div>
+</div>
+<p>当 <code class="docutils literal notranslate"><span class="pre">recompute=True</span></code> 时，对 <code class="docutils literal notranslate"><span class="pre">recompute_plan</span></code> 中列出的每个模块应用激活检查点。</p>
+</section>
+<section id="module-patches-and-cp-function-patches">
+<h3>模块补丁与 CP 函数补丁<a class="headerlink" href="#module-patches-and-cp-function-patches" title="Link to this heading"></a></h3>
+<p>某些 Hugging Face（模型与工具平台）模型实现需要针对性补丁，使 FSDP-Turbo 的 CP 路径能够拦截注意力和损失计算。这些补丁仅在启用上下文并行时需要（<code class="docutils literal notranslate"><span class="pre">ulysses_parallel_size</span> <span class="pre">&gt;</span> <span class="pre">1</span></code>）；随附示例脚本通过 <code class="docutils literal notranslate"><span class="pre">if</span> <span class="pre">[</span> <span class="pre">&quot;${SP_SIZE}&quot;</span> <span class="pre">-gt</span> <span class="pre">1</span> <span class="pre">]</span></code> 按条件添加。</p>
+<p>涉及三个补丁列表（均位于 <code class="docutils literal notranslate"><span class="pre">turbo_config</span></code> 下）：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># cp_plan.ulysses_function_patches — attention / GDN forwards split by CP</span>
++actor_rollout_ref.actor.fsdp_config.turbo_config.distributed.cp_plan.ulysses_function_patches<span class="o">=</span><span class="s2">"[{target_functions:['transformers.models.qwen3_5_moe.modeling_qwen3_5_moe.eager_attention_forward'],type:full_attention},{target_functions:['transformers.models.qwen3_5_moe.modeling_qwen3_5_moe.Qwen3_5MoeGatedDeltaNet.forward'],type:gated_delta_net}]"</span>
+
+<span class="c1"># cp_plan.loss_function_patches — loss recomputation across CP ranks</span>
++actor_rollout_ref.actor.fsdp_config.turbo_config.distributed.cp_plan.loss_function_patches<span class="o">=</span><span class="s2">"[{target_functions:['transformers.loss.loss_utils.ForCausalLMLoss'],type:causal_lm_loss}]"</span>
+
+<span class="c1"># module_patches — replace a HF forward with a Turbo-compatible one</span>
++actor_rollout_ref.actor.fsdp_config.turbo_config.module_patches<span class="o">=</span><span class="s2">"[{target:transformers.models.qwen3_5_moe.modeling_qwen3_5_moe.Qwen3_5MoeModel.forward,replacement:fsdp_turbo.models.qwen.qwen3_5_moe.qwen3_5_moe_model_forward}]"</span>
+</pre></div>
+</div>
+<p>补丁条目字段：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ulysses_function_patches</span></code> / <code class="docutils literal notranslate"><span class="pre">loss_function_patches</span></code> — 每项包含 <code class="docutils literal notranslate"><span class="pre">target_functions</span></code> 列表（完整限定名的可调用对象）和 <code class="docutils literal notranslate"><span class="pre">type</span></code>，告诉 Turbo 替换为哪个支持 CP 的实现。注意力补丁使用 <code class="docutils literal notranslate"><span class="pre">full_attention</span></code>；gated-delta-net（门控增量网络）层使用 <code class="docutils literal notranslate"><span class="pre">gated_delta_net</span></code>；因果语言模型损失使用 <code class="docutils literal notranslate"><span class="pre">causal_lm_loss</span></code>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">module_patches</span></code> — 每项包含 <code class="docutils literal notranslate"><span class="pre">target</span></code>（原始函数）和 <code class="docutils literal notranslate"><span class="pre">replacement</span></code>（Turbo 替代实现，位于 <code class="docutils literal notranslate"><span class="pre">fsdp_turbo</span></code> 包中）。替换在引擎初始化时应用。</p></li>
+</ul>
+<p>稠密 Qwen3.5（通义千问模型）脚本指向 <code class="docutils literal notranslate"><span class="pre">transformers.models.qwen3_5.modeling_qwen3_5</span></code>，而非 <code class="docutils literal notranslate"><span class="pre">qwen3_5_moe</span></code> 模块，并使用 <code class="docutils literal notranslate"><span class="pre">fsdp_turbo.models.qwen.qwen3_5.qwen3_5_model_forward</span></code> 作为替代实现。其余补丁结构相同。</p>
+</section>
+<section id="offload-policy">
+<h3>卸载策略<a class="headerlink" href="#offload-policy" title="Link to this heading"></a></h3>
+<p>FSDP-Turbo 复用 verl 已有的卸载标志：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>actor_rollout_ref.actor.fsdp_config.offload_policy<span class="o">=</span>True
+actor_rollout_ref.actor.fsdp_config.param_offload<span class="o">=</span>True
+actor_rollout_ref.actor.fsdp_config.optimizer_offload<span class="o">=</span>True
+</pre></div>
+</div>
+<p>当 <code class="docutils literal notranslate"><span class="pre">offload_policy</span></code> 为 <code class="docutils literal notranslate"><span class="pre">True</span></code> 时，Turbo 在内部应用 <code class="docutils literal notranslate"><span class="pre">CPUOffloadPolicy</span></code>，并禁用 verl 单独的参数/优化器卸载路径，避免重复卸载。</p>
+</section>
+</section>
+<section id="context-parallelism-constraints">
+<h2>上下文并行限制<a class="headerlink" href="#context-parallelism-constraints" title="Link to this heading"></a></h2>
+<p>FSDP-Turbo CP 有一项硬性要求：verl 自身的 Ulysses（序列并行方案）并行（<code class="docutils literal notranslate"><span class="pre">ulysses_sequence_parallel_size</span> <span class="pre">&gt;</span> <span class="pre">1</span></code>）<strong>不得</strong>同时启用。请改用 <code class="docutils literal notranslate"><span class="pre">turbo_config.distributed.ulysses_parallel_size</span></code>。</p>
+<p>违反此限制会在引擎初始化时抛出 <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>。</p>
+<p>所有随附脚本都设置 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.use_remove_padding=True</span></code>，以正确处理打包序列，但这已不再作为 Turbo 专属 CP 要求强制执行。</p>
+</section>
+<section id="gradient-clipping-with-mixed-meshes">
+<h2>混合网格下的梯度裁剪<a class="headerlink" href="#gradient-clipping-with-mixed-meshes" title="Link to this heading"></a></h2>
+<p>启用 EP 时，稠密参数和专家参数可能位于不同的 <code class="docutils literal notranslate"><span class="pre">DeviceMesh</span></code> 对象上。PyTorch（深度学习框架）原生的 <code class="docutils literal notranslate"><span class="pre">clip_grad_norm_</span></code> 堆叠各梯度的 DTensor（分布式张量）标量，网格不一致时会失败。</p>
+<p>FSDP-Turbo 修改 <code class="docutils literal notranslate"><span class="pre">torch.nn.utils.clip_grad._get_total_norm</span></code> 和 <code class="docutils literal notranslate"><span class="pre">_clip_grads_with_norm_</span></code>（见 <code class="docutils literal notranslate"><span class="pre">verl/workers/engine/fsdp/utils.py:apply_clip_grad_norm_patch</span></code>），实现：</p>
+<ul class="simple">
+<li><p>在构造标量之前按 <code class="docutils literal notranslate"><span class="pre">(mesh,</span> <span class="pre">placement,</span> <span class="pre">device,</span> <span class="pre">dtype)</span></code> 对范数标量分组，将网格级集合通信从每个参数一次减少为每个兼容组一次。</p></li>
+<li><p>通过 <code class="docutils literal notranslate"><span class="pre">full_tensor()</span></code> 构造每组标量，使私有的 <code class="docutils literal notranslate"><span class="pre">_NormPartial</span></code> 分布放置完成其网格归约。</p></li>
+<li><p>直接使用 Python（编程语言）浮点类型的裁剪系数缩放本地梯度分片，避免跨不兼容网格执行 <code class="docutils literal notranslate"><span class="pre">foreach</span></code> 操作。</p></li>
+</ul>
+<p>当 <code class="docutils literal notranslate"><span class="pre">expert_parallel_size</span> <span class="pre">&gt;</span> <span class="pre">1</span></code> 时自动应用补丁，且补丁是幂等的。不存在 DTensor 梯度时，委托给原始 PyTorch 实现，因此不影响非 Turbo 代码路径。</p>
+</section>
+<section id="example-scripts">
+<h2>示例脚本<a class="headerlink" href="#example-scripts" title="Link to this heading"></a></h2>
+<p>提供两个 GRPO（组相对策略优化）示例脚本：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Qwen3.5-27B (dense)</span>
+bash<span class="w"> </span>examples/grpo_trainer/run_qwen3_5_27b_fsdp_turbo.sh
+
+<span class="c1"># Qwen3.5-35B-A3B (MoE with EP)</span>
+bash<span class="w"> </span>examples/grpo_trainer/run_qwen3_5_35b_fsdp_turbo.sh
+</pre></div>
+</div>
+<p>两个脚本都自动检测 NPU 与 GPU，在 NPU 上配置 HCCL（昇腾集合通信库）环境变量，并通过 Hydra（配置管理框架）命令行覆盖传入完整 Turbo 规划。NPU 上默认使用 <code class="docutils literal notranslate"><span class="pre">fully_shard_parallel_size=16</span></code> 和（MoE 脚本）<code class="docutils literal notranslate"><span class="pre">ep_plan.dispatcher=fused</span></code>；GPU 上分别默认使用 <code class="docutils literal notranslate"><span class="pre">8</span></code> 和 <code class="docutils literal notranslate"><span class="pre">eager</span></code>。上文 CP 补丁仅在 <code class="docutils literal notranslate"><span class="pre">SP_SIZE</span> <span class="pre">&gt;</span> <span class="pre">1</span></code> 时追加。</p>
+<p>对于 CI（持续集成），可使用以下冒烟测试脚本：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># NPU CI smoke test for Qwen3.5-2B (dense)</span>
+bash<span class="w"> </span>tests/special_npu/run_qwen3_5_2b_fsdp_turbo.sh
+
+<span class="c1"># NPU nightly CI smoke test for Qwen3.5-2B (dense)</span>
+bash<span class="w"> </span>tests/special_npu/nightly_ci_ascend/run_grpo_qwen3_5_2b_fsdp_turbo_npu.sh
+</pre></div>
+</div>
+<p>两个脚本都在单个 8-NPU 节点上运行 Qwen3.5-2B（<code class="docutils literal notranslate"><span class="pre">FSDP_SIZE=4</span></code>、<code class="docutils literal notranslate"><span class="pre">SP_SIZE=2</span></code>），默认启用上下文并行。CI 冒烟测试执行 1 个训练步骤，夜间脚本执行 5 个。二者均固定写入 Turbo 规划，不自动检测设备。</p>
+</section>
+<section id="source-of-truth">
+<h2>权威实现位置<a class="headerlink" href="#source-of-truth" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">verl/workers/config/engine.py</span></code>：<code class="docutils literal notranslate"><span class="pre">FSDPEngineConfig</span></code>，包含 <code class="docutils literal notranslate"><span class="pre">turbo_config</span></code> 字段和 <code class="docutils literal notranslate"><span class="pre">strategy</span></code> 验证。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verl/workers/engine/fsdp/fsdp_turbo_impl.py</span></code>：<code class="docutils literal notranslate"><span class="pre">FSDPTurboEngineWithLMHead</span></code> — 网格初始化、模块构建及 CP 验证。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verl/workers/engine/fsdp/utils.py</span></code>：<code class="docutils literal notranslate"><span class="pre">apply_clip_grad_norm_patch</span></code> — 混合网格梯度裁剪。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verl/trainer/config/engine/fsdp.yaml</span></code>：默认 Turbo 配置模式。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">examples/grpo_trainer/run_qwen3_5_*_fsdp_turbo.sh</span></code>：可运行示例。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tests/special_npu/run_qwen3_5_2b_fsdp_turbo.sh</span></code>：NPU 端到端 CI 冒烟测试。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tests/special_npu/nightly_ci_ascend/run_grpo_qwen3_5_2b_fsdp_turbo_npu.sh</span></code>：NPU 夜间 CI 冒烟测试。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.github/workflows/e2e_ascend.yml</span></code>：NPU 端到端 CI 工作流（turbo 步骤位于 <code class="docutils literal notranslate"><span class="pre">vlm_rl_job</span></code> 下，8x Ascend 910B，克隆 FSDPTurbo 到 <code class="docutils literal notranslate"><span class="pre">/FSDPTurbo</span></code> 并导出 <code class="docutils literal notranslate"><span class="pre">PYTHONPATH</span></code>）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.github/workflows/nightly_ascend.yml</span></code>：NPU 夜间 CI 工作流（turbo 作业 <code class="docutils literal notranslate"><span class="pre">nightlyCI_grpo_qwen3_5_2b_fsdp_turbo_vllm_ascend</span></code>，每日定时执行）。</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="determinism.html" class="btn btn-neutral float-left" title="Full Determinism for Reproducible RL Training" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../hardware/multi_chip_support.html" class="btn btn-neutral float-right" title="Multi-Chip Support" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024 ByteDance Seed Foundation MLSys Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

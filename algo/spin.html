@@ -1,0 +1,445 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>实践方案：Self-Play Fine-Tuning（自博弈微调，SPIN） &mdash; verl  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=27552b18" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/runllm-widget.js?v=53011e60"></script>
+      <script src="../_static/js/resizable-sidebar.js?v=5610fd81"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Recipe: Self-Play Preference Optimization (SPPO)" href="sppo.html" />
+    <link rel="prev" title="Recipe: Decoupled Clip and Dynamic Sampling Policy Optimization (DAPO)" href="dapo.html" /> 
+<script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/algo/spin.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../chinese-font.css"><script defer src="../offline.js"></script></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            verl
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">快速开始</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../start/install.html">安装</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">快速入门：在 GSM8K（小学数学题数据集）上进行 PPO（近端策略优化）训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/multinode.html">多节点训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/ray_debug_tutorial.html">Ray（分布式计算框架）调试教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/more_resources.html">更多资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/agentic_rl.html">Agentic RL（智能体强化学习）训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">编程指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../extend_guide.html">如何扩展 verl（大模型强化学习训练框架）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hybrid_flow.html">HybridFlow（混合流）编程指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../single_controller.html">The Design of <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">数据准备</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/prepare_data.html">准备后训练数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/reward_function.html">为数据集实现奖励函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">配置</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/config.html">配置说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/skypilot_examples.html">SkyPilot（集群任务管理工具）示例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">算法</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ppo.html">Proximal Policy Optimization（近端策略优化，PPO（近端策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="grpo.html">Group Relative Policy Optimization（组相对策略优化，GRPO（组相对策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dapo.html">实践方案：Decoupled Clip and Dynamic Sampling Policy Optimization（解耦裁剪与动态采样策略优化，DAPO）</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">实践方案：Self-Play Fine-Tuning（自博弈微调，SPIN）</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#key-function-compute-online-dpo-loss-and-related-works">关键函数（compute_online_dpo_loss）与相关工作</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#our-online-dpo-implementation">我们的 Online DPO 实现</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#algorithm">算法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#reproduce-the-experiment-example-setup">复现实验（示例设置）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#configuration">配置</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#key-files">关键文件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#acknowledgement">致谢</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="sppo.html">实践方案：Self-Play Preference Optimization（自博弈偏好优化，SPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="entropy.html">实践方案：熵机制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="opo.html">On-Policy RL（强化学习） with Optimal Reward Baseline（使用最优奖励基线的同策略强化学习，OPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="baseline.html">算法基线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gpg.html">GPG：Group Policy Gradient（组策略梯度）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rollout_corr.html">Rollout Correction（策略采样分布修正）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rollout_corr_math.html">Mathematical Formulations of Rollout Correction Methods in <code class="docutils literal notranslate"><span class="pre">verl</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="otb.html">Optimal Token Baseline（最优词元基线，OTB）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dppo.html">Divergence Proximal Policy Optimization（散度近端策略优化，DPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="opd.html">On-Policy Distillation（同策略蒸馏，OPD）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dro.html">Direct Reward Optimization（直接奖励优化）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/torchtitan_workers.html">TorchTitan（PyTorch（深度学习框架） 原生大模型训练框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/sglang_worker.html">SGLang（大模型推理与服务框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/trtllm_worker.html">TensorRT-LLM（大模型推理优化框架） 后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">性能调优指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../perf/dpsk.html">训练 DeepSeek 671b</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_context_parallel.html">Dynamic Context Parallelism（动态上下文并行）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/best_practices.html">Verl LLM（大语言模型）最佳实践（DAPO（解耦裁剪与动态采样策略优化）+ Qwen3-235B（通义千问模型））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/perf_tuning.html">性能调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/rollout_kv_offload.html">通过 Mooncake-Store 卸载 Rollout KV Cache</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../README_vllm0.8.html">升级到 vLLM（大模型推理引擎）&gt;= 0.8</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/device_tuning.html">RL（强化学习）所需硬件资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/verl_profiler_system.html">verl（大模型强化学习训练框架） Profiler System（性能剖析系统）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/nsight_profiling.html">verl（大模型强化学习训练框架） 中的 NVIDIA（英伟达） Nsight Systems（系统性能剖析工具）profiling（性能剖析）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/torch_profiling.html">verl（大模型强化学习训练框架） 中的 PyTorch（深度学习框架） Profiling（性能剖析）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">添加新模型</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">低精度</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/checkpoint.html">使用 Checkpoint（检查点）支持容错训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rope.html">RoPE Scaling（旋转位置编码缩放）覆盖配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/attention_implementation.html">覆盖注意力实现</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/ppo_lora.html">支持 LoRA（低秩适配）的 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/multiturn.html">多轮 Rollout（轨迹采样）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/placement.html">Ray（分布式计算框架）API（应用编程接口）设计教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dpo_extension.html">扩展到其他 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/grafana_prometheus.html">使用 Prometheus（指标采集系统）和 Grafana（监控可视化平台）监控 Rollout（策略采样生成）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/mtp.html">在 SFT（监督微调）/RL（强化学习）训练与推理中使用 MTP（多 token 预测）的指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/determinism.html">用于可复现 RL（强化学习）训练的完全确定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_turbo_backend.html">FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">硬件支持</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../hardware/multi_chip_support.html">多芯片支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ascend_tutorial/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/data.html">数据接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/single_controller.html">Single Controller（单控制器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/trainer.html">Trainer（训练器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/utils.html">工具函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">博客</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../blog/v0.7.html">verl（大模型强化学习训练框架） 0.7 发布博客</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">常见问题</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../faq/faq.html">常见问题</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">贡献</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/editing-agent-instructions.html">编辑 Agent Instructions（智能体指令）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发笔记</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/sandbox_fusion.html">Sandbox Fusion（代码沙箱服务）工具集成</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动端导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">verl</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">实践方案：Self-Play Fine-Tuning（自博弈微调，SPIN）</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/algo/spin.md.txt" rel="nofollow"> 查看原文源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="recipe-self-play-fine-tuning-spin">
+<h1>实践方案：Self-Play Fine-Tuning（自博弈微调，SPIN）<a class="headerlink" href="#recipe-self-play-fine-tuning-spin" title="Link to this heading"></a></h1>
+<p>最后更新：05/31/2025。</p>
+<p><code class="docutils literal notranslate"><span class="pre">verl</span></code> 提供一套受论文 <strong>“Self-Play Fine-Tuning Converts Weak Language Models to Strong Language Models”（自博弈微调将弱语言模型转化为强语言模型）</strong>（SPIN）启发的实践方案。SPIN 是一种语言模型微调算法，通过受博弈论启发的自博弈机制，实现迭代式自我提升。</p>
+<p><strong>核心思想：</strong>模型通过与自身博弈学习，减少对外部偏好数据集或更强教师模型的依赖：</p>
+<ol class="arabic simple">
+<li><p><strong>合成数据生成：</strong>当前模型生成回答，利用先前迭代创建自己的训练数据。</p></li>
+<li><p><strong>双人博弈设置：</strong>由同一个 LLM（大语言模型）扮演两个参与者的博弈。</p></li>
+<li><p><strong>迭代训练：</strong>模型通过改进策略逐步提升，每次迭代的模型成为下一次迭代的对手。</p></li>
+</ol>
+<p>论文作者：<a class="reference external" href="https://github.com/uclaml/SPIN">Zixiang Chen</a>*、<a class="reference external" href="https://github.com/uclaml/SPIN">Yihe Deng</a>*、<a class="reference external" href="https://scholar.google.com/citations?user=8foZzX4AAAAJ">Huizhuo Yuan</a>*、<a class="reference external" href="https://scholar.google.com/citations?user=FOoKDukAAAAJ">Kaixuan Ji</a>、<a class="reference external" href="https://web.cs.ucla.edu/~qgu/">Quanquan Gu</a></p>
+<p>[<a class="reference external" href="https://uclaml.github.io/SPIN/">Webpage</a>] [<a class="reference external" href="https://huggingface.co/papers/2401.01335">Huggingface</a>] [<a class="reference external" href="https://arxiv.org/abs/2401.01335">Paper</a>] [<a class="reference external" href="https://github.com/uclaml/SPIN">Original Implementation</a>]</p>
+<p>verl（大模型强化学习训练框架） 实现作者：<a class="reference external" href="https://cdwang96.github.io/">Chendong Wang</a>、<a class="reference external" href="https://github.com/zhaochenyang20">Chenyang Zhao</a></p>
+<hr class="docutils" />
+<section id="key-function-compute-online-dpo-loss-and-related-works">
+<h2>关键函数（compute_online_dpo_loss）与相关工作<a class="headerlink" href="#key-function-compute-online-dpo-loss-and-related-works" title="Link to this heading"></a></h2>
+<p>SPIN（Chen et al., 2024）提出用迭代式自博弈机制微调语言模型。在每次迭代中，采用 logistic loss（逻辑损失）函数时，SPIN 的训练目标等价于 Direct Preference Optimization（直接偏好优化，DPO（直接偏好优化））损失（Rafailov et al., 2023）。</p>
+<p>这套 <code class="docutils literal notranslate"><span class="pre">verl</span></code> 实践方案通过迭代使用 DPO 损失实现 SPIN 的核心思想（Xu et al., 2023; Xiong et al., 2023; Snorkel AI, 2024）。即在每次迭代中，使用 DPO 损失微调 LLM 以优化偏好。Xu et al.（2023）研究了利用 pairwise cringe loss（成对 cringe 损失）进行迭代偏好优化，Xiong et al.（2023）讨论了通过迭代训练衔接 KL（相对熵）约束下 RLHF（人类反馈强化学习）的理论与实践。online DPO（在线 DPO，Guo et al., 2024）也探索了迭代偏好学习，重点是直接利用在线 AI 反馈进行对齐。在线 DPO 在训练期间动态更新偏好数据，使模型能够从自身生成的数据中学习。</p>
+<p>具体而言，我们开发了 <strong><code class="docutils literal notranslate"><span class="pre">compute_online_dpo_loss</span></code></strong> 函数，并基于它构建了这套 SPIN 实践方案。引入在线偏好生成后，该方法可持续改进语言模型，无需依赖固定的外部偏好数据集。</p>
+<p><strong>参考论文：</strong></p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://arxiv.org/abs/2401.01335">Self-Play Fine-Tuning Converts Weak Language Models to Strong Language Models</a>（Chen et al., 2024）</p></li>
+<li><p><a class="reference external" href="https://arxiv.org/abs/2305.18290">Direct Preference Optimization: Your Language Model is Secretly a Reward Model</a>（Rafailov et al., 2023）</p></li>
+<li><p><a class="reference external" href="https://arxiv.org/abs/2312.16682">Somethings are more cringe than others: Preference optimization with the pairwise cringe loss</a>（Xu et al., 2023）</p></li>
+<li><p><a class="reference external" href="https://arxiv.org/abs/2312.11456">Iterative preference learning from human feedback: Bridging theory and practice for rlhf under kl-constraint</a>（Xiong et al., 2023）</p></li>
+<li><p><a class="reference external" href="https://huggingface.co/snorkelai/Snorkel-Mistral-PairRM-DPO">Snorkel-Mistral-PairRM-DPO</a>（Snorkel AI, 2024）</p></li>
+<li><p><a class="reference external" href="https://arxiv.org/abs/2402.04792">Direct language model alignment from online ai feedback</a>（Guo et al., 2024）</p></li>
+</ul>
+</section>
+<section id="our-online-dpo-implementation">
+<h2>我们的 Online DPO 实现<a class="headerlink" href="#our-online-dpo-implementation" title="Link to this heading"></a></h2>
+<p>我们的 <code class="docutils literal notranslate"><span class="pre">compute_online_dpo_loss</span></code> 函数改造了 <code class="docutils literal notranslate"><span class="pre">verl</span></code> 现有的 PPO（近端策略优化）基础设施（基于 <code class="docutils literal notranslate"><span class="pre">verl</span></code> v0.3.0.post1），以实现这种迭代式在线 DPO。实现的关键点包括：</p>
+<ul class="simple">
+<li><p><strong>无 Critic（价值评估模型）：</strong>与 PPO 不同，我们省略了价值函数 critic。</p></li>
+<li><p><strong>动态参考模型：</strong>DPO 损失使用显式参考策略（<code class="docutils literal notranslate"><span class="pre">ref_policy_wg</span></code>）。参考模型的权重可定期从 actor（策略模型）（<code class="docutils literal notranslate"><span class="pre">ref_update_freq</span></code>）更新，提供动态基线。</p></li>
+<li><p><strong>在线偏好生成：</strong><code class="docutils literal notranslate"><span class="pre">compute_onlineDPO_pref</span></code> 函数（位于 <code class="docutils literal notranslate"><span class="pre">core_algos.py</span></code>）根据奖励来源动态创建 chosen/rejected（优选/非优选）回答对（例如数学问题的规则排序）。</p></li>
+<li><p><strong>DPO 损失集成：</strong>用我们的 <code class="docutils literal notranslate"><span class="pre">compute_online_dpo_loss</span></code>（位于 <code class="docutils literal notranslate"><span class="pre">core_algos.py</span></code>）替换 actor 更新（<code class="docutils literal notranslate"><span class="pre">dp_actor.py</span></code>）中的 PPO 策略损失，直接使用生成的偏好优化策略。</p></li>
+<li><p><strong>迭代训练编排：</strong><code class="docutils literal notranslate"><span class="pre">SpinTrainer</span></code>（位于 <code class="docutils literal notranslate"><span class="pre">spin_trainer.py</span></code>）管理整个自博弈循环：生成、偏好标注、可选的参考模型更新及策略更新，按照 SPIN 的原则持续自我提升。</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="algorithm">
+<h2>算法<a class="headerlink" href="#algorithm" title="Link to this heading"></a></h2>
+<p>此方案实现了适配 <code class="docutils literal notranslate"><span class="pre">verl</span></code> 强化学习框架的在线算法，提供 PPO 之外的另一种语言模型微调方法。</p>
+<p><strong>在线循环：</strong>此方法直接优化策略模型，使其符合训练期间<em>在线</em>生成的偏好数据，而不是像 PPO 那样最大化标量奖励信号：</p>
+<ol class="arabic simple">
+<li><p><strong>生成：</strong>当前模型为批次中的每个 prompt（提示）生成多个回答。</p></li>
+<li><p><strong>偏好标注：</strong>用函数评估生成的回答，确定哪个更受偏好（chosen）、哪个较不受偏好（rejected）。可使用奖励函数或基于特定规则的隐式排序。（本方案使用数学问题的规则排序。）</p></li>
+<li><p><strong>更新：</strong>使用偏好元组（<code class="docutils literal notranslate"><span class="pre">prompt</span></code>、<code class="docutils literal notranslate"><span class="pre">chosen_response</span></code>、<code class="docutils literal notranslate"><span class="pre">rejected_response</span></code>），通过 <code class="docutils literal notranslate"><span class="pre">compute_online_dpo_loss</span></code> 与参考模型比较，更新 actor 模型。</p></li>
+</ol>
+<p><strong>与 SPIN 的联系：</strong>不再仅使用固定目标数据分布，步骤 2 的在线生成循环使用特定偏好标注方法（本方案按数学问题规则排序，选出更优回答），动态改变目标数据分布。这探索了 SPIN 论文第 7 节提到的“动态改变目标数据分布”方向，有望让 LLM 性能超越固定人工标注数据的上限。</p>
+</section>
+<hr class="docutils" />
+<section id="reproduce-the-experiment-example-setup">
+<h2>复现实验（示例设置）<a class="headerlink" href="#reproduce-the-experiment-example-setup" title="Link to this heading"></a></h2>
+<p>以下步骤基于使用 GSM8K（小学数学题数据集）与 Qwen2.5-3B-Instruct 的测试日志，介绍如何配置环境并运行 SPIN 实践方案。</p>
+<ol class="arabic">
+<li><p><strong>配置环境（使用 Docker（容器平台）的示例）：</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Start a container with GPU access and shared memory</span>
+docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>--name<span class="w"> </span>spin_test<span class="w"> </span>--gpus<span class="w"> </span>all<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--shm-size<span class="o">=</span>32g<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--ipc<span class="o">=</span>host<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-v<span class="w"> </span>/path/to/host/.cache:/root/.cache<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-e<span class="w"> </span><span class="nv">HF_TOKEN</span><span class="o">=</span>&lt;YOUR_HUGGINGFACE_TOKEN&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>lmsysorg/sglang:latest<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>/bin/bash
+
+<span class="c1"># Inside the container or on your host machine:</span>
+<span class="c1"># Ensure /tmp is writable</span>
+mkdir<span class="w"> </span>-p<span class="w"> </span>/tmp
+chmod<span class="w"> </span><span class="m">1777</span><span class="w"> </span>/tmp
+
+<span class="c1"># Install Python 3.10 (if not present) and venv</span>
+sudo<span class="w"> </span>apt<span class="w"> </span>update
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>python3.10<span class="w"> </span>python3.10-venv<span class="w"> </span>tmux
+python3<span class="w"> </span>-m<span class="w"> </span>ensurepip<span class="w"> </span>--upgrade
+
+<span class="c1"># Create and activate a virtual environment</span>
+python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>~/.python/spin_env
+<span class="nb">source</span><span class="w"> </span>~/.python/spin_env/bin/activate
+
+<span class="c1"># Install uv (fast package installer)</span>
+python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>uv
+</pre></div>
+</div>
+</li>
+<li><p><strong>安装 verl 与依赖：</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Clone the verl repository and checkout the spin branch</span>
+<span class="nb">cd</span><span class="w"> </span>~
+git<span class="w"> </span>clone<span class="w"> </span>git@github.com:verl-project/verl.git<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>verl
+
+<span class="c1"># Install flash-attn (handle potential build issues)</span>
+python3<span class="w"> </span>-m<span class="w"> </span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>wheel<span class="w"> </span>packaging
+python3<span class="w"> </span>-m<span class="w"> </span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>flash-attn<span class="w"> </span>--no-build-isolation<span class="w"> </span>--no-deps
+
+<span class="c1"># Install verl with sglang extras</span>
+python3<span class="w"> </span>-m<span class="w"> </span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[sglang]"</span>
+</pre></div>
+</div>
+<p><em>说明：如果 <code class="docutils literal notranslate"><span class="pre">flash-attn</span></code> 安装失败，请重试手动安装步骤，或查阅其文档。</em></p>
+</li>
+<li><p><strong>登录并下载数据/模型：</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Login to Weights &amp; Biases (optional, for logging)</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">WANDB_API_KEY</span><span class="o">=</span>&lt;YOUR_WANDB_API_KEY&gt;
+<span class="c1"># wandb login</span>
+
+<span class="c1"># Download the GSM8K dataset</span>
+python3<span class="w"> </span>examples/data_preprocess/gsm8k.py<span class="w"> </span>--local_save_dir<span class="w"> </span>~/data/gsm8k<span class="w"> </span><span class="c1"># Adjusted path</span>
+
+<span class="c1"># Download the base model (Example: Qwen2.5-3B-Instruct)</span>
+hf<span class="w"> </span>download<span class="w"> </span>Qwen/Qwen2.5-3B-Instruct<span class="w"> </span>--local-dir<span class="w"> </span><span class="nv">$HOME</span>/models/Qwen2.5-3B-Instruct
+</pre></div>
+</div>
+</li>
+<li><p><strong>配置：</strong></p>
+<ul class="simple">
+<li><p>修改配置文件（例如 <code class="docutils literal notranslate"><span class="pre">config/spin_trainer.yaml</span></code> 或运行脚本指定的文件），填写已下载模型与数据的正确路径、所需超参数（<code class="docutils literal notranslate"><span class="pre">dpo_beta</span></code>、学习率等）以及分布式训练设置（节点数、每节点 GPU（图形处理器）数）。</p></li>
+<li><p>注意 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model</span></code>、<code class="docutils literal notranslate"><span class="pre">data</span></code> 路径、<code class="docutils literal notranslate"><span class="pre">reward_model</span></code> 配置（如果使用）以及 <code class="docutils literal notranslate"><span class="pre">trainer.ref_update_freq</span></code>。</p></li>
+</ul>
+</li>
+<li><p><strong>运行训练：</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Set CUDA visible devices (adjust based on your hardware and config)</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">CUDA_VISIBLE_DEVICES</span><span class="o">=</span><span class="m">0</span>,1,2,3
+
+<span class="c1"># Launch the training script (e.g., test.sh or a custom script)</span>
+<span class="c1"># Ensure test.sh points to the correct config and main script</span>
+bash<span class="w"> </span>recipe/spin/run_spin.sh
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="configuration">
+<h2>配置<a class="headerlink" href="#configuration" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>主要配置通常通过启动脚本指定的 YAML（配置文件格式）文件管理（例如 <code class="docutils literal notranslate"><span class="pre">config/spin_trainer.yaml</span></code>）。</p></li>
+<li><p>关键配置部分：</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">data</span></code>：训练/验证 prompt 文件路径、批次大小、序列长度。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref</span></code>：基础模型路径（用于 actor 和初始参考模型）、FSDP（完全分片数据并行）设置、优化参数（学习率、调度器）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">reward_model</span></code>：在线偏好标注所用奖励模型的配置（路径、批次大小等）。使用更简单的奖励函数时可省略。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">algorithm</span></code>：DPO 专用超参数，例如 <code class="docutils literal notranslate"><span class="pre">dpo_beta</span></code>、<code class="docutils literal notranslate"><span class="pre">dpo_loss_type</span></code>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">trainer</span></code>：分布式训练设置（节点数、每节点 GPU 数）、日志（WandB（实验跟踪平台））、checkpoint（检查点）保存频率，以及 <code class="docutils literal notranslate"><span class="pre">ref_update_freq</span></code>（设为 &gt; 0 可启用从 actor 定期更新参考模型）。</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="key-files">
+<h2>关键文件<a class="headerlink" href="#key-files" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">main_spin.py</span></code>：主入口，使用 Hydra（配置管理框架）加载配置并启动 <code class="docutils literal notranslate"><span class="pre">SpinTrainer</span></code>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">spin_trainer.py</span></code>：定义 <code class="docutils literal notranslate"><span class="pre">SpinTrainer</span></code> 类，编排 Online DPO 训练循环。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fsdp_workers.py</span></code>：实现可能使用 FSDP 的 Ray（分布式执行框架）worker（Actor、Reference）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dp_actor.py</span></code>：包含 actor 类及 DPO 策略更新逻辑。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">core_algos.py</span></code>：包含用于 <code class="docutils literal notranslate"><span class="pre">compute_online_dpo_loss</span></code> 和 <code class="docutils literal notranslate"><span class="pre">compute_onlineDPO_pref</span></code> 的辅助函数。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">config/spin_trainer.yaml</span></code>（或类似文件）：此实践方案的主 Hydra 配置文件。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">run_spin.sh</span></code>（或类似文件）：启动训练的 bash（命令行解释器）示例脚本。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">README.md</span></code>：本文档。</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="acknowledgement">
+<h2>致谢<a class="headerlink" href="#acknowledgement" title="Link to this heading"></a></h2>
+<p>我们衷心感谢 <code class="docutils literal notranslate"><span class="pre">verl</span></code> 社区及顾问的贡献与指导，包括（改编自 SPPO）：</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://sites.google.com/view/zxchen">Zixiang Chen</a></p></li>
+<li><p><a class="reference external" href="https://github.com/yhyang201">Yuhao Yang</a></p></li>
+<li><p><a class="reference external" href="https://github.com/yifanzhang-pro">Yifan Zhang</a></p></li>
+<li><p><a class="reference external" href="https://github.com/BearBiscuit05">Yongan Xiang</a></p></li>
+<li><p><a class="reference external" href="https://github.com/ocss884">Junrong Lin</a></p></li>
+<li><p><a class="reference external" href="https://github.com/tongyx361">Yuxuan Tong</a></p></li>
+<li><p><a class="reference external" href="https://github.com/PeterSH6">Guangming Shen</a></p></li>
+<li><p><a class="reference external" href="https://www.linkedin.com/in/biao-he/">Biao He</a></p></li>
+<li><p><a class="reference external" href="https://qingquansong.github.io/">Qingquan Song</a></p></li>
+<li><p><a class="reference external" href="https://zhaochenyang20.github.io/Chayenne/">Chenyang Zhao</a></p></li>
+<li><p><a class="reference external" href="https://web.cs.ucla.edu/~qgu/">Quanquan Gu</a></p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="dapo.html" class="btn btn-neutral float-left" title="Recipe: Decoupled Clip and Dynamic Sampling Policy Optimization (DAPO)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="sppo.html" class="btn btn-neutral float-right" title="Recipe: Self-Play Preference Optimization (SPPO)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024 ByteDance Seed Foundation MLSys Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

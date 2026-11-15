@@ -1,0 +1,509 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>搜索工具集成 &mdash; verl  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=27552b18" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/runllm-widget.js?v=53011e60"></script>
+      <script src="../_static/js/resizable-sidebar.js?v=5610fd81"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Ray API Design Tutorial" href="../advance/placement.html" />
+    <link rel="prev" title="Multi-turn Rollout Support" href="multiturn.html" /> 
+<script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/sglang_multiturn/search_tool_example.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../chinese-font.css"><script defer src="../offline.js"></script></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            verl
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">快速开始</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../start/install.html">安装</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">快速入门：在 GSM8K（小学数学题数据集）上进行 PPO（近端策略优化）训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/multinode.html">多节点训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/ray_debug_tutorial.html">Ray（分布式计算框架）调试教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/more_resources.html">更多资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/agentic_rl.html">Agentic RL（智能体强化学习）训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">编程指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../extend_guide.html">如何扩展 verl（大模型强化学习训练框架）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hybrid_flow.html">HybridFlow（混合流）编程指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../single_controller.html">The Design of <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">数据准备</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/prepare_data.html">准备后训练数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/reward_function.html">为数据集实现奖励函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">配置</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/config.html">配置说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/skypilot_examples.html">SkyPilot（集群任务管理工具）示例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">算法</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../algo/ppo.html">Proximal Policy Optimization（近端策略优化，PPO（近端策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/grpo.html">Group Relative Policy Optimization（组相对策略优化，GRPO（组相对策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dapo.html">实践方案：Decoupled Clip and Dynamic Sampling Policy Optimization（解耦裁剪与动态采样策略优化，DAPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/spin.html">实践方案：Self-Play Fine-Tuning（自博弈微调，SPIN）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/sppo.html">实践方案：Self-Play Preference Optimization（自博弈偏好优化，SPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/entropy.html">实践方案：熵机制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opo.html">On-Policy RL（强化学习） with Optimal Reward Baseline（使用最优奖励基线的同策略强化学习，OPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/baseline.html">算法基线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/gpg.html">GPG：Group Policy Gradient（组策略梯度）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr.html">Rollout Correction（策略采样分布修正）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr_math.html">Mathematical Formulations of Rollout Correction Methods in <code class="docutils literal notranslate"><span class="pre">verl</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/otb.html">Optimal Token Baseline（最优词元基线，OTB）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dppo.html">Divergence Proximal Policy Optimization（散度近端策略优化，DPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opd.html">On-Policy Distillation（同策略蒸馏，OPD）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dro.html">Direct Reward Optimization（直接奖励优化）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/torchtitan_workers.html">TorchTitan（PyTorch（深度学习框架） 原生大模型训练框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/sglang_worker.html">SGLang（大模型推理与服务框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/trtllm_worker.html">TensorRT-LLM（大模型推理优化框架） 后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">性能调优指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../perf/dpsk.html">训练 DeepSeek 671b</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_context_parallel.html">Dynamic Context Parallelism（动态上下文并行）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/best_practices.html">Verl LLM（大语言模型）最佳实践（DAPO（解耦裁剪与动态采样策略优化）+ Qwen3-235B（通义千问模型））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/perf_tuning.html">性能调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/rollout_kv_offload.html">通过 Mooncake-Store 卸载 Rollout KV Cache</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../README_vllm0.8.html">升级到 vLLM（大模型推理引擎）&gt;= 0.8</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/device_tuning.html">RL（强化学习）所需硬件资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/verl_profiler_system.html">verl（大模型强化学习训练框架） Profiler System（性能剖析系统）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/nsight_profiling.html">verl（大模型强化学习训练框架） 中的 NVIDIA（英伟达） Nsight Systems（系统性能剖析工具）profiling（性能剖析）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/torch_profiling.html">verl（大模型强化学习训练框架） 中的 PyTorch（深度学习框架） Profiling（性能剖析）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">添加新模型</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">低精度</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../advance/checkpoint.html">使用 Checkpoint（检查点）支持容错训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rope.html">RoPE Scaling（旋转位置编码缩放）覆盖配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/attention_implementation.html">覆盖注意力实现</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/ppo_lora.html">支持 LoRA（低秩适配）的 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="multiturn.html">多轮 Rollout（轨迹采样）支持</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="multiturn.html#basic-configuration">基本配置</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multiturn.html#custom-tool-configuration">自定义工具配置</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multiturn.html#function-tool-configuration">Function Tool（函数工具）配置</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multiturn.html#multi-turn-tokenization">多轮 Tokenization（分词）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multiturn.html#handling-multi-modal-inputs-in-datasets">处理数据集中的多模态输入</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multiturn.html#gsm8k-multi-turn-training-performance">GSM8K 多轮训练性能</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="multiturn.html#search-tool-integration">搜索工具集成</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">搜索工具集成</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#introduction">简介</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#quick-reproduction">快速复现</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#custom-search-configuration">自定义搜索配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#notes">注意事项</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="multiturn.html#code-walkthrough">代码导读</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/placement.html">Ray（分布式计算框架）API（应用编程接口）设计教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dpo_extension.html">扩展到其他 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/grafana_prometheus.html">使用 Prometheus（指标采集系统）和 Grafana（监控可视化平台）监控 Rollout（策略采样生成）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/mtp.html">在 SFT（监督微调）/RL（强化学习）训练与推理中使用 MTP（多 token 预测）的指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/determinism.html">用于可复现 RL（强化学习）训练的完全确定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_turbo_backend.html">FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">硬件支持</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../hardware/multi_chip_support.html">多芯片支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ascend_tutorial/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/data.html">数据接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/single_controller.html">Single Controller（单控制器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/trainer.html">Trainer（训练器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/utils.html">工具函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">博客</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../blog/v0.7.html">verl（大模型强化学习训练框架） 0.7 发布博客</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">常见问题</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../faq/faq.html">常见问题</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">贡献</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/editing-agent-instructions.html">编辑 Agent Instructions（智能体指令）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发笔记</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="sandbox_fusion.html">Sandbox Fusion（代码沙箱服务）工具集成</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动端导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">verl</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="multiturn.html">多轮 Rollout（轨迹采样）支持</a></li>
+      <li class="breadcrumb-item active">搜索工具集成</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/sglang_multiturn/search_tool_example.rst.txt" rel="nofollow"> 查看原文源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="search-tool-integration">
+<h1>搜索工具集成<a class="headerlink" href="#search-tool-integration" title="Link to this heading"></a></h1>
+<p>最后更新： 05/09/2026.</p>
+<div class="admonition note">
+<p class="admonition-title">说明</p>
+<p>本指南使用的仓库内 <code class="docutils literal notranslate"><span class="pre">verl.tools.search_tool.SearchTool</span></code> 参考实现已移除。端到端 recipe（方案，含配置、检索服务器、训练脚本）仍可作为集成模式文档，但现在用户需提供 <code class="docutils literal notranslate"><span class="pre">SearchTool</span></code> 类（参见 <code class="xref py py-class docutils literal notranslate"><span class="pre">verl.tools.base_tool.BaseTool</span></code>）。</p>
+</div>
+<section id="introduction">
+<h2>简介<a class="headerlink" href="#introduction" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>我们在 Multi-Turn RL（多轮强化学习）添加搜索工具调用，模型可在 Actor rollout 发起检索请求，直接用结果训练。<strong>支持本地 dense retriever（稠密检索器）作为工具，也可集成自己的本地检索引擎。</strong></p></li>
+</ul>
+</section>
+<section id="quick-reproduction">
+<h2>快速复现<a class="headerlink" href="#quick-reproduction" title="Link to this heading"></a></h2>
+<section id="create-a-new-docker-container">
+<h3>创建新 Docker（容器平台） 容器<a class="headerlink" href="#create-a-new-docker-container" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-it<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--shm-size<span class="w"> </span>32g<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--gpus<span class="w"> </span>all<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-v<span class="w"> </span><span class="o">{</span>Huggingface-Cache-Path<span class="o">}</span>:/root/.cache<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--ipc<span class="o">=</span>host<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--network<span class="o">=</span>host<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--privileged<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--name<span class="w"> </span>sglang_<span class="o">{</span>your-name<span class="o">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>lmsysorg/sglang:dev<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>/bin/zsh
+</pre></div>
+</div>
+<p>退出后需重新启动容器时：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>start<span class="w"> </span>-i<span class="w"> </span>sglang_<span class="o">{</span>your-name<span class="o">}</span>
+</pre></div>
+</div>
+</section>
+<section id="update-python-and-configure-the-virtual-environment-using-uv">
+<h3>用 uv（Python 包与环境管理工具） 更新 Python 并配置虚拟环境<a class="headerlink" href="#update-python-and-configure-the-virtual-environment-using-uv" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>apt<span class="w"> </span>update
+apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>python3.10<span class="w"> </span>python3.10-venv
+
+<span class="c1"># Create a virtual environment</span>
+python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>~/.python/verl-multiturn-rollout
+
+<span class="c1"># Activate the virtual environment</span>
+<span class="nb">source</span><span class="w"> </span>~/.python/verl-multiturn-rollout/bin/activate
+
+<span class="c1"># Install uv</span>
+python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>uv
+</pre></div>
+</div>
+</section>
+<section id="install-verl-upstream">
+<h3>安装上游 verl（大模型强化学习训练框架）<a class="headerlink" href="#install-verl-upstream" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~
+git<span class="w"> </span>clone<span class="w"> </span>https://github.com/verl-project/verl.git
+<span class="nb">cd</span><span class="w"> </span>verl
+
+<span class="c1"># Install verl</span>
+python3<span class="w"> </span>-m<span class="w"> </span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>.
+python3<span class="w"> </span>-m<span class="w"> </span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>./requirements_sglang.txt
+
+<span class="c1"># Manually install flash-attn</span>
+python3<span class="w"> </span>-m<span class="w"> </span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>wheel
+python3<span class="w"> </span>-m<span class="w"> </span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>packaging
+python3<span class="w"> </span>-m<span class="w"> </span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>flash-attn<span class="w"> </span>--no-build-isolation<span class="w"> </span>--no-deps
+</pre></div>
+</div>
+</section>
+<section id="set-up-a-local-retrieval-engine">
+<h3>搭建本地检索引擎<a class="headerlink" href="#set-up-a-local-retrieval-engine" title="Link to this heading"></a></h3>
+<p>使用自己的本地检索服务可跳过。我们采用 search-R1 示例的本地 dense retriever，详细说明见 <a class="reference external" href="https://raw.githubusercontent.com/PeterGriffinJin/Search-R1/refs/heads/main/docs/retriever.md">searchR1
+docs</a>。简要步骤：</p>
+<ul class="simple">
+<li><p>GPU（图形处理器） 版本准确率与速度更高，每张 GPU 约占 5–7 GB 显存。</p></li>
+<li><p>CPU（中央处理器） 版本可用于简单测试，但检索精度较低，会降低训练性能。详情见 search-R1 的 <a class="reference external" href="https://github.com/PeterGriffinJin/Search-R1/blob/main/docs/retriever.md">retriever
+documentation</a>。</p></li>
+<li><p>建议用 Conda 安装 faiss-gpu=1.8.0，venv 可能报错。</p></li>
+</ul>
+<p><strong>注意</strong>：训练进程和本地检索服务使用两个独立 Python 环境。训练在 verl-multiturn-rollout 环境用 uv，检索器通过 conda 安装 <code class="docutils literal notranslate"><span class="pre">faiss-gpu</span></code>。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Download the Miniconda installer script</span>
+wget<span class="w"> </span>https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh<span class="w"> </span>-O<span class="w"> </span>~/miniconda.sh
+
+<span class="c1"># Install to $HOME/miniconda3 in batch mode</span>
+bash<span class="w"> </span>~/miniconda.sh<span class="w"> </span>-b<span class="w"> </span>-p<span class="w"> </span><span class="nv">$HOME</span>/miniconda3
+
+<span class="c1"># Activate conda (only in the current shell)</span>
+<span class="nb">eval</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span><span class="nv">$HOME</span>/miniconda3/bin/conda<span class="w"> </span>shell.bash<span class="w"> </span>hook<span class="k">)</span><span class="s2">"</span>
+
+<span class="c1"># (Optional) Add conda to your default shell startup</span>
+conda<span class="w"> </span>init
+
+<span class="c1"># Reload shell config</span>
+<span class="nb">source</span><span class="w"> </span>~/.bashrc
+
+<span class="c1"># Create and activate the retriever environment with Python 3.10</span>
+conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>retriever<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.10<span class="w"> </span>-y
+conda<span class="w"> </span>activate<span class="w"> </span>retriever
+
+<span class="c1"># Install PyTorch (with GPU support) and related libraries</span>
+conda<span class="w"> </span>install<span class="w"> </span><span class="nv">pytorch</span><span class="o">==</span><span class="m">2</span>.4.0<span class="w"> </span><span class="nv">torchvision</span><span class="o">==</span><span class="m">0</span>.19.0<span class="w"> </span><span class="nv">torchaudio</span><span class="o">==</span><span class="m">2</span>.4.0<span class="w"> </span>pytorch-cuda<span class="o">=</span><span class="m">12</span>.1<span class="w"> </span>-c<span class="w"> </span>pytorch<span class="w"> </span>-c<span class="w"> </span>nvidia<span class="w"> </span>-y
+
+<span class="c1"># Install other Python packages</span>
+pip<span class="w"> </span>install<span class="w"> </span>transformers<span class="w"> </span>datasets<span class="w"> </span>pyserini<span class="w"> </span>huggingface_hub
+
+<span class="c1"># Install the GPU version of faiss</span>
+conda<span class="w"> </span>install<span class="w"> </span>faiss-gpu<span class="o">=</span><span class="m">1</span>.8.0<span class="w"> </span>-c<span class="w"> </span>pytorch<span class="w"> </span>-c<span class="w"> </span>nvidia<span class="w"> </span>-y
+
+<span class="c1"># Install the API service framework</span>
+pip<span class="w"> </span>install<span class="w"> </span>uvicorn<span class="w"> </span>fastapi
+</pre></div>
+</div>
+</section>
+<section id="download-the-indexing-and-corpus">
+<h3>下载索引与语料<a class="headerlink" href="#download-the-indexing-and-corpus" title="Link to this heading"></a></h3>
+<p>本地检索文件较大，请准备足够磁盘空间。下载约 60–70 GB，解压后约 132 GB：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>retriever
+
+<span class="nv">save_path</span><span class="o">=</span>/the/path/to/save
+python<span class="w"> </span>examples/sglang_multiturn/search_r1_like/local_dense_retriever/download.py<span class="w"> </span>--save_path<span class="w"> </span><span class="nv">$save_path</span>
+cat<span class="w"> </span><span class="nv">$save_path</span>/part_*<span class="w"> </span>&gt;<span class="w"> </span><span class="nv">$save_path</span>/e5_Flat.index
+gzip<span class="w"> </span>-d<span class="w"> </span><span class="nv">$save_path</span>/wiki-18.jsonl.gz
+</pre></div>
+</div>
+</section>
+<section id="start-the-local-flat-e5-retrieval-server">
+<h3>启动本地 flat e5 检索服务器<a class="headerlink" href="#start-the-local-flat-e5-retrieval-server" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>首次启动下载模型并加载索引。</p></li>
+<li><p>除下载外，启动约需 1–2 分钟。</p></li>
+<li><p>启动后每 GPU 约用 5–7 GB 显存，其余用于多轮 RL 训练。</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>retriever
+
+<span class="nv">index_file</span><span class="o">=</span><span class="nv">$save_path</span>/e5_Flat.index
+<span class="nv">corpus_file</span><span class="o">=</span><span class="nv">$save_path</span>/wiki-18.jsonl
+<span class="nv">retriever_name</span><span class="o">=</span>e5
+<span class="nv">retriever_path</span><span class="o">=</span>intfloat/e5-base-v2
+
+python<span class="w"> </span>examples/sglang_multiturn/search_r1_like/local_dense_retriever/retrieval_server.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--index_path<span class="w"> </span><span class="nv">$index_file</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--corpus_path<span class="w"> </span><span class="nv">$corpus_file</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--topk<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--retriever_name<span class="w"> </span><span class="nv">$retriever_name</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--retriever_model<span class="w"> </span><span class="nv">$retriever_path</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--faiss_gpu
+</pre></div>
+</div>
+</section>
+<section id="set-up-wandb-api-key">
+<h3>设置 WANDB_API_KEY<a class="headerlink" href="#set-up-wandb-api-key" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">WANDB_API_KEY</span><span class="o">={</span>YOUR_WANDB_API_KEY<span class="o">}</span>
+
+<span class="c1"># Define a timestamp function</span>
+<span class="k">function</span><span class="w"> </span>now<span class="o">()</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span>date<span class="w"> </span><span class="s1">'+%Y-%m-%d-%H-%M'</span>
+<span class="o">}</span>
+</pre></div>
+</div>
+</section>
+<section id="preprocess-the-dataset">
+<h3><strong>预处理数据集</strong><a class="headerlink" href="#preprocess-the-dataset" title="Link to this heading"></a></h3>
+<blockquote>
+<div><p><strong>注意：</strong>以下数据处理和训练命令须在 verl-multiturn-rollout 环境运行。</p>
+</div></blockquote>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>examples/data_preprocess/preprocess_search_r1_dataset.py
+</pre></div>
+</div>
+</section>
+<section id="testing-on-8-x-h20">
+<h3>在 8 x H20 上测试<a class="headerlink" href="#testing-on-8-x-h20" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Ensure the now() function is defined</span>
+<span class="c1"># Create a logs directory</span>
+mkdir<span class="w"> </span>-p<span class="w"> </span>logs
+
+<span class="c1"># Set GPUs and run with a suitable log path</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">CUDA_VISIBLE_DEVICES</span><span class="o">=</span><span class="m">0</span>,1,2,3,4,5,6,7
+
+nohup<span class="w"> </span>bash<span class="w"> </span>examples/sglang_multiturn/search_r1_like/run_qwen2_5_3b_search_multiturn_fsdp.sh<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>trainer.experiment_name<span class="o">=</span>qwen2.5-3b-it_rm-searchR1-like-sgl-multiturn-<span class="k">$(</span>now<span class="k">)</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>&gt;<span class="w"> </span>logs/searchR1-like<span class="k">$(</span>now<span class="k">)</span>.log<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">&amp;</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="custom-search-configuration">
+<h2>自定义搜索配置<a class="headerlink" href="#custom-search-configuration" title="Link to this heading"></a></h2>
+<p>启用多轮推理，在配置设置以下字段：</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">actor_rollout_ref</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">rollout</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"sglang"</span>
+<span class="w">    </span><span class="nt">multi_turn</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">enable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+</pre></div>
+</div>
+<p>必须指定 <code class="docutils literal notranslate"><span class="pre">retrieval_service_url</span></code>，位于 <code class="docutils literal notranslate"><span class="pre">examples/sglang_multiturn/config/tool_config/search_tool_config.yaml</span></code> 中，并正确配置并发。并发详情参见 Sandbox Fusion 示例：</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">tools</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">class_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">verl.tools.search_tool.SearchTool</span>
+<span class="w">    </span><span class="nt">config</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">retrieval_service_url</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://127.0.0.1:8000/retrieve</span>
+<span class="w">      </span><span class="nt">num_workers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">120</span>
+<span class="w">      </span><span class="nt">rate_limit</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">120</span>
+<span class="w">      </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">30</span>
+</pre></div>
+</div>
+<p>检索器输入/输出格式如下。若服务参数匹配，仅修改 <code class="docutils literal notranslate"><span class="pre">retrieval_service_url</span></code>；也可在 <code class="docutils literal notranslate"><span class="pre">search_r1_like_utils.py</span></code> 自定义。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Input</span> <span class="nb">format</span><span class="p">:</span>
+<span class="p">{</span>
+  <span class="s2">"queries"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"What is Python?"</span><span class="p">,</span> <span class="s2">"Tell me about neural networks."</span><span class="p">],</span>
+  <span class="s2">"topk"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span>
+  <span class="s2">"return_scores"</span><span class="p">:</span> <span class="n">true</span>
+<span class="p">}</span>
+
+<span class="n">Output</span> <span class="nb">format</span> <span class="p">(</span><span class="n">when</span> <span class="n">return_scores</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">similarity</span> <span class="n">scores</span> <span class="n">are</span> <span class="n">returned</span><span class="p">):</span>
+<span class="p">{</span>
+    <span class="s2">"result"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">[</span>   <span class="c1"># Results for each query</span>
+            <span class="p">{</span>
+                <span class="s2">"document"</span><span class="p">:</span> <span class="n">doc</span><span class="p">,</span> <span class="s2">"score"</span><span class="p">:</span> <span class="n">score</span>
+            <span class="p">},</span>
+            <span class="c1"># ... more documents</span>
+        <span class="p">],</span>
+        <span class="c1"># ... results for other queries</span>
+    <span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="notes">
+<h2>注意事项<a class="headerlink" href="#notes" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>总训练约 27 小时；验证集很大（51 k），每次验证约 6000 s（因此默认 <code class="docutils literal notranslate"><span class="pre">val_before_train=False</span></code>）。</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="multiturn.html" class="btn btn-neutral float-left" title="Multi-turn Rollout Support" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../advance/placement.html" class="btn btn-neutral float-right" title="Ray API Design Tutorial" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024 ByteDance Seed Foundation MLSys Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

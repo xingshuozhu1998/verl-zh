@@ -1,0 +1,1056 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>多节点训练 &mdash; verl  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=27552b18" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/runllm-widget.js?v=53011e60"></script>
+      <script src="../_static/js/resizable-sidebar.js?v=5610fd81"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Ray Debug Tutorial" href="ray_debug_tutorial.html" />
+    <link rel="prev" title="Quickstart: PPO training on GSM8K dataset" href="quickstart.html" /> 
+<script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/start/multinode.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../chinese-font.css"><script defer src="../offline.js"></script></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            verl
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">快速开始</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="install.html">安装</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入门：在 GSM8K（小学数学题数据集）上进行 PPO（近端策略优化）训练</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">多节点训练</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#option-1-launch-manually">方案 1：手动启动</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#set-up-multinode-ray-cluster">搭建多节点 Ray（分布式计算框架）集群</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#submit-job-to-ray-cluster">向 Ray 集群提交作业</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#option-2-launch-via-skypilot-on-kubernetes-or-clouds">方案 2：通过 SkyPilot（跨云计算资源调度工具）在 Kubernetes（容器编排系统）或云平台上启动</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#step-1-setup-skypilot">步骤 1：配置 SkyPilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#step-2-prepare-dataset">步骤 2：准备数据集</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#step-3-submit-a-job-with-skypilot">步骤 3：使用 SkyPilot 提交作业</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#option-3-launch-via-slurm">方案 3：通过 Slurm（集群作业调度系统）启动</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#option-4-launch-via-dstack">方案 4：通过 dstack（计算资源与容器编排工具）启动</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#prerequisite">前置条件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#run-a-ray-cluster-task">运行 Ray 集群任务</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#submit-ray-jobs">提交 Ray 作业</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#how-to-debug">如何调试？</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#ray-distributed-debugger-vscode-extension-recommended">Ray Distributed Debugger（Ray 分布式调试器）VSCode 扩展（推荐）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#legacy-ray-debugger">旧版 Ray Debugger（Ray 调试器）</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#multi-node-training-on-amd-clusters">在 AMD（处理器与 GPU（图形处理器） 厂商）集群上进行多节点训练</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#slurm-script-sh">slurm_script.sh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#run-multi-node-training-with-above-slurm-script-sh">使用上述 slurm_script.sh 进行多节点训练</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ray_debug_tutorial.html">Ray（分布式计算框架）调试教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="more_resources.html">更多资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="agentic_rl.html">Agentic RL（智能体强化学习）训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">编程指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../extend_guide.html">如何扩展 verl（大模型强化学习训练框架）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hybrid_flow.html">HybridFlow（混合流）编程指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../single_controller.html">The Design of <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">数据准备</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/prepare_data.html">准备后训练数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/reward_function.html">为数据集实现奖励函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">配置</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/config.html">配置说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/skypilot_examples.html">SkyPilot（集群任务管理工具）示例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">算法</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../algo/ppo.html">Proximal Policy Optimization（近端策略优化，PPO（近端策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/grpo.html">Group Relative Policy Optimization（组相对策略优化，GRPO（组相对策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dapo.html">实践方案：Decoupled Clip and Dynamic Sampling Policy Optimization（解耦裁剪与动态采样策略优化，DAPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/spin.html">实践方案：Self-Play Fine-Tuning（自博弈微调，SPIN）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/sppo.html">实践方案：Self-Play Preference Optimization（自博弈偏好优化，SPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/entropy.html">实践方案：熵机制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opo.html">On-Policy RL（强化学习） with Optimal Reward Baseline（使用最优奖励基线的同策略强化学习，OPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/baseline.html">算法基线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/gpg.html">GPG：Group Policy Gradient（组策略梯度）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr.html">Rollout Correction（策略采样分布修正）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr_math.html">Mathematical Formulations of Rollout Correction Methods in <code class="docutils literal notranslate"><span class="pre">verl</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/otb.html">Optimal Token Baseline（最优词元基线，OTB）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dppo.html">Divergence Proximal Policy Optimization（散度近端策略优化，DPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opd.html">On-Policy Distillation（同策略蒸馏，OPD）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dro.html">Direct Reward Optimization（直接奖励优化）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/torchtitan_workers.html">TorchTitan（PyTorch（深度学习框架） 原生大模型训练框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/sglang_worker.html">SGLang（大模型推理与服务框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/trtllm_worker.html">TensorRT-LLM（大模型推理优化框架） 后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">性能调优指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../perf/dpsk.html">训练 DeepSeek 671b</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_context_parallel.html">Dynamic Context Parallelism（动态上下文并行）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/best_practices.html">Verl LLM（大语言模型）最佳实践（DAPO（解耦裁剪与动态采样策略优化）+ Qwen3-235B（通义千问模型））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/perf_tuning.html">性能调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/rollout_kv_offload.html">通过 Mooncake-Store 卸载 Rollout KV Cache</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../README_vllm0.8.html">升级到 vLLM（大模型推理引擎）&gt;= 0.8</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/device_tuning.html">RL（强化学习）所需硬件资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/verl_profiler_system.html">verl（大模型强化学习训练框架） Profiler System（性能剖析系统）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/nsight_profiling.html">verl（大模型强化学习训练框架） 中的 NVIDIA（英伟达） Nsight Systems（系统性能剖析工具）profiling（性能剖析）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/torch_profiling.html">verl（大模型强化学习训练框架） 中的 PyTorch（深度学习框架） Profiling（性能剖析）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">添加新模型</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">低精度</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/checkpoint.html">使用 Checkpoint（检查点）支持容错训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rope.html">RoPE Scaling（旋转位置编码缩放）覆盖配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/attention_implementation.html">覆盖注意力实现</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/ppo_lora.html">支持 LoRA（低秩适配）的 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/multiturn.html">多轮 Rollout（轨迹采样）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/placement.html">Ray（分布式计算框架）API（应用编程接口）设计教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dpo_extension.html">扩展到其他 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/grafana_prometheus.html">使用 Prometheus（指标采集系统）和 Grafana（监控可视化平台）监控 Rollout（策略采样生成）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/mtp.html">在 SFT（监督微调）/RL（强化学习）训练与推理中使用 MTP（多 token 预测）的指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/determinism.html">用于可复现 RL（强化学习）训练的完全确定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_turbo_backend.html">FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">硬件支持</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../hardware/multi_chip_support.html">多芯片支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ascend_tutorial/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/data.html">数据接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/single_controller.html">Single Controller（单控制器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/trainer.html">Trainer（训练器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/utils.html">工具函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">博客</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../blog/v0.7.html">verl（大模型强化学习训练框架） 0.7 发布博客</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">常见问题</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../faq/faq.html">常见问题</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">贡献</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/editing-agent-instructions.html">编辑 Agent Instructions（智能体指令）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发笔记</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/sandbox_fusion.html">Sandbox Fusion（代码沙箱服务）工具集成</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动端导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">verl</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">多节点训练</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/start/multinode.rst.txt" rel="nofollow"> 查看原文源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="multinode-training">
+<h1>多节点训练<a class="headerlink" href="#multinode-training" title="Link to this heading"></a></h1>
+<p>最后更新：07/29/2026。</p>
+<p>作者：<a class="reference external" href="https://github.com/wuxibin89">Xibin Wu</a>、<a class="reference external" href="https://yushengsu-thu.github.io/">Yusheng Su</a>。</p>
+<section id="option-1-launch-manually">
+<h2>方案 1：手动启动<a class="headerlink" href="#option-1-launch-manually" title="Link to this heading"></a></h2>
+<section id="set-up-multinode-ray-cluster">
+<h3>搭建多节点 Ray（分布式计算框架）集群<a class="headerlink" href="#set-up-multinode-ray-cluster" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>使用 <code class="docutils literal notranslate"><span class="pre">ray</span> <span class="pre">start</span> <span class="pre">--head</span> <span class="pre">--dashboard-host=0.0.0.0</span></code> 启动主节点，有两个地址需要关注：</p></li>
+</ol>
+<ul class="simple">
+<li><p>GCS（全局控制服务）地址：<code class="docutils literal notranslate"><span class="pre">ray</span> <span class="pre">start</span> <span class="pre">--address=&lt;address&gt;</span></code>，工作节点应连接到此地址。</p></li>
+<li><p>Dashboard（集群管理面板）地址：<code class="docutils literal notranslate"><span class="pre">&lt;address&gt;:8265</span></code>，应通过此地址向集群提交作业。</p></li>
+</ul>
+<img alt="https://github.com/eric-haibin-lin/verl-community/blob/main/docs/ray/head.png?raw=true" src="https://github.com/eric-haibin-lin/verl-community/blob/main/docs/ray/head.png?raw=true" />
+<ol class="arabic simple" start="2">
+<li><p>使用上面得到的 <code class="docutils literal notranslate"><span class="pre">ray</span> <span class="pre">start</span> <span class="pre">--address=&lt;address&gt;</span></code> 启动工作节点。</p></li>
+</ol>
+<img alt="https://github.com/eric-haibin-lin/verl-community/blob/main/docs/ray/worker.png?raw=true" src="https://github.com/eric-haibin-lin/verl-community/blob/main/docs/ray/worker.png?raw=true" />
+<ol class="arabic simple" start="3">
+<li><p>现在运行 <code class="docutils literal notranslate"><span class="pre">ray</span> <span class="pre">status</span></code>，应能看到集群中有 2 个节点。</p></li>
+</ol>
+<img alt="https://github.com/eric-haibin-lin/verl-community/blob/main/docs/ray/status.png?raw=true" src="https://github.com/eric-haibin-lin/verl-community/blob/main/docs/ray/status.png?raw=true" />
+<ol class="arabic simple" start="4">
+<li><p>此外，也可以使用上面得到的地址，在浏览器中访问 Dashboard。</p></li>
+</ol>
+<p><em>访问 Dashboard 可能需要配置防火墙规则；如果遇到问题，请联系网络管理员。</em></p>
+<img alt="https://github.com/eric-haibin-lin/verl-community/blob/main/docs/ray/overview.png?raw=true" src="https://github.com/eric-haibin-lin/verl-community/blob/main/docs/ray/overview.png?raw=true" />
+</section>
+<section id="submit-job-to-ray-cluster">
+<h3>向 Ray 集群提交作业<a class="headerlink" href="#submit-job-to-ray-cluster" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>使用上面得到的 Dashboard 地址，将 Ray 作业提交到集群。</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ray<span class="w"> </span>job<span class="w"> </span>submit<span class="w"> </span>--address<span class="o">=</span><span class="s2">"http://127.0.0.1:8265"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--runtime-env<span class="o">=</span>verl/trainer/runtime_env.yaml<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--no-wait<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>python3<span class="w"> </span>-m<span class="w"> </span>verl.trainer.main_ppo<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>trainer.n_gpus_per_node<span class="o">=</span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>trainer.nnodes<span class="o">=</span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>...
+</pre></div>
+</div>
+<img alt="https://github.com/eric-haibin-lin/verl-community/blob/main/docs/ray/submit.png?raw=true" src="https://github.com/eric-haibin-lin/verl-community/blob/main/docs/ray/submit.png?raw=true" />
+<ol class="arabic simple" start="2">
+<li><p>随后可以使用以下命令查看作业状态：</p></li>
+</ol>
+<ul class="simple">
+<li><p>ray job list：列出提交到集群的所有作业。</p></li>
+<li><p>ray job logs &lt;Submission ID&gt;：查询作业日志。</p></li>
+<li><p>ray job status &lt;Submission ID&gt;：查询作业状态。</p></li>
+<li><p>ray job stop &lt;Submission ID&gt;：请求停止作业。</p></li>
+<li><p>ray job list | grep submission_id | grep JobStatus | grep RUNNING | grep -oP ‘raysubmit_[^’'’”]+’ | head -n 1：获取正在运行的最新作业的提交 ID。</p></li>
+<li><p>ray job logs &lt;Submission ID&gt; –follow：在 ray job logs 命令中添加 <code class="docutils literal notranslate"><span class="pre">--follow</span></code> 参数，可持续输出日志。</p></li>
+</ul>
+<ol class="arabic simple" start="3">
+<li><p>也可以在 <code class="docutils literal notranslate"><span class="pre">/tmp/ray/session_latest/logs/</span></code> 中查看 driver（主控进程）/task（任务）/actor（有状态执行单元）的日志；driver 日志为 <code class="docutils literal notranslate"><span class="pre">job-driver-raysubmit_&lt;Submission</span> <span class="pre">ID&gt;.log</span></code>。</p></li>
+<li><p>我们强烈建议在多节点训练时通过 Dashboard 查看作业详情，因为它以更有条理的方式呈现作业信息。</p></li>
+</ol>
+<img alt="https://github.com/eric-haibin-lin/verl-community/blob/main/docs/ray/job.png?raw=true" src="https://github.com/eric-haibin-lin/verl-community/blob/main/docs/ray/job.png?raw=true" />
+<img alt="https://github.com/eric-haibin-lin/verl-community/blob/main/docs/ray/job_detail.png?raw=true" src="https://github.com/eric-haibin-lin/verl-community/blob/main/docs/ray/job_detail.png?raw=true" />
+</section>
+</section>
+<section id="option-2-launch-via-skypilot-on-kubernetes-or-clouds">
+<h2>方案 2：通过 SkyPilot（跨云计算资源调度工具）在 Kubernetes（容器编排系统）或云平台上启动<a class="headerlink" href="#option-2-launch-via-skypilot-on-kubernetes-or-clouds" title="Link to this heading"></a></h2>
+<div class="admonition note">
+<p class="admonition-title">说明</p>
+<p><a class="reference external" href="https://github.com/verl-project/verl/tree/main/examples/tutorial/skypilot">examples/tutorial/skypilot/</a> 目录提供可直接使用的 SkyPilot 示例配置：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">verl-ppo.yaml</span></code> —— 使用 GSM8K（小学数学题数据集）进行 PPO（近端策略优化）训练</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verl-grpo.yaml</span></code> —— 使用 MATH（数学问题数据集）进行 GRPO（组相对策略优化）训练</p></li>
+</ul>
+<p>Agent Loop（智能体循环）和工具使用训练见 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/examples/tutorial/agent_loop_get_started/agent_loop_tutorial.ipynb">Agent Loop tutorial</a>。目前该教程尚未提供预配置的 SkyPilot 任务。</p>
+<p>详细使用说明请参阅 <a class="reference external" href="https://github.com/verl-project/verl/tree/main/examples/tutorial/skypilot">SkyPilot examples README</a>。</p>
+</div>
+<section id="step-1-setup-skypilot">
+<h3>步骤 1：配置 SkyPilot<a class="headerlink" href="#step-1-setup-skypilot" title="Link to this heading"></a></h3>
+<p>SkyPilot 支持不同云平台，这里以 GCP（Google Cloud Platform，谷歌云平台）为例。<a class="reference external" href="https://docs.skypilot.co/en/latest/getting-started/installation.html">install skypilot</a></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-y<span class="w"> </span>-n<span class="w"> </span>sky<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.10
+conda<span class="w"> </span>activate<span class="w"> </span>sky
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"skypilot[gcp]"</span>
+
+conda<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>google-cloud-sdk
+gcloud<span class="w"> </span>init
+
+<span class="c1"># Run this if you don't have a credential file.</span>
+<span class="c1"># This will generate ~/.config/gcloud/application_default_credentials.json.</span>
+gcloud<span class="w"> </span>auth<span class="w"> </span>application-default<span class="w"> </span>login
+
+<span class="c1"># Check if the GCP credential is correctly setup.</span>
+sky<span class="w"> </span>check<span class="w"> </span>gcp
+</pre></div>
+</div>
+<img alt="https://github.com/yottalabsai/open-source/blob/main/static/verl/setup_skypilot.png?raw=true" src="https://github.com/yottalabsai/open-source/blob/main/static/verl/setup_skypilot.png?raw=true" />
+</section>
+<section id="step-2-prepare-dataset">
+<h3>步骤 2：准备数据集<a class="headerlink" href="#step-2-prepare-dataset" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/verl-project/verl.git
+<span class="nb">cd</span><span class="w"> </span>examples/data_preprocess
+python3<span class="w"> </span>gsm8k.py<span class="w"> </span>--local_save_dir<span class="w"> </span>~/data/gsm8k
+</pre></div>
+</div>
+</section>
+<section id="step-3-submit-a-job-with-skypilot">
+<h3>步骤 3：使用 SkyPilot 提交作业<a class="headerlink" href="#step-3-submit-a-job-with-skypilot" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>创建 SkyPilot YAML（配置文件格式）文件 <code class="docutils literal notranslate"><span class="pre">verl-cluster.yml</span></code>，内容如下：</p></li>
+</ol>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">workdir</span><span class="p">:</span> <span class="o">.</span>  <span class="n">will</span> <span class="n">sync</span> <span class="nb">all</span> <span class="n">the</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">current</span> <span class="nb">dir</span> <span class="n">to</span> <span class="n">the</span> <span class="n">remote</span> <span class="n">cluster</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">resources</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">accelerators</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">L4:1</span><span class="w"> </span><span class="c1"># every node has 1 L4 GPU</span>
+<span class="w">  </span><span class="nt">image_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker:verlai/verl:base-verl0.5-cu126-cudnn9.8-torch2.7.0-fa2.7.4</span>
+<span class="w">  </span><span class="nt">memory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">64+</span><span class="w">        </span><span class="c1"># every node has 64 GB memory</span>
+<span class="w">  </span><span class="nt">ports</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8265</span><span class="w">        </span><span class="c1"># expose port for ray dashboard</span>
+
+<span class="nt">num_nodes</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span><span class="w">         </span><span class="c1"># cluster size</span>
+
+<span class="c1"># --------------- Work Directory Synchronization (workdir) ---------------</span>
+<span class="c1"># Defines the local working directory to be synchronized to the remote cluster.</span>
+<span class="c1"># Here, '.' means synchronizing the directory where the sky submit command is currently run.</span>
+<span class="nt">workdir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.</span>
+
+<span class="c1"># --------------- (secrets) ---------------</span>
+<span class="nt">secrets</span><span class="p">:</span>
+<span class="w">  </span><span class="c1">## your wandb api key ##</span>
+<span class="w">  </span><span class="nt">WANDB_API_KEY</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+
+<span class="c1"># --------------- File Mounts/Data Upload (file_mounts) ---------------</span>
+<span class="c1"># If your dataset (gsm8k folder) is local, it needs to be uploaded to the remote cluster.</span>
+<span class="nt">file_mounts</span><span class="p">:</span>
+<span class="w">  </span><span class="c1"># Remote path (relative to remote user's home directory): Local path</span>
+<span class="w">  </span><span class="c1"># /remote/dir1/file: /local/dir1/file</span>
+<span class="w">  </span><span class="nt">data/gsm8k</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">~/data/gsm8k</span>
+
+<span class="c1"># --------------- Environment Setup (setup) ---------------</span>
+<span class="c1"># Commands run on each node of the remote cluster to set up the environment (e.g., install dependencies). These are run directly inside Docker.</span>
+<span class="nt">setup</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">  </span><span class="no">rm -rf verl</span>
+<span class="w">  </span><span class="no">git clone https://github.com/verl-project/verl.git</span>
+<span class="w">  </span><span class="no">cd verl</span>
+<span class="w">  </span><span class="no">pip3 install -v -e .[vllm]</span>
+
+<span class="c1"># --------------- Run Command (run) ---------------</span>
+<span class="c1"># The actual task commands to be executed on the remote cluster.</span>
+<span class="c1"># This script will first start the Ray cluster (different ray start commands are executed on Head and Worker nodes).</span>
+<span class="c1"># Then, your training script will only be run on the Head node (SKYPILOT_NODE_RANK == 0).</span>
+<span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">  </span><span class="no"># Get the Head node's IP and total number of nodes (environment variables injected by SkyPilot).</span>
+<span class="w">  </span><span class="no">head_ip=`echo "$SKYPILOT_NODE_IPS" | head -n1`</span>
+<span class="w">  </span><span class="no">num_nodes=`echo "$SKYPILOT_NODE_IPS" | wc -l` # Here num_nodes should be equal to 2.</span>
+
+<span class="w">  </span><span class="no"># login wandb</span>
+<span class="w">  </span><span class="no">python3 -c "import wandb; wandb.login(relogin=True, key='$WANDB_API_KEY')"</span>
+
+<span class="w">  </span><span class="no"># Start Ray based on node role (Head=0, Worker&gt;0).</span>
+<span class="w">  </span><span class="no"># This logic is a standard Ray cluster startup script.</span>
+<span class="w">  </span><span class="no">if [ "$SKYPILOT_NODE_RANK" == "0" ]; then</span>
+<span class="w">    </span><span class="no"># Head node starts Ray Head.</span>
+<span class="w">    </span><span class="no">echo "Starting Ray head node..."</span>
+<span class="w">    </span><span class="no"># Check if a Ray Head is already running to avoid duplicate starts.</span>
+<span class="w">    </span><span class="no">ps aux | grep ray | grep 6379 &amp;&gt; /dev/null ||  ray start --head --disable-usage-stats \</span>
+<span class="w">          </span><span class="no">--port=6379 \</span>
+<span class="w">          </span><span class="no">--dashboard-host=0.0.0.0 \</span>
+<span class="w">          </span><span class="no">--dashboard-port=8265</span>
+
+<span class="w">    </span><span class="no"># Wait for all worker nodes to join the cluster.</span>
+<span class="w">    </span><span class="no">while [ $(ray nodes | grep NODE_ID | wc -l) -lt $num_nodes ]; do</span>
+<span class="w">      </span><span class="no">echo "Waiting for all nodes to join... ($(ray nodes | grep NODE_ID | wc -l)/$num_nodes)"</span>
+<span class="w">      </span><span class="no">sleep 5</span>
+<span class="w">    </span><span class="no">done</span>
+
+<span class="w">    </span><span class="no"># Head node executes the training script.</span>
+<span class="w">    </span><span class="no">echo "Executing training script on head node..."</span>
+
+<span class="w">    </span><span class="no">python3 -m verl.trainer.main_ppo \</span>
+<span class="w">     </span><span class="no">data.train_files=data/gsm8k/train.parquet \</span>
+<span class="w">     </span><span class="no">data.val_files=data/gsm8k/test.parquet \</span>
+<span class="w">     </span><span class="no">data.train_batch_size=256 \</span>
+<span class="w">     </span><span class="no">data.max_prompt_length=512 \</span>
+<span class="w">     </span><span class="no">data.max_response_length=256 \</span>
+<span class="w">     </span><span class="no">actor_rollout_ref.model.path=Qwen/Qwen2.5-0.5B-Instruct \</span>
+<span class="w">     </span><span class="no">actor_rollout_ref.actor.optim.lr=1e-6 \</span>
+<span class="w">     </span><span class="no">actor_rollout_ref.actor.ppo_mini_batch_size=64 \</span>
+<span class="w">     </span><span class="no">actor_rollout_ref.actor.ppo_micro_batch_size_per_gpu=4 \</span>
+<span class="w">     </span><span class="no">actor_rollout_ref.rollout.log_prob_micro_batch_size_per_gpu=8 \</span>
+<span class="w">     </span><span class="no">actor_rollout_ref.rollout.tensor_model_parallel_size=1 \</span>
+<span class="w">     </span><span class="no">actor_rollout_ref.rollout.name=vllm \</span>
+<span class="w">     </span><span class="no">actor_rollout_ref.rollout.gpu_memory_utilization=0.4 \</span>
+<span class="w">     </span><span class="no">actor_rollout_ref.ref.log_prob_micro_batch_size_per_gpu=4 \</span>
+<span class="w">     </span><span class="no">critic.optim.lr=1e-5 \</span>
+<span class="w">     </span><span class="no">critic.model.path=Qwen/Qwen2.5-0.5B-Instruct \</span>
+<span class="w">     </span><span class="no">critic.ppo_micro_batch_size_per_gpu=4 \</span>
+<span class="w">     </span><span class="no">algorithm.kl_ctrl.kl_coef=0.001 \</span>
+<span class="w">     </span><span class="no">trainer.logger=['console','wandb'] \</span>
+<span class="w">     </span><span class="no">trainer.val_before_train=False \</span>
+<span class="w">     </span><span class="no">trainer.default_hdfs_dir=null \</span>
+<span class="w">     </span><span class="no">trainer.n_gpus_per_node=1 \</span>
+<span class="w">     </span><span class="no">trainer.nnodes=2 \</span>
+<span class="w">     </span><span class="no">trainer.save_freq=20 \</span>
+<span class="w">     </span><span class="no">trainer.test_freq=20 \</span>
+<span class="w">     </span><span class="no">trainer.total_epochs=2 \</span>
+<span class="w">     </span><span class="no">trainer.project_name=verl_examples \</span>
+<span class="w">     </span><span class="no">trainer.experiment_name=experiment_name_gsm8k</span>
+
+<span class="w">  </span><span class="no">else</span>
+<span class="w">    </span><span class="no"># Wait for Ray Head to start.</span>
+<span class="w">    </span><span class="no">sleep 10 # Increase waiting time to ensure Head finishes starting.</span>
+<span class="w">    </span><span class="no"># Worker node starts Ray Worker.</span>
+<span class="w">    </span><span class="no">echo "Starting Ray worker node..."</span>
+
+<span class="w">    </span><span class="no"># Check if a Ray Worker is already running to avoid duplicate starts.</span>
+<span class="w">    </span><span class="no">ps aux | grep ray | grep $head_ip:6379 &amp;&gt; /dev/null || ray start --address $head_ip:6379 --disable-usage-stats</span>
+
+<span class="w">    </span><span class="no"># Add sleep to after `ray start` to give ray enough time to daemonize</span>
+<span class="w">    </span><span class="no">sleep 5 # Ensure Worker successfully connects to Head.</span>
+<span class="w">  </span><span class="no">fi</span>
+
+<span class="w">  </span><span class="no"># No commands are added to the Worker node here; the Worker's main task is to start Ray and wait for the Head node to assign tasks.</span>
+<span class="w">  </span><span class="no">echo "Node setup and Ray start script finished for rank $SKYPILOT_NODE_RANK."</span>
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">WANDB_API_KEY</span><span class="o">=</span>&lt;your-wandb-api-key&gt;
+sky<span class="w"> </span>launch<span class="w"> </span>-c<span class="w"> </span>verl<span class="w"> </span>--secret<span class="w"> </span>WANDB_API_KEY<span class="w"> </span>verl-cluster.yml
+</pre></div>
+</div>
+<img alt="https://github.com/yottalabsai/open-source/blob/main/static/verl/running_job.png?raw=true" src="https://github.com/yottalabsai/open-source/blob/main/static/verl/running_job.png?raw=true" />
+<img alt="https://github.com/yottalabsai/open-source/blob/main/static/verl/running_job_1.png?raw=true" src="https://github.com/yottalabsai/open-source/blob/main/static/verl/running_job_1.png?raw=true" />
+<img alt="https://github.com/yottalabsai/open-source/blob/main/static/verl/finished.png?raw=true" src="https://github.com/yottalabsai/open-source/blob/main/static/verl/finished.png?raw=true" />
+<p><strong>查看 GCP 上的集群</strong></p>
+<img alt="https://github.com/yottalabsai/open-source/blob/main/static/verl/gcp_instances.png?raw=true" src="https://github.com/yottalabsai/open-source/blob/main/static/verl/gcp_instances.png?raw=true" />
+<p><strong>查看 Ray Dashboard</strong></p>
+<p>通过 GCP 主节点，可以在 RAY Dashboard 上看到集群：</p>
+<p><code class="docutils literal notranslate"><span class="pre">`console</span>
+<span class="pre">$</span> <span class="pre">sky</span> <span class="pre">status</span> <span class="pre">--endpoint</span> <span class="pre">8265</span> <span class="pre">verl</span>
+<span class="pre">1.2.3.4:8265</span>
+<span class="pre">`</span></code></p>
+<img alt="https://github.com/yottalabsai/open-source/blob/main/static/verl/ray_dashboard_overview.png?raw=true" src="https://github.com/yottalabsai/open-source/blob/main/static/verl/ray_dashboard_overview.png?raw=true" />
+<img alt="https://github.com/yottalabsai/open-source/blob/main/static/verl/ray_dashboard_jobs.png?raw=true" src="https://github.com/yottalabsai/open-source/blob/main/static/verl/ray_dashboard_jobs.png?raw=true" />
+<img alt="https://github.com/yottalabsai/open-source/blob/main/static/verl/ray_dashboard_cluster.png?raw=true" src="https://github.com/yottalabsai/open-source/blob/main/static/verl/ray_dashboard_cluster.png?raw=true" />
+<p><strong>查看模型的 checkpoint（训练检查点）</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># login the head node</span>
+ssh<span class="w"> </span>verl
+<span class="c1"># The global step will vary. Find the correct path from the training logs.</span>
+<span class="nb">cd</span><span class="w"> </span>~/sky_workdir/checkpoints/verl_examples/gsm8k/
+<span class="c1"># Then list contents to find the checkpoint, e.g.:</span>
+ls<span class="w"> </span>-R<span class="w"> </span>.
+</pre></div>
+</div>
+<img alt="https://github.com/yottalabsai/open-source/blob/main/static/verl/saved_model.png?raw=true" src="https://github.com/yottalabsai/open-source/blob/main/static/verl/saved_model.png?raw=true" />
+</section>
+</section>
+<section id="option-3-launch-via-slurm">
+<h2>方案 3：通过 Slurm（集群作业调度系统）启动<a class="headerlink" href="#option-3-launch-via-slurm" title="Link to this heading"></a></h2>
+<p>Ray 提供 <a class="reference external" href="https://docs.ray.io/en/latest/cluster/vms/user-guides/community/slurm.html">this</a> 官方教程，介绍在 Slurm 上启动 Ray 集群。我们已按以下步骤在 Slurm 集群的多节点设置中验证 <a class="reference internal" href="../examples/gsm8k_example.html"><span class="doc">GSM8K example</span></a>。</p>
+<p>1. [可选] 若集群支持 <a class="reference external" href="https://apptainer.org/docs/user/main/">Apptainer or Singularity</a> 且希望使用，可将 verl（大模型强化学习训练框架） Docker（容器平台） 镜像转为 Apptainer 镜像。也可用集群可用的包管理器搭建环境，或采用其他可用容器运行时（如通过 <a class="reference external" href="https://slurm.schedmd.com/containers.html">Slurm’s OCI support</a>）。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>apptainer<span class="w"> </span>pull<span class="w"> </span>/your/dest/dir/vemlp-th2.4.0-cu124-vllm0.6.3-ray2.10-te1.7-v0.0.3.sif<span class="w"> </span>docker://verlai/verl:vemlp-th2.4.0-cu124-vllm0.6.3-ray2.10-te1.7-v0.0.3
+</pre></div>
+</div>
+<ol class="arabic" start="2">
+<li><p>按 <a class="reference internal" href="../examples/gsm8k_example.html"><span class="doc">GSM8K example</span></a> 准备数据集和模型检查点。</p></li>
+<li><p>将 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/examples/tutorial/slurm/ray_on_slurm.slurm">examples/tutorial/slurm/ray_on_slurm.slurm</a> 修改为集群实际信息。</p>
+<p>在具有多个网络接口的集群上，主机名解析可能选中管理网络，而非高速互联网络。设置 <code class="docutils literal notranslate"><span class="pre">RAY_NETWORK_INTERFACE</span></code>，即可让示例在每个节点上解析该接口的 IPv4 地址，并将 Ray 主节点与工作节点都显式绑定到该接口：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">RAY_NETWORK_INTERFACE</span><span class="o">=</span>ib0<span class="w"> </span>sbatch<span class="w"> </span>examples/tutorial/slurm/ray_on_slurm.slurm
+</pre></div>
+</div>
+<p>该接口名称必须在每个分配到的节点上都存在。此设置仅控制 Ray 的网络接口。分布式通信后端可能还需要各自的接口设置，例如：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">GLOO_SOCKET_IFNAME</span><span class="o">=</span>ib0
+<span class="nb">export</span><span class="w"> </span><span class="nv">NCCL_SOCKET_IFNAME</span><span class="o">=</span>ib0
+</pre></div>
+</div>
+</li>
+<li><p>用 <cite>sbatch</cite> 向 Slurm 集群提交作业脚本。</p></li>
+</ol>
+<p>Slurm 集群配置可能不同。遇到问题时，请参阅 Ray 的 <a class="reference external" href="https://docs.ray.io/en/latest/cluster/vms/user-guides/community/slurm.html">Slurm user guide</a> 了解常见注意事项。</p>
+<p>若修改 Slurm 资源规格，请确保必要时更新作业脚本中的环境变量。</p>
+</section>
+<section id="option-4-launch-via-dstack">
+<h2>方案 4：通过 dstack（计算资源与容器编排工具）启动<a class="headerlink" href="#option-4-launch-via-dstack" title="Link to this heading"></a></h2>
+<p><a class="reference external" href="https://github.com/dstackai/dstack">dstackai/dstack</a> 是开源容器编排工具，可以简化跨云平台及本地部署环境的分布式训练，无需使用 K8S（Kubernetes 的简称）或 Slurm。</p>
+<section id="prerequisite">
+<h3>前置条件<a class="headerlink" href="#prerequisite" title="Link to this heading"></a></h3>
+<p>dstack 完成 <a class="reference external" href="https://dstack.ai/docs/installation">installed</a> 后，使用 <code class="docutils literal notranslate"><span class="pre">dstack</span> <span class="pre">init</span></code> 将目录初始化为一个仓库。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>myproject<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>myproject
+dstack<span class="w"> </span>init
+</pre></div>
+</div>
+<p><strong>创建 fleet（计算资源集群）</strong></p>
+<p>提交分布式训练作业之前，先创建一个 <cite>dstack</cite> <a class="reference external" href="https://dstack.ai/docs/concepts/fleets">fleet</a>。</p>
+</section>
+<section id="run-a-ray-cluster-task">
+<h3>运行 Ray 集群任务<a class="headerlink" href="#run-a-ray-cluster-task" title="Link to this heading"></a></h3>
+<p>创建 fleet 后，定义一个 Ray 集群任务，例如写入 <code class="docutils literal notranslate"><span class="pre">ray-cluster.dstack.yml</span></code>：</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">task</span>
+<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ray-verl-cluster</span>
+
+<span class="nt">nodes</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+
+<span class="nt">env</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">WANDB_API_KEY</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PYTHONUNBUFFERED=1</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7</span>
+
+<span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">verlai/verl:app-verl0.6-transformers4.56.1-sglang0.5.2-mcore0.13.0-te2.2</span>
+<span class="nt">commands</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">git clone https://github.com/verl-project/verl</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cd verl</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pip install --no-deps -e .</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pip install hf_transfer hf_xet</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">if [ $DSTACK_NODE_RANK = 0 ]; then</span>
+<span class="w">        </span><span class="l l-Scalar l-Scalar-Plain">python3 examples/data_preprocess/gsm8k.py --local_save_dir ~/data/gsm8k</span>
+<span class="w">        </span><span class="l l-Scalar l-Scalar-Plain">python3 -c "import transformers; transformers.pipeline('text-generation', model='Qwen/Qwen2.5-7B-Instruct')"</span>
+<span class="w">        </span><span class="l l-Scalar l-Scalar-Plain">ray start --head --port=6379;</span>
+<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">else</span>
+<span class="w">        </span><span class="l l-Scalar l-Scalar-Plain">ray start --address=$DSTACK_MASTER_NODE_IP:6379</span>
+<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">fi</span>
+
+<span class="c1"># Expose Ray dashboard port</span>
+<span class="nt">ports</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8265</span>
+
+<span class="nt">resources</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">gpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">80GB:8</span>
+<span class="w">    </span><span class="nt">shm_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">128GB</span>
+
+<span class="c1"># Save checkpoints on the instance</span>
+<span class="nt">volumes</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/checkpoints:/checkpoints</span>
+</pre></div>
+</div>
+<p>此时通过 <cite>dstack apply</cite> 运行任务，会自动将 Ray 的 Dashboard 端口转发到 <cite>localhost:8265</cite>。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dstack<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>ray-cluster.dstack.yml
+</pre></div>
+</div>
+<p>只要 <cite>dstack apply</cite> 仍保持连接，就可以通过 <cite>localhost:8265</cite> 提交 Ray 作业并执行。</p>
+</section>
+<section id="submit-ray-jobs">
+<h3>提交 Ray 作业<a class="headerlink" href="#submit-ray-jobs" title="Link to this heading"></a></h3>
+<p>提交 Ray 作业之前，请确保已在本地安装 <cite>ray</cite>：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>ray
+</pre></div>
+</div>
+<p>现在可以向位于 <code class="docutils literal notranslate"><span class="pre">localhost:8265</span></code> 的 Ray 集群提交训练作业：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nv">RAY_ADDRESS</span><span class="o">=</span>http://localhost:8265
+$<span class="w"> </span>ray<span class="w"> </span>job<span class="w"> </span>submit<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>verl.trainer.main_ppo<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>data.train_files<span class="o">=</span>/root/data/gsm8k/train.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>data.val_files<span class="o">=</span>/root/data/gsm8k/test.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>data.train_batch_size<span class="o">=</span><span class="m">256</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>data.max_prompt_length<span class="o">=</span><span class="m">512</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>data.max_response_length<span class="o">=</span><span class="m">256</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>actor_rollout_ref.model.path<span class="o">=</span>Qwen/Qwen2.5-7B-Instruct<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>actor_rollout_ref.actor.optim.lr<span class="o">=</span>1e-6<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>actor_rollout_ref.actor.ppo_mini_batch_size<span class="o">=</span><span class="m">64</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>actor_rollout_ref.actor.ppo_micro_batch_size_per_gpu<span class="o">=</span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>actor_rollout_ref.rollout.log_prob_micro_batch_size_per_gpu<span class="o">=</span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>actor_rollout_ref.rollout.tensor_model_parallel_size<span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>actor_rollout_ref.rollout.gpu_memory_utilization<span class="o">=</span><span class="m">0</span>.4<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>actor_rollout_ref.ref.log_prob_micro_batch_size_per_gpu<span class="o">=</span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>critic.optim.lr<span class="o">=</span>1e-5<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>critic.model.path<span class="o">=</span>Qwen/Qwen2.5-7B-Instruct<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>critic.ppo_micro_batch_size_per_gpu<span class="o">=</span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>algorithm.kl_ctrl.kl_coef<span class="o">=</span><span class="m">0</span>.001<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>trainer.project_name<span class="o">=</span>ppo_training<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>trainer.experiment_name<span class="o">=</span>qwen-2.5-7B<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>trainer.val_before_train<span class="o">=</span>False<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>trainer.n_gpus_per_node<span class="o">=</span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>trainer.nnodes<span class="o">=</span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>trainer.default_local_dir<span class="o">=</span>/checkpoints<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>trainer.save_freq<span class="o">=</span><span class="m">10</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>trainer.test_freq<span class="o">=</span><span class="m">10</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>trainer.total_epochs<span class="o">=</span><span class="m">15</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tee<span class="w"> </span>verl_demo.log<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>trainer.resume_mode<span class="o">=</span>disable
+</pre></div>
+</div>
+<p>有关 <cite>dstack</cite> 工作原理的更多信息，请参阅其 <a class="reference external" href="https://dstack.ai/docs">documentation</a>。</p>
+</section>
+</section>
+<section id="how-to-debug">
+<h2>如何调试？<a class="headerlink" href="#how-to-debug" title="Link to this heading"></a></h2>
+<section id="ray-distributed-debugger-vscode-extension-recommended">
+<h3>Ray Distributed Debugger（Ray 分布式调试器）VSCode 扩展（推荐）<a class="headerlink" href="#ray-distributed-debugger-vscode-extension-recommended" title="Link to this heading"></a></h3>
+<ol class="arabic">
+<li><p>从 Ray 2.39 开始，Anyscale（Ray 的开发与服务公司）推出了 <a class="reference external" href="https://docs.ray.io/en/latest/ray-observability/ray-distributed-debugger.html">Ray Distributed Debugger</a> VSCode（代码编辑器）扩展。请按该扩展的安装说明进行操作，然后使用之前获得的 Dashboard URL（地址）添加集群。</p>
+<img alt="Ray Distributed Debugger VSCode extension screenshot" src="https://github.com/eric-haibin-lin/verl-community/blob/main/docs/ray/debugger.png?raw=true" />
+</li>
+<li><p>前置条件。</p>
+<p>确保已安装以下软件（详情请参阅该扩展的 README）：</p>
+<ul class="simple">
+<li><p>Visual Studio Code</p></li>
+<li><p><cite>ray[default]</cite> &gt;= 2.9.1</p></li>
+<li><p><cite>debugpy</cite> &gt;= 1.8.0</p></li>
+</ul>
+<img alt="VSCode with Ray prerequisites" src="https://github.com/aoshen524/verl/blob/main/docs/start/c7098b755ff689859837773a916c857.png?raw=true" />
+</li>
+<li><p>环境变量。</p>
+<p>要启用 post-mortem debugging（进程异常后的现场调试），请设置：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">RAY_DEBUG_POST_MORTEM</span><span class="o">=</span><span class="m">1</span>
+</pre></div>
+</div>
+<div class="important admonition">
+<p class="admonition-title">说明</p>
+<p>启动 Ray 前，请务必移除以下旧版标志：</p>
+<ul class="simple">
+<li><p><cite>RAY_DEBUG=legacy</cite></p></li>
+<li><p><cite>–ray-debugger-external</cite></p></li>
+</ul>
+</div>
+</li>
+<li><p>配置断点：在代码中设置 breakpoint()，并将作业提交到集群。随后，该扩展会显示断点信息。</p>
+<ol class="arabic simple">
+<li><p>在远程函数中插入 <cite>breakpoint()</cite> 调用。</p></li>
+<li><p>将作业提交到集群。</p></li>
+</ol>
+<p>该扩展会检测活动断点，并在 VSCode 中显示。</p>
+<img alt="Detected breakpoint in VSCode" src="https://github.com/aoshen524/verl/blob/main/docs/start/4ddad74395c79a1402331c0ce73316f.png?raw=true" />
+<p><strong>注意：</strong>仅支持在使用 <cite>@ray.remote</cite> 装饰的函数内部设置断点。</p>
+</li>
+<li><p>启动调试器。</p>
+<p>直接从命令行运行作业（不要使用 <cite>launch.json</cite>）：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>job.py
+</pre></div>
+</div>
+</li>
+<li><p>连接到断点。</p></li>
+</ol>
+<blockquote>
+<div><p>进程触发第一个 <cite>breakpoint()</cite> 后，点击 VSCode 侧栏中的 Ray Distributed Debugger 图标以连接调试器。</p>
+<blockquote>
+<div><img alt="Attaching VSCode debugger to Ray process" src="https://github.com/aoshen524/verl/blob/main/docs/start/4ddad74395c79a1402331c0ce73316f.png?raw=true" />
+</div></blockquote>
+</div></blockquote>
+<ol class="arabic" start="7">
+<li><p>使用多个 breakpoint() 进行调试。</p>
+<p>对于后续每个任务，先断开当前调试会话，再次点击扩展图标，连接到下一个断点。</p>
+<img alt="Disconnecting and reconnecting the debugger" src="https://github.com/aoshen524/verl/blob/main/docs/start/6e83c910a62c82fecb89c6619e001cd.png?raw=true" />
+</li>
+</ol>
+</section>
+<section id="legacy-ray-debugger">
+<h3>旧版 Ray Debugger（Ray 调试器）<a class="headerlink" href="#legacy-ray-debugger" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Ray 内置了一个旧版 <a class="reference external" href="https://docs.ray.io/en/latest/ray-observability/user-guides/debug-apps/ray-debugging.html">debugger</a>，可用于调试分布式应用。要启用调试器，请使用 <code class="docutils literal notranslate"><span class="pre">RAY_DEBUG=legacy</span></code> 和 <code class="docutils literal notranslate"><span class="pre">--ray-debugger-external</span></code> 启动 Ray 集群。</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># start head node</span>
+<span class="nv">RAY_DEBUG</span><span class="o">=</span>legacy<span class="w"> </span>ray<span class="w"> </span>start<span class="w"> </span>--head<span class="w"> </span>--dashboard-host<span class="o">=</span><span class="m">0</span>.0.0.0<span class="w"> </span>--ray-debugger-external
+<span class="c1"># start worker node</span>
+<span class="nv">RAY_DEBUG</span><span class="o">=</span>legacy<span class="w"> </span>ray<span class="w"> </span>start<span class="w"> </span>--address<span class="o">=</span><span class="s1">'10.124.46.192:6379'</span><span class="w"> </span>--ray-debugger-external
+</pre></div>
+</div>
+<ol class="arabic simple" start="2">
+<li><p>在代码中设置断点并将作业提交到集群。然后运行 <code class="docutils literal notranslate"><span class="pre">ray</span> <span class="pre">debug</span></code>，等待断点触发：</p></li>
+</ol>
+<img alt="https://github.com/eric-haibin-lin/verl-community/blob/main/docs/ray/legacy.png?raw=true" src="https://github.com/eric-haibin-lin/verl-community/blob/main/docs/ray/legacy.png?raw=true" />
+</section>
+</section>
+<section id="multi-node-training-on-amd-clusters">
+<h2>在 AMD（处理器与 GPU（图形处理器） 厂商）集群上进行多节点训练<a class="headerlink" href="#multi-node-training-on-amd-clusters" title="Link to this heading"></a></h2>
+<p>如果要在 AMD 集群上，通过 slurm 使用 Docker（容器平台）/Podman（容器引擎）容器执行多节点训练，可以使用以下脚本。</p>
+<p>使用 AMD GPU（图形处理器）运行 verl 时如遇到问题，请联系 <a class="reference external" href="https://yushengsu-thu.github.io/">Yusheng Su</a>。</p>
+<div class="admonition note">
+<p class="admonition-title">说明</p>
+<ol class="arabic simple">
+<li><p>以下脚本需要使用 <code class="docutils literal notranslate"><span class="pre">podman</span></code> 或 <code class="docutils literal notranslate"><span class="pre">docker</span></code>。我们稍后会发布 apptainer（面向科学计算的容器工具）脚本。</p></li>
+<li><p>如果要使用 <code class="docutils literal notranslate"><span class="pre">podman</span></code>，只需将以下脚本中的 <code class="docutils literal notranslate"><span class="pre">docker</span></code> 替换为 <code class="docutils literal notranslate"><span class="pre">podman</span></code>。</p></li>
+</ol>
+</div>
+<p>该脚本包含以下步骤：</p>
+<ol class="arabic simple">
+<li><p>SLURM 配置</p></li>
+<li><p>环境配置</p></li>
+<li><p>Docker/Podman 容器配置</p></li>
+<li><p>Ray 集群初始化</p></li>
+<li><p>数据预处理</p></li>
+<li><p>模型配置</p></li>
+<li><p>启动训练</p></li>
+</ol>
+<section id="slurm-script-sh">
+<h3>slurm_script.sh<a class="headerlink" href="#slurm-script-sh" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="ch">#!/bin/bash</span>
+
+<span class="c1">#SBATCH --job-name=verl-ray-on-slurm</span>
+<span class="c1">#SBATCH --nodes=2</span>
+<span class="c1">#SBATCH --ntasks-per-node=2</span>
+<span class="c1">#SBATCH --mem=200G</span>
+<span class="c1">#SBATCH --time=30-00:00:00</span>
+<span class="c1">#SBATCH --gpus-per-node=8</span>
+<span class="c1">#SBATCH --cpus-per-task=28</span>
+<span class="c1">#SBATCH --output=../verl_log/slurm-%j.out</span>
+<span class="c1">#SBATCH --error=../verl_log/slurm-%j.err</span>
+<span class="c1">#SBATCH --nodelist=gpu-[0,1]</span>
+
+
+<span class="c1"># load necessary modules</span>
+<span class="c1">### Run this setup</span>
+<span class="c1"># [Cluster]: Use docker</span>
+<span class="c1"># docker pull docker.io/rocm/vllm:rocm6.2_mi300_ubuntu20.04_py3.9_vllm_0.6.4</span>
+
+
+<span class="c1">##########################################################################</span>
+<span class="c1">###The following setting should be set in different project and cluster###</span>
+<span class="c1">##########################################################################</span>
+
+<span class="c1">### Project</span>
+<span class="nv">CONTAINER_NAME</span><span class="o">=</span><span class="s2">"multinode_verl_training"</span>
+<span class="nv">IMG</span><span class="o">=</span><span class="s2">"verl.rocm"</span>
+<span class="nv">DOCKERFILE</span><span class="o">=</span><span class="s2">"docker/rocm/Dockerfile.rocm"</span>
+<span class="c1"># echo $PWD</span>
+<span class="nv">verl_workdir</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">HOME</span><span class="si">}</span><span class="s2">/projects/verl_upstream"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">TRANSFORMERS_CACHE</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">HOME</span><span class="si">}</span><span class="s2">/.cache/huggingface"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">HF_HOME</span><span class="o">=</span><span class="nv">$TRANSFORMERS_CACHE</span>
+
+<span class="c1">### Cluster Network Setting</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">NCCL_DEBUG</span><span class="o">=</span>TRACE
+<span class="nb">export</span><span class="w"> </span><span class="nv">GPU_MAX_HW_QUEUES</span><span class="o">=</span><span class="m">2</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">TORCH_NCCL_HIGH_PRIORITY</span><span class="o">=</span><span class="m">1</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">NCCL_CHECKS_DISABLE</span><span class="o">=</span><span class="m">1</span>
+<span class="c1"># export NCCL_IB_HCA=rdma0,rdma1,rdma2,rdma3,rdma4,rdma5,rdma6,rdma7</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">NCCL_IB_HCA</span><span class="o">=</span>mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
+<span class="nb">export</span><span class="w"> </span><span class="nv">NCCL_IB_GID_INDEX</span><span class="o">=</span><span class="m">3</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">NCCL_CROSS_NIC</span><span class="o">=</span><span class="m">0</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">CUDA_DEVICE_MAX_CONNECTIONS</span><span class="o">=</span><span class="m">1</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">NCCL_PROTO</span><span class="o">=</span>Simple
+<span class="nb">export</span><span class="w"> </span><span class="nv">RCCL_MSCCL_ENABLE</span><span class="o">=</span><span class="m">0</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">TOKENIZERS_PARALLELISM</span><span class="o">=</span><span class="nb">false</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">HSA_NO_SCRATCH_RECLAIM</span><span class="o">=</span><span class="m">1</span>
+<span class="c1">##########################################################################</span>
+
+<span class="c1">### For rocm and training script</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">HIP_VISIBLE_DEVICES</span><span class="o">=</span><span class="m">0</span>,1,2,3,4,5,6,7
+<span class="nb">export</span><span class="w"> </span><span class="nv">ROCR_VISIBLE_DEVICES</span><span class="o">=</span><span class="nv">$HIP_VISIBLE_DEVICES</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">CUDA_VISIBLE_DEVICES</span><span class="o">=</span><span class="nv">$HIP_VISIBLE_DEVICES</span>
+
+
+<span class="c1"># Build and launch the Docker container</span>
+srun<span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+<span class="s2">    # Exit on any error</span>
+<span class="s2">    set -e</span>
+
+<span class="s2">    # Clean up dangling images (images with &lt;none&gt; tag)</span>
+<span class="s2">    docker image prune -f</span>
+
+<span class="s2">    # Need to pull the docker first</span>
+<span class="s2">    docker pull docker.io/rocm/vllm:rocm6.2_mi300_ubuntu20.04_py3.9_vllm_0.6.4</span>
+
+<span class="s2">    if ! docker images --format "</span><span class="o">{{</span>.Repository<span class="o">}}</span>:<span class="o">{{</span>.Tag<span class="o">}}</span><span class="s2">" | grep -q "</span><span class="si">${</span><span class="nv">IMG</span><span class="si">}</span><span class="s2">"; then</span>
+<span class="s2">        echo \"Building </span><span class="si">${</span><span class="nv">IMG</span><span class="si">}</span><span class="s2"> image...\"</span>
+<span class="s2">        docker build -f \"</span><span class="si">${</span><span class="nv">DOCKERFILE</span><span class="si">}</span><span class="s2">\" -t \"</span><span class="si">${</span><span class="nv">IMG</span><span class="si">}</span><span class="s2">\" .</span>
+<span class="s2">    else</span>
+<span class="s2">        echo \"</span><span class="si">${</span><span class="nv">IMG</span><span class="si">}</span><span class="s2"> image already exists, skipping build\"</span>
+<span class="s2">    fi</span>
+
+<span class="s2">    # Removing old container if exists</span>
+<span class="s2">    docker rm \"</span><span class="si">${</span><span class="nv">CONTAINER_NAME</span><span class="si">}</span><span class="s2">\" 2&gt;/dev/null || true</span>
+
+<span class="s2">    # Checking network devices</span>
+<span class="s2">    ibdev2netdev</span>
+
+<span class="s2">    # Launch the docker</span>
+<span class="s2">    docker run --rm -d \</span>
+<span class="s2">    -e HYDRA_FULL_ERROR=1 \</span>
+<span class="s2">    -e HIP_VISIBLE_DEVICES=</span><span class="si">${</span><span class="nv">HIP_VISIBLE_DEVICES</span><span class="si">}</span><span class="s2"> \</span>
+<span class="s2">    -e ROCR_VISIBLE_DEVICES=</span><span class="si">${</span><span class="nv">ROCR_VISIBLE_DEVICES</span><span class="si">}</span><span class="s2"> \</span>
+<span class="s2">    -e CUDA_VISIBLE_DEVICES=</span><span class="si">${</span><span class="nv">CUDA_VISIBLE_DEVICES</span><span class="si">}</span><span class="s2"> \</span>
+<span class="s2">    -e NCCL_DEBUG=</span><span class="si">${</span><span class="nv">NCCL_DEBUG</span><span class="si">}</span><span class="s2"> \</span>
+<span class="s2">    -e GPU_MAX_HW_QUEUES=</span><span class="si">${</span><span class="nv">GPU_MAX_HW_QUEUES</span><span class="si">}</span><span class="s2"> \</span>
+<span class="s2">    -e TORCH_NCCL_HIGH_PRIORITY=</span><span class="si">${</span><span class="nv">TORCH_NCCL_HIGH_PRIORITY</span><span class="si">}</span><span class="s2"> \</span>
+<span class="s2">    -e NCCL_CHECKS_DISABLE=</span><span class="si">${</span><span class="nv">NCCL_CHECKS_DISABLE</span><span class="si">}</span><span class="s2"> \</span>
+<span class="s2">    -e NCCL_IB_HCA=</span><span class="si">${</span><span class="nv">NCCL_IB_HCA</span><span class="si">}</span><span class="s2"> \</span>
+<span class="s2">    -e NCCL_IB_GID_INDEX=</span><span class="si">${</span><span class="nv">NCCL_IB_GID_INDEX</span><span class="si">}</span><span class="s2"> \</span>
+<span class="s2">    -e NCCL_CROSS_NIC=</span><span class="si">${</span><span class="nv">NCCL_CROSS_NIC</span><span class="si">}</span><span class="s2"> \</span>
+<span class="s2">    -e CUDA_DEVICE_MAX_CONNECTIONS=</span><span class="si">${</span><span class="nv">CUDA_DEVICE_MAX_CONNECTIONS</span><span class="si">}</span><span class="s2"> \</span>
+<span class="s2">    -e NCCL_PROTO=</span><span class="si">${</span><span class="nv">NCCL_PROTO</span><span class="si">}</span><span class="s2"> \</span>
+<span class="s2">    -e RCCL_MSCCL_ENABLE=</span><span class="si">${</span><span class="nv">RCCL_MSCCL_ENABLE</span><span class="si">}</span><span class="s2"> \</span>
+<span class="s2">    -e TOKENIZERS_PARALLELISM=</span><span class="si">${</span><span class="nv">TOKENIZERS_PARALLELISM</span><span class="si">}</span><span class="s2"> \</span>
+<span class="s2">    -e HSA_NO_SCRATCH_RECLAIM=</span><span class="si">${</span><span class="nv">HSA_NO_SCRATCH_RECLAIM</span><span class="si">}</span><span class="s2"> \</span>
+<span class="s2">    -e TRANSFORMERS_CACHE=</span><span class="si">${</span><span class="nv">TRANSFORMERS_CACHE</span><span class="si">}</span><span class="s2"> \</span>
+<span class="s2">    -e HF_HOME=</span><span class="si">${</span><span class="nv">HF_HOME</span><span class="si">}</span><span class="s2"> \</span>
+<span class="s2">    --network host \</span>
+<span class="s2">    --device /dev/dri \</span>
+<span class="s2">    --device /dev/kfd \</span>
+<span class="s2">    --device /dev/infiniband \</span>
+<span class="s2">    --group-add video \</span>
+<span class="s2">    --cap-add SYS_PTRACE \</span>
+<span class="s2">    --security-opt seccomp=unconfined \</span>
+<span class="s2">    --privileged \</span>
+<span class="s2">    -v \${HOME}:\${HOME} \</span>
+<span class="s2">    -v \${HOME}/.ssh:/root/.ssh \</span>
+<span class="s2">    -w "</span><span class="si">${</span><span class="nv">verl_workdir</span><span class="si">}</span><span class="s2">" \</span>
+<span class="s2">    --shm-size 128G \</span>
+<span class="s2">    --name \"</span><span class="si">${</span><span class="nv">CONTAINER_NAME</span><span class="si">}</span><span class="s2">\" \</span>
+<span class="s2">    \"</span><span class="si">${</span><span class="nv">IMG</span><span class="si">}</span><span class="s2">\" \</span>
+<span class="s2">    tail -f /dev/null</span>
+
+<span class="s2">    echo \"Container setup completed\"</span>
+<span class="s2">"</span>
+<span class="w">    </span><span class="c1"># (Optional): If you do not want to root mode and require assign yuorself as the user</span>
+<span class="w">    </span><span class="c1"># Please add `-e HOST_UID=$(id -u)` and `-e HOST_GID=$(id -g)` into the above docker launch script.</span>
+
+
+
+
+
+<span class="c1">### Ray launch the nodes before training</span>
+
+<span class="c1"># Getting the node names</span>
+<span class="nv">nodes_array</span><span class="o">=(</span><span class="k">$(</span>scontrol<span class="w"> </span>show<span class="w"> </span>hostnames<span class="w"> </span><span class="s2">"</span><span class="nv">$SLURM_JOB_NODELIST</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tr<span class="w"> </span><span class="s1">'\n'</span><span class="w"> </span><span class="s1">' '</span><span class="k">)</span><span class="o">)</span>
+
+<span class="nv">head_node</span><span class="o">=</span><span class="si">${</span><span class="nv">nodes_array</span><span class="p">[0]</span><span class="si">}</span>
+<span class="nv">head_node_ip</span><span class="o">=</span><span class="k">$(</span>srun<span class="w"> </span>--nodes<span class="o">=</span><span class="m">1</span><span class="w"> </span>--ntasks<span class="o">=</span><span class="m">1</span><span class="w"> </span>-w<span class="w"> </span><span class="s2">"</span><span class="nv">$head_node</span><span class="s2">"</span><span class="w"> </span>hostname<span class="w"> </span>--ip-address<span class="k">)</span>
+
+<span class="c1"># if we detect a space character in the head node IP, we'll</span>
+<span class="c1"># convert it to an ipv4 address. This step is optional.</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$head_node_ip</span><span class="s2">"</span><span class="w"> </span><span class="o">==</span><span class="w"> </span>*<span class="s2">" "</span>*<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="nv">IFS</span><span class="o">=</span><span class="s1">' '</span><span class="w"> </span><span class="nb">read</span><span class="w"> </span>-ra<span class="w"> </span>ADDR<span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="s2">"</span><span class="nv">$head_node_ip</span><span class="s2">"</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="si">${#</span><span class="nv">ADDR</span><span class="p">[0]</span><span class="si">}</span><span class="w"> </span>-gt<span class="w"> </span><span class="m">16</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="nv">head_node_ip</span><span class="o">=</span><span class="si">${</span><span class="nv">ADDR</span><span class="p">[1]</span><span class="si">}</span>
+<span class="k">else</span>
+<span class="w">    </span><span class="nv">head_node_ip</span><span class="o">=</span><span class="si">${</span><span class="nv">ADDR</span><span class="p">[0]</span><span class="si">}</span>
+<span class="k">fi</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"IPV6 address detected. We split the IPV4 address as </span><span class="nv">$head_node_ip</span><span class="s2">"</span>
+<span class="k">fi</span>
+
+<span class="nv">port</span><span class="o">=</span><span class="m">6379</span>
+<span class="nv">ip_head</span><span class="o">=</span><span class="nv">$head_node_ip</span>:<span class="nv">$port</span>
+<span class="nb">export</span><span class="w"> </span>ip_head
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"IP Head: </span><span class="nv">$ip_head</span><span class="s2">"</span>
+
+<span class="c1"># make sure we set environment variables before Ray initialization</span>
+
+<span class="c1"># Print out all env variables</span>
+printenv
+
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"Starting HEAD at </span><span class="nv">$head_node</span><span class="s2">"</span>
+srun<span class="w"> </span>--nodes<span class="o">=</span><span class="m">1</span><span class="w"> </span>--ntasks<span class="o">=</span><span class="m">1</span><span class="w"> </span>-w<span class="w"> </span><span class="s2">"</span><span class="nv">$head_node</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CONTAINER_NAME</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">        </span>ray<span class="w"> </span>start<span class="w"> </span>--head<span class="w"> </span>--node-ip-address<span class="o">=</span><span class="s2">"</span><span class="nv">$head_node_ip</span><span class="s2">"</span><span class="w"> </span>--port<span class="o">=</span><span class="nv">$port</span><span class="w"> </span><span class="se">\</span>
+<span class="w">        </span>--dashboard-port<span class="o">=</span><span class="m">8266</span><span class="w"> </span><span class="se">\</span>
+<span class="w">        </span>--num-cpus<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">SLURM_CPUS_PER_TASK</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>--num-gpus<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">SLURM_GPUS_PER_NODE</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>--block<span class="w"> </span><span class="p">&amp;</span>
+<span class="c1"># optional, though may be useful in certain versions of Ray &lt; 1.0.</span>
+sleep<span class="w"> </span><span class="m">10</span>
+
+<span class="c1"># number of nodes other than the head node</span>
+<span class="nv">worker_num</span><span class="o">=</span><span class="k">$((</span><span class="nv">SLURM_JOB_NUM_NODES</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">1</span><span class="k">))</span>
+
+<span class="k">for</span><span class="w"> </span><span class="o">((</span><span class="nv">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w"> </span>i<span class="w"> </span>&lt;<span class="o">=</span><span class="w"> </span>worker_num<span class="p">;</span><span class="w"> </span>i++<span class="o">))</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">    </span><span class="nv">node_i</span><span class="o">=</span><span class="si">${</span><span class="nv">nodes_array</span><span class="p">[</span><span class="nv">$i</span><span class="p">]</span><span class="si">}</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Debug: Starting worker on node_i = </span><span class="si">${</span><span class="nv">node_i</span><span class="si">}</span><span class="s2">"</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-z<span class="w"> </span><span class="s2">"</span><span class="nv">$node_i</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Error: Empty node name for worker </span><span class="nv">$i</span><span class="s2">"</span>
+<span class="w">        </span><span class="k">continue</span>
+<span class="w">    </span><span class="k">fi</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Starting WORKER </span><span class="nv">$i</span><span class="s2"> at </span><span class="nv">$node_i</span><span class="s2">"</span>
+<span class="w">    </span>srun<span class="w"> </span>--nodes<span class="o">=</span><span class="m">1</span><span class="w"> </span>--ntasks<span class="o">=</span><span class="m">1</span><span class="w"> </span>-w<span class="w"> </span><span class="s2">"</span><span class="nv">$node_i</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">        </span>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CONTAINER_NAME</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">            </span>ray<span class="w"> </span>start<span class="w"> </span>--address<span class="w"> </span><span class="s2">"</span><span class="nv">$ip_head</span><span class="s2">"</span><span class="w"> </span>--num-cpus<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">SLURM_CPUS_PER_TASK</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>--num-gpus<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">SLURM_GPUS_PER_NODE</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>--block<span class="w"> </span><span class="p">&amp;</span>
+<span class="w">    </span>sleep<span class="w"> </span><span class="m">5</span>
+<span class="k">done</span>
+
+
+
+
+<span class="c1"># Ray initlization test (See whether any error in the above execution)</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"Testing Ray initialization in the slurm nodes..."</span>
+docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CONTAINER_NAME</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>python3<span class="w"> </span>-c<span class="w"> </span><span class="s1">'</span>
+<span class="s1">import ray</span>
+<span class="s1">try:</span>
+<span class="s1">    ray.init(address="auto")</span>
+<span class="s1">    print("\n=== Ray Cluster Status ===")</span>
+<span class="s1">    print(f"Number of nodes: {len(ray.nodes())}")</span>
+<span class="s1">    for node in ray.nodes():</span>
+<span class="s1">        print("Node: {}, Status: {}".format(node["NodeManagerHostname"], node["Alive"]))</span>
+<span class="s1">        # print(f"Node: {node}")</span>
+<span class="s1">    ray.shutdown()</span>
+<span class="s1">    print("Ray initialization successful!")</span>
+<span class="s1">except Exception as e:</span>
+<span class="s1">    print(f"Ray initialization failed: {str(e)}")</span>
+<span class="s1">'</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"=== Ray test completed ==="</span>
+<span class="c1">######</span>
+
+
+
+<span class="c1"># Run data preprocessing</span>
+
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"Starting data preprocessing..."</span>
+docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CONTAINER_NAME</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>python3<span class="w"> </span><span class="s2">"examples/data_preprocess/gsm8k.py"</span><span class="w"> </span><span class="s2">"--local_save_dir"</span><span class="w"> </span><span class="s2">"../data/gsm8k"</span>
+
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"Starting data preprocessing..."</span>
+docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CONTAINER_NAME</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>python3<span class="w"> </span><span class="s2">"examples/data_preprocess/math_dataset.py"</span><span class="w"> </span><span class="s2">"--local_dir"</span><span class="w"> </span><span class="s2">"../data/math"</span>
+
+<span class="nv">train_files</span><span class="o">=</span><span class="s2">"../data/gsm8k/train.parquet"</span>
+<span class="nv">val_files</span><span class="o">=</span><span class="s2">"../data/gsm8k/test.parquet"</span>
+
+<span class="c1"># Download and test model</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"Loading model..."</span>
+docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CONTAINER_NAME</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import transformers; transformers.pipeline('text-generation', model='Qwen/Qwen2-7B-Instruct')"</span>
+<span class="nv">MODEL_PATH</span><span class="o">=</span><span class="s2">"Qwen/Qwen2-7B-Instruct"</span>
+
+<span class="c1"># Set model path after pipeline test</span>
+<span class="nv">MODEL_PATH</span><span class="o">=</span><span class="s2">"Qwen/Qwen2.5-0.5B-Instruct"</span>
+
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"== Data and model loading Done =="</span>
+
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"Start to train..."</span>
+
+docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CONTAINER_NAME</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import transformers; transformers.pipeline('text-generation', model='Qwen/Qwen2-7B-Instruct')"</span>
+<span class="nv">MODEL_PATH</span><span class="o">=</span><span class="s2">"Qwen/Qwen2-7B-Instruct"</span>
+
+
+<span class="nv">PYTHONUNBUFFERED</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>srun<span class="w"> </span>--overlap<span class="w"> </span>--nodes<span class="o">=</span><span class="si">${</span><span class="nv">SLURM_NNODES</span><span class="si">}</span><span class="w"> </span>--ntasks<span class="o">=</span><span class="m">1</span><span class="w"> </span>-w<span class="w"> </span><span class="s2">"</span><span class="nv">$head_node</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CONTAINER_NAME</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>python3<span class="w"> </span>-m<span class="w"> </span>verl.trainer.main_ppo<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>data.train_files<span class="o">=</span><span class="nv">$train_files</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>data.val_files<span class="o">=</span><span class="nv">$val_files</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>data.train_batch_size<span class="o">=</span><span class="m">1024</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>data.max_prompt_length<span class="o">=</span><span class="m">1024</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>data.max_response_length<span class="o">=</span><span class="m">1024</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>actor_rollout_ref.model.path<span class="o">=</span><span class="nv">$MODEL_PATH</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>actor_rollout_ref.model.enable_gradient_checkpointing<span class="o">=</span>False<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>actor_rollout_ref.actor.optim.lr<span class="o">=</span>1e-6<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>actor_rollout_ref.model.use_remove_padding<span class="o">=</span>True<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>actor_rollout_ref.actor.ppo_mini_batch_size<span class="o">=</span><span class="m">256</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>actor_rollout_ref.actor.ppo_micro_batch_size_per_gpu<span class="o">=</span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>actor_rollout_ref.model.enable_gradient_checkpointing<span class="o">=</span>True<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>actor_rollout_ref.actor.fsdp_config.param_offload<span class="o">=</span>False<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>actor_rollout_ref.actor.fsdp_config.optimizer_offload<span class="o">=</span>False<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>actor_rollout_ref.rollout.log_prob_micro_batch_size_per_gpu<span class="o">=</span><span class="m">16</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>actor_rollout_ref.rollout.tensor_model_parallel_size<span class="o">=</span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>actor_rollout_ref.rollout.name<span class="o">=</span>vllm<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>actor_rollout_ref.rollout.gpu_memory_utilization<span class="o">=</span><span class="m">0</span>.9<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>actor_rollout_ref.ref.log_prob_micro_batch_size_per_gpu<span class="o">=</span><span class="m">16</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>actor_rollout_ref.ref.fsdp_config.param_offload<span class="o">=</span>True<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>critic.optim.lr<span class="o">=</span>1e-5<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>critic.model.use_remove_padding<span class="o">=</span>True<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>critic.model.path<span class="o">=</span><span class="nv">$MODEL_PATH</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>critic.model.enable_gradient_checkpointing<span class="o">=</span>False<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>critic.ppo_micro_batch_size_per_gpu<span class="o">=</span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>critic.fsdp.param_offload<span class="o">=</span>False<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>critic.fsdp.optimizer_offload<span class="o">=</span>False<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>algorithm.kl_ctrl.kl_coef<span class="o">=</span><span class="m">0</span>.0001<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>trainer.critic_warmup<span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>trainer.logger<span class="o">=</span><span class="s1">'["console","wandb"]'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>trainer.project_name<span class="o">=</span><span class="s1">'verl_example'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>trainer.experiment_name<span class="o">=</span><span class="s1">'Qwen2.5-32B-Instruct_function_rm'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>trainer.n_gpus_per_node<span class="o">=</span><span class="si">${</span><span class="nv">SLURM_GPUS_PER_NODE</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>trainer.val_before_train<span class="o">=</span>False<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>trainer.nnodes<span class="o">=</span><span class="si">${</span><span class="nv">SLURM_NNODES</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>trainer.save_freq<span class="o">=</span>-1<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>trainer.test_freq<span class="o">=</span><span class="m">10</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>trainer.total_epochs<span class="o">=</span><span class="m">15</span>
+</pre></div>
+</div>
+</section>
+<section id="run-multi-node-training-with-above-slurm-script-sh">
+<h3>使用上述 slurm_script.sh 进行多节点训练<a class="headerlink" href="#run-multi-node-training-with-above-slurm-script-sh" title="Link to this heading"></a></h3>
+<p>只需使用 sbatch 提交 slurm_script.sh。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sbatch<span class="w"> </span>slurm_script.sh
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="quickstart.html" class="btn btn-neutral float-left" title="Quickstart: PPO training on GSM8K dataset" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ray_debug_tutorial.html" class="btn btn-neutral float-right" title="Ray Debug Tutorial" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024 ByteDance Seed Foundation MLSys Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

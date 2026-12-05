@@ -1,0 +1,431 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练 &mdash; verl  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=27552b18" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/runllm-widget.js?v=53011e60"></script>
+      <script src="../_static/js/resizable-sidebar.js?v=5610fd81"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="NVFP4 RL on Blackwell" href="nvfp4.html" />
+    <link rel="prev" title="MXFP8 RL on AMD ROCm" href="mxfp8_rocm.html" /> 
+<script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/low_precision/mxfp4_qat.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../chinese-font.css"><script defer src="../offline.js"></script></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            verl
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">快速开始</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../start/install.html">安装</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">快速入门：在 GSM8K（小学数学题数据集）上进行 PPO（近端策略优化）训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/multinode.html">多节点训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/ray_debug_tutorial.html">Ray（分布式计算框架）调试教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/more_resources.html">更多资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/agentic_rl.html">Agentic RL（智能体强化学习）训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">编程指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../extend_guide.html">如何扩展 verl（大模型强化学习训练框架）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hybrid_flow.html">HybridFlow（混合流）编程指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../single_controller.html">The Design of <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">数据准备</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/prepare_data.html">准备后训练数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/reward_function.html">为数据集实现奖励函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">配置</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/config.html">配置说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/skypilot_examples.html">SkyPilot（集群任务管理工具）示例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">算法</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../algo/ppo.html">Proximal Policy Optimization（近端策略优化，PPO（近端策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/grpo.html">Group Relative Policy Optimization（组相对策略优化，GRPO（组相对策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dapo.html">实践方案：Decoupled Clip and Dynamic Sampling Policy Optimization（解耦裁剪与动态采样策略优化，DAPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/spin.html">实践方案：Self-Play Fine-Tuning（自博弈微调，SPIN）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/sppo.html">实践方案：Self-Play Preference Optimization（自博弈偏好优化，SPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/entropy.html">实践方案：熵机制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opo.html">On-Policy RL（强化学习） with Optimal Reward Baseline（使用最优奖励基线的同策略强化学习，OPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/baseline.html">算法基线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/gpg.html">GPG：Group Policy Gradient（组策略梯度）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr.html">Rollout Correction（策略采样分布修正）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr_math.html">Mathematical Formulations of Rollout Correction Methods in <code class="docutils literal notranslate"><span class="pre">verl</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/otb.html">Optimal Token Baseline（最优词元基线，OTB）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dppo.html">Divergence Proximal Policy Optimization（散度近端策略优化，DPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opd.html">On-Policy Distillation（同策略蒸馏，OPD）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dro.html">Direct Reward Optimization（直接奖励优化）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/torchtitan_workers.html">TorchTitan（PyTorch（深度学习框架） 原生大模型训练框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/sglang_worker.html">SGLang（大模型推理与服务框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/trtllm_worker.html">TensorRT-LLM（大模型推理优化框架） 后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">性能调优指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../perf/dpsk.html">训练 DeepSeek 671b</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_context_parallel.html">Dynamic Context Parallelism（动态上下文并行）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/best_practices.html">Verl LLM（大语言模型）最佳实践（DAPO（解耦裁剪与动态采样策略优化）+ Qwen3-235B（通义千问模型））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/perf_tuning.html">性能调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/rollout_kv_offload.html">通过 Mooncake-Store 卸载 Rollout KV Cache</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../README_vllm0.8.html">升级到 vLLM（大模型推理引擎）&gt;= 0.8</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/device_tuning.html">RL（强化学习）所需硬件资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/verl_profiler_system.html">verl（大模型强化学习训练框架） Profiler System（性能剖析系统）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/nsight_profiling.html">verl（大模型强化学习训练框架） 中的 NVIDIA（英伟达） Nsight Systems（系统性能剖析工具）profiling（性能剖析）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/torch_profiling.html">verl（大模型强化学习训练框架） 中的 PyTorch（深度学习框架） Profiling（性能剖析）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">添加新模型</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">一步训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">完全异步训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">动态资源调度</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">低精度</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#requirements">环境要求</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#configuration">配置</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#example-qwen3-30b-a3b-on-dapo-math-17k">示例：Qwen3-30B-A3B在DAPO-Math-17k上运行</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#results">结果</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qat.html">低精度采样与量化感知训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/checkpoint.html">使用 Checkpoint（检查点）支持容错训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rope.html">RoPE Scaling（旋转位置编码缩放）覆盖配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/attention_implementation.html">覆盖注意力实现</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/ppo_lora.html">支持 LoRA（低秩适配）的 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/multiturn.html">多轮 Rollout（轨迹采样）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/placement.html">Ray（分布式计算框架）API（应用编程接口）设计教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dpo_extension.html">扩展到其他 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager：缓存和重放展开</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/grafana_prometheus.html">使用 Prometheus（指标采集系统）和 Grafana（监控可视化平台）监控 Rollout（策略采样生成）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/mtp.html">在 SFT（监督微调）/RL（强化学习）训练与推理中使用 MTP（多 token 预测）的指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/determinism.html">用于可复现 RL（强化学习）训练的完全确定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_turbo_backend.html">FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">硬件支持</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../hardware/multi_chip_support.html">多芯片支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ascend_tutorial/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/data.html">数据接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/single_controller.html">Single Controller（单控制器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/trainer.html">Trainer（训练器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/utils.html">工具函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">博客</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../blog/v0.7.html">verl（大模型强化学习训练框架） 0.7 发布博客</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">常见问题</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../faq/faq.html">常见问题</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">贡献</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/editing-agent-instructions.html">编辑 Agent Instructions（智能体指令）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发笔记</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/sandbox_fusion.html">Sandbox Fusion（代码沙箱服务）工具集成</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动端导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">verl</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/low_precision/mxfp4_qat.md.txt" rel="nofollow"> 查看原文源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="mxfp4-moe-qat-on-blackwell">
+<h1>在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练<a class="headerlink" href="#mxfp4-moe-qat-on-blackwell" title="Link to this heading"></a></h1>
+<p>最后更新于 2026 年 11 月 6 日。</p>
+<p>MXFP4是OCP微缩的FP4格式：每32个元素一个E8M0比例的E2M1元素。在verl（大模型强化学习训练框架）中，它涵盖了MoE模型中的路由专家。采样提供MXFP4专家权重，在训练器侧进行量化，并且DeepGEMM在运行时将专家激活量化为FP8。Transformer Engine没有MXFP4训练，因此训练保持在BF16；使用量化感知训练（QAT）时，路由的专家在训练期间被假量化：它们的权重与导出的采样权重完全相同，其输入接近于采样的FP8激活。</p>
+<p>所有格式共享的采样量化接口、内核默认值和格式细节描述见 <a class="reference internal" href="qat.html"><span class="std std-doc">低精度采样与量化感知训练</span></a>。对于完整的MXFP8端到端，请参阅 <a class="reference internal" href="mxfp8.html"><span class="std std-doc">在 Blackwell 上使用 MXFP8 进行强化学习训练</span></a>。</p>
+<section id="requirements">
+<h2>环境要求<a class="headerlink" href="#requirements" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>黑尔威尔GPU（图形处理器）用于采样：MXFP4权重×FP8激活专家由vLLM（大模型推理引擎）的DeepGEMM FP4 MoE内核（SM100/SM120）提供服务。Hopper没有这样的内核，且不在本食谱范围内；请参阅 <a class="reference internal" href="qat.html"><span class="std std-doc">qat.md</span></a>。</p></li>
+<li><p>训练：Megatron-Bridge模型路径；QAT使用NVIDIA（英伟达） ModelOpt。</p></li>
+<li><p>采样：vLLM（verl锁定的版本）。</p></li>
+</ul>
+</section>
+<section id="configuration">
+<h2>配置<a class="headerlink" href="#configuration" title="Link to this heading"></a></h2>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># MXFP4 rollout experts; dense layers stay in BF16</span>
+<span class="nt">actor_rollout_ref.rollout.quantization</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">linear</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">  </span><span class="nt">moe</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MXFP4</span>
+
+<span class="c1"># optional: MXFP4 QAT on the routed experts</span>
+<span class="nt">actor_rollout_ref.actor.megatron.qat</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">enable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+<span class="w">  </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mxfp4</span><span class="w">        </span><span class="c1"># mxfp4_mxfp8 also trains the dense layers with MXFP8 QAT (vLLM: linear: MXFP8)</span>
+</pre></div>
+</div>
+<p>说明：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">lm_head</span></code>，标记嵌入、MoE路由器和每个密集层在采样和训练中均保持在BF16。</p></li>
+<li><p>ModelOpt安装了假量化器；它们运行verl的TileLang MXFP4内核，这是训练器侧导出器使用的内核，无需去量化，因此QAT前向与导出的采样权重位对位一致（参见 <a class="reference internal" href="qat.html"><span class="std std-doc">qat.md</span></a>）。专家输入被假量化为MXFP8（1x32块），而采样的DeepGEMM内核在1x128组中将它们量化为具有E8M0比例的FP8。</p></li>
+<li><p>QAT对层规范中Megatron-Bridge构建的Transformer Engine模块进行量化，包括分组专家线性，因此张量和专家并行可以结合。一个分组线性的所有专家权重在一个内核启动中被假量化。</p></li>
+<li><p>量化训练(QAT)和Transformer Engine的FP8训练互斥；引擎拒绝这种组合。</p></li>
+</ul>
+</section>
+<section id="example-qwen3-30b-a3b-on-dapo-math-17k">
+<h2>示例：Qwen3-30B-A3B在DAPO-Math-17k上运行<a class="headerlink" href="#example-qwen3-30b-a3b-on-dapo-math-17k" title="Link to this heading"></a></h2>
+<p><a class="reference external" href="https://github.com/verl-project/verl/blob/main/examples/mxfp4/run_qwen3_30b_a3b_megatron.sh"><code class="docutils literal notranslate"><span class="pre">examples/mxfp4/run_qwen3_30b_a3b_megatron.sh</span></code></a>
+是MXFP4版本的MXFP8 Qwen3-30B-A3B示例，使用相同的数据和超参数在一个
+4-GPU Blackwell节点上（在4×B300上测试过；4×B200未测试）：训练TP2 × EP2，整个优化器都在CPU（中央处理器）上重新计算，回放vLLM并采用TP2。<code class="docutils literal notranslate"><span class="pre">PRECISION</span></code>选择臂： <code class="docutils literal notranslate"><span class="pre">mxfp4_qat</span></code> (MXFP4回放专家和MXFP4 QAT)， <code class="docutils literal notranslate"><span class="pre">mxfp4</span></code> (仅MXFP4回放专家) 和 <code class="docutils literal notranslate"><span class="pre">bf16</span></code> (基线)。脚本从 <code class="docutils literal notranslate"><span class="pre">TRAIN_FILE</span></code> 以verl的格式读取DAPO-Math-17k，
+<a class="reference external" href="https://github.com/verl-project/verl-recipe/blob/main/dapo/prepare_dapo_data.sh">verl-recipe’s <code class="docutils literal notranslate"><span class="pre">dapo/prepare_dapo_data.sh</span></code></a>
+下载并运行而无需验证集。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">PRECISION</span><span class="o">=</span>mxfp4_qat<span class="w"> </span><span class="nv">TOTAL_TRAINING_STEPS</span><span class="o">=</span><span class="m">10</span><span class="w"> </span>bash<span class="w"> </span>examples/mxfp4/run_qwen3_30b_a3b_megatron.sh
+<span class="nv">PRECISION</span><span class="o">=</span>mxfp4<span class="w"> </span><span class="nv">TOTAL_TRAINING_STEPS</span><span class="o">=</span><span class="m">10</span><span class="w"> </span>bash<span class="w"> </span>examples/mxfp4/run_qwen3_30b_a3b_megatron.sh
+<span class="nv">PRECISION</span><span class="o">=</span>bf16<span class="w"> </span><span class="nv">TOTAL_TRAINING_STEPS</span><span class="o">=</span><span class="m">10</span><span class="w"> </span>bash<span class="w"> </span>examples/mxfp4/run_qwen3_30b_a3b_megatron.sh
+</pre></div>
+</div>
+<section id="results">
+<h3>结果 <a class="headerlink" href="#results" title="Link to this heading"></a></h3>
+<p><strong>配置</strong></p>
+<ul class="simple">
+<li><p>每个臂一台4×B300机器，相同的种子和数据顺序，因此各臂之间的步骤配对；10个步骤</p></li>
+<li><p>脚本的超参数与MXFP8示例相同：每步64个提示 × 8个响应，提示和响应最多为1024和8192个标记，每个GPU动态批处理大小为20,480个标记，学习率为1e-6；DAPO-Math-17k去重后有其独特的17,398个提示</p></li>
+<li><p>使用 verl 主分支的 <code class="docutils literal notranslate"><span class="pre">e41dd697</span></code> 加上本次 PR。verl 锁定的版本为 vLLM 0.32.0、Transformer Engine 2.20.2、Megatron-Core 0.19.2、Megatron-Bridge 0.6.2、ModelOpt 0.47.0 和 TileLang 0.1.15。</p></li>
+</ul>
+<p>"X/Y"表示训练精度为X，回放精度为Y；BF16+QAT在路由专家上以BF16进行训练并使用MXFP4 QAT。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>步骤1-10的平均值</p></th>
+<th class="head"><p>BF16/BF16</p></th>
+<th class="head"><p>BF16/MXFP4</p></th>
+<th class="head"><p>BF16+QAT/MXFP4</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>每步时间（秒）</p></td>
+<td><p>827</p></td>
+<td><p>848</p></td>
+<td><p>1000</p></td>
+</tr>
+<tr class="row-odd"><td><p>生成时间（秒）</p></td>
+<td><p>107</p></td>
+<td><p>114</p></td>
+<td><p>115</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">old_log_prob</span></code> (s)</p></td>
+<td><p>118</p></td>
+<td><p>118</p></td>
+<td><p>149</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ref</span></code> (s)</p></td>
+<td><p>113</p></td>
+<td><p>117</p></td>
+<td><p>130</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">update_actor</span></code> (s)</p></td>
+<td><p>476</p></td>
+<td><p>477</p></td>
+<td><p>582</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">update_weights</span></code> (s)</p></td>
+<td><p>8</p></td>
+<td><p>18</p></td>
+<td><p>19</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/kl</span></code></p></td>
+<td><p>0.0018</p></td>
+<td><p>0.0150</p></td>
+<td><p>0.0030</p></td>
+</tr>
+<tr class="row-odd"><td><p>得分</p></td>
+<td><p>−0.195</p></td>
+<td><p>−0.161</p></td>
+<td><p>−0.183</p></td>
+</tr>
+<tr class="row-even"><td><p>响应长度</p></td>
+<td><p>6517</p></td>
+<td><p>6411</p></td>
+<td><p>6438</p></td>
+</tr>
+</tbody>
+</table>
+<p>QAT臂的步骤1-4与其他租户共享同一节点上的四个GPU（机器的其他四个GPU满载），因此比其余部分慢；其步骤5-10在空闲机器上运行。所有三个臂相同的六个步骤：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>步骤5-10的平均值</p></th>
+<th class="head"><p>BF16/BF16</p></th>
+<th class="head"><p>BF16/MXFP4</p></th>
+<th class="head"><p>BF16+QAT/MXFP4</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>每步时间（秒）</p></td>
+<td><p>818</p></td>
+<td><p>833</p></td>
+<td><p>900</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">old_log_prob</span></code> (s)</p></td>
+<td><p>117</p></td>
+<td><p>116</p></td>
+<td><p>135</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">update_actor</span></code> (s)</p></td>
+<td><p>472</p></td>
+<td><p>468</p></td>
+<td><p>511</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/kl</span></code></p></td>
+<td><p>0.0018</p></td>
+<td><p>0.0153</p></td>
+<td><p>0.0030</p></td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Qwen3-30B-A3B on DAPO-Math-17k, MXFP4 and QAT, per step" src="https://github.com/user-attachments/assets/e1ca6340-8646-4e11-abd5-d5413275d26b" />
+<em>每步在一个4×B300机器上；QAT臂的阴影步骤共享节点。wandb：
+<a class="reference external" href="https://wandb.ai/train0z5a/verl_grpo_dapo_mxfp4/runs/z52e8qr2">QAT</a>,
+<a class="reference external" href="https://wandb.ai/train0z5a/verl_grpo_dapo_mxfp4/runs/mzx5r4ys">MXFP4</a>,
+<a class="reference external" href="https://wandb.ai/train0z5a/verl_grpo_dapo_mxfp4/runs/xd7yxpnw">BF16</a></em></p>
+<p>结果与观察：</p>
+<ul class="simple">
+<li><p>QAT将MXFP4回放与BF16臂之间的回放-训练器不匹配减少了80%，变为BF16臂的1.7倍。每步，
+<code class="docutils literal notranslate"><span class="pre">rollout_corr/kl</span></code> 范围为有QAT时0.0028–0.0033，无QAT时0.0135–0.0173，在BF16中为0.0016–0.0020。</p></li>
+<li><p>在六个空闲步骤中，QAT比单独的MXFP4回放增加了8%（900秒 vs 833秒； <code class="docutils literal notranslate"><span class="pre">old_log_prob</span></code> +19秒，
+<code class="docutils literal notranslate"><span class="pre">update_actor</span></code> +43秒）；上述十步平均值包括四个竞争的QAT步骤，并显示了18%的增长。</p></li>
+<li><p>TileLang对专家权重的分组导出是MXFP4臂的 <code class="docutils literal notranslate"><span class="pre">update_weights</span></code> 为18–19秒的原因；早期每个专家单独导出需要花费45–46秒。</p></li>
+<li><p>MXFP4回放没有加快这项工作：生成时间与BF16相当（增加约6秒），而专家导出每步增加了大约10秒。</p></li>
+<li><p>十个步骤足以应对速度和不匹配问题，但不足以提升评分。</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="mxfp8_rocm.html" class="btn btn-neutral float-left" title="MXFP8 RL on AMD ROCm" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="nvfp4.html" class="btn btn-neutral float-right" title="NVFP4 RL on Blackwell" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024 ByteDance Seed Foundation MLSys Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

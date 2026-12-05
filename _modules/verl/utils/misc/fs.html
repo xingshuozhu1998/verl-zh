@@ -1,0 +1,624 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>verl.utils.misc.fs &mdash; verl  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=27552b18" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../../_static/js/runllm-widget.js?v=53011e60"></script>
+      <script src="../../../../_static/js/resizable-sidebar.js?v=5610fd81"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <script src="../../../../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+<script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/_modules/verl/utils/misc/fs.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../../../../chinese-font.css"><script defer src="../../../../offline.js"></script></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            verl
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">快速开始</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../start/install.html">安装</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../start/quickstart.html">快速入门：在 GSM8K（小学数学题数据集）上进行 PPO（近端策略优化）训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../start/multinode.html">多节点训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../start/ray_debug_tutorial.html">Ray（分布式计算框架）调试教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../start/more_resources.html">更多资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../start/agentic_rl.html">Agentic RL（智能体强化学习）训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">编程指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../extend_guide.html">如何扩展 verl（大模型强化学习训练框架）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../hybrid_flow.html">HybridFlow（混合流）编程指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../single_controller.html">The Design of <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">数据准备</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../preparation/prepare_data.html">准备后训练数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../preparation/reward_function.html">为数据集实现奖励函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">配置</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/config.html">配置说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/gsm8k_example.html">GSM8K 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/multi_modal_example.html">多模态示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/skypilot_examples.html">SkyPilot（集群任务管理工具）示例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">算法</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/ppo.html">Proximal Policy Optimization（近端策略优化，PPO（近端策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/grpo.html">Group Relative Policy Optimization（组相对策略优化，GRPO（组相对策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/dapo.html">实践方案：Decoupled Clip and Dynamic Sampling Policy Optimization（解耦裁剪与动态采样策略优化，DAPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/spin.html">实践方案：Self-Play Fine-Tuning（自博弈微调，SPIN）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/sppo.html">实践方案：Self-Play Preference Optimization（自博弈偏好优化，SPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/entropy.html">实践方案：熵机制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/opo.html">On-Policy RL（强化学习） with Optimal Reward Baseline（使用最优奖励基线的同策略强化学习，OPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/baseline.html">算法基线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/gpg.html">GPG：Group Policy Gradient（组策略梯度）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/rollout_corr.html">Rollout Correction（策略采样分布修正）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/rollout_corr_math.html">Mathematical Formulations of Rollout Correction Methods in <code class="docutils literal notranslate"><span class="pre">verl</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/otb.html">Optimal Token Baseline（最优词元基线，OTB）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/dppo.html">Divergence Proximal Policy Optimization（散度近端策略优化，DPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/opd.html">On-Policy Distillation（同策略蒸馏，OPD）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/dro.html">Direct Reward Optimization（直接奖励优化）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/model_engine.html">Model Engine（模型引擎）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/torchtitan_workers.html">TorchTitan（PyTorch（深度学习框架） 原生大模型训练框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/sglang_worker.html">SGLang（大模型推理与服务框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/trtllm_worker.html">TensorRT-LLM（大模型推理优化框架） 后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">性能调优指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/dpsk.html">训练 DeepSeek 671b</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/dynamic_context_parallel.html">Dynamic Context Parallelism（动态上下文并行）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/best_practices.html">Verl LLM（大语言模型）最佳实践（DAPO（解耦裁剪与动态采样策略优化）+ Qwen3-235B（通义千问模型））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/perf_tuning.html">性能调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/rollout_kv_offload.html">通过 Mooncake-Store 卸载 Rollout KV Cache</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../README_vllm0.8.html">升级到 vLLM（大模型推理引擎）&gt;= 0.8</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/device_tuning.html">RL（强化学习）所需硬件资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/verl_profiler_system.html">verl（大模型强化学习训练框架） Profiler System（性能剖析系统）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/nsight_profiling.html">verl（大模型强化学习训练框架） 中的 NVIDIA（英伟达） Nsight Systems（系统性能剖析工具）profiling（性能剖析）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/torch_profiling.html">verl（大模型强化学习训练框架） 中的 PyTorch（深度学习框架） Profiling（性能剖析）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">添加新模型</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/one_step_off.html">一步训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/fully_async.html">完全异步训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/dynamic_schedule.html">动态资源调度</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">低精度</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/qat.html">低精度采样与量化感知训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/checkpoint.html">使用 Checkpoint（检查点）支持容错训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/rope.html">RoPE Scaling（旋转位置编码缩放）覆盖配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/attention_implementation.html">覆盖注意力实现</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/ppo_lora.html">支持 LoRA（低秩适配）的 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../sglang_multiturn/multiturn.html">多轮 Rollout（轨迹采样）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/placement.html">Ray（分布式计算框架）API（应用编程接口）设计教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/dpo_extension.html">扩展到其他 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/skip_manager.html">SkipManager：缓存和重放展开</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/grafana_prometheus.html">使用 Prometheus（指标采集系统）和 Grafana（监控可视化平台）监控 Rollout（策略采样生成）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/mtp.html">在 SFT（监督微调）/RL（强化学习）训练与推理中使用 MTP（多 token 预测）的指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/determinism.html">用于可复现 RL（强化学习）训练的完全确定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/fsdp_turbo_backend.html">FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">硬件支持</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../hardware/multi_chip_support.html">多芯片支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../ascend_tutorial/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/data.html">数据接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/single_controller.html">Single Controller（单控制器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/trainer.html">Trainer（训练器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/utils.html">工具函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">博客</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../blog/v0.7.html">verl（大模型强化学习训练框架） 0.7 发布博客</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">常见问题</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../faq/faq.html">常见问题</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">贡献</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../contributing/editing-agent-instructions.html">编辑 Agent Instructions（智能体指令）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发笔记</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../sglang_multiturn/sandbox_fusion.html">Sandbox Fusion（代码沙箱服务）工具集成</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动端导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">verl</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">verl.utils.misc.fs</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for verl.utils.misc.fs</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/env python</span>
+<span class="c1"># Copyright 2024 Bytedance Ltd. and/or its affiliates</span>
+<span class="c1">#</span>
+<span class="c1"># Licensed under the Apache License, Version 2.0 (the "License");</span>
+<span class="c1"># you may not use this file except in compliance with the License.</span>
+<span class="c1"># You may obtain a copy of the License at</span>
+<span class="c1">#</span>
+<span class="c1">#     http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="c1">#</span>
+<span class="c1"># Unless required by applicable law or agreed to in writing, software</span>
+<span class="c1"># distributed under the License is distributed on an "AS IS" BASIS,</span>
+<span class="c1"># WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="c1"># See the License for the specific language governing permissions and</span>
+<span class="c1"># limitations under the License.</span>
+
+<span class="c1"># -*- coding: utf-8 -*-</span>
+<span class="sd">"""File-system agnostic IO APIs"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">hdfs_io</span><span class="w"> </span><span class="kn">import</span> <span class="n">copy</span><span class="p">,</span> <span class="n">exists</span><span class="p">,</span> <span class="n">makedirs</span>  <span class="c1"># for internal use only</span>
+<span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.hdfs_io</span><span class="w"> </span><span class="kn">import</span> <span class="n">copy</span><span class="p">,</span> <span class="n">exists</span><span class="p">,</span> <span class="n">makedirs</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"copy"</span><span class="p">,</span> <span class="s2">"exists"</span><span class="p">,</span> <span class="s2">"makedirs"</span><span class="p">]</span>
+
+<span class="n">_HDFS_PREFIX</span> <span class="o">=</span> <span class="s2">"hdfs://"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">is_non_local</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Check if a path is a non-local (HDFS) path.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        path (str): The path to check.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        bool: True if the path is an HDFS path, False otherwise.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">path</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">_HDFS_PREFIX</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">md5_encode</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Generate an MD5 hash of a path string.</span>
+
+<span class="sd">    This function is used to create unique identifiers for paths, typically</span>
+<span class="sd">    for creating cache directories or lock files.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        path (str): The path to encode.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        str: The hexadecimal MD5 hash of the path.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">md5</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">get_local_temp_path</span><span class="p">(</span><span class="n">hdfs_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">cache_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Generate a unique local cache path for an HDFS resource.</span>
+<span class="sd">    Creates a MD5-hashed subdirectory in cache_dir to avoid name conflicts,</span>
+<span class="sd">    then returns path combining this subdirectory with the HDFS basename.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        hdfs_path (str): Source HDFS path to be cached</span>
+<span class="sd">        cache_dir (str): Local directory for storing cached files</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        str: Absolute local filesystem path in format:</span>
+<span class="sd">            {cache_dir}/{md5(hdfs_path)}/{basename(hdfs_path)}</span>
+<span class="sd">    """</span>
+    <span class="c1"># make a base64 encoding of hdfs_path to avoid directory conflict</span>
+    <span class="n">encoded_hdfs_path</span> <span class="o">=</span> <span class="n">md5_encode</span><span class="p">(</span><span class="n">hdfs_path</span><span class="p">)</span>
+    <span class="n">temp_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">cache_dir</span><span class="p">,</span> <span class="n">encoded_hdfs_path</span><span class="p">)</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">temp_dir</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">dst</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">temp_dir</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">hdfs_path</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">dst</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">verify_copy</span><span class="p">(</span><span class="n">src</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">dest</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    verify the copy of src to dest by comparing their sizes and file structures.</span>
+
+<span class="sd">    return:</span>
+<span class="sd">        bool: True if the copy is verified, False otherwise.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">src</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">dest</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">False</span>
+
+    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">src</span><span class="p">)</span> <span class="o">!=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">dest</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">False</span>
+
+    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">src</span><span class="p">):</span>
+        <span class="n">src_size</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">getsize</span><span class="p">(</span><span class="n">src</span><span class="p">)</span>
+        <span class="n">dest_size</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">getsize</span><span class="p">(</span><span class="n">dest</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">src_size</span> <span class="o">!=</span> <span class="n">dest_size</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="k">return</span> <span class="kc">True</span>
+
+    <span class="n">src_files</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="n">dest_files</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+
+    <span class="k">for</span> <span class="n">root</span><span class="p">,</span> <span class="n">dirs</span><span class="p">,</span> <span class="n">files</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">walk</span><span class="p">(</span><span class="n">src</span><span class="p">):</span>
+        <span class="n">rel_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">relpath</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">src</span><span class="p">)</span>
+        <span class="n">dest_root</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dest</span><span class="p">,</span> <span class="n">rel_path</span><span class="p">)</span> <span class="k">if</span> <span class="n">rel_path</span> <span class="o">!=</span> <span class="s2">"."</span> <span class="k">else</span> <span class="n">dest</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">dest_root</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">False</span>
+
+        <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">root</span><span class="p">):</span>
+            <span class="n">src_entry</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">entry</span><span class="p">)</span>
+            <span class="n">src_files</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">relpath</span><span class="p">(</span><span class="n">src_entry</span><span class="p">,</span> <span class="n">src</span><span class="p">))</span>
+
+        <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">dest_root</span><span class="p">):</span>
+            <span class="n">dest_entry</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dest_root</span><span class="p">,</span> <span class="n">entry</span><span class="p">)</span>
+            <span class="n">dest_files</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">relpath</span><span class="p">(</span><span class="n">dest_entry</span><span class="p">,</span> <span class="n">dest</span><span class="p">))</span>
+
+    <span class="k">if</span> <span class="n">src_files</span> <span class="o">!=</span> <span class="n">dest_files</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+
+    <span class="k">for</span> <span class="n">rel_path</span> <span class="ow">in</span> <span class="n">src_files</span><span class="p">:</span>
+        <span class="n">src_entry</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">rel_path</span><span class="p">)</span>
+        <span class="n">dest_entry</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dest</span><span class="p">,</span> <span class="n">rel_path</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">src_entry</span><span class="p">)</span> <span class="o">!=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">dest_entry</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">False</span>
+
+        <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">src_entry</span><span class="p">):</span>
+            <span class="n">src_size</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">getsize</span><span class="p">(</span><span class="n">src_entry</span><span class="p">)</span>
+            <span class="n">dest_size</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">getsize</span><span class="p">(</span><span class="n">dest_entry</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">src_size</span> <span class="o">!=</span> <span class="n">dest_size</span><span class="p">:</span>
+                <span class="k">return</span> <span class="kc">False</span>
+
+    <span class="k">return</span> <span class="kc">True</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">copy_to_shm</span><span class="p">(</span><span class="n">src</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Load the model into   /dev/shm   to make the process of loading the model multiple times more efficient.</span>
+<span class="sd">    """</span>
+    <span class="n">shm_model_root</span> <span class="o">=</span> <span class="s2">"/dev/shm/verl-cache/"</span>
+    <span class="n">src_abs</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">normpath</span><span class="p">(</span><span class="n">src</span><span class="p">))</span>
+    <span class="n">dest</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">shm_model_root</span><span class="p">,</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">md5</span><span class="p">(</span><span class="n">src_abs</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">))</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">())</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">dest</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">dest</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dest</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">src_abs</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">dest</span><span class="p">)</span> <span class="ow">and</span> <span class="n">verify_copy</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">dest</span><span class="p">):</span>
+        <span class="c1"># inform user and depends on him</span>
+        <span class="nb">print</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"[WARNING]: The memory model path </span><span class="si">{</span><span class="n">dest</span><span class="si">}</span><span class="s2"> already exists. If it is not you want, please clear it and "</span>
+            <span class="sa">f</span><span class="s2">"restart the task."</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">src</span><span class="p">):</span>
+            <span class="n">shutil</span><span class="o">.</span><span class="n">copytree</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">dest</span><span class="p">,</span> <span class="n">symlinks</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">dirs_exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">shutil</span><span class="o">.</span><span class="n">copy2</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">dest</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">dest</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_record_directory_structure</span><span class="p">(</span><span class="n">folder_path</span><span class="p">):</span>
+    <span class="n">record_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder_path</span><span class="p">,</span> <span class="s2">".directory_record.txt"</span><span class="p">)</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">record_file</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">root</span><span class="p">,</span> <span class="n">dirs</span><span class="p">,</span> <span class="n">files</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">walk</span><span class="p">(</span><span class="n">folder_path</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">dir_name</span> <span class="ow">in</span> <span class="n">dirs</span><span class="p">:</span>
+                <span class="n">relative_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">relpath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">dir_name</span><span class="p">),</span> <span class="n">folder_path</span><span class="p">)</span>
+                <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"dir:</span><span class="si">{</span><span class="n">relative_dir</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">file_name</span> <span class="ow">in</span> <span class="n">files</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">file_name</span> <span class="o">!=</span> <span class="s2">".directory_record.txt"</span><span class="p">:</span>
+                    <span class="n">relative_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">relpath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">file_name</span><span class="p">),</span> <span class="n">folder_path</span><span class="p">)</span>
+                    <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"file:</span><span class="si">{</span><span class="n">relative_file</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">record_file</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_check_directory_structure</span><span class="p">(</span><span class="n">folder_path</span><span class="p">,</span> <span class="n">record_file</span><span class="p">):</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">record_file</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="n">existing_entries</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">root</span><span class="p">,</span> <span class="n">dirs</span><span class="p">,</span> <span class="n">files</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">walk</span><span class="p">(</span><span class="n">folder_path</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">dir_name</span> <span class="ow">in</span> <span class="n">dirs</span><span class="p">:</span>
+            <span class="n">relative_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">relpath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">dir_name</span><span class="p">),</span> <span class="n">folder_path</span><span class="p">)</span>
+            <span class="n">existing_entries</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="sa">f</span><span class="s2">"dir:</span><span class="si">{</span><span class="n">relative_dir</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">file_name</span> <span class="ow">in</span> <span class="n">files</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">file_name</span> <span class="o">!=</span> <span class="s2">".directory_record.txt"</span><span class="p">:</span>
+                <span class="n">relative_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">relpath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">file_name</span><span class="p">),</span> <span class="n">folder_path</span><span class="p">)</span>
+                <span class="n">existing_entries</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="sa">f</span><span class="s2">"file:</span><span class="si">{</span><span class="n">relative_file</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">record_file</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">recorded_entries</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">splitlines</span><span class="p">())</span>
+    <span class="k">return</span> <span class="n">existing_entries</span> <span class="o">==</span> <span class="n">recorded_entries</span>
+
+
+<div class="viewcode-block" id="copy_to_local">
+<a class="viewcode-back" href="../../../../api/utils.html#verl.utils.misc.fs.copy_to_local">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">copy_to_local</span><span class="p">(</span>
+    <span class="n">src</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">cache_dir</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">filelock</span><span class="o">=</span><span class="s2">".file.lock"</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">always_recopy</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">use_shm</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Copy files/directories from HDFS to local cache with validation.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        src (str): Source path - HDFS path (hdfs://...), local filesystem path, or Hugging Face model ID</span>
+<span class="sd">        cache_dir (str, optional): Local directory for cached files. Uses system tempdir if None</span>
+<span class="sd">        filelock (str): Base name for file lock. Defaults to ".file.lock"</span>
+<span class="sd">        verbose (bool): Enable copy operation logging. Defaults to False</span>
+<span class="sd">        always_recopy (bool): Force fresh copy ignoring cache. Defaults to False</span>
+<span class="sd">        use_shm (bool): Enable shared memory copy. Defaults to False</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        str: Local filesystem path to copied resource</span>
+<span class="sd">    """</span>
+    <span class="c1"># Save to a local path for persistence.</span>
+    <span class="n">local_path</span> <span class="o">=</span> <span class="n">copy_local_path_from_hdfs</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">cache_dir</span><span class="p">,</span> <span class="n">filelock</span><span class="p">,</span> <span class="n">verbose</span><span class="p">,</span> <span class="n">always_recopy</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">use_shm</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">local_path</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">local_path</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">huggingface_hub</span><span class="w"> </span><span class="kn">import</span> <span class="n">snapshot_download</span>
+
+            <span class="n">resolved</span> <span class="o">=</span> <span class="n">snapshot_download</span><span class="p">(</span><span class="n">local_path</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">resolved</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">resolved</span><span class="p">):</span>
+                <span class="n">local_path</span> <span class="o">=</span> <span class="n">resolved</span>
+        <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"WARNING: Failed to download model from Hugging Face: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="c1"># Load into shm to improve efficiency.</span>
+    <span class="k">if</span> <span class="n">use_shm</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">copy_to_shm</span><span class="p">(</span><span class="n">local_path</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">local_path</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">copy_local_path_from_hdfs</span><span class="p">(</span>
+    <span class="n">src</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">cache_dir</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">filelock</span><span class="o">=</span><span class="s2">".file.lock"</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">always_recopy</span><span class="o">=</span><span class="kc">False</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Deprecated. Please use copy_to_local instead."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">filelock</span><span class="w"> </span><span class="kn">import</span> <span class="n">FileLock</span>
+
+    <span class="k">assert</span> <span class="n">src</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"/"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Make sure the last char in src is not / because it will cause error. Got </span><span class="si">{</span><span class="n">src</span><span class="si">}</span><span class="s2">"</span>
+
+    <span class="k">if</span> <span class="n">is_non_local</span><span class="p">(</span><span class="n">src</span><span class="p">):</span>
+        <span class="c1"># download from hdfs to local</span>
+        <span class="k">if</span> <span class="n">cache_dir</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="c1"># get a temp folder</span>
+            <span class="n">cache_dir</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">gettempdir</span><span class="p">()</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">cache_dir</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">cache_dir</span><span class="p">)</span>
+        <span class="n">local_path</span> <span class="o">=</span> <span class="n">get_local_temp_path</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">cache_dir</span><span class="p">)</span>
+        <span class="c1"># get a specific lock</span>
+        <span class="n">filelock</span> <span class="o">=</span> <span class="n">md5_encode</span><span class="p">(</span><span class="n">src</span><span class="p">)</span> <span class="o">+</span> <span class="s2">".lock"</span>
+        <span class="n">lock_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">cache_dir</span><span class="p">,</span> <span class="n">filelock</span><span class="p">)</span>
+        <span class="k">with</span> <span class="n">FileLock</span><span class="p">(</span><span class="n">lock_file</span><span class="o">=</span><span class="n">lock_file</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">always_recopy</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">local_path</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">local_path</span><span class="p">):</span>
+                    <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="n">local_path</span><span class="p">,</span> <span class="n">ignore_errors</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">local_path</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">local_path</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Copy from </span><span class="si">{</span><span class="n">src</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">local_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                <span class="n">copy</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">local_path</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">local_path</span><span class="p">):</span>
+                    <span class="n">_record_directory_structure</span><span class="p">(</span><span class="n">local_path</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">local_path</span><span class="p">):</span>
+                <span class="c1"># always_recopy=False, local path exists, and it is a folder: check whether there is anything missed</span>
+                <span class="n">record_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">local_path</span><span class="p">,</span> <span class="s2">".directory_record.txt"</span><span class="p">)</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">_check_directory_structure</span><span class="p">(</span><span class="n">local_path</span><span class="p">,</span> <span class="n">record_file</span><span class="p">):</span>
+                    <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
+                        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Recopy from </span><span class="si">{</span><span class="n">src</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">local_path</span><span class="si">}</span><span class="s2"> due to missing files or directories."</span><span class="p">)</span>
+                    <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="n">local_path</span><span class="p">,</span> <span class="n">ignore_errors</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                    <span class="n">copy</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">local_path</span><span class="p">)</span>
+                    <span class="n">_record_directory_structure</span><span class="p">(</span><span class="n">local_path</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">local_path</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">src</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">local_mkdir_safe</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""_summary_</span>
+<span class="sd">    Thread-safe directory creation function that ensures the directory is created</span>
+<span class="sd">    even if multiple processes attempt to create it simultaneously.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        path (str): The path to create a directory at.</span>
+<span class="sd">    """</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">filelock</span><span class="w"> </span><span class="kn">import</span> <span class="n">FileLock</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isabs</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+        <span class="n">working_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">()</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">working_dir</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span>
+
+    <span class="c1"># Using hash value of path as lock file name to avoid long file name</span>
+    <span class="n">lock_filename</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"ckpt_</span><span class="si">{</span><span class="nb">hash</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0xFFFFFFFF</span><span class="si">:</span><span class="s2">08x</span><span class="si">}</span><span class="s2">.lock"</span>
+    <span class="n">lock_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">tempfile</span><span class="o">.</span><span class="n">gettempdir</span><span class="p">(),</span> <span class="n">lock_filename</span><span class="p">)</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">FileLock</span><span class="p">(</span><span class="n">lock_path</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">60</span><span class="p">):</span>  <span class="c1"># Add timeout</span>
+            <span class="c1"># make a new dir</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Warning: Failed to acquire lock for </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="c1"># Even if the lock is not acquired, try to create the directory</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">path</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">get_checkpoint_tracker_filename</span><span class="p">(</span><span class="n">root_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Tracker file records the latest checkpoint during training to restart from."""</span>
+    <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">root_path</span><span class="p">,</span> <span class="s2">"latest_checkpointed_iteration.txt"</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="find_latest_ckpt_path">
+<a class="viewcode-back" href="../../../../api/utils.html#verl.utils.misc.fs.find_latest_ckpt_path">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">find_latest_ckpt_path</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">directory_format</span><span class="o">=</span><span class="s2">"global_step_</span><span class="si">{}</span><span class="s2">"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return the most recent checkpoint directory based on a tracker file."""</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">torch.distributed</span>
+
+    <span class="k">if</span> <span class="n">path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="n">tracker_file</span> <span class="o">=</span> <span class="n">get_checkpoint_tracker_filename</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">tracker_file</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">torch</span><span class="o">.</span><span class="n">distributed</span><span class="o">.</span><span class="n">is_initialized</span><span class="p">()</span> <span class="ow">or</span> <span class="n">torch</span><span class="o">.</span><span class="n">distributed</span><span class="o">.</span><span class="n">get_rank</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Checkpoint tracker file does not exist: </span><span class="si">{</span><span class="n">tracker_file</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">tracker_file</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">iteration</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">decode</span><span class="p">())</span>
+    <span class="n">ckpt_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">directory_format</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">iteration</span><span class="p">))</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">ckpt_path</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Checkpoint does not exist: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">ckpt_path</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Found checkpoint: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">ckpt_path</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">ckpt_path</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">should_save_ckpt_esi</span><span class="p">(</span><span class="n">max_steps_duration</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">save_ckpt_duration</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">60</span><span class="p">,</span> <span class="n">redundant_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Determine if checkpoint should be saved based on capacity esi expiration."""</span>
+    <span class="n">exp_ts_mlp</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">"MLP_CURRENT_CAPACITY_BLOCK_EXPIRATION_TIMESTAMP"</span><span class="p">)</span>  <span class="c1"># vemlp</span>
+    <span class="n">exp_ts_aws</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">"SAGEMAKER_CURRENT_CAPACITY_BLOCK_EXPIRATION_TIMESTAMP"</span><span class="p">)</span>  <span class="c1"># aws</span>
+    <span class="k">if</span> <span class="n">exp_ts_mlp</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+            <span class="n">remaining</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">exp_ts_mlp</span><span class="p">)</span> <span class="o">-</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="n">remaining</span> <span class="o">&gt;</span> <span class="mi">0</span>
+            <span class="ow">and</span> <span class="n">max_steps_duration</span> <span class="o">&gt;</span> <span class="mi">0</span>
+            <span class="ow">and</span> <span class="n">remaining</span> <span class="o">&lt;=</span> <span class="n">save_ckpt_duration</span> <span class="o">+</span> <span class="n">max_steps_duration</span> <span class="o">+</span> <span class="n">redundant_time</span>
+        <span class="p">)</span>
+    <span class="k">elif</span> <span class="n">exp_ts_aws</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timedelta</span>
+
+        <span class="n">expiration_time</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">fromtimestamp</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">exp_ts_aws</span><span class="p">))</span>
+        <span class="n">time_difference</span> <span class="o">=</span> <span class="n">expiration_time</span> <span class="o">-</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span>
+        <span class="n">threshold_minutes</span> <span class="o">=</span> <span class="p">(</span><span class="n">save_ckpt_duration</span> <span class="o">+</span> <span class="n">max_steps_duration</span> <span class="o">+</span> <span class="n">redundant_time</span><span class="p">)</span> <span class="o">/</span> <span class="mi">60</span>
+        <span class="k">return</span> <span class="n">time_difference</span> <span class="o">&lt;</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">minutes</span><span class="o">=</span><span class="n">threshold_minutes</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024 ByteDance Seed Foundation MLSys Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

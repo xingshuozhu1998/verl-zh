@@ -8,7 +8,7 @@ Documentation.addTranslations({locale: 'zh_CN', plural_expr: 'n === 1 ? 0 : 1', 
     ['搜索完成，找到 1 个匹配页面。', '搜索完成，找到 ${resultCount} 个匹配页面。']
 }});
 // Older Sphinx versions interpolate the count before looking up the translation.
-for (let count = 1; count <= 3130; count++) {
+for (let count = 1; count <= 3842; count++) {
   Documentation.TRANSLATIONS[`Search finished, found ${count} page(s) matching the search query.`] =
     `搜索完成，找到 ${count} 个匹配页面。`;
 }

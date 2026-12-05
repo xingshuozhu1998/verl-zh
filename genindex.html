@@ -74,7 +74,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/gsm8k_example.html">GSM8K 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/multi_modal_example.html">多模态示例架构</a></li>
@@ -100,7 +100,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
 <li class="toctree-l1"><a class="reference internal" href="workers/model_engine.html">Model Engine（模型引擎）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
@@ -126,21 +126,27 @@
 <li class="toctree-l1"><a class="reference internal" href="advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
 <li class="toctree-l1"><a class="reference internal" href="advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/one_step_off.html">一步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/fully_async.html">完全异步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
-<li class="toctree-l1"><a class="reference internal" href="advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/dynamic_schedule.html">动态资源调度</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">低精度</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="low_precision/mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="low_precision/mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="low_precision/mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="low_precision/nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="low_precision/qat.html">低精度采样与量化感知训练</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
 <ul>
@@ -154,7 +160,8 @@
 <li class="toctree-l1"><a class="reference internal" href="examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
 <li class="toctree-l1"><a class="reference internal" href="advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
-<li class="toctree-l1"><a class="reference internal" href="advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/skip_manager.html">SkipManager：缓存和重放展开</a></li>
 <li class="toctree-l1"><a class="reference internal" href="advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
@@ -271,7 +278,7 @@
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="api/utils.html#verl.utils.py_functional.append_to_dict">append_to_dict() (in module verl.utils.py_functional)</a>
+      <li><a href="api/utils.html#verl.utils.misc.py_functional.append_to_dict">append_to_dict() (in module verl.utils.misc.py_functional)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -289,7 +296,7 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/data.html#verl.DataProto.concat">concat() (verl.DataProto static method)</a>
 </li>
-      <li><a href="api/utils.html#verl.utils.fs.copy_to_local">copy_to_local() (in module verl.utils.fs)</a>
+      <li><a href="api/utils.html#verl.utils.misc.fs.copy_to_local">copy_to_local() (in module verl.utils.misc.fs)</a>
 </li>
       <li><a href="api/single_controller.html#verl.single_controller.ray.create_colocated_worker_cls">create_colocated_worker_cls() (in module verl.single_controller.ray)</a>
 </li>
@@ -299,7 +306,7 @@
 <h2 id="D">D</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="api/trainer.html#verl.workers.reward_manager.DAPORewardManager">DAPORewardManager (class in verl.workers.reward_manager)</a>
+      <li><a href="api/trainer.html#verl.experimental.reward_loop.reward_manager.DAPORewardManager">DAPORewardManager (class in verl.experimental.reward_loop.reward_manager)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
@@ -311,13 +318,13 @@
 <h2 id="F">F</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="api/utils.html#verl.utils.checkpoint.checkpoint_manager.find_latest_ckpt_path">find_latest_ckpt_path() (in module verl.utils.checkpoint.checkpoint_manager)</a>
+      <li><a href="api/utils.html#verl.workers.engine.checkpoint_manager.find_latest_ckpt_path">find_latest_ckpt_path() (in module verl.workers.engine.checkpoint_manager)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="api/utils.html#verl.utils.tracking.Tracking.finish">finish() (verl.utils.tracking.Tracking method)</a>
+      <li><a href="api/utils.html#verl.utils.logger.tracking.Tracking.finish">finish() (verl.utils.logger.tracking.Tracking method)</a>
 </li>
-      <li><a href="api/utils.html#verl.utils.checkpoint.fsdp_checkpoint_manager.FSDPCheckpointManager">FSDPCheckpointManager (class in verl.utils.checkpoint.fsdp_checkpoint_manager)</a>
+      <li><a href="api/utils.html#verl.workers.engine.fsdp.utils.checkpoint_manager.FSDPCheckpointManager">FSDPCheckpointManager (class in verl.workers.engine.fsdp.utils.checkpoint_manager)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -325,19 +332,19 @@
 <h2 id="G">G</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="api/utils.html#verl.utils.ulysses.gather_outputs_and_unpad">gather_outputs_and_unpad() (in module verl.utils.ulysses)</a>
+      <li><a href="api/utils.html#verl.workers.engine.fsdp.utils.ulysses.gather_outputs_and_unpad">gather_outputs_and_unpad() (in module verl.workers.engine.fsdp.utils.ulysses)</a>
 </li>
-      <li><a href="api/utils.html#verl.utils.torch_functional.get_constant_schedule_with_warmup">get_constant_schedule_with_warmup() (in module verl.utils.torch_functional)</a>
+      <li><a href="api/utils.html#verl.utils.tensor.torch_functional.get_constant_schedule_with_warmup">get_constant_schedule_with_warmup() (in module verl.utils.tensor.torch_functional)</a>
 </li>
       <li><a href="api/single_controller.html#verl.single_controller.Worker.get_cuda_visible_devices">get_cuda_visible_devices() (verl.single_controller.Worker method)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="api/utils.html#verl.utils.fsdp_utils.get_fsdp_wrap_policy">get_fsdp_wrap_policy() (in module verl.utils.fsdp_utils)</a>
+      <li><a href="api/utils.html#verl.workers.engine.fsdp.utils.fsdp_utils.get_fsdp_wrap_policy">get_fsdp_wrap_policy() (in module verl.workers.engine.fsdp.utils.fsdp_utils)</a>
 </li>
       <li><a href="api/single_controller.html#verl.single_controller.Worker.get_master_addr_port">get_master_addr_port() (verl.single_controller.Worker method)</a>
 </li>
-      <li><a href="api/utils.html#verl.utils.seqlen_balancing.get_reverse_idx">get_reverse_idx() (in module verl.utils.seqlen_balancing)</a>
+      <li><a href="api/utils.html#verl.utils.tensor.seqlen_balancing.get_reverse_idx">get_reverse_idx() (in module verl.utils.tensor.seqlen_balancing)</a>
 </li>
       <li><a href="api/utils.html#verl.utils.profiler.GPUMemoryLogger">GPUMemoryLogger (class in verl.utils.profiler)</a>
 </li>
@@ -363,21 +370,19 @@
 <h2 id="L">L</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="api/utils.html#verl.utils.checkpoint.fsdp_checkpoint_manager.FSDPCheckpointManager.load_checkpoint">load_checkpoint() (verl.utils.checkpoint.fsdp_checkpoint_manager.FSDPCheckpointManager method)</a>
-</li>
-      <li><a href="api/trainer.html#verl.trainer.ppo.reward.load_reward_manager">load_reward_manager() (in module verl.trainer.ppo.reward)</a>
+      <li><a href="api/utils.html#verl.workers.engine.fsdp.utils.checkpoint_manager.FSDPCheckpointManager.load_checkpoint">load_checkpoint() (verl.workers.engine.fsdp.utils.checkpoint_manager.FSDPCheckpointManager method)</a>
 </li>
       <li><a href="api/single_controller.html#verl.single_controller.ResourcePool.local_rank_list">local_rank_list() (verl.single_controller.ResourcePool method)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/single_controller.html#verl.single_controller.ResourcePool.local_world_size_list">local_world_size_list() (verl.single_controller.ResourcePool method)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/utils.html#verl.utils.profiler.log_gpu_memory_usage">log_gpu_memory_usage() (in module verl.utils.profiler)</a>
 </li>
-      <li><a href="api/utils.html#verl.utils.tracking.Tracking.logger">logger (verl.utils.tracking.Tracking attribute)</a>
+      <li><a href="api/utils.html#verl.utils.logger.tracking.Tracking.logger">logger (verl.utils.logger.tracking.Tracking attribute)</a>
 </li>
-      <li><a href="api/utils.html#verl.utils.torch_functional.logprobs_from_logits">logprobs_from_logits() (in module verl.utils.torch_functional)</a>
+      <li><a href="api/utils.html#verl.utils.tensor.torch_functional.logprobs_from_logits">logprobs_from_logits() (in module verl.utils.tensor.torch_functional)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -387,9 +392,9 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/data.html#verl.DataProto.make_iterator">make_iterator() (verl.DataProto method)</a>
 </li>
-      <li><a href="api/utils.html#verl.utils.torch_functional.masked_mean">masked_mean() (in module verl.utils.torch_functional)</a>
+      <li><a href="api/utils.html#verl.utils.tensor.torch_functional.masked_mean">masked_mean() (in module verl.utils.tensor.torch_functional)</a>
 </li>
-      <li><a href="api/utils.html#verl.utils.torch_functional.masked_whiten">masked_whiten() (in module verl.utils.torch_functional)</a>
+      <li><a href="api/utils.html#verl.utils.tensor.torch_functional.masked_whiten">masked_whiten() (in module verl.utils.tensor.torch_functional)</a>
 </li>
       <li>
     module
@@ -397,33 +402,31 @@
       <ul>
         <li><a href="api/trainer.html#module-verl.trainer.ppo.core_algos">verl.trainer.ppo.core_algos</a>
 </li>
-        <li><a href="api/trainer.html#module-verl.trainer.ppo.reward">verl.trainer.ppo.reward</a>
-</li>
-        <li><a href="api/utils.html#module-verl.utils.checkpoint.checkpoint_manager">verl.utils.checkpoint.checkpoint_manager</a>
-</li>
-        <li><a href="api/utils.html#module-verl.utils.checkpoint.fsdp_checkpoint_manager">verl.utils.checkpoint.fsdp_checkpoint_manager</a>
-</li>
         <li><a href="api/utils.html#module-verl.utils.dataset.rl_dataset">verl.utils.dataset.rl_dataset</a>
 </li>
-        <li><a href="api/utils.html#module-verl.utils.fs">verl.utils.fs</a>
+        <li><a href="api/utils.html#module-verl.utils.logger.metric">verl.utils.logger.metric</a>
 </li>
-        <li><a href="api/utils.html#module-verl.utils.fsdp_utils">verl.utils.fsdp_utils</a>
+        <li><a href="api/utils.html#module-verl.utils.logger.tracking">verl.utils.logger.tracking</a>
 </li>
-        <li><a href="api/utils.html#module-verl.utils.metric">verl.utils.metric</a>
+        <li><a href="api/utils.html#module-verl.utils.misc.fs">verl.utils.misc.fs</a>
+</li>
+        <li><a href="api/utils.html#module-verl.utils.misc.py_functional">verl.utils.misc.py_functional</a>
 </li>
         <li><a href="api/utils.html#module-verl.utils.profiler">verl.utils.profiler</a>
 </li>
-        <li><a href="api/utils.html#module-verl.utils.py_functional">verl.utils.py_functional</a>
+        <li><a href="api/utils.html#module-verl.utils.tensor.seqlen_balancing">verl.utils.tensor.seqlen_balancing</a>
 </li>
-        <li><a href="api/utils.html#module-verl.utils.seqlen_balancing">verl.utils.seqlen_balancing</a>
+        <li><a href="api/utils.html#module-verl.utils.tensor.torch_functional">verl.utils.tensor.torch_functional</a>
 </li>
         <li><a href="api/trainer.html#module-verl.utils.tokenizer">verl.utils.tokenizer</a>
 </li>
-        <li><a href="api/utils.html#module-verl.utils.torch_functional">verl.utils.torch_functional</a>
+        <li><a href="api/utils.html#module-verl.workers.engine.checkpoint_manager">verl.workers.engine.checkpoint_manager</a>
 </li>
-        <li><a href="api/utils.html#module-verl.utils.tracking">verl.utils.tracking</a>
+        <li><a href="api/utils.html#module-verl.workers.engine.fsdp.utils.checkpoint_manager">verl.workers.engine.fsdp.utils.checkpoint_manager</a>
 </li>
-        <li><a href="api/utils.html#module-verl.utils.ulysses">verl.utils.ulysses</a>
+        <li><a href="api/utils.html#module-verl.workers.engine.fsdp.utils.fsdp_utils">verl.workers.engine.fsdp.utils.fsdp_utils</a>
+</li>
+        <li><a href="api/utils.html#module-verl.workers.engine.fsdp.utils.ulysses">verl.workers.engine.fsdp.utils.ulysses</a>
 </li>
       </ul></li>
   </ul></td>
@@ -432,7 +435,7 @@
 <h2 id="N">N</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="api/trainer.html#verl.workers.reward_manager.NaiveRewardManager">NaiveRewardManager (class in verl.workers.reward_manager)</a>
+      <li><a href="api/trainer.html#verl.experimental.reward_loop.reward_manager.NaiveRewardManager">NaiveRewardManager (class in verl.experimental.reward_loop.reward_manager)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -452,11 +455,11 @@
 </li>
       <li><a href="api/single_controller.html#verl.single_controller.ray.RayWorkerGroup">RayWorkerGroup (class in verl.single_controller.ray)</a>
 </li>
-      <li><a href="api/utils.html#verl.utils.seqlen_balancing.rearrange_micro_batches">rearrange_micro_batches() (in module verl.utils.seqlen_balancing)</a>
+      <li><a href="api/utils.html#verl.utils.tensor.seqlen_balancing.rearrange_micro_batches">rearrange_micro_batches() (in module verl.utils.tensor.seqlen_balancing)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="api/utils.html#verl.utils.metric.reduce_metrics">reduce_metrics() (in module verl.utils.metric)</a>
+      <li><a href="api/utils.html#verl.utils.logger.metric.reduce_metrics">reduce_metrics() (in module verl.utils.logger.metric)</a>
 </li>
       <li><a href="api/single_controller.html#verl.single_controller.ResourcePool">ResourcePool (class in verl.single_controller)</a>
 </li>
@@ -468,7 +471,7 @@
 <h2 id="S">S</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="api/utils.html#verl.utils.checkpoint.fsdp_checkpoint_manager.FSDPCheckpointManager.save_checkpoint">save_checkpoint() (verl.utils.checkpoint.fsdp_checkpoint_manager.FSDPCheckpointManager method)</a>
+      <li><a href="api/utils.html#verl.workers.engine.fsdp.utils.checkpoint_manager.FSDPCheckpointManager.save_checkpoint">save_checkpoint() (verl.workers.engine.fsdp.utils.checkpoint_manager.FSDPCheckpointManager method)</a>
 </li>
       <li><a href="api/data.html#verl.DataProto.select">select() (verl.DataProto method)</a>
 </li>
@@ -476,7 +479,7 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/utils.html#verl.utils.dataset.rl_dataset.RLHFDataset.split">split() (verl.utils.dataset.rl_dataset.RLHFDataset method)</a>
 </li>
-      <li><a href="api/utils.html#verl.utils.tracking.Tracking.supported_backend">supported_backend (verl.utils.tracking.Tracking attribute)</a>
+      <li><a href="api/utils.html#verl.utils.logger.tracking.Tracking.supported_backend">supported_backend (verl.utils.logger.tracking.Tracking attribute)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -488,7 +491,7 @@
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="api/utils.html#verl.utils.tracking.Tracking">Tracking (class in verl.utils.tracking)</a>
+      <li><a href="api/utils.html#verl.utils.logger.tracking.Tracking">Tracking (class in verl.utils.logger.tracking)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -496,7 +499,7 @@
 <h2 id="U">U</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="api/utils.html#verl.utils.ulysses.ulysses_pad_and_slice_inputs">ulysses_pad_and_slice_inputs() (in module verl.utils.ulysses)</a>
+      <li><a href="api/utils.html#verl.workers.engine.fsdp.utils.ulysses.ulysses_pad_and_slice_inputs">ulysses_pad_and_slice_inputs() (in module verl.workers.engine.fsdp.utils.ulysses)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
@@ -516,27 +519,6 @@
 </li>
       </ul></li>
       <li>
-    verl.trainer.ppo.reward
-
-      <ul>
-        <li><a href="api/trainer.html#module-verl.trainer.ppo.reward">module</a>
-</li>
-      </ul></li>
-      <li>
-    verl.utils.checkpoint.checkpoint_manager
-
-      <ul>
-        <li><a href="api/utils.html#module-verl.utils.checkpoint.checkpoint_manager">module</a>
-</li>
-      </ul></li>
-      <li>
-    verl.utils.checkpoint.fsdp_checkpoint_manager
-
-      <ul>
-        <li><a href="api/utils.html#module-verl.utils.checkpoint.fsdp_checkpoint_manager">module</a>
-</li>
-      </ul></li>
-      <li>
     verl.utils.dataset.rl_dataset
 
       <ul>
@@ -544,28 +526,33 @@
 </li>
       </ul></li>
       <li>
-    verl.utils.fs
+    verl.utils.logger.metric
 
       <ul>
-        <li><a href="api/utils.html#module-verl.utils.fs">module</a>
+        <li><a href="api/utils.html#module-verl.utils.logger.metric">module</a>
 </li>
       </ul></li>
       <li>
-    verl.utils.fsdp_utils
+    verl.utils.logger.tracking
 
       <ul>
-        <li><a href="api/utils.html#module-verl.utils.fsdp_utils">module</a>
+        <li><a href="api/utils.html#module-verl.utils.logger.tracking">module</a>
 </li>
       </ul></li>
       <li>
-    verl.utils.metric
+    verl.utils.misc.fs
 
       <ul>
-        <li><a href="api/utils.html#module-verl.utils.metric">module</a>
+        <li><a href="api/utils.html#module-verl.utils.misc.fs">module</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
+      <li>
+    verl.utils.misc.py_functional
+
+      <ul>
+        <li><a href="api/utils.html#module-verl.utils.misc.py_functional">module</a>
+</li>
+      </ul></li>
       <li>
     verl.utils.profiler
 
@@ -573,18 +560,20 @@
         <li><a href="api/utils.html#module-verl.utils.profiler">module</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
-    verl.utils.py_functional
+    verl.utils.tensor.seqlen_balancing
 
       <ul>
-        <li><a href="api/utils.html#module-verl.utils.py_functional">module</a>
+        <li><a href="api/utils.html#module-verl.utils.tensor.seqlen_balancing">module</a>
 </li>
       </ul></li>
       <li>
-    verl.utils.seqlen_balancing
+    verl.utils.tensor.torch_functional
 
       <ul>
-        <li><a href="api/utils.html#module-verl.utils.seqlen_balancing">module</a>
+        <li><a href="api/utils.html#module-verl.utils.tensor.torch_functional">module</a>
 </li>
       </ul></li>
       <li>
@@ -595,24 +584,31 @@
 </li>
       </ul></li>
       <li>
-    verl.utils.torch_functional
+    verl.workers.engine.checkpoint_manager
 
       <ul>
-        <li><a href="api/utils.html#module-verl.utils.torch_functional">module</a>
+        <li><a href="api/utils.html#module-verl.workers.engine.checkpoint_manager">module</a>
 </li>
       </ul></li>
       <li>
-    verl.utils.tracking
+    verl.workers.engine.fsdp.utils.checkpoint_manager
 
       <ul>
-        <li><a href="api/utils.html#module-verl.utils.tracking">module</a>
+        <li><a href="api/utils.html#module-verl.workers.engine.fsdp.utils.checkpoint_manager">module</a>
 </li>
       </ul></li>
       <li>
-    verl.utils.ulysses
+    verl.workers.engine.fsdp.utils.fsdp_utils
 
       <ul>
-        <li><a href="api/utils.html#module-verl.utils.ulysses">module</a>
+        <li><a href="api/utils.html#module-verl.workers.engine.fsdp.utils.fsdp_utils">module</a>
+</li>
+      </ul></li>
+      <li>
+    verl.workers.engine.fsdp.utils.ulysses
+
+      <ul>
+        <li><a href="api/utils.html#module-verl.workers.engine.fsdp.utils.ulysses">module</a>
 </li>
       </ul></li>
   </ul></td>

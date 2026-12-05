@@ -24,8 +24,8 @@
     <script src="../../../_static/js/versions.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="昇腾 ReTool 最佳实践" href="examples/ascend_retool_best_practice.html" />
-    <link rel="prev" title="NPU 高级特性指南" href="../feature_support/npu_advance_features.html" /> 
+    <link rel="next" title="昇腾ReTool最佳实践" href="examples/ascend_retool_best_practice.html" />
+    <link rel="prev" title="NPU高级特性指南" href="../feature_support/npu_advance_features.html" /> 
 <script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/ascend_tutorial/zh/model_support/model_and_algorithm_support.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../../../chinese-font.css"><script defer src="../../../offline.js"></script></head>
 
 <body class="wy-body-for-nav"> 
@@ -77,7 +77,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../examples/gsm8k_example.html">GSM8K 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../examples/multi_modal_example.html">多模态示例架构</a></li>
@@ -103,7 +103,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../workers/model_engine.html">Model Engine（模型引擎）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
@@ -129,21 +129,27 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/one_step_off.html">一步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/fully_async.html">完全异步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/dynamic_schedule.html">动态资源调度</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">低精度</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../low_precision/mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../low_precision/mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../low_precision/mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../low_precision/nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../low_precision/qat.html">低精度采样与量化感知训练</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
 <ul>
@@ -157,7 +163,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/skip_manager.html">SkipManager：缓存和重放展开</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
@@ -172,34 +179,34 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a><ul class="current">
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="../README.html">Ascend 使用教程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../README.html">Ascend使用教程</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../get_start/dockerfile_build_guidance.html">昇腾镜像说明</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../get_start/install_guidance.html">昇腾安装指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../get_start/quick_start.html">昇腾快速上手说明</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../get_start/install_guidance_950.html">昇腾安装指南(Ascend 950PR&amp;DT系列产品)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../get_start/install_guidance_950.html">昇腾安装指南(Ascend 950PR&amp;950DT系列产品)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../feature_support/ascend_backend_features.html">昇腾后端特性指南</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../feature_support/npu_advance_features.html">NPU 高级特性指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../feature_support/npu_advance_features.html">NPU高级特性指南</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">NPU 模型与算法支持情况</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#table-1-rl-algorithms">表 1 RL（强化学习）算法</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#table-2-sft-algorithms">表 2 SFT（监督微调）算法</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="examples/ascend_retool_best_practice.html">昇腾 ReTool 最佳实践</a></li>
-<li class="toctree-l3"><a class="reference internal" href="examples/ascend_sglang_best_practices.html">昇腾 SGLang 最佳实践</a></li>
-<li class="toctree-l3"><a class="reference internal" href="examples/ascend_vllm_best_practices.html">昇腾 vLLM 最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/ascend_retool_best_practice.html">昇腾ReTool最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/ascend_sglang_best_practices.html">昇腾SGLang最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/ascend_vllm_best_practices.html">昇腾vLLM最佳实践</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/dapo_multi_model_optimization_practice.html">DAPO 模型优化实践</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/gspo_optimization_practice.html">NPU Qwen3-32B GSPO 优化实践</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/multi-machine_task_startup_practice.html">多机任务拉起操作指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/qwen3_5_megatron_npu.html">Qwen3.5 Megatron NPU 使用指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../dev_guide/model_dev/evaluation.html">模型评测</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../dev_guide/model_dev/parameter_and_metrics.html">训练配置参数与指标说明</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../dev_guide/model_dev/transfer_to_npu_guide.html">模型迁移至 NPU 指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dev_guide/model_dev/transfer_to_npu_guide.html">模型迁移至NPU指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../dev_guide/precision_analysis/precision_alignment.html">精度对齐指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../dev_guide/performance/ascend_performance_analysis_guide.html">昇腾性能分析指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../dev_guide/performance/perf_tuning_on_ascend.html">昇腾性能调优指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../dev_guide/performance/ascend_profiling.html">Profiling采集指导</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../faq/faq.html">NPU 常见问题解答</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../contribution_guide/ascend_ci_guide.html">NPU-CI 添加指导</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../contribution_guide/ascend_ci_guide.html">NPU-CI添加指导</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../en/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
@@ -258,7 +265,7 @@
              
   <section class="tex2jax_ignore mathjax_ignore" id="npu">
 <h1>NPU 模型与算法支持情况<a class="headerlink" href="#npu" title="Link to this heading"></a></h1>
-<p>最后更新：09/21/2026。</p>
+<p>最后更新于 2026 年 9 月 21 日。</p>
 <section id="table-1-rl-algorithms">
 <h2>表 1 RL（强化学习）算法<a class="headerlink" href="#table-1-rl-algorithms" title="Link to this heading"></a></h2>
 <table class="docutils align-default">
@@ -271,6 +278,7 @@
 <th class="head"><p>rollout.name</p></th>
 <th class="head"><p>shell 脚本位置</p></th>
 <th class="head"><p>使用指南</p></th>
+<th class="head"><p>镜像链接</p></th>
 <th class="head"><p>硬件</p></th>
 </tr>
 </thead>
@@ -283,7 +291,8 @@
 <td><p>vllm</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl-recipe/blob/main/dapo/run_dapo_qwen2.5_7b_npu.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 200T A2 Box16, Atlas 800T A3</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A2训练系列产品, Atlas A3训练系列产品</p></td>
 </tr>
 <tr class="row-odd"><td><p>2</p></td>
 <td><p>Qwen2.5-VL-3B-Instruct</p></td>
@@ -293,7 +302,8 @@
 <td><p>vllm</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl-recipe/blob/main/dapo/run_dapo_qwen2.5_vl_3b_fsdp2_npu.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 900 A2 PoD</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A2训练系列产品</p></td>
 </tr>
 <tr class="row-even"><td><p>3</p></td>
 <td><p>Qwen2.5-VL-7B-Instruct</p></td>
@@ -303,7 +313,8 @@
 <td><p>vllm</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl/blob/main/examples/grpo_trainer/run_qwen2_5_vl_7b_fsdp.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 200T A2 Box16, Atlas 800T A3</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A2训练系列产品, Atlas A3训练系列产品</p></td>
 </tr>
 <tr class="row-odd"><td><p>4</p></td>
 <td><p>Qwen2.5-VL-7B-Instruct</p></td>
@@ -313,7 +324,8 @@
 <td><p>sglang</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl/blob/main/examples/grpo_trainer/run_qwen2_5_vl_7b_fsdp.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 200T A2 Box16, Atlas 800T A3</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A2训练系列产品, Atlas A3训练系列产品</p></td>
 </tr>
 <tr class="row-even"><td><p>5</p></td>
 <td><p>Qwen2.5-VL-7B-Instruct</p></td>
@@ -323,7 +335,8 @@
 <td><p>vllm</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl-recipe/blob/main/dapo/run_dapo_qwen2.5_vl_7b_fsdp2_npu.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 900 A2 PoD</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A2训练系列产品</p></td>
 </tr>
 <tr class="row-odd"><td><p>6</p></td>
 <td><p>Qwen2.5-32B</p></td>
@@ -333,7 +346,8 @@
 <td><p>vllm</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl/blob/main/examples/grpo_trainer/run_qwen2_5_32b_fsdp.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 200T A2 Box16, Atlas 800T A3</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A2训练系列产品, Atlas A3训练系列产品</p></td>
 </tr>
 <tr class="row-even"><td><p>7</p></td>
 <td><p>Qwen2.5-32B</p></td>
@@ -343,7 +357,8 @@
 <td><p>vllm</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl-recipe/blob/main/dapo/run_dapo_qwen2.5_32b_npu.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 200T A2 Box16, Atlas 800T A3</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A2训练系列产品, Atlas A3训练系列产品</p></td>
 </tr>
 <tr class="row-odd"><td><p>8</p></td>
 <td><p>Qwen2.5-32B</p></td>
@@ -353,7 +368,8 @@
 <td><p>vllm</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl-recipe/blob/main/dapo/run_dapo_qwen2.5_32b_fsdp2_4k_npu.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 200T A2 Box16, Atlas 800T A3</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A2训练系列产品, Atlas A3训练系列产品</p></td>
 </tr>
 <tr class="row-even"><td><p>9</p></td>
 <td><p>Qwen2.5-32B</p></td>
@@ -363,7 +379,8 @@
 <td><p>vllm</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl-recipe/blob/main/dapo/run_dapo_qwen2.5_32b_fsdp2_20k_npu.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 200T A2 Box16, Atlas 800T A3</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A2训练系列产品, Atlas A3训练系列产品</p></td>
 </tr>
 <tr class="row-odd"><td><p>10</p></td>
 <td><p>Qwen2.5-VL-32B-Instruct</p></td>
@@ -373,7 +390,8 @@
 <td><p>vllm</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl-recipe/blob/main/dapo/run_dapo_qwen2.5_vl_32b_fsdp2_npu.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 200T A2 Box16, Atlas 800T A3</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A2训练系列产品, Atlas A3训练系列产品</p></td>
 </tr>
 <tr class="row-even"><td><p>11</p></td>
 <td><p>Qwen3-4B</p></td>
@@ -383,7 +401,8 @@
 <td><p>vllm</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl/blob/main/examples/grpo_trainer/run_qwen3_4b_fsdp.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 200T A2 Box16, Atlas 800T A3</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A2训练系列产品, Atlas A3训练系列产品</p></td>
 </tr>
 <tr class="row-odd"><td><p>12</p></td>
 <td><p>Qwen3-8B</p></td>
@@ -393,7 +412,8 @@
 <td><p>vllm</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl/blob/main/examples/grpo_trainer/run_qwen3_8b_fsdp.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 900 A2 PoD</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A2训练系列产品</p></td>
 </tr>
 <tr class="row-even"><td><p>13</p></td>
 <td><p>Qwen3-8B</p></td>
@@ -403,7 +423,8 @@
 <td><p>sglang</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl/blob/main/examples/grpo_trainer/run_qwen3_8b_fsdp.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 900 A2 PoD</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A2训练系列产品</p></td>
 </tr>
 <tr class="row-odd"><td><p>14</p></td>
 <td><p>Qwen3-8B</p></td>
@@ -413,7 +434,8 @@
 <td><p>vllm</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl/blob/main/examples/ascend_extras/ppo_trainer/run_qwen3_8b_fsdp.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 900 A2 PoD</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A2训练系列产品</p></td>
 </tr>
 <tr class="row-even"><td><p>15</p></td>
 <td><p>Qwen3-8B</p></td>
@@ -423,7 +445,8 @@
 <td><p>vllm</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl/blob/main/examples/sapo_trainer/run_qwen3_8b_fsdp.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 900 A2 PoD, Atlas 200T A2 Box16, Atlas 800T A3</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A2训练系列产品, Atlas A3训练系列产品</p></td>
 </tr>
 <tr class="row-odd"><td><p>16</p></td>
 <td><p>Qwen3-8B</p></td>
@@ -433,7 +456,8 @@
 <td><p>vllm</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl/blob/main/examples/gspo_trainer/run_qwen3_8b_fsdp.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 900 A2 PoD, Atlas 200T A2 Box16, Atlas 800T A3</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A2训练系列产品, Atlas A3训练系列产品</p></td>
 </tr>
 <tr class="row-even"><td><p>18</p></td>
 <td><p>Qwen3-8B</p></td>
@@ -441,9 +465,10 @@
 <td><p><a class="reference external" href="https://huggingface.co/Qwen/Qwen3-8B">8B</a></p></td>
 <td><p>FSDP2</p></td>
 <td><p>vllm</p></td>
-<td><p><a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/experimental/one_step_off_policy/shell/grpo_qwen3_8b_gsm8k_fsdp2_8_8_npu.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
+<td><p><a class="reference external" href="https://github.com/verl-project/verl-recipe/blob/main/one_step_off_policy/shell/grpo_qwen3_8b_gsm8k_fsdp2_8_8_npu.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 200T A2 Box16, Atlas 800T A3</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A2训练系列产品, Atlas A3训练系列产品</p></td>
 </tr>
 <tr class="row-odd"><td><p>19</p></td>
 <td><p>Qwen3-8B-Base</p></td>
@@ -453,7 +478,8 @@
 <td><p>vllm</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl-recipe/blob/main/dapo/run_dapo_qwen3_8b_base_npu.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 200T A2 Box16, Atlas 800T A3</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A2训练系列产品, Atlas A3训练系列产品</p></td>
 </tr>
 <tr class="row-even"><td><p>20</p></td>
 <td><p>Qwen3-14B-Base</p></td>
@@ -463,17 +489,19 @@
 <td><p>vllm</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl-recipe/blob/main/dapo/run_dapo_qwen3_14b_base_npu.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 200T A2 Box16, Atlas 800T A3</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A2训练系列产品, Atlas A3训练系列产品</p></td>
 </tr>
 <tr class="row-odd"><td><p>21</p></td>
-<td><p>Qwen3-30B</p></td>
+<td><p>Qwen3-30B-A3B</p></td>
 <td><p>DAPO</p></td>
-<td><p><a class="reference external" href="https://huggingface.co/Qwen/Qwen3-30B">30B</a></p></td>
+<td><p><a class="reference external" href="https://huggingface.co/Qwen/Qwen3-30B-A3B">30B</a></p></td>
 <td><p>FSDP</p></td>
 <td><p>vllm</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl-recipe/blob/main/dapo/run_dapo_qwen3_30b_fsdp_6k_npu.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 200T A2 Box16, Atlas 800T A3</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A2训练系列产品, Atlas A3训练系列产品</p></td>
 </tr>
 <tr class="row-even"><td><p>22</p></td>
 <td><p>Qwen3-30B-A3B-Base</p></td>
@@ -483,7 +511,8 @@
 <td><p>vllm</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl-recipe/blob/main/dapo/run_dapo_qwen3_moe_30b_base_fsdp_npu.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 200T A2 Box16, Atlas 800T A3</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A2训练系列产品, Atlas A3训练系列产品</p></td>
 </tr>
 <tr class="row-odd"><td><p>23</p></td>
 <td><p>Qwen3-30B-A3B</p></td>
@@ -493,7 +522,8 @@
 <td><p>sglang</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl/blob/main/examples/ascend_extras/grpo_trainer/run_qwen3_30b_a3b_megatron.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 200T A2 Box16, Atlas 800T A3</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A2训练系列产品, Atlas A3训练系列产品</p></td>
 </tr>
 <tr class="row-even"><td><p>25</p></td>
 <td><p>Qwen3-30B-A3B</p></td>
@@ -503,7 +533,8 @@
 <td><p>vllm</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl-recipe/blob/main/dapo/run_dapo_qwen3_moe_30b_megatron_npu.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 200T A2 Box16, Atlas 800T A3</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A2训练系列产品, Atlas A3训练系列产品</p></td>
 </tr>
 <tr class="row-odd"><td><p>26</p></td>
 <td><p>Qwen3-30B-A3B</p></td>
@@ -511,11 +542,23 @@
 <td><p><a class="reference external" href="https://huggingface.co/Qwen/Qwen3-30B-A3B">30B</a></p></td>
 <td><p>FSDP</p></td>
 <td><p>vllm</p></td>
-<td><p><a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/experimental/fully_async_policy/shell/dapo_30b_a3b_math_fsdp_npu.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
+<td><p><a class="reference external" href="https://github.com/verl-project/verl-recipe/blob/main/fully_async_policy/shell/dapo_30b_a3b_math_fsdp_npu.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 200T A2 Box16, Atlas 800T A3</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A2训练系列产品, Atlas A3训练系列产品</p></td>
 </tr>
 <tr class="row-even"><td><p>27</p></td>
+<td><p>Qwen3-30B-A3B</p></td>
+<td><p>GRPO (mxfp8)</p></td>
+<td><p><a class="reference external" href="https://huggingface.co/Qwen/Qwen3-30B-A3B">30B</a></p></td>
+<td><p>Megatron</p></td>
+<td><p>vllm</p></td>
+<td><p><a class="reference external" href="https://github.com/verl-project/verl/blob/main/examples/ascend_extras/low_precision/run_qwen3_30b_mxfp8_megatron.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
+<td><p>-</p></td>
+<td><p>-</p></td>
+<td><p>Ascend 950PR&amp;950DT系列产品</p></td>
+</tr>
+<tr class="row-odd"><td><p>28</p></td>
 <td><p>Qwen3-32B</p></td>
 <td><p>GRPO</p></td>
 <td><p><a class="reference external" href="https://huggingface.co/Qwen/Qwen3-32B">32B</a></p></td>
@@ -523,9 +566,10 @@
 <td><p>vllm</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl/blob/main/examples/ascend_extras/grpo_trainer/run_qwen3_32b_fsdp.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 200T A2 Box16, Atlas 800T A3</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A2训练系列产品, Atlas A3训练系列产品</p></td>
 </tr>
-<tr class="row-odd"><td><p>29</p></td>
+<tr class="row-even"><td><p>29</p></td>
 <td><p>Qwen3-235B-A22B</p></td>
 <td><p>GRPO</p></td>
 <td><p><a class="reference external" href="https://huggingface.co/Qwen/Qwen3-235B-A22B">235B</a></p></td>
@@ -533,19 +577,21 @@
 <td><p>vllm</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl/blob/main/examples/grpo_trainer/run_qwen3_235b_a22b_megatron.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 900 A2 PoD, Atlas 200T A2 Box16, Atlas 800T A3</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A2训练系列产品, Atlas A3训练系列产品</p></td>
 </tr>
-<tr class="row-even"><td><p>30</p></td>
-<td><p>Qwen3-235B-A22B-Instruct</p></td>
+<tr class="row-odd"><td><p>30</p></td>
+<td><p>Qwen3-235B-A22B-Instruct-2507</p></td>
 <td><p>GRPO</p></td>
-<td><p><a class="reference external" href="https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct">235B</a></p></td>
+<td><p><a class="reference external" href="https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507">235B</a></p></td>
 <td><p>Megatron</p></td>
 <td><p>vllm</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl/blob/main/examples/ascend_extras/grpo_trainer/run_qwen3_235b_256k_megatron.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 200T A2 Box16, Atlas 800T A3</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A2训练系列产品, Atlas A3训练系列产品</p></td>
 </tr>
-<tr class="row-odd"><td><p>31</p></td>
+<tr class="row-even"><td><p>31</p></td>
 <td><p>Qwen3-VL-8B-Instruct</p></td>
 <td><p>GRPO</p></td>
 <td><p><a class="reference external" href="https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct">8B</a></p></td>
@@ -553,19 +599,21 @@
 <td><p>vllm</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl/blob/main/examples/grpo_trainer/run_qwen3_vl_8b_fsdp.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 900 A2 PoD, Atlas 200T A2 Box16, Atlas 800T A3</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A2训练系列产品, Atlas A3训练系列产品</p></td>
 </tr>
-<tr class="row-even"><td><p>32</p></td>
+<tr class="row-odd"><td><p>32</p></td>
 <td><p>Qwen3-VL-8B-Instruct</p></td>
 <td><p>GRPO (fully_async)</p></td>
 <td><p><a class="reference external" href="https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct">8B</a></p></td>
 <td><p>FSDP2</p></td>
 <td><p>vllm</p></td>
-<td><p><a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/experimental/fully_async_policy/shell/geo3k_qwen3vl_8b_fsdp2_16_16_npu.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
+<td><p><a class="reference external" href="https://github.com/verl-project/verl-recipe/blob/main/fully_async_policy/shell/geo3k_qwen3vl_8b_fsdp2_16_16_npu.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 200T A2 Box16, Atlas 800T A3</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A2训练系列产品, Atlas A3训练系列产品</p></td>
 </tr>
-<tr class="row-odd"><td><p>33</p></td>
+<tr class="row-even"><td><p>33</p></td>
 <td><p>Qwen3-VL-30B-A3B-Instruct</p></td>
 <td><p>GRPO</p></td>
 <td><p><a class="reference external" href="https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct">30B</a></p></td>
@@ -573,9 +621,10 @@
 <td><p>vllm</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl/blob/main/examples/grpo_trainer/run_qwen3_vl_30b_a3b_fsdp.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 900 A2 PoD, Atlas 200T A2 Box16, Atlas 800T A3</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A2训练系列产品, Atlas A3训练系列产品</p></td>
 </tr>
-<tr class="row-even"><td><p>34</p></td>
+<tr class="row-odd"><td><p>34</p></td>
 <td><p>Qwen3-VL-30B-A3B-Instruct</p></td>
 <td><p>DAPO</p></td>
 <td><p><a class="reference external" href="https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct">30B</a></p></td>
@@ -583,9 +632,10 @@
 <td><p>vllm</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl-recipe/blob/main/dapo/run_dapo_qwen3_vl_30b_fsdp2_npu.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 200T A2 Box16, Atlas 800T A3</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A2训练系列产品, Atlas A3训练系列产品</p></td>
 </tr>
-<tr class="row-odd"><td><p>35</p></td>
+<tr class="row-even"><td><p>35</p></td>
 <td><p>Qwen3.5-27B</p></td>
 <td><p>GRPO</p></td>
 <td><p><a class="reference external" href="https://huggingface.co/Qwen/Qwen3.5-27B">27B</a></p></td>
@@ -593,9 +643,10 @@
 <td><p>vllm</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl/blob/main/examples/grpo_trainer/run_qwen3_5_27b_fsdp.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 900 A2 PoD, Atlas 200T A2 Box16, Atlas 800T A3</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A2训练系列产品, Atlas A3训练系列产品</p></td>
 </tr>
-<tr class="row-even"><td><p>36</p></td>
+<tr class="row-odd"><td><p>36</p></td>
 <td><p>Qwen3.5-35B-A3B</p></td>
 <td><p>GRPO</p></td>
 <td><p><a class="reference external" href="https://huggingface.co/Qwen/Qwen3.5-35B-A3B">35B</a></p></td>
@@ -603,9 +654,10 @@
 <td><p>vllm</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl/blob/main/examples/grpo_trainer/run_qwen3_5_35b_fsdp.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 200T A2 Box16, Atlas 800T A3</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A2训练系列产品, Atlas A3训练系列产品</p></td>
 </tr>
-<tr class="row-odd"><td><p>37</p></td>
+<tr class="row-even"><td><p>37</p></td>
 <td><p>Qwen3.5-122B-A10B</p></td>
 <td><p>GRPO</p></td>
 <td><p><a class="reference external" href="https://huggingface.co/Qwen/Qwen3.5-122B-A10B">122B</a></p></td>
@@ -613,9 +665,10 @@
 <td><p>vllm</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl/blob/main/examples/ascend_extras/grpo_trainer/run_qwen3_5_122b_a10b_32k_megatron.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p><a class="reference internal" href="examples/qwen3_5_megatron_npu.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">link</span></code></span></a></p></td>
-<td><p>Atlas 800T A3</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A3训练系列产品</p></td>
 </tr>
-<tr class="row-even"><td><p>38</p></td>
+<tr class="row-odd"><td><p>38</p></td>
 <td><p>Qwen3-Next-80B-A3B-Instruct</p></td>
 <td><p>GRPO</p></td>
 <td><p><a class="reference external" href="https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct">80B</a></p></td>
@@ -623,9 +676,10 @@
 <td><p>vllm</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl/blob/main/examples/ascend_extras/grpo_trainer/run_qwen3_next_80b_fsdp.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 900 A2 PoD, Atlas 200T A2 Box16, Atlas 800T A3</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A2训练系列产品, Atlas A3训练系列产品</p></td>
 </tr>
-<tr class="row-odd"><td><p>39</p></td>
+<tr class="row-even"><td><p>39</p></td>
 <td><p>DeepSeek-V3</p></td>
 <td><p>DAPO</p></td>
 <td><p><a class="reference external" href="https://huggingface.co/deepseek-ai/DeepSeek-V3-Base/">671B</a></p></td>
@@ -633,9 +687,10 @@
 <td><p>vllm</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl-ascend-recipe/blob/main/dapo/DeepSeek-V3/scripts/run_dapo_deepseekv3_671b_megatron_8k_npu.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl-ascend-recipe/blob/main/dapo/DeepSeek-V3/README.md"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
-<td><p>Atlas 800T A3</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A3训练系列产品</p></td>
 </tr>
-<tr class="row-even"><td><p>40</p></td>
+<tr class="row-odd"><td><p>40</p></td>
 <td><p>Qwen3-1.7B</p></td>
 <td><p>GRPO</p></td>
 <td><p><a class="reference external" href="https://huggingface.co/Qwen/Qwen3-1.7B">1.7B</a></p></td>
@@ -643,9 +698,10 @@
 <td><p>vllm</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl-ascend-recipe/blob/main/verl_ascend_practice/run_qwen3_1_7b_npu.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 800T A3</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A3训练系列产品</p></td>
 </tr>
-<tr class="row-odd"><td><p>41</p></td>
+<tr class="row-even"><td><p>41</p></td>
 <td><p>Qwen3-30B-A3B</p></td>
 <td><p>GRPO</p></td>
 <td><p><a class="reference external" href="https://huggingface.co/Qwen/Qwen3-30B-A3B">30B</a></p></td>
@@ -653,9 +709,10 @@
 <td><p>vllm</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl/blob/main/examples/grpo_trainer/run_qwen3_30b_veomni.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 800T A3</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A3训练系列产品</p></td>
 </tr>
-<tr class="row-even"><td><p>42</p></td>
+<tr class="row-odd"><td><p>42</p></td>
 <td><p>Qwen3-VL-30B-A3B-Instruct</p></td>
 <td><p>GRPO</p></td>
 <td><p><a class="reference external" href="https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct">30B</a></p></td>
@@ -663,9 +720,10 @@
 <td><p>vllm</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl/blob/main/examples/grpo_trainer/run_qwen3_vl_30b_moe_veomni.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 800T A3</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A3训练系列产品</p></td>
 </tr>
-<tr class="row-odd"><td><p>43</p></td>
+<tr class="row-even"><td><p>43</p></td>
 <td><p>DeepSeek-V4-Flash</p></td>
 <td><p>GRPO</p></td>
 <td><p><a class="reference external" href="https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash">284B</a></p></td>
@@ -673,9 +731,10 @@
 <td><p>vllm</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl-ascend-recipe/blob/main/DeepSeek-V4-Flash/examples/train_deepseek_v4_grpo_mindspeed_vllm.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 800T A3</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A3训练系列产品</p></td>
 </tr>
-<tr class="row-even"><td><p>44</p></td>
+<tr class="row-odd"><td><p>44</p></td>
 <td><p>DeepSeek-V4-Flash</p></td>
 <td><p>GRPO</p></td>
 <td><p><a class="reference external" href="https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash">284B</a></p></td>
@@ -683,9 +742,21 @@
 <td><p>vllm</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl-ascend-recipe/blob/main/DeepSeek-V4-Flash/examples/train_deepseek_v4_grpo_mindspeed_vllm_A5.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Ascend 950PR&amp;DT系列产品</p></td>
+<td><p>-</p></td>
+<td><p>Ascend 950PR&amp;950DT系列产品</p></td>
 </tr>
-<tr class="row-odd"><td><p>45</p></td>
+<tr class="row-even"><td><p>45</p></td>
+<td><p>DeepSeek-V4-Flash</p></td>
+<td><p>GRPO</p></td>
+<td><p><a class="reference external" href="https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash">284B</a></p></td>
+<td><p>FSDPTurbo</p></td>
+<td><p>vllm</p></td>
+<td><p><a class="reference external" href="https://github.com/verl-project/verl/blob/main/examples/ascend_extras/grpo_trainer/run_deepseek_v4_flash_fsdp_turbo.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
+<td><p>-</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A3训练系列产品</p></td>
+</tr>
+<tr class="row-odd"><td><p>46</p></td>
 <td><p>Qwen3.8-27B</p></td>
 <td><p>GRPO</p></td>
 <td><p><a class="reference external" href="https://huggingface.co/Qwen/Qwen3.8-27B">27B</a></p></td>
@@ -693,7 +764,19 @@
 <td><p>vllm</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl/blob/main/examples/grpo_trainer/run_qwen3_8_27b_megatron.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
 <td><p>-</p></td>
-<td><p>Atlas 800T A3</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A3训练系列产品</p></td>
+</tr>
+<tr class="row-even"><td><p>47</p></td>
+<td><p>GLM-5.2</p></td>
+<td><p>GRPO</p></td>
+<td><p><a class="reference external" href="https://huggingface.co/zai-org/GLM-5.2">753B</a></p></td>
+<td><p>Megatron</p></td>
+<td><p>vllm</p></td>
+<td><p><a class="reference external" href="https://github.com/verl-project/verl/blob/main/examples/ascend_extras/grpo_trainer/run_glm5_2_megatron.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
+<td><p>-</p></td>
+<td><p>-</p></td>
+<td><p>Atlas A3训练系列产品</p></td>
 </tr>
 </tbody>
 </table>
@@ -718,7 +801,7 @@
 <td><p><a class="reference external" href="https://huggingface.co/Qwen/Qwen3-8B">8B</a></p></td>
 <td><p>FSDP</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl/blob/main/examples/sft/gsm8k/run_qwen3_8b_fsdp.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
-<td><p>Atlas 900 A2 PoD</p></td>
+<td><p>Atlas A2训练系列产品</p></td>
 </tr>
 <tr class="row-odd"><td><p>2</p></td>
 <td><p>Qwen2.5-7B-Instruct</p></td>
@@ -726,7 +809,7 @@
 <td><p><a class="reference external" href="https://huggingface.co/Qwen/Qwen2.5-7B-Instruct">7B</a></p></td>
 <td><p>FSDP</p></td>
 <td><p><a class="reference external" href="https://github.com/verl-project/verl-recipe/blob/main/retool/run_qwen2_7b_sft_npu.sh"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></p></td>
-<td><p>Atlas 900 A2 PoD</p></td>
+<td><p>Atlas A2训练系列产品</p></td>
 </tr>
 </tbody>
 </table>
@@ -737,8 +820,8 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../feature_support/npu_advance_features.html" class="btn btn-neutral float-left" title="NPU 高级特性指南" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="examples/ascend_retool_best_practice.html" class="btn btn-neutral float-right" title="昇腾 ReTool 最佳实践" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../feature_support/npu_advance_features.html" class="btn btn-neutral float-left" title="NPU高级特性指南" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="examples/ascend_retool_best_practice.html" class="btn btn-neutral float-right" title="昇腾ReTool最佳实践" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

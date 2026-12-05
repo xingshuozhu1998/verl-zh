@@ -24,7 +24,7 @@
     <script src="../_static/js/versions.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="PPO Example Architecture" href="ppo_code_architecture.html" />
+    <link rel="next" title="PPO Code Architecture" href="ppo_code_architecture.html" />
     <link rel="prev" title="Implement Reward Function for Dataset" href="../preparation/reward_function.html" /> 
 <script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/examples/config.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../chinese-font.css"><script defer src="../offline.js"></script></head>
 
@@ -77,6 +77,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#ppo-trainer-yaml-for-rl-fsdp-backend">RL（强化学习）FSDP（完全分片数据并行）后端的 ppo_trainer.yaml</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#data">数据</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#customized-dataset">自定义数据集</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#custom-dataloader">自定义 Dataloader</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#actor-rollout-reference-policy">Actor（策略模型）/Rollout/Reference Policy（参考策略）</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#megatron-optimizer-and-optimizer-parameter-scheduler">Megatron 优化器与优化器参数调度器</a></li>
 </ul>
@@ -93,7 +94,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#id3">自定义奖励函数</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#sft-trainer-yaml-for-sft-fsdp-backend">SFT FSDP 后端的 sft_trainer.yaml</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#sft-trainer-yaml-for-sft-fsdp-backend">SFT（监督微调） FSDP 后端的 sft_trainer.yaml</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#optim">优化器</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#model">模型</a></li>
 </ul>
@@ -103,7 +104,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gsm8k_example.html">GSM8K 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="multi_modal_example.html">多模态示例架构</a></li>
@@ -129,7 +130,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
@@ -155,21 +156,27 @@
 <li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">一步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">完全异步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">动态资源调度</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">低精度</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/qat.html">低精度采样与量化感知训练</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
 <ul>
@@ -183,7 +190,8 @@
 <li class="toctree-l1"><a class="reference internal" href="sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager：缓存和重放展开</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
@@ -248,7 +256,7 @@
              
   <section id="config-explanation">
 <span id="config-explain-page"></span><h1>配置说明<a class="headerlink" href="#config-explanation" title="Link to this heading"></a></h1>
-<p>最后更新：08/24/2026。</p>
+<p>最后更新于 2026 年 11 月 2 日。</p>
 <section id="ppo-trainer-yaml-for-rl-fsdp-backend">
 <h2>RL（强化学习）FSDP（完全分片数据并行）后端的 ppo_trainer.yaml<a class="headerlink" href="#ppo-trainer-yaml-for-rl-fsdp-backend" title="Link to this heading"></a></h2>
 <section id="data">
@@ -276,6 +284,7 @@
 <span class="w">  </span><span class="nt">custom_cls</span><span class="p">:</span>
 <span class="w">     </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">     </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">  </span><span class="nt">custom_dataloader</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 </pre></div>
 </div>
 <ul class="simple">
@@ -301,7 +310,7 @@
 </section>
 <section id="customized-dataset">
 <h3>自定义数据集<a class="headerlink" href="#customized-dataset" title="Link to this heading"></a></h3>
-<p>SFT（监督微调）trainer 已实现自定义数据集扩展，通过类似改动可扩展到其他 trainer。</p>
+<p><code class="docutils literal notranslate"><span class="pre">data.custom_cls</span></code> 选择自定义的数据集类；训练器仍然构建其 dataloader。</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">custom_cls</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
@@ -311,6 +320,26 @@
 <li><p><code class="docutils literal notranslate"><span class="pre">data.custom_cls.path</span></code>：包含自定义数据集类的文件路径。未指定时使用预实现的数据集。</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">data.custom_cls.name</span></code>：指定文件内的数据集类名称。</p></li>
 </ul>
+</section>
+<section id="custom-dataloader">
+<span id="custom-ppo-dataloader"></span><h3>自定义 Dataloader<a class="headerlink" href="#custom-dataloader" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">data.custom_dataloader</span></code> 为 V1 PPO（同步或异步）选择一个自定义的加载管道，替换默认的数据集、采样器和 dataloader。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">data</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">custom_dataloader</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">_target_</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my_project.StreamingLoader</span>
+<span class="w">    </span><span class="nt">arg1</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">value1</span>
+<span class="w">    </span><span class="nt">arg2</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">arg2_1</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">value2</span>
+<span class="nt">trainer</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">total_training_steps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">data.custom_dataloader._target_</span></code>: 加载类的导入路径。其他字段是构造函数参数，完整传递而不实例化嵌套目标。</p></li>
+<li><p>verl（大模型强化学习训练框架） 分别创建训练和验证实例，并传入 <code class="docutils literal notranslate"><span class="pre">_split</span></code>、<code class="docutils literal notranslate"><span class="pre">_batch_size</span></code>、<code class="docutils literal notranslate"><span class="pre">_data_config</span></code>、<code class="docutils literal notranslate"><span class="pre">_tokenizer</span></code>、<code class="docutils literal notranslate"><span class="pre">_processor</span></code> 和 <code class="docutils literal notranslate"><span class="pre">_collate_fn</span></code>。实现 <code class="docutils literal notranslate"><span class="pre">__iter__()</span></code> 时应返回已整理成批且包含 <code class="docutils literal notranslate"><span class="pre">raw_prompt</span></code> 的数据。只有训练加载器可以循环读取。验证迭代每次都必须从头开始并能正常结束。参见 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/utils/dataset/dataloader.py">loader contract</a>。</p></li>
+<li><p>无法预先确定长度的加载器需要 <code class="docutils literal notranslate"><span class="pre">trainer.total_training_steps</span></code>。要恢复训练，必须配套实现 <code class="docutils literal notranslate"><span class="pre">state_dict()</span></code> 和 <code class="docutils literal notranslate"><span class="pre">load_state_dict()</span></code> 方法。仅保存模型时无需实现它们。</p></li>
+</ul>
+<p>默认值为 <code class="docutils literal notranslate"><span class="pre">null</span></code>。保持未设置或设为 <code class="docutils literal notranslate"><span class="pre">data.custom_dataloader:</span> <span class="pre">null</span></code> 时，使用默认的数据集、采样器和数据加载器。自定义加载器不能与 <code class="docutils literal notranslate"><span class="pre">data.custom_cls</span></code> 同时使用。</p>
 </section>
 <section id="actor-rollout-reference-policy">
 <h3>Actor（策略模型）/Rollout/Reference Policy（参考策略）<a class="headerlink" href="#actor-rollout-reference-policy" title="Link to this heading"></a></h3>
@@ -432,7 +461,7 @@
 </div>
 <p><strong>actor、rollout 和参考模型的公共配置</strong></p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.hybrid_engine</span></code>：actor 和 rollout 是否同置于相同 GPU（hybrid engine，混合引擎）。仅设为 <code class="docutils literal notranslate"><span class="pre">False</span></code> 时须使用 V1 <code class="docutils literal notranslate"><span class="pre">separate_async</span></code> trainer：训练 GPU 上不创建同置 rollout 副本，rollout 完全由独立 rollout 池提供服务。其他 trainer 均要求 <code class="docutils literal notranslate"><span class="pre">True</span></code>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.hybrid_engine</span></code>：控制 actor 与采样端是否共用同一组 GPU（混合引擎）。V1 <code class="docutils literal notranslate"><span class="pre">separate_async</span></code> 训练器忽略此项，使用 <code class="docutils literal notranslate"><span class="pre">trainer.v1.separate_async.hybrid_rollout.enable_switch</span></code> 判断是否在训练 GPU 上创建采样副本。</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.path</span></code>：Huggingface 模型路径，可为本地或 HDFS 路径。我们提供工具将 HDFS 文件下载到 DRAM 并将路径转为本地路径。</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.external_libs</span></code>：需导入的额外 Python 包，用于在 Huggingface 系统中注册模型或 tokenizer。</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.override_config</span></code>：覆盖模型的部分原始配置。常见覆盖项包括：</p>
@@ -445,16 +474,10 @@
 <li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.trust_remote_code</span></code>：是否允许加载带远程代码的模型。</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.use_fused_kernels</span></code>：是否在模型中使用 fused kernels（融合算子）。设为 True 时使用以下参数。</p>
 <ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.fused_kernel_options.impl_backend</span></code>：融合算子的实现后端，可选 “triton”、“torch” 或 “liger”。“torch” 始终使用 verl（大模型强化学习训练框架） 原生 output-head（输出头）实现；显式选择 “liger” 才使用 Liger 的融合输出头算子。默认为 “torch”。Megatron 仅支持 “triton” 实现后端，无需此选项。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.fused_kernel_options.impl_backend</span></code>：融合内核的实现后端。可选 <code class="docutils literal notranslate"><span class="pre">auto</span></code>、<code class="docutils literal notranslate"><span class="pre">triton</span></code>、<code class="docutils literal notranslate"><span class="pre">liger</span></code> 或 <code class="docutils literal notranslate"><span class="pre">tilelang</span></code>。默认值 <code class="docutils literal notranslate"><span class="pre">auto</span></code> 在 NVIDIA（英伟达） GPU 和昇腾 950 上选择 <code class="docutils literal notranslate"><span class="pre">tilelang</span></code>，在昇腾 910 和其他硬件上选择 <code class="docutils literal notranslate"><span class="pre">triton</span></code>。若要使用 Liger 的融合输出头内核，请显式选择 <code class="docutils literal notranslate"><span class="pre">liger</span></code>。在 CUDA（NVIDIA 的并行计算平台） 上，<code class="docutils literal notranslate"><span class="pre">triton</span></code> 和 <code class="docutils literal notranslate"><span class="pre">tilelang</span></code> 均可在无需生成完整 logits 张量的情况下查询多个 token 的对数概率，供 top-k 蒸馏和分数中心化使用。启用 Megatron 融合内核时，<code class="docutils literal notranslate"><span class="pre">impl_backend=tilelang</span></code> 选择 TileLang 张量并行输出头，<code class="docutils literal notranslate"><span class="pre">use_liger=False</span></code> 沿用 verl 的 Triton 输出头，<code class="docutils literal notranslate"><span class="pre">use_liger=True</span></code> 调用 Liger 的公共张量并行融合缩放交叉熵算子。VeOmni 引擎使用相同的 verl 输出头实现。对于 VeOmni 的 <code class="docutils literal notranslate"><span class="pre">chunk_topk_distill</span></code> 路径，此处改用上述实现。在 CUDA 上，蒸馏或分数中心化需要额外的 top-k 对数概率时请选择 <code class="docutils literal notranslate"><span class="pre">triton</span></code> 或 <code class="docutils literal notranslate"><span class="pre">tilelang</span></code>。</p></li>
 </ul>
 </li>
 <li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.use_remove_padding</span></code>：是否在模型中移除 padding（填充）。设为 True 会移除 input_ids 和 response_ids 中的 padding token（填充词元），大幅提高运行效率。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.tiled_mlp</span></code>：用于节省显存的 MLP 计算的 TiledMLP 配置，通过分块处理 MLP 前向/反向降低峰值显存。仅兼容 FSDP2（要求 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.strategy=fsdp2</span></code>）。</p>
-<ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.tiled_mlp.enabled</span></code>：是否启用 TiledMLP。默认为 False。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.tiled_mlp.num_shards</span></code>：输入拆分的分片数。值越大峰值显存越低，但可能略微影响性能。默认为 4。</p></li>
-</ul>
-</li>
 </ul>
 <p><strong>Actor 模型</strong></p>
 <ul>
@@ -491,7 +514,7 @@
 <li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.checkpoint</span></code>：actor 中 checkpoint（检查点）功能的配置。</p>
 <ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">save_contents</span></code>：检查点中保存的内容，接受 <code class="docutils literal notranslate"><span class="pre">model</span></code>、<code class="docutils literal notranslate"><span class="pre">optimizer</span></code>、<code class="docutils literal notranslate"><span class="pre">extra</span></code> 和 <code class="docutils literal notranslate"><span class="pre">hf_model</span></code> 的任意子集。默认为 <code class="docutils literal notranslate"><span class="pre">['model',</span> <span class="pre">'optimizer',</span> <span class="pre">'extra']</span></code>。额外信息包括 RNG 状态（FSDP 还含学习率调度器，Megatron 还含 <code class="docutils literal notranslate"><span class="pre">opt_param_scheduler</span></code>）。Megatron 的 <code class="docutils literal notranslate"><span class="pre">model</span></code> 默认以 HuggingFace（模型与工具平台） 格式保存到 <code class="docutils literal notranslate"><span class="pre">${ckpt_path}/model/huggingface/</span></code> 下。使用 <code class="docutils literal notranslate"><span class="pre">actor.megatron.use_dist_checkpointing=True</span></code> 时改为在 <code class="docutils literal notranslate"><span class="pre">${ckpt_path}/model/dist_ckpt/</span></code> 下保存 Megatron 分片。列出 <code class="docutils literal notranslate"><span class="pre">hf_model</span></code> 还会通过 Megatron-Bridge 写出 HF 导出文件。</p>
-<p>对于 FSDP，<code class="docutils literal notranslate"><span class="pre">hf_model</span></code> 除保存分片的 <code class="docutils literal notranslate"><span class="pre">model</span></code> 外，还在 rank 0 保存完整 HF 模型。</p>
+<p>使用 FSDP 时，<code class="docutils literal notranslate"><span class="pre">hf_model</span></code> 会在 rank 0 上额外保存完整的 HF 模型，同时保留 <code class="docutils literal notranslate"><span class="pre">model</span></code> 分片。权重逐张量流式写入 safetensors 分片，FP32 参数按混合精度配置中的 <code class="docutils literal notranslate"><span class="pre">param_dtype</span></code> 存储。若使用 LoRA（低秩适配），适配器将合并到导出权重中。QAT 不支持保存 <code class="docutils literal notranslate"><span class="pre">hf_model</span></code>。</p>
 </li>
 <li><p><code class="docutils literal notranslate"><span class="pre">load_contents</span></code>：检查点中要加载的内容，可指定不同的加载内容。默认与 <code class="docutils literal notranslate"><span class="pre">save_checkpoint</span></code> 相同。</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">save_lora_only</span></code>（bool，默认 <code class="docutils literal notranslate"><span class="pre">False</span></code>）：当为 <code class="docutils literal notranslate"><span class="pre">True</span></code> 且模型有 LoRA（低秩适配）adapter（适配器）时，只保存 LoRA/adapter 权重而非完整模型 state dict（状态字典）。加载时自动检测仅含 LoRA 的检查点，并通过 <code class="docutils literal notranslate"><span class="pre">strict=False</span></code> 合并到基座模型。可大幅减小检查点大小（例如 27B 模型约 150 MiB，而完整模型约 54 GiB）。</p></li>
@@ -536,7 +559,7 @@
 <li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.engine_kwargs.vllm</span></code>：额外 vllm 引擎参数，详情参见 vllm 官方文档。</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.engine_kwargs.sglang</span></code>：额外 sglang 引擎参数，详情参见 sglang 官方文档。</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.ignore_eos</span></code>：是否忽略 EOS token（序列结束词元），在生成 EOS token 后继续生成 token。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.free_cache_engine</span></code>：在 rollout 生成阶段结束后卸载 KVCache。默认为 True。设为 True 时，vllm v0.5.4 和 v0.6.3 需禁用 CUDAGraph（CUDA（NVIDIA 的并行计算平台） 图）（将 <code class="docutils literal notranslate"><span class="pre">enforce_eager</span></code> 设为 True）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.free_cache_engine</span></code>：在 rollout 生成阶段结束后卸载 KVCache。默认为 True。设为 True 时，vllm v0.5.4 和 v0.6.3 需禁用 CUDAGraph（CUDA 图）（将 <code class="docutils literal notranslate"><span class="pre">enforce_eager</span></code> 设为 True）。</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.enforce_eager</span></code>：是否在 vLLM 生成中使用 CUDAGraph。默认设为 True，禁用 CUDAGraph。</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.load_format</span></code>：使用哪种权重加载器将 actor 模型权重加载到 rollout 模型。</p>
 <ul>
@@ -753,7 +776,7 @@
 </section>
 </section>
 <section id="sft-trainer-yaml-for-sft-fsdp-backend">
-<h2>SFT FSDP 后端的 sft_trainer.yaml<a class="headerlink" href="#sft-trainer-yaml-for-sft-fsdp-backend" title="Link to this heading"></a></h2>
+<h2>SFT（监督微调） FSDP 后端的 sft_trainer.yaml<a class="headerlink" href="#sft-trainer-yaml-for-sft-fsdp-backend" title="Link to this heading"></a></h2>
 <section id="optim">
 <h3>优化器<a class="headerlink" href="#optim" title="Link to this heading"></a></h3>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">optim</span><span class="p">:</span>
@@ -815,7 +838,7 @@
 <li><p><code class="docutils literal notranslate"><span class="pre">lora_rank</span></code>：LoRA 模型的秩，默认为 0。若 <code class="docutils literal notranslate"><span class="pre">lora_rank</span></code>&gt;0，则训练 LoRA 模块而非微调整个模型。</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">lora_alpha</span></code>：LoRA 缩放的 alpha 参数，默认为 16。</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">target_modules</span></code>：应用 adapter 的模块名称，默认为 <code class="docutils literal notranslate"><span class="pre">all-linear</span></code>。详情参见 <a class="reference external" href="https://huggingface.co/docs/peft/v0.15.0/en/package_reference/lora#peft.LoraConfig.target_modules">peft docs</a>。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">use_liger</span></code>：是否启用 Liger kernel（Liger 算子），默认为 False。为 True 时将其应用于模型（依赖 <code class="docutils literal notranslate"><span class="pre">liger-kernel&gt;=0.8.2</span></code>）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">use_liger</span></code>: 是否启用 Liger 内核， 默认为 False。如果设置为 True，则应用 Liger 内核到模型（固定于 <code class="docutils literal notranslate"><span class="pre">liger-kernel==0.8.4</span></code>）。在启用了 Megatron 融合内核的情况下，这也选择了 Liger 的公共张量并行输出头操作符。安装兼容的 <code class="docutils literal notranslate"><span class="pre">liger-cute-kernels</span></code> wheel 可让 Liger 选择其本地实现。Liger Kernel 固定于 <code class="docutils literal notranslate"><span class="pre">0.8.4</span></code>。Megatron 的原生设置需要包含主线提交 <code class="docutils literal notranslate"><span class="pre">0043f43309144bb3054518d28efed25fc314edaf</span></code> 中的公共配置 API 和 <code class="docutils literal notranslate"><span class="pre">8866e4ee7945bc3cac0e40062e7bde26ecc09f65</span></code> 合并的配置回退（详见 <a class="reference external" href="https://github.com/linkedin/Liger-Kernel/pull/1502">Liger-Kernel PR #1502</a>）。有关集体设置和容量要求，请参阅 <a class="reference internal" href="../perf/perf_tuning.html"><span class="doc">性能调优指南</span></a> 中的 Liger 部分。</p></li>
 </ul>
 </section>
 </section>
@@ -826,7 +849,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="../preparation/reward_function.html" class="btn btn-neutral float-left" title="Implement Reward Function for Dataset" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="ppo_code_architecture.html" class="btn btn-neutral float-right" title="PPO Example Architecture" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="ppo_code_architecture.html" class="btn btn-neutral float-right" title="PPO Code Architecture" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

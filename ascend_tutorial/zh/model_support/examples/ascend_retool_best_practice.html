@@ -7,7 +7,7 @@
   <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>昇腾 ReTool 最佳实践 &mdash; verl  documentation</title>
+  <title>昇腾ReTool最佳实践 &mdash; verl  documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=27552b18" />
@@ -24,7 +24,7 @@
     <script src="../../../../_static/js/versions.js"></script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="昇腾 SGLang 最佳实践" href="ascend_sglang_best_practices.html" />
+    <link rel="next" title="昇腾SGLang最佳实践" href="ascend_sglang_best_practices.html" />
     <link rel="prev" title="NPU 模型与算法支持情况" href="../model_and_algorithm_support.html" /> 
 <script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/ascend_tutorial/zh/model_support/examples/ascend_retool_best_practice.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../../../../chinese-font.css"><script defer src="../../../../offline.js"></script></head>
 
@@ -77,7 +77,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../examples/gsm8k_example.html">GSM8K 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../examples/multi_modal_example.html">多模态示例架构</a></li>
@@ -103,7 +103,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../workers/model_engine.html">Model Engine（模型引擎）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
@@ -129,21 +129,27 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/one_step_off.html">一步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/fully_async.html">完全异步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/dynamic_schedule.html">动态资源调度</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">低精度</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/qat.html">低精度采样与量化感知训练</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
 <ul>
@@ -157,7 +163,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/skip_manager.html">SkipManager：缓存和重放展开</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
@@ -172,35 +179,35 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a><ul class="current">
 <li class="toctree-l2 current"><a class="reference internal" href="../../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="../../README.html">Ascend 使用教程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../README.html">Ascend使用教程</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../get_start/dockerfile_build_guidance.html">昇腾镜像说明</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../get_start/install_guidance.html">昇腾安装指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../get_start/quick_start.html">昇腾快速上手说明</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../get_start/install_guidance_950.html">昇腾安装指南(Ascend 950PR&amp;DT系列产品)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_start/install_guidance_950.html">昇腾安装指南(Ascend 950PR&amp;950DT系列产品)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../feature_support/ascend_backend_features.html">昇腾后端特性指南</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../feature_support/npu_advance_features.html">NPU 高级特性指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../feature_support/npu_advance_features.html">NPU高级特性指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../model_and_algorithm_support.html">NPU 模型与算法支持情况</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">昇腾 ReTool 最佳实践</a><ul>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">昇腾ReTool最佳实践</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#id1">引言</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#id2">环境构建</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id3">模型训练与评估</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id4">模型训练与评估</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="ascend_sglang_best_practices.html">昇腾 SGLang 最佳实践</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ascend_vllm_best_practices.html">昇腾 vLLM 最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ascend_sglang_best_practices.html">昇腾SGLang最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ascend_vllm_best_practices.html">昇腾vLLM最佳实践</a></li>
 <li class="toctree-l3"><a class="reference internal" href="dapo_multi_model_optimization_practice.html">DAPO 模型优化实践</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gspo_optimization_practice.html">NPU Qwen3-32B GSPO 优化实践</a></li>
 <li class="toctree-l3"><a class="reference internal" href="multi-machine_task_startup_practice.html">多机任务拉起操作指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="qwen3_5_megatron_npu.html">Qwen3.5 Megatron NPU 使用指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../dev_guide/model_dev/evaluation.html">模型评测</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../dev_guide/model_dev/parameter_and_metrics.html">训练配置参数与指标说明</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../dev_guide/model_dev/transfer_to_npu_guide.html">模型迁移至 NPU 指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../dev_guide/model_dev/transfer_to_npu_guide.html">模型迁移至NPU指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../dev_guide/precision_analysis/precision_alignment.html">精度对齐指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../dev_guide/performance/ascend_performance_analysis_guide.html">昇腾性能分析指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../dev_guide/performance/perf_tuning_on_ascend.html">昇腾性能调优指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../dev_guide/performance/ascend_profiling.html">Profiling采集指导</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../faq/faq.html">NPU 常见问题解答</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../contribution_guide/ascend_ci_guide.html">NPU-CI 添加指导</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contribution_guide/ascend_ci_guide.html">NPU-CI添加指导</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../en/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
@@ -247,7 +254,7 @@
       <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../../../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
           <li class="breadcrumb-item"><a href="../../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
-      <li class="breadcrumb-item active">昇腾 ReTool 最佳实践</li>
+      <li class="breadcrumb-item active">昇腾ReTool最佳实践</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../../../../_sources/ascend_tutorial/zh/model_support/examples/ascend_retool_best_practice.rst.txt" rel="nofollow"> 查看原文源码</a>
       </li>
@@ -258,17 +265,17 @@
            <div itemprop="articleBody">
              
   <section id="retool">
-<h1>昇腾 ReTool 最佳实践<a class="headerlink" href="#retool" title="Link to this heading"></a></h1>
-<p>最后更新： 07/03/2026.</p>
+<h1>昇腾ReTool最佳实践<a class="headerlink" href="#retool" title="Link to this heading"></a></h1>
+<p>最后更新于 2026 年 11 月 17 日。</p>
 <section id="id1">
 <h2>引言<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p>ReTool论文参考([ReTool](<a class="reference external" href="https://arxiv.org/pdf/2504.11536">https://arxiv.org/pdf/2504.11536</a>))
+<p>ReTool论文参考([ReTool](<a class="reference external" href="https://arxiv.org/abs/2504.11536">https://arxiv.org/abs/2504.11536</a>))
 集成代码解释器工具，通过多轮实时代码执行进行策略部署，并教会模型根据结果反馈学习何时以及如何调用工具。</p>
 <ol class="arabic simple">
 <li><p>环境构建</p></li>
 <li><p>模型训练</p></li>
 </ol>
-<p>用例模型脚本以及其需要的硬件条件各自如下：</p>
+<p>示例模型脚本及其需要的硬件条件如下：</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>模型</p></th>
@@ -307,7 +314,7 @@
 <tr class="row-even"><td><p>torch</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">==2.9.0</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>torch_npu（PyTorch 昇腾适配库）</p></td>
+<tr class="row-odd"><td><p>torch_npu</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">==2.9.0</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>triton_ascend</p></td>
@@ -316,7 +323,7 @@
 <tr class="row-odd"><td><p>verl</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">main</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>vllm</p></td>
+<tr class="row-even"><td><p>vLLM</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">v0.18.0</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>vllm-ascend</p></td>
@@ -327,11 +334,25 @@
 </tr>
 </tbody>
 </table>
+<p>上表为原实验的配套依赖组合，不是任意容器的包清单。运行当前 checkout 时，按
+<a class="reference external" href="../../get_start/install_guidance.html">昇腾安装指南</a> 搭建并用匹配的版本验证。
+torch 与 torch_npu 必须配对，不能将较新的 CUDA torch 与较旧 torch_npu 混装；
+vLLM-Ascend 需单独安装。在实际训练容器内挂载驱动/CANN 库并加载环境，随后检查入口：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 在与本文档匹配的 verl 仓库根目录执行。</span>
+git<span class="w"> </span>submodule<span class="w"> </span>update<span class="w"> </span>--init<span class="w"> </span>--recursive<span class="w"> </span>recipe
+<span class="nb">source</span><span class="w"> </span>/usr/local/Ascend/ascend-toolkit/set_env.sh
+python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import torch, torch_npu, datasets, omegaconf; assert torch.npu.is_available()"</span>
+<span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>torchrun
+</pre></div>
+</div>
+<p>下文 <code class="docutils literal notranslate"><span class="pre">recipe/retool/...</span></code> 均相对该仓库根目录。<code class="docutils literal notranslate"><span class="pre">trainer.n_gpus_per_node</span></code> 和
+<code class="docutils literal notranslate"><span class="pre">gpu_memory_utilization</span></code> 是 GPU/NPU 共用的上游参数名，不能替换为未定义的
+<code class="docutils literal notranslate"><span class="pre">n_npus_per_node</span></code> 或 <code class="docutils literal notranslate"><span class="pre">npu_memory_utilization</span></code>。</p>
 </section>
-<section id="id3">
-<h2>模型训练与评估<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <section id="id4">
-<h3>1. 模型数据准备<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<h2>模型训练与评估<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<section id="id5">
+<h3>1. 模型数据准备<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
 </section>
 <section id="qwen2-5-7b">
 <h3><cite>Qwen2.5-7B</cite><a class="headerlink" href="#qwen2-5-7b" title="Link to this heading"></a></h3>
@@ -340,56 +361,88 @@
 </pre></div>
 </div>
 <p><strong>下载训练数据集</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://huggingface.co/datasets/BytedTsinghua-SIA/DAPO-Math-17k
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">DATA_ROOT</span><span class="o">=</span><span class="si">${</span><span class="nv">DATA_ROOT</span><span class="k">:-</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">"</span><span class="si">}</span>
+mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$DATA_ROOT</span><span class="s2">/dataset/BytedTsinghua-SIA"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$DATA_ROOT</span><span class="s2">/dataset/Maxwell-Jia"</span>
+git<span class="w"> </span>clone<span class="w"> </span>https://huggingface.co/datasets/BytedTsinghua-SIA/DAPO-Math-17k<span class="w"> </span><span class="s2">"</span><span class="nv">$DATA_ROOT</span><span class="s2">/dataset/BytedTsinghua-SIA/DAPO-Math-17k"</span>
 </pre></div>
 </div>
 <p><strong>下载评估数据集</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://huggingface.co/datasets/Maxwell-Jia/AIME_2024
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://huggingface.co/datasets/Maxwell-Jia/AIME_2024<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">DATA_ROOT</span><span class="k">:-</span><span class="nv">$PWD</span><span class="si">}</span><span class="s2">/dataset/Maxwell-Jia/AIME_2024"</span>
 </pre></div>
 </div>
 <p><strong>预训练数据预处理</strong></p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>recipe/retool/retool_sft_preprocess.py
 </pre></div>
 </div>
-<p><em>注：自动下载ReTool-SFT，最后生成数据默认保存在~/ReTool-SFT/data目录下</em></p>
+<p><em>注：自动下载ReTool-SFT，最后生成的数据默认保存在~/ReTool-SFT/data目录下。</em></p>
 <p><strong>执行预训练脚本</strong></p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bash<span class="w"> </span>recipe/retool/run_qwen2_7b_sft_npu.sh<span class="w"> </span><span class="c1"># 需适配脚本中路径</span>
 </pre></div>
 </div>
 <p><strong>合并预训练权重生成checkpoint</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>verl.model_merger<span class="w"> </span>merge<span class="w"> </span>--backend<span class="w"> </span>fsdp<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--local_dir<span class="w"> </span>/PATH/TO/checkpoint/multiturn-sft-qwen-2.5-7b-instruct/global_step_372<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--target_dir<span class="w"> </span>/PATH/TO/checkpoint/multiturn-sft-qwen-2.5-7b-instruct/global_step_372/huggingface
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Set SFT_CKPT_DIR to the actual saved step directory containing the FSDP shards.</span>
+:<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">SFT_CKPT_DIR</span><span class="p">:?Set the existing SFT checkpoint directory</span><span class="si">}</span><span class="s2">"</span>
+<span class="nb">test</span><span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$SFT_CKPT_DIR</span><span class="s2">"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">RETOOL_MODEL_PATH</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">SFT_CKPT_DIR</span><span class="si">}</span><span class="s2">/huggingface"</span>
+python3<span class="w"> </span>-m<span class="w"> </span>verl.model_merger<span class="w"> </span>merge<span class="w"> </span>--backend<span class="w"> </span>fsdp<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--local_dir<span class="w"> </span><span class="s2">"</span><span class="nv">$SFT_CKPT_DIR</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--target_dir<span class="w"> </span><span class="s2">"</span><span class="nv">$RETOOL_MODEL_PATH</span><span class="s2">"</span>
 </pre></div>
 </div>
 <ol class="arabic simple" start="2">
 <li><p>代码沙箱准备</p></li>
 </ol>
-<p>开源沙箱代码及部署参考
-<a class="reference external" href="https://github.com/bytedance/SandboxFusion">https://github.com/bytedance/SandboxFusion</a></p>
+<p>开源沙箱代码及部署参考：
+<a class="reference external" href="https://github.com/bytedance/SandboxFusion">SandboxFusion 开源沙箱代码</a></p>
 <p><strong>沙箱代码下载</strong></p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span>main<span class="w"> </span>https://github.com/bytedance/SandboxFusion.git
 </pre></div>
 </div>
+<p>使用独立 shell/容器部署 SandboxFusion，保留 NPU 训练 Python 环境。先按 <a class="reference external" href="https://conda.io/projects/conda/en/latest/user-guide/install/index.html">conda 官方安装指南</a> 准备 conda；
+上游 Python runtime 安装脚本会创建 <code class="docutils literal notranslate"><span class="pre">sandbox-runtime</span></code>，因此 conda 是其必要前提。
+下方命令在沙箱服务环境中安装 Poetry，先执行 <code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">--version</span></code>，安装 Poetry 后执行
+<code class="docutils literal notranslate"><span class="pre">poetry</span> <span class="pre">--version</span></code> 验证。源码安装需有 Git、make，以及 SandboxFusion
+<code class="docutils literal notranslate"><span class="pre">scripts/Dockerfile.base</span></code>、<code class="docutils literal notranslate"><span class="pre">scripts/Dockerfile.server</span></code> 中列出的语言运行时依赖。
+只执行 Python 时无需为此安装 JavaScript runtime，Docker 仅用于上游 README 的容器部署路线。</p>
+<p>当前 Makefile 目标为 <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">run``（uvicorn</span> <span class="pre">默认监听</span> <span class="pre">localhost:8080），不存在</span> <span class="pre">``run-online</span></code>。
+下方服务在前台运行，训练需回到原 NPU shell。网络受限时可从联网机器拷贝匹配版本源码与依赖，
+无需重复克隆。</p>
 <p><strong>沙箱安装</strong></p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>SandboxFusion
 conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>sandbox<span class="w"> </span>-y<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.11
 conda<span class="w"> </span>activate<span class="w"> </span>sandbox
 pip<span class="w"> </span>install<span class="w"> </span>poetry
-poetry<span class="w"> </span>lock
+poetry<span class="w"> </span>--version
 poetry<span class="w"> </span>install
 mkdir<span class="w"> </span>-p<span class="w"> </span>docs/build
 <span class="nb">cd</span><span class="w"> </span>runtime/python
+<span class="c1"># 上游 runtime/python/requirements.txt 含仅 x86_64 可用的固定版本（如 PyQt5==5.15.10），在 aarch64 昇腾机器上</span>
+<span class="c1"># install-python-runtime.sh 无法完成；需先在 x86 机器/镜像中构建 sandbox-runtime 后拷贝，或裁剪 GUI/无关依赖后再执行，</span>
+<span class="c1"># 否则 /run_code 会返回 SandboxError。</span>
 bash<span class="w"> </span>install-python-runtime.sh
 <span class="nb">cd</span><span class="w"> </span>../../
-make<span class="w"> </span>run-online
+poetry<span class="w"> </span>run<span class="w"> </span>make<span class="w"> </span>run
+</pre></div>
+</div>
+<p>预处理脚本调用 <code class="docutils literal notranslate"><span class="pre">datasets.load_dataset(&quot;JoeYing/ReTool-SFT&quot;)</span></code>，需能够访问 Hugging Face 或准备好数据缓存。
+离线使用时，先改为读取本地数据集。核对生成的 parquet 文件，在 SFT 脚本中设置实际数据路径、
+模型路径和保存目录。<code class="docutils literal notranslate"><span class="pre">SFT_CKPT_DIR</span></code> 应选择真正保存的 step，不能假定一定存在 <code class="docutils literal notranslate"><span class="pre">global_step_372</span></code>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">recipe/retool/sandbox_fusion_tool_config.yaml</span></code> 由 recipe 子模块提供，不属于 SandboxFusion。
+将其 <code class="docutils literal notranslate"><span class="pre">tools[0].config.sandbox_fusion_url``（默认</span> <span class="pre">``http://localhost:8080/run_code</span></code>）
+设置为训练 worker 能访问的服务地址，保留原文件中的 <code class="docutils literal notranslate"><span class="pre">tool_schema</span></code>，下方仅展示服务配置片段：</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">tools</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">class_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">recipe.retool.sandbox_fusion_tool.CustomSandboxFusionTool</span>
+<span class="w">    </span><span class="nt">config</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">sandbox_fusion_url</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://localhost:8080/run_code</span>
+<span class="w">      </span><span class="nt">default_language</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">python</span>
+<span class="w">      </span><span class="nt">default_timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">30</span>
 </pre></div>
 </div>
 <ol class="arabic simple" start="3">
 <li><p>训练</p></li>
 </ol>
-<p>示例配置文件如下，在recipe/retool目录下创建一个run_qwen2.5_7b_dapo_npu.sh
-根据开发者实际路径配置情况修改模型训练脚本中的以下参数</p>
+<p>示例配置文件如下，在recipe/retool目录下创建一个run_qwen2.5_7b_dapo_npu.sh。
+根据开发者实际路径配置情况修改模型训练脚本中的以下参数：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">set</span><span class="w"> </span>-x
 
 <span class="nb">export</span><span class="w"> </span><span class="nv">VLLM_USE_V1</span><span class="o">=</span><span class="m">1</span>
@@ -399,7 +452,11 @@ make<span class="w"> </span>run-online
 <span class="nb">export</span><span class="w"> </span><span class="nv">VLLM_ENABLE_GRAPH_MODE</span><span class="o">=</span><span class="m">1</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">HCCL_OP_EXPANSION_MODE</span><span class="o">=</span><span class="s2">"AIV"</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">VLLM_ASCEND_ENABLE_MLP_OPTIMIZE</span><span class="o">=</span><span class="m">1</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">LD_PRELOAD</span><span class="o">=</span>/usr/local/lib/libjemalloc.so.2
+<span class="c1"># Optional: install jemalloc and set JEMALLOC_PATH to its actual local library.</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">JEMALLOC_PATH</span><span class="k">:-</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="nb">test</span><span class="w"> </span>-r<span class="w"> </span><span class="s2">"</span><span class="nv">$JEMALLOC_PATH</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+<span class="w">    </span><span class="nb">export</span><span class="w"> </span><span class="nv">LD_PRELOAD</span><span class="o">=</span><span class="s2">"</span><span class="nv">$JEMALLOC_PATH</span><span class="si">${</span><span class="nv">LD_PRELOAD</span><span class="p">:+:</span><span class="nv">$LD_PRELOAD</span><span class="si">}</span><span class="s2">"</span>
+<span class="k">fi</span>
 
 <span class="c1"># ================= data/model/tool =================</span>
 <span class="nv">HDFS_ROOT</span><span class="o">=</span><span class="si">${</span><span class="nv">HDFS_ROOT</span><span class="k">:-</span><span class="s2">"</span><span class="si">${</span><span class="nv">PWD</span><span class="si">}</span><span class="s2">"</span><span class="si">}</span>
@@ -408,7 +465,7 @@ make<span class="w"> </span>run-online
 <span class="nv">dapo_math_17k</span><span class="o">=</span><span class="nv">$DATA_ROOT</span>/dataset/BytedTsinghua-SIA/DAPO-Math-17k
 <span class="nv">aime_2024</span><span class="o">=</span><span class="nv">$DATA_ROOT</span>/dataset/Maxwell-Jia/AIME_2024
 <span class="c1">#aime_2025=$DATA_ROOT/dataset/yentinglin/aime_2025</span>
-<span class="nv">model_path</span><span class="o">=</span><span class="nv">$DATA_ROOT</span>/dataset/checkpoint/multiturn-sft-qwen-2.5-7b-instruct/global_step_372/huggingface
+<span class="nv">model_path</span><span class="o">=</span><span class="si">${</span><span class="nv">RETOOL_MODEL_PATH</span><span class="p">:?Set the HF directory exported from the SFT checkpoint</span><span class="si">}</span>
 
 <span class="nv">train_files</span><span class="o">=</span><span class="s2">"['</span><span class="nv">$dapo_math_17k</span><span class="s2">']"</span>
 <span class="nv">test_files</span><span class="o">=</span><span class="s2">"['</span><span class="nv">$aime_2024</span><span class="s2">']"</span>
@@ -533,7 +590,6 @@ touch<span class="w"> </span><span class="s2">"</span><span class="nv">$LOG_FILE
 <span class="w">  </span>actor_rollout_ref.ref.use_torch_compile<span class="o">=</span>False<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>actor_rollout_ref.actor.entropy_checkpointing<span class="o">=</span>True<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>actor_rollout_ref.ref.entropy_checkpointing<span class="o">=</span>True<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>actor_rollout_ref.ref.use_torch_compile<span class="o">=</span>False<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>trainer.total_epochs<span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">$@</span><span class="w"> </span>&gt;<span class="w"> </span><span class="nv">$LOG_FILE</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">&amp;</span>
 </pre></div>
 </div>
@@ -546,7 +602,7 @@ touch<span class="w"> </span><span class="s2">"</span><span class="nv">$LOG_FILE
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="../model_and_algorithm_support.html" class="btn btn-neutral float-left" title="NPU 模型与算法支持情况" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="ascend_sglang_best_practices.html" class="btn btn-neutral float-right" title="昇腾 SGLang 最佳实践" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="ascend_sglang_best_practices.html" class="btn btn-neutral float-right" title="昇腾SGLang最佳实践" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

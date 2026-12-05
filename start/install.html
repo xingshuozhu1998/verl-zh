@@ -57,6 +57,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#requirements">环境要求</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#choices-of-backend-engines">后端引擎的选择</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#install-with-uv">使用 uv（Python 包与环境管理工具）安装</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#deepep-with-megatron">在 Megatron 中使用 DeepEP</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#run-a-job-or-a-test">运行作业或测试</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#falling-back-to-system-python">回退到系统 python</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#valid-backend-combinations">有效的后端组合</a></li>
@@ -109,7 +110,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
@@ -135,7 +136,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
@@ -161,21 +162,27 @@
 <li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">一步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">完全异步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">动态资源调度</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">低精度</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/qat.html">低精度采样与量化感知训练</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
 <ul>
@@ -189,7 +196,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager：缓存和重放展开</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
@@ -286,7 +294,7 @@
 <strong>extras（可选依赖组）</strong> 选择所需的后端：</p>
 <ul class="simple">
 <li><p>推理：<code class="docutils literal notranslate"><span class="pre">vllm</span></code> 或 <code class="docutils literal notranslate"><span class="pre">sglang</span></code>。</p></li>
-<li><p>训练：<code class="docutils literal notranslate"><span class="pre">fsdp</span></code> 或 <code class="docutils literal notranslate"><span class="pre">megatron</span></code>。</p></li>
+<li><p>训练后端：<code class="docutils literal notranslate"><span class="pre">fsdp</span></code>、<code class="docutils literal notranslate"><span class="pre">megatron</span></code> 或 <code class="docutils literal notranslate"><span class="pre">veomni</span></code>。<code class="docutils literal notranslate"><span class="pre">veomni</span></code> 在与 <code class="docutils literal notranslate"><span class="pre">fsdp</span></code> 相同的 cu130 / torch-2.13 环境中运行 VeOmni 的 FSDP、SP（序列并行） 和 EP（专家并行） 并行。运行时，PPO（近端策略优化）/GRPO（组相对策略优化） 通过 <code class="docutils literal notranslate"><span class="pre">model_engine=veomni</span></code> 选择该后端，SFT（监督微调） 则通过 <code class="docutils literal notranslate"><span class="pre">engine=veomni</span></code> 选择。</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">cpu</span></code>（CPU（中央处理器），中央处理器）：无需 GPU，用于 CI（持续集成）/ 快速检查。</p></li>
 </ul>
 <p><strong>无需单独安装</strong>。<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">--extra</span> <span class="pre">...</span></code> 会在首次使用时创建项目
@@ -308,20 +316,25 @@ uv 工作流程的支持范围内；请使用专用镜像。</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">说明</p>
-<p>uv 从不从源码编译原生扩展包。<code class="docutils literal notranslate"><span class="pre">apex</span></code>（混合精度训练工具）、
-<code class="docutils literal notranslate"><span class="pre">transformer-engine</span></code>（Transformer 优化计算库）和 <code class="docutils literal notranslate"><span class="pre">flash-attn</span></code>（高效注意力计算实现），以及纯 Python 编写的
-<code class="docutils literal notranslate"><span class="pre">megatron-bridge</span></code>（Megatron 模型训练适配库），均从 verl 的 wheelhouse（预构建 wheel 仓库）索引拉取
-<strong>预构建版本</strong>（<a class="reference external" href="https://verl-project.github.io/verl-wheelhouse/simple/">verl-project.github.io/verl-wheelhouse</a>，配置位于
-<code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> 的 <code class="docutils literal notranslate"><span class="pre">[tool.uv.index]</span></code> / <code class="docutils literal notranslate"><span class="pre">[tool.uv.sources]</span></code> 下）；这些
-wheel 针对 cu130 / torch（PyTorch（深度学习框架） 深度学习框架）2.13 / CPython（Python 的标准实现）3.12 构建，同时支持 <code class="docutils literal notranslate"><span class="pre">linux_x86_64</span></code>
-和 <code class="docutils literal notranslate"><span class="pre">linux_aarch64</span></code>（aarch64 构建的目标为
-<code class="docutils literal notranslate"><span class="pre">TORCH_CUDA_ARCH_LIST</span></code> <code class="docutils literal notranslate"><span class="pre">9.0;10.0</span></code>，这是 arm64 主机
-所使用的 CUDA 硬件架构）。推理引擎
-（<code class="docutils literal notranslate"><span class="pre">vllm</span></code>、<code class="docutils literal notranslate"><span class="pre">sglang</span></code>、<code class="docutils literal notranslate"><span class="pre">sglang-kernel</span></code>）直接来自 PyPI（Python 包索引），其
-锁定版本的 wheel 已经针对 cu130 / torch-2.13 构建。只有
-来自 git（版本控制工具）源码的 <code class="docutils literal notranslate"><span class="pre">megatron-core</span></code>（Megatron 核心训练库）（<code class="docutils literal notranslate"><span class="pre">core_v0.19.2</span></code>，与
-<code class="docutils literal notranslate"><span class="pre">megatron-bridge</span></code> 0.6.2 配套）会在首次创建环境时构建。</p>
+<p>uv 不会从源码编译原生包。<code class="docutils literal notranslate"><span class="pre">apex</span></code>、<code class="docutils literal notranslate"><span class="pre">transformer-engine</span></code>、<code class="docutils literal notranslate"><span class="pre">flash-attn</span></code> 和 <code class="docutils literal notranslate"><span class="pre">deep-ep</span></code>，以及纯 Python 的 <code class="docutils literal notranslate"><span class="pre">megatron-bridge</span></code>，都从 verl 的 wheelhouse 索引下载<strong>预构建包</strong>（<a class="reference external" href="https://verl-project.github.io/verl-wheelhouse/simple/">verl-project.github.io/verl-wheelhouse</a>，在 <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> 的 <code class="docutils literal notranslate"><span class="pre">[tool.uv.index]</span></code> / <code class="docutils literal notranslate"><span class="pre">[tool.uv.sources]</span></code> 下配置）。这些 wheel 面向 cu130 / torch 2.13 / CPython 3.12，支持 <code class="docutils literal notranslate"><span class="pre">linux_x86_64</span></code> 和 <code class="docutils literal notranslate"><span class="pre">linux_aarch64</span></code>。aarch64 构建的目标是 <code class="docutils literal notranslate"><span class="pre">TORCH_CUDA_ARCH_LIST</span></code> <code class="docutils literal notranslate"><span class="pre">9.0;10.0</span></code>，即 arm64 主机所用的 CUDA 架构。推理引擎 <code class="docutils literal notranslate"><span class="pre">vllm</span></code>、<code class="docutils literal notranslate"><span class="pre">sglang</span></code>、<code class="docutils literal notranslate"><span class="pre">sglang-kernel</span></code> 直接来自 PyPI，锁定版本的 wheel 已针对 cu130 / torch 2.13 构建。首次创建环境时，只有通过 Git 获取的 <code class="docutils literal notranslate"><span class="pre">megatron-core</span></code>（<code class="docutils literal notranslate"><span class="pre">core_v0.19.2</span></code>，配套 <code class="docutils literal notranslate"><span class="pre">megatron-bridge</span></code> 0.6.2）需要构建。</p>
 </div>
+<section id="deepep-with-megatron">
+<h3>在 Megatron 中使用 DeepEP<a class="headerlink" href="#deepep-with-megatron" title="Link to this heading"></a></h3>
+<p>额外安装的 <code class="docutils literal notranslate"><span class="pre">megatron</span></code> 从轮盘库中拉取了本地 DeepEP 1.2.1，匹配到支持架构上的 torch 2.13 / CUDA 13.0。NVSHMEM 是一个单独的本地依赖项：<code class="docutils literal notranslate"><span class="pre">verlai/verl:uv.cu130.dev5</span></code> 镜像提供了 NVSHMEM 3.4.5 及其加载器配置。仅安装 NVSHMEM 不会安装 Python <code class="docutils literal notranslate"><span class="pre">deep_ep</span></code> 模块。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>sync<span class="w"> </span>--frozen<span class="w"> </span>--extra<span class="w"> </span>megatron<span class="w"> </span>--extra<span class="w"> </span>vllm
+uv<span class="w"> </span>run<span class="w"> </span>--frozen<span class="w"> </span>--extra<span class="w"> </span>megatron<span class="w"> </span>--extra<span class="w"> </span>vllm<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import deep_ep; print(deep_ep.__file__)"</span>
+</pre></div>
+</div>
+<p>在兼容的 MoE（混合专家模型） 模型和 GPU 网络上，通过 Megatron 的 transformer 配置启用本地调度程序（示例 EP 大小：8）。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bash<span class="w"> </span>examples/grpo_trainer/run_qwen3_30b_a3b_megatron.sh<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>actor_rollout_ref.actor.megatron.expert_model_parallel_size<span class="o">=</span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>+actor_rollout_ref.actor.megatron.override_transformer_config.moe_token_dispatcher_type<span class="o">=</span>flex<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>+actor_rollout_ref.actor.megatron.override_transformer_config.moe_enable_deepep<span class="o">=</span>True<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>+actor_rollout_ref.actor.megatron.override_transformer_config.moe_flex_dispatcher_backend<span class="o">=</span>deepep
+</pre></div>
+</div>
+<p>如果启用了单独的 Megatron 参考模型，请相应地配置其 EP 组和 transformer 重写。DeepEP 1.2.1 使用了原生 NVSHMEM 运输；仅安装其 aarch64 轮子不会确定特定 GB200 跨节点拓扑是否支持。此设置不会安装 FlashComm 适配器或重定向 <code class="docutils literal notranslate"><span class="pre">deep_ep</span></code> 的导入。</p>
+</section>
 <section id="run-a-job-or-a-test">
 <h3>运行作业或测试<a class="headerlink" href="#run-a-job-or-a-test" title="Link to this heading"></a></h3>
 <p>请从 verl 仓库根目录运行；uv 会在那里找到 <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> 和
@@ -403,7 +416,7 @@ pre-commit（提交前检查工具）钩子）会强制执行这一规则：uv �
 例如 <code class="docutils literal notranslate"><span class="pre">--extra</span> <span class="pre">vllm</span> <span class="pre">--extra</span> <span class="pre">fsdp</span></code>。规则如下：</p>
 <ul class="simple">
 <li><p>最多选择一个推理引擎：<code class="docutils literal notranslate"><span class="pre">vllm</span></code> <strong>或</strong> <code class="docutils literal notranslate"><span class="pre">sglang</span></code>（不能同时选择两者）。</p></li>
-<li><p>添加一个训练后端：<code class="docutils literal notranslate"><span class="pre">fsdp</span></code>（默认）或 <code class="docutils literal notranslate"><span class="pre">megatron</span></code>。</p></li>
+<li><p>添加训练后端: <code class="docutils literal notranslate"><span class="pre">fsdp</span></code> (默认), <code class="docutils literal notranslate"><span class="pre">megatron</span></code> 或 <code class="docutils literal notranslate"><span class="pre">veomni</span></code>。</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">cpu</span></code> 无需 GPU，应单独使用。</p></li>
 </ul>
 <p>互斥组合已在 <code class="docutils literal notranslate"><span class="pre">[tool.uv].conflicts</span></code> 中声明，因此 uv
@@ -493,7 +506,7 @@ GPU 后端匹配的基础环境。</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vllm</span></code> / <code class="docutils literal notranslate"><span class="pre">fsdp</span></code> / <code class="docutils literal notranslate"><span class="pre">megatron</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vllm</span></code> / <code class="docutils literal notranslate"><span class="pre">fsdp</span></code> / <code class="docutils literal notranslate"><span class="pre">megatron</span></code> / <code class="docutils literal notranslate"><span class="pre">veomni</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">nvidia/cuda:13.0.2-devel-ubuntu24.04</span></code>（与 <code class="docutils literal notranslate"><span class="pre">docker/Dockerfile.uv.cu130</span></code> 匹配）</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sglang</span></code></p></td>
@@ -594,7 +607,7 @@ Linux x86_64 或 aarch64 上的 cu130 / torch 2.13 / CPython 3.12。</p></li>
 是否涵盖该主机。</p></li>
 <li><p><strong>从头开始</strong> —— 执行 <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">manage_envs.py</span> <span class="pre">clean</span></code>，然后重新运行。</p></li>
 </ul>
-<p>有些系统级组件完全不由 uv 处理（由 Dockerfiles 配置）：系统 apt 软件包、用于 MoE（混合专家模型）all-to-all（全对全通信）的 GDRCopy（GPU 显存低延迟复制库）+ DeepEP（专家并行通信库）、用于 SGLang KV-cache（键值缓存）传输的 Mooncake（分布式推理缓存与传输系统）、flashinfer（GPU 推理算子库）的 JIT（即时编译）缓存，以及 sgl-router（SGLang 请求路由器）。参见 <code class="docutils literal notranslate"><span class="pre">docker/Dockerfile.stable.{vllm,sglang}</span></code>。</p>
+<p>一些系统级组件完全不由 uv 处理 (Dockerfile 会设置这些组件): 系统 apt 包、GDRCopy 和 NVSHMEM 用于原生 DeepEP、Mooncake 用于 SGLang KV 缓存传输、flashinfer JIT 缓存和 sgl-router。参见 <code class="docutils literal notranslate"><span class="pre">docker/Dockerfile.stable.{vllm,sglang}</span></code> 获取参考。</p>
 </section>
 <section id="install-from-docker-image">
 <h2>从 Docker 镜像安装<a class="headerlink" href="#install-from-docker-image" title="Link to this heading"></a></h2>

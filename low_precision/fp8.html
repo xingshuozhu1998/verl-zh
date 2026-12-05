@@ -24,8 +24,8 @@
     <script src="../_static/js/versions.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="NVFP4 QAT (Quantization-Aware Training) in verl" href="nvfp4_qat.html" />
-    <link rel="prev" title="Dynamic Resource Scheduling for Fully-Async Training" href="../advance/dynamic_schedule.html" /> 
+    <link rel="next" title="MXFP8 RL on Blackwell" href="mxfp8.html" />
+    <link rel="prev" title="Dynamic resource scheduling" href="../advance/dynamic_schedule.html" /> 
 <script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/low_precision/fp8.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../chinese-font.css"><script defer src="../offline.js"></script></head>
 
 <body class="wy-body-for-nav"> 
@@ -77,7 +77,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
@@ -103,7 +103,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
@@ -129,16 +129,18 @@
 <li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">一步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">完全异步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">动态资源调度</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">低精度</span></p>
 <ul class="current">
@@ -146,10 +148,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#fp8-rollout-only">仅 FP8 Rollout</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#implementation">实现</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#support-matrix">支持矩阵</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#usage">使用方法</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#skipping-layers-in-sglang-fp8-rollout">在 SGLang FP8 rollout 中跳过层</a></li>
-</ul>
-</li>
+<li class="toctree-l3"><a class="reference internal" href="#usage">使用方法</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#experiments-and-outcomes">实验与结果</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#qwen3-8b-base-dense-model">Qwen3-8B-Base Dense（稠密）模型</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#qwen3-30b-a3b-base-moe-model">Qwen3-30B-A3B-Base MoE（混合专家）模型</a></li>
@@ -160,9 +159,11 @@
 <li class="toctree-l2"><a class="reference internal" href="#fp8-end-to-end-training-rollout">端到端 FP8（训练 + Rollout）</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#requirements">环境要求</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#key-configuration">关键配置</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#fp8-kv-cache-optional">FP8 KV 缓存 (可选)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#id1">支持矩阵</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#experiments-and-results">实验与结果</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#qwen3-30b-a3b-moe-model">Qwen3-30B-A3B MoE 模型</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#qwen3-30b-a3b-moe-model-on-h20-with-fp8-kv-cache">在 H20 上的 Qwen3-30B-A3B MoE 模型，带有 FP8 KV 缓存</a></li>
 </ul>
 </li>
 </ul>
@@ -170,7 +171,11 @@
 <li class="toctree-l2"><a class="reference internal" href="#citation">引用</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qat.html">低精度采样与量化感知训练</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
 <ul>
@@ -184,7 +189,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager：缓存和重放展开</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
@@ -249,7 +255,7 @@
              
   <section class="tex2jax_ignore mathjax_ignore" id="fp8-rl-in-verl">
 <h1>verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）<a class="headerlink" href="#fp8-rl-in-verl" title="Link to this heading"></a></h1>
-<p>最后更新：09/29/2026</p>
+<p>最后更新于 2026 年 11 月 2 日。</p>
 <p>verl 支持两种 FP8 模式加速 RL 训练：</p>
 <table class="docutils align-default">
 <thead>
@@ -278,62 +284,37 @@
 <p>仅 FP8 rollout 模式保持 BF16 训练，将 rollout 推理量化为 FP8，在不影响训练精度的情况下减少生成阶段 GPU（图形处理器）显存占用并加速 rollout。</p>
 <section id="implementation">
 <h3>实现<a class="headerlink" href="#implementation" title="Link to this heading"></a></h3>
-<p>我们通过 monkey patch（运行时替换）多个 vLLM 函数，为强化学习启用 FP8 rollout：</p>
-<ol class="arabic simple">
-<li><p><strong>量化权重</strong>：实时将模型权重从高精度格式量化为 FP8。</p></li>
-<li><p><strong>加载后处理权重</strong>：vLLM 中替换 <code class="docutils literal notranslate"><span class="pre">vllm.model_executor.layers.quantization.fp8.Fp8LinearMethod.process_weights_after_loading</span></code> 函数，处理量化后的权重。SGLang（大模型推理与服务框架） 原生支持加载量化权重，无需此补丁。</p></li>
-</ol>
+<p>滚出引擎从一个带有占位权重的压缩张量开始 <code class="docutils literal notranslate"><span class="pre">quantization_config</span></code>，训练器会将每个权重同步到该配置中，并使用压缩张量压缩器（<code class="docutils literal notranslate"><span class="pre">verl/workers/qat/compressed_tensors.py</span></code>）。在 vLLM 侧，每次重新拟合都在 vLLM 的 reload 中运行 (<code class="docutils literal notranslate"><span class="pre">start_reload</span></code> / <code class="docutils literal notranslate"><span class="pre">finish_reload</span></code>)，这会在第一个桶之前恢复检查点布局并在最后一个桶之后就地应用内核布局。</p>
 </section>
 <section id="support-matrix">
 <h3>支持矩阵<a class="headerlink" href="#support-matrix" title="Link to this heading"></a></h3>
 <ul class="simple">
-<li><p>rollout 的 FP8 分块量化。</p>
+<li><p>滚出的 FP8 块量化（压缩张量预设 <code class="docutils literal notranslate"><span class="pre">FP8_BLOCK</span></code>）</p>
 <ul>
 <li><p>Deepseek 使用此方式：激活为 1x128 量化，模型权重为 128x128 量化。</p></li>
 </ul>
 </li>
 <li><p>Dense（稠密）模型和 MoE（混合专家）模型。</p></li>
 <li><p>异步 rollout 接口。</p></li>
-<li><p>vLLM 0.10.x &amp; vLLM 0.11 &amp; vLLM 0.12 &amp; SGLang 0.5.5</p></li>
-<li><p>FSDP（完全分片数据并行） 与 Megatron 训练后端。</p></li>
+<li><p>使用 Megatron 训练后端的 vLLM 或 SGLang（大模型推理与服务框架） 滚出 (仅 Hopper 验证通过)；TRT-LLM（大型语言模型） 和 FSDP（完全分片数据并行） 不支持</p></li>
 </ul>
 </section>
 <section id="usage">
 <h3>使用方法<a class="headerlink" href="#usage" title="Link to this heading"></a></h3>
 <p>在配置文件中启用：</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">rollout</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">quantization</span><span class="p">:</span><span class="w"> </span><span class="s">"fp8"</span>
+<span class="w">  </span><span class="nt">quantization</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">linear</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">FP8_BLOCK</span><span class="w">  </span><span class="c1"># dense linear layers (attention, dense MLP, shared experts)</span>
+<span class="w">    </span><span class="nt">moe</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">FP8_BLOCK</span><span class="w">     </span><span class="c1"># routed experts</span>
+<span class="w">    </span><span class="nt">ignore</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[]</span><span class="w">         </span><span class="c1"># extra "re:" patterns kept in BF16</span>
 </pre></div>
 </div>
 <p>或通过命令行：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>actor_rollout_ref.rollout.quantization<span class="o">=</span>fp8
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>actor_rollout_ref.rollout.quantization.linear<span class="o">=</span>FP8_BLOCK<span class="w"> </span><span class="se">\</span>
+actor_rollout_ref.rollout.quantization.moe<span class="o">=</span>FP8_BLOCK
 </pre></div>
 </div>
-<section id="skipping-layers-in-sglang-fp8-rollout">
-<h4>在 SGLang FP8 rollout 中跳过层<a class="headerlink" href="#skipping-layers-in-sglang-fp8-rollout" title="Link to this heading"></a></h4>
-<p>使用 SGLang FP8 rollout 时，可对选定模块跳过 FP8 权重量化。跳过的模块保留 rollout 模型 dtype（数据类型），不会转为 FP8。适用于不兼容分块 FP8 权重量化的层，或希望保留高精度的模块。</p>
-<p>开始训练前设置 <code class="docutils literal notranslate"><span class="pre">SGLANG_FP8_IGNORED_LAYERS</span></code>：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">SGLANG_FP8_IGNORED_LAYERS</span><span class="o">=</span>linear_attn<span class="w"> </span><span class="se">\</span>
-python3<span class="w"> </span>-m<span class="w"> </span>verl.trainer.main_ppo<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>actor_rollout_ref.rollout.name<span class="o">=</span>sglang<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>actor_rollout_ref.rollout.quantization<span class="o">=</span>fp8<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>...
-</pre></div>
-</div>
-<p>多个条目用逗号分隔：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">SGLANG_FP8_IGNORED_LAYERS</span><span class="o">=</span>linear_attn,visual
-</pre></div>
-</div>
-<p>也可使用模型的 <code class="docutils literal notranslate"><span class="pre">quantization_config</span></code>：</p>
-<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">  </span><span class="nt">"quantization_config"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"ignored_layers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"re:.*linear_attn.*"</span><span class="p">]</span>
-<span class="w">  </span><span class="p">}</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-<p>支持简单模块名、完整模块路径和 <code class="docutils literal notranslate"><span class="pre">re:</span></code> 正则表达式。启动 SGLang 和向 rollout 引擎同步 actor 权重更新时，verl 使用相同忽略层规则。</p>
-</section>
+<p>路由器、 <code class="docutils literal notranslate"><span class="pre">lm_head</span></code>、嵌入层、视觉塔和 MTP 层默认保持在 BF16 中，对于权重形状不是 128x128 块倍数的层也是如此。要提供完整的压缩张量 <code class="docutils literal notranslate"><span class="pre">quantization_config</span></code>，请设置 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.quantization.config_file=/path/to/quantization_config.json</span></code>（与 <code class="docutils literal notranslate"><span class="pre">linear</span></code> / <code class="docutils literal notranslate"><span class="pre">moe</span></code> / <code class="docutils literal notranslate"><span class="pre">ignore</span></code> 排他）。</p>
 </section>
 <section id="experiments-and-outcomes">
 <h3>实验与结果<a class="headerlink" href="#experiments-and-outcomes" title="Link to this heading"></a></h3>
@@ -425,17 +406,32 @@ python3<span class="w"> </span>-m<span class="w"> </span>verl.trainer.main_ppo<s
 <span class="w">  </span><span class="nt">fp8_recipe</span><span class="p">:</span><span class="w"> </span><span class="s">"blockwise"</span>
 
 <span class="c1"># FP8 rollout inference (vLLM)</span>
-<span class="nt">actor_rollout_ref.rollout</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">quantization</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fp8</span>
+<span class="nt">actor_rollout_ref.rollout.quantization</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">linear</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">FP8_BLOCK</span>
+<span class="w">  </span><span class="nt">moe</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">FP8_BLOCK</span>
 </pre></div>
 </div>
+</section>
+<section id="fp8-kv-cache-optional">
+<h3>FP8 KV 缓存 (可选) <a class="headerlink" href="#fp8-kv-cache-optional" title="Link to this heading"></a></h3>
+<p>滚出的 KV 缓存也可以通过将 vLLM 的 <code class="docutils literal notranslate"><span class="pre">kv_cache_dtype</span></code> 传递给 <code class="docutils literal notranslate"><span class="pre">engine_kwargs</span></code> 来存储在 FP8 中：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>+actor_rollout_ref.rollout.engine_kwargs.vllm.kv_cache_dtype<span class="o">=</span>fp8_e4m3
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>只有滚出侧发生变化。训练侧的核心注意力保持在 BF16 中，因此额外的训练/滚出不匹配由 TIS 如其他 FP8 滚出错误一样进行修正。</p></li>
+<li><p>缩放因子 q/k/v 未校准 (1.0)：verl 不导出 KV 缓存缩放因子，因此值直接被转换为 FP8。在 Hopper 上，vLLM 的 FlashAttention-3 后端随后以 FP8 运行注意力并量化 Q。</p></li>
+<li><p>结合 <code class="docutils literal notranslate"><span class="pre">quantization.linear/moe=FP8_BLOCK</span></code>，这需要 <a class="reference external" href="https://github.com/verl-project/verl/pull/8483">#8483</a>。否则，注意力缩放因子会保留占位加载的随机值，并且滚出会产生垃圾数据。</p></li>
+<li><p>仅在 vLLM 上验证。</p></li>
+</ul>
 </section>
 <section id="id1">
 <h3>支持矩阵<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>Megatron 训练后端（通过 Megatron-Bridge）</p></li>
-<li><p>已在 Qwen3-30B-A3B 和 Qwen3-8B 验证</p></li>
+<li><p>已在 Qwen3-30B-A3B 和 Qwen3-8B (H100) 上验证；Qwen3-30B-A3B 也在 H20 上进行了验证。</p></li>
 <li><p>分块 FP8 缩放（<code class="docutils literal notranslate"><span class="pre">fp8_recipe:</span> <span class="pre">&quot;blockwise&quot;</span></code>）</p></li>
+<li><p>vLLM 滚出中的可选 FP8 KV 缓存</p></li>
 </ul>
 </section>
 <section id="experiments-and-results">
@@ -457,6 +453,67 @@ python3<span class="w"> </span>-m<span class="w"> </span>verl.trainer.main_ppo<s
 <ul class="simple">
 <li><p>FP8 E2E 的准确率与 BF16 基线相当，两条曲线在整个训练中紧密对齐。</p></li>
 <li><p>训练/推理精度不匹配（通过 KL 散度衡量）的排序为：仅 FP8 rollout &gt; FP8 E2E &gt; BF16 E2E。这符合预期，FP8 E2E 在训练和推理中保持精度一致，比训练仍采用 BF16 的仅 FP8 rollout 设置具有更低的分布不匹配。</p></li>
+</ul>
+</section>
+<section id="qwen3-30b-a3b-moe-model-on-h20-with-fp8-kv-cache">
+<h4>在 H20 上的 Qwen3-30B-A3B MoE 模型，带有 FP8 KV 缓存 <a class="headerlink" href="#qwen3-30b-a3b-moe-model-on-h20-with-fp8-kv-cache" title="Link to this heading"></a></h4>
+<p><strong>配置</strong></p>
+<ul class="simple">
+<li><p>相同的配方 (DAPO-Math-17k，提示批大小 128，n=16，最大提示/响应长度 2K / 20K，基于 token 的 TIS 且 C=2，动态采样)，共 100 步</p></li>
+<li><p>每 10 步进行一次 AIME24 在线验证 (每个问题 32 个样本，温度 0.6)</p></li>
+<li><p>Megatron + Megatron-Bridge，vLLM 0.29 滚出，Transformer Engine 2.16</p></li>
+<li><p>每次运行 1*8*H20，CUDA 13.0</p></li>
+<li><p>三次运行：BF16 训练 + BF16 滚出；FP8 全局流程；FP8 全局流程 + FP8 KV 缓存 (<code class="docutils literal notranslate"><span class="pre">kv_cache_dtype=fp8_e4m3</span></code>，缩放因子 1.0)</p></li>
+</ul>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>BF16（16 位脑浮点数）</p></th>
+<th class="head"><p>FP8 全局流程</p></th>
+<th class="head"><p>FP8 全局流程 + FP8 KV 缓存</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>AIME24 在第 0 / 50 / 100 步</p></td>
+<td><p>5.4 / 20.1 / 23.9</p></td>
+<td><p>4.4 / 19.4 / 22.5</p></td>
+<td><p>4.6 / 19.0 / 22.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/k3_kl</span></code>，步骤 1–10 / 最后 20 步</p></td>
+<td><p>0.00127 / 0.00065</p></td>
+<td><p>0.00264 / 0.00131</p></td>
+<td><p>0.00534 / 0.00290</p></td>
+</tr>
+<tr class="row-even"><td><p>步时间(s)</p></td>
+<td><p>396</p></td>
+<td><p>376</p></td>
+<td><p>357</p></td>
+</tr>
+<tr class="row-odd"><td><p>采样生成时间(s)</p></td>
+<td><p>182</p></td>
+<td><p>164</p></td>
+<td><p>143</p></td>
+</tr>
+<tr class="row-even"><td><p>行为更新时间(s)</p></td>
+<td><p>151</p></td>
+<td><p>146</p></td>
+<td><p>147</p></td>
+</tr>
+<tr class="row-odd"><td><p>峰值训练内存预留(GB)</p></td>
+<td><p>110</p></td>
+<td><p>127</p></td>
+<td><p>127</p></td>
+</tr>
+</tbody>
+</table>
+<p>时间为无验证或检查点的步骤中的稳态平均值。生成时间包括动态取样的补充。</p>
+<p><img alt="Qwen3-30B-A3B on H20, training curves" src="https://github.com/user-attachments/assets/202130be-49db-47b9-bcc1-ac3a1c5a2745" /></p>
+<p><img alt="Qwen3-30B-A3B on H20, step time" src="https://github.com/user-attachments/assets/b97a8ecd-8cb6-47ec-8c00-620493c7e635" /></p>
+<p>结果与观察：</p>
+<ul class="simple">
+<li><p>三次运行均稳定训练100步。准确度、奖励、熵、响应长度和梯度范数重叠；在第100步时，AIME24差距在±2–3点的评估噪声范围内。</p></li>
+<li><p>FP8端到端大约将BF16训练/采样差异翻倍，并且FP8键值缓存再次将其加倍（约为BF16的4.5倍）。这不会随训练增长。在一个步骤探针中，仅使用FP8键值缓存的BF16采样比不使用它的FP8端到端给出更大的差异（0.0050 vs 0.0029），因此未校准的键值缩放是较大的误差来源。</p></li>
+<li><p>FP8键值缓存相比FP8端到端和整个步骤分别减少生成时间约13%和整体时间5%（与BF16相比为10%）。训练时间和内存没有变化。此处响应平均约为1K个标记；更长的响应会花费更多时间读取键值缓存，因此收益应该更大。</p></li>
 </ul>
 </section>
 </section>
@@ -481,8 +538,8 @@ python3<span class="w"> </span>-m<span class="w"> </span>verl.trainer.main_ppo<s
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../advance/dynamic_schedule.html" class="btn btn-neutral float-left" title="Dynamic Resource Scheduling for Fully-Async Training" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="nvfp4_qat.html" class="btn btn-neutral float-right" title="NVFP4 QAT (Quantization-Aware Training) in verl" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../advance/dynamic_schedule.html" class="btn btn-neutral float-left" title="Dynamic resource scheduling" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="mxfp8.html" class="btn btn-neutral float-right" title="MXFP8 RL on Blackwell" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

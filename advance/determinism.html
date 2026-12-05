@@ -77,7 +77,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
@@ -103,7 +103,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
@@ -129,21 +129,27 @@
 <li class="toctree-l1"><a class="reference internal" href="fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
 <li class="toctree-l1"><a class="reference internal" href="megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="one_step_off.html">一步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fully_async.html">完全异步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
-<li class="toctree-l1"><a class="reference internal" href="dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dynamic_schedule.html">动态资源调度</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">低精度</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/qat.html">低精度采样与量化感知训练</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
 <ul class="current">
@@ -157,27 +163,15 @@
 <li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
-<li class="toctree-l1"><a class="reference internal" href="skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skip_manager.html">SkipManager：缓存和重放展开</a></li>
 <li class="toctree-l1"><a class="reference internal" href="agent_loop.html">Agent Loop（智能体运行循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="reward_loop.html">Reward Loop（奖励计算循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
 <li class="toctree-l1"><a class="reference internal" href="grafana_prometheus.html">使用 Prometheus（指标采集系统）和 Grafana（监控可视化平台）监控 Rollout（策略采样生成）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="mtp.html">在 SFT（监督微调）/RL（强化学习）训练与推理中使用 MTP（多 token 预测）的指南</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">用于可复现 RL（强化学习）训练的完全确定性</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#overview">概述</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#quick-start">快速开始</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#configuration-reference">配置参考</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#how-it-works">工作原理</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#floating-point-determinism">浮点运算确定性</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#sampling-seeds">采样随机种子</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#deterministic-routing">确定性路由</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#trainer-backend-v0-required">训练器后端（需要 V0）</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#batch-invariance">批次不变性</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#side-effects">副作用</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#limitations">限制</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#verifying-determinism">验证确定性</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#batch-invariant-actor">批不变演员</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="fsdp_turbo_backend.html">FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端</a></li>
@@ -239,194 +233,18 @@
   <section class="tex2jax_ignore mathjax_ignore" id="full-determinism-for-reproducible-rl-training">
 <h1>用于可复现 RL（强化学习）训练的完全确定性<a class="headerlink" href="#full-determinism-for-reproducible-rl-training" title="Link to this heading"></a></h1>
 <p><strong>作者</strong>：Haichuan Hu, Yongxiang Huang, Jiawei Zhang, Nguyen Long</p>
-<p>最后更新：06/16/2026。</p>
-<section id="overview">
-<h2>概述<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
-<p>默认情况下，verl（大模型强化学习训练框架） 中的 RL 训练<strong>不</strong>能逐位复现：相同配置运行两次，可能因 GPU（图形处理器）内核、请求调度、哈希路由和批次组成中的非确定性，产生不同的奖励曲线。完全确定性功能补齐这些差距，使两个相同的运行能够产生<strong>逐位一致的奖励曲线</strong>。</p>
-<p>适用于：</p>
+<p>最后更新于 2026 年 11 月 12 日。</p>
+<p>端到端可再现性工作流需要已从主线中移除的 V0 训练器。对于其配置和验证命令，请使用与该 verl（大模型强化学习训练框架） 版本对应的 <a class="reference external" href="https://github.com/verl-project/verl/blob/v0.9.1/docs/advance/determinism.md">verl v0.9.1 guide</a>。</p>
+<p>主线始终使用 V1。<code class="docutils literal notranslate"><span class="pre">trainer.use_v1</span></code> 保留用于脚本兼容性；将其设置为 <code class="docutils literal notranslate"><span class="pre">false</span></code> 并不会选择 V0。引擎级别的 <code class="docutils literal notranslate"><span class="pre">full_determinism</span></code> 设置不能保证在 V1 中端到端可再现：展开收集顺序可能在不同运行中有所不同。</p>
+<section id="batch-invariant-actor">
+<h2>批不变演员 <a class="headerlink" href="#batch-invariant-actor" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.fsdp_config.batch_invariant=true</span></code> 让 actor 前向计算采用与 vLLM（大模型推理引擎） 采样通过 <code class="docutils literal notranslate"><span class="pre">VLLM_BATCH_INVARIANT=1</span></code> 启用的相同批次无关配置。actor 按 vLLM 采样器的公式计算对数概率：将 FP32 logits 除以 FP32 温度，在整个词表上执行 FP32 <code class="docutils literal notranslate"><span class="pre">log_softmax</span></code>，再取出对应 token 的值。这是使训练与采样对数概率逐位一致的训练侧配置。若 actor 前向与采样使用相同内核，即可将结果与 <code class="docutils literal notranslate"><span class="pre">rollout_log_probs</span></code> 逐位比较，并用 <code class="docutils literal notranslate"><span class="pre">training/rollout_logprobs_mismatch_count</span></code> 统计差异。<code class="docutils literal notranslate"><span class="pre">actor/old_logprobs_mismatch_count</span></code> 统计更新前向计算的对数概率与 <code class="docutils literal notranslate"><span class="pre">old_log_probs</span></code> 不同的响应 token 数，可用同样的方法检查每一步的首次更新。即使 <code class="docutils literal notranslate"><span class="pre">actor/ppo_kl</span></code> 等均值为零，个别 token 仍可能有差异。还需要针对每个模型对齐其余算子，包括注意力、归一化、旋转位置编码和 MoE（混合专家模型）。训练进程须安装 vLLM。此配置仅支持 FSDP（完全分片数据并行） 引擎，启用 <code class="docutils literal notranslate"><span class="pre">use_fused_kernels</span></code> 会被拒绝，因为融合内核自行计算对数概率。熵和 <code class="docutils literal notranslate"><span class="pre">sum_pi_squared</span></code> 继续使用原内核，需要逐位一致的是损失函数使用的对数概率。采样端上报的 <code class="docutils literal notranslate"><span class="pre">processed_logprobs</span></code> 已经过 top-k/top-p 掩码处理，因此还需要设置 <code class="docutils literal notranslate"><span class="pre">rollout.top_k=-1</span></code> 和 <code class="docutils literal notranslate"><span class="pre">rollout.top_p=1</span></code>。</p>
+<p>它在两个地方工作:</p>
 <ul class="simple">
-<li><p><strong>调试</strong>：逐步精确复现训练失败</p></li>
-<li><p><strong>回归测试</strong>：验证代码修改没有悄然影响训练结果</p></li>
-<li><p><strong>研究</strong>：确保评估算法变化时进行公平比较</p></li>
+<li><p>当任一 FSDP 引擎配置（actor、ref 或 critic）启用相应选项时，入口（<code class="docutils literal notranslate"><span class="pre">main_ppo</span></code>）读取 <code class="docutils literal notranslate"><span class="pre">batch_invariant</span></code>，导出 <code class="docutils literal notranslate"><span class="pre">VLLM_BATCH_INVARIANT=1</span></code>、<code class="docutils literal notranslate"><span class="pre">CUBLAS_WORKSPACE_CONFIG=:16:8</span></code>、<code class="docutils literal notranslate"><span class="pre">CUBLASLT_WORKSPACE_SIZE=1</span></code> 及 vLLM 的两个编译开关。这个过程在 <code class="docutils literal notranslate"><span class="pre">ray.init()</span></code> 之前完成，变量会传给所有 Ray（分布式计算框架） actor。cuBLAS 在初始化时读取工作区配置，因此不能等到 worker 内再设置。在 SM90/SM100 上，vLLM 不注册矩阵乘法替代实现，矩阵乘法的批次不变性依赖上述 cuBLAS 工作区设置及 cuBLASLt 的选择，所以必须提前导出环境变量。由于所有 worker 都收到 <code class="docutils literal notranslate"><span class="pre">VLLM_BATCH_INVARIANT=1</span></code>，采样端也按批次不变模式运行。采样进程自行应用 vLLM 的 NCCL（多 GPU 集合通信库） 配置。该配置不会传给 FSDP worker，以免限制训练端的集合通信性能。</p></li>
+<li><p>FSDP 引擎在 <code class="docutils literal notranslate"><span class="pre">init_batch_invariance()</span></code> 中调用工作者来安装 aten 覆盖（softmax、log_softmax、mean、bmm，在 SM80 上还包括 matmul）和 TF32/cuBLASLt 设置，如果 vLLM 漏掉了安装，则会失败，然后恢复 vLLM 写入的环境，并将入口点的值写回：训练通信器在此之后创建，vLLM 的 NCCL 调试配置会限制每个 FSDP 集体和权重同步。vLLM 0.29-0.31 还用一个丢弃自动微分的内核启动替换 <code class="docutils literal notranslate"><span class="pre">torch.bmm</span></code> 本身；引擎恢复它，并且在 aten 覆盖下 bmm 保持批处理不变。安装是进程全局的：actor 和 ref 共享同一个工作者，因此 ref 的前向、反向和优化器步骤都在覆盖下运行。在 SM80 上，这会将每个 GEMM 通过 Triton 路由，这会增加步进时间；而在 SM90/SM100 上，覆盖仅包括 softmax、log_softmax、mean 和 bmm。</p></li>
 </ul>
-</section>
-<section id="quick-start">
-<h2>快速开始<a class="headerlink" href="#quick-start" title="Link to this heading"></a></h2>
-<p>所有训练引擎（FSDP（完全分片数据并行）、Megatron（大规模模型训练框架）等）都通过各自的引擎配置支持 <code class="docutils literal notranslate"><span class="pre">full_determinism</span></code>。下例使用 FSDP；对于 Megatron，请设置 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron_config.full_determinism=true</span></code>（参考模型也同样设置）。</p>
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">actor_rollout_ref</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">rollout</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">full_determinism</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">    </span><span class="nt">seed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">42</span>
-<span class="w">    </span><span class="c1"># If the policy model is not covered by vLLM batch invariance, set to 1.</span>
-<span class="w">    </span><span class="c1"># max_num_seqs: 1</span>
-<span class="w">  </span><span class="nt">actor</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">fsdp_config</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">full_determinism</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">  </span><span class="nt">ref</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">fsdp_config</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">full_determinism</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-
-<span class="nt">reward</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">reward_model</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">enable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">    </span><span class="nt">rollout</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">full_determinism</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">      </span><span class="nt">seed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">42</span>
-<span class="w">      </span><span class="c1"># If the RM model is not covered by vLLM batch invariance, set to 1.</span>
-<span class="w">      </span><span class="c1"># max_num_seqs: 1</span>
-
-<span class="nt">trainer</span><span class="p">:</span>
-<span class="w">  </span><span class="c1"># REQUIRED: use the V0 trainer backend. The default V1 backend collects rollout</span>
-<span class="w">  </span><span class="c1"># outputs in completion order (via a TransferQueue), which varies across runs and</span>
-<span class="w">  </span><span class="c1"># breaks bitwise reproducibility. V0 uses asyncio.gather (submission order).</span>
-<span class="w">  </span><span class="nt">use_v1</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-</pre></div>
-</div>
-<p>actor（策略模型）的 rollout（策略采样生成）和生成式 RM（奖励模型，使用 VLM（视觉语言模型）评分）都依赖 vLLM（大模型推理引擎）的 batch invariance（批次不变性）共同组批。如果模型或硬件不在支持范围内，请设置 <code class="docutils literal notranslate"><span class="pre">max_num_seqs=1</span></code> 以串行执行。判别式 RM（输出分数，如 Skywork-Reward）会自动强制设为 <code class="docutils literal notranslate"><span class="pre">1</span></code>（见奖励模型路由）。</p>
-<p>也可通过 Hydra（配置管理框架）覆盖参数：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>verl.trainer.main_ppo<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>actor_rollout_ref.rollout.full_determinism<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>actor_rollout_ref.rollout.seed<span class="o">=</span><span class="m">42</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>actor_rollout_ref.actor.fsdp_config.full_determinism<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>actor_rollout_ref.ref.fsdp_config.full_determinism<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>reward.reward_model.enable<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>reward.reward_model.rollout.full_determinism<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>reward.reward_model.rollout.seed<span class="o">=</span><span class="m">42</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>trainer.use_v1<span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="o">[</span>other<span class="w"> </span>config<span class="w"> </span>overrides...<span class="o">]</span>
-</pre></div>
-</div>
-<p>如果策略或 RM 模型不在 vLLM 批次不变性的支持范围内，请添加 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.max_num_seqs=1</span></code> 和/或 <code class="docutils literal notranslate"><span class="pre">reward.reward_model.rollout.max_num_seqs=1</span></code> 以串行执行。判别式 RM（输出分数）会自动强制设为 1。</p>
-</section>
-<section id="configuration-reference">
-<h2>配置参考<a class="headerlink" href="#configuration-reference" title="Link to this heading"></a></h2>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>参数</p></th>
-<th class="head"><p>默认值</p></th>
-<th class="head"><p>范围</p></th>
-<th class="head"><p>说明</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.full_determinism</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>Rollout</p></td>
-<td><p>启用确定性的 rollout 生成</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.max_num_seqs</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">1024</span></code></p></td>
-<td><p>Rollout</p></td>
-<td><p>若策略模型不在 vLLM 批次不变性的支持范围内，设为 <code class="docutils literal notranslate"><span class="pre">1</span></code> 以串行执行</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.seed</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">42</span></code></p></td>
-<td><p>Rollout</p></td>
-<td><p>基础随机种子；每个副本使用 <code class="docutils literal notranslate"><span class="pre">replica_rank</span> <span class="pre">+</span> <span class="pre">seed</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.fsdp_config.full_determinism</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>Actor</p></td>
-<td><p>为 actor 启用确定性 PyTorch（深度学习框架）运算</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.ref.fsdp_config.full_determinism</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>参考模型</p></td>
-<td><p>为参考模型启用确定性 PyTorch 运算</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reward.reward_model.rollout.full_determinism</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>奖励模型</p></td>
-<td><p>启用确定性的 RM 推理</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reward.reward_model.rollout.max_num_seqs</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">1024</span></code></p></td>
-<td><p>奖励模型</p></td>
-<td><p>在 full_determinism 下，判别式 RM 强制设为 1；若生成式 RM 不支持批次不变性，也应设为 1</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reward.reward_model.rollout.seed</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">42</span></code></p></td>
-<td><p>奖励模型</p></td>
-<td><p>RM 的 vLLM 服务器基础随机种子</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">trainer.use_v1</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
-<td><p>训练器</p></td>
-<td><p>必须为 <code class="docutils literal notranslate"><span class="pre">false</span></code>，当处于 <code class="docutils literal notranslate"><span class="pre">full_determinism</span></code> 下时。V1（AgentLoopManagerTQ）按完成顺序收集输出，此顺序在不同运行间会变化；V0（AgentLoopManager）按提交顺序收集。</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="how-it-works">
-<h2>工作原理<a class="headerlink" href="#how-it-works" title="Link to this heading"></a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">full_determinism=true</span></code> 在五个层面实现。训练入口设置 <code class="docutils literal notranslate"><span class="pre">PYTHONHASHSEED</span></code>（来自 <code class="docutils literal notranslate"><span class="pre">rollout.seed</span></code>）、<code class="docutils literal notranslate"><span class="pre">VERL_FULL_DETERMINISM</span></code>、<code class="docutils literal notranslate"><span class="pre">VLLM_BATCH_INVARIANT</span></code>，以及 NCCL（GPU 集合通信库）/cuBLAS（CUDA（NVIDIA 的并行计算平台） 线性代数库）的确定性环境变量（<code class="docutils literal notranslate"><span class="pre">CUBLAS_WORKSPACE_CONFIG</span></code>、<code class="docutils literal notranslate"><span class="pre">FLASH_ATTENTION_DETERMINISTIC</span></code>、<code class="docutils literal notranslate"><span class="pre">NCCL_DETERMINISTIC</span></code>、<code class="docutils literal notranslate"><span class="pre">NCCL_ALGO</span></code>），均在 <code class="docutils literal notranslate"><span class="pre">ray.init()</span></code> 之前完成，并通过 <code class="docutils literal notranslate"><span class="pre">PPO_RAY_RUNTIME_ENV</span></code> 转发给所有 Ray（分布式计算框架）actor（有状态工作单元）。这些变量必须在 torch/NCCL 初始化前设置，因此由入口导出，而不是由 <code class="docutils literal notranslate"><span class="pre">enable_full_determinism()</span></code> 设置（它在 actor 已启动后才运行）。不要手动设置 <code class="docutils literal notranslate"><span class="pre">PYTHONHASHSEED</span></code>；入口会处理。</p>
-<section id="floating-point-determinism">
-<h3>浮点运算确定性<a class="headerlink" href="#floating-point-determinism" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">enable_full_determinism(seed)</span></code> 设置 <code class="docutils literal notranslate"><span class="pre">CUBLAS_WORKSPACE_CONFIG</span></code>、<code class="docutils literal notranslate"><span class="pre">FLASH_ATTENTION_DETERMINISTIC</span></code>、<code class="docutils literal notranslate"><span class="pre">NCCL_DETERMINISTIC</span></code>、<code class="docutils literal notranslate"><span class="pre">NCCL_ALGO</span></code>，为所有 RNG（随机数生成器）设置种子，调用 <code class="docutils literal notranslate"><span class="pre">torch.use_deterministic_algorithms(True,</span> <span class="pre">warn_only=True)</span></code>，并禁用 cuDNN（CUDA 深度神经网络库）性能基准测试。所有训练引擎实现（FSDP、Megatron 等）都会应用这些设置。flash-attn（高效注意力计算实现）的 Triton（GPU 内核编程与编译框架）交叉熵内核（用于计算对数概率）具有非确定性归约，无法由上述环境变量控制，因此默认设置 <code class="docutils literal notranslate"><span class="pre">VERL_DISABLE_FLASH_ATTN_CE=1</span></code>，强制采用纯 PyTorch 的 <code class="docutils literal notranslate"><span class="pre">log_softmax</span></code>+gather 路径。</p>
-</section>
-<section id="sampling-seeds">
-<h3>采样随机种子<a class="headerlink" href="#sampling-seeds" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p><strong>副本随机种子</strong>：每个副本使用 <code class="docutils literal notranslate"><span class="pre">replica_rank</span> <span class="pre">+</span> <span class="pre">config.seed</span></code>，使不同副本产生不同输出，而各自内部可复现。相同配置的两次运行产生逐位一致的结果。</p></li>
-<li><p><strong>逐请求随机种子</strong>：每次 <code class="docutils literal notranslate"><span class="pre">generate()</span></code> 调用注入 <code class="docutils literal notranslate"><span class="pre">SamplingParams.seed</span> <span class="pre">=</span> <span class="pre">replica_rank</span> <span class="pre">+</span> <span class="pre">config.seed</span></code>，为每个请求重置采样器 RNG，使同一提示词和种子产生相同 token（文本词元），与批次无关。</p></li>
-</ul>
-</section>
-<section id="deterministic-routing">
-<h3>确定性路由<a class="headerlink" href="#deterministic-routing" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p><strong>Actor rollout</strong>：<code class="docutils literal notranslate"><span class="pre">SingleTurnAgentLoop</span></code> 使用 <code class="docutils literal notranslate"><span class="pre">request_id=f&quot;det-{priority}&quot;</span></code>（优先级来自 <code class="docutils literal notranslate"><span class="pre">non_tensor_batch[&quot;priority&quot;]</span></code>），<code class="docutils literal notranslate"><span class="pre">GlobalRequestLoadBalancer</span></code>（位于 <code class="docutils literal notranslate"><span class="pre">verl/workers/rollout/router.py</span></code>，使用 <code class="docutils literal notranslate"><span class="pre">full_determinism=True</span></code>）通过 <code class="docutils literal notranslate"><span class="pre">hash(request_id)</span> <span class="pre">%</span> <span class="pre">len(servers)</span></code> 路由；相同请求在不同运行中总会路由到同一个 vLLM 服务器。（<code class="docutils literal notranslate"><span class="pre">priority</span></code> 仅用于 vLLM；<code class="docutils literal notranslate"><span class="pre">LLMServerClient.generate()</span></code> 会为非 vLLM 后端过滤它。）当 <code class="docutils literal notranslate"><span class="pre">full_determinism=True</span></code> 时，<code class="docutils literal notranslate"><span class="pre">LLMServerClient._vllm_request_id()</span></code> 将这个稳定的 <code class="docutils literal notranslate"><span class="pre">request_id</span></code> 转发给 vLLM 本身。</p></li>
-<li><p><strong>奖励</strong>：<code class="docutils literal notranslate"><span class="pre">NaiveRouter</span></code> 在负载相同的 RM 副本之间通过 <code class="docutils literal notranslate"><span class="pre">binascii.crc32(request</span> <span class="pre">body)</span> <span class="pre">%</span> <span class="pre">len(candidates)</span></code> 路由，使相同奖励请求总会路由到同一副本。这消除了仅靠种子无法统一的副本级浮点差异。</p></li>
-</ul>
-</section>
-<section id="trainer-backend-v0-required">
-<h3>训练器后端（需要 V0）<a class="headerlink" href="#trainer-backend-v0-required" title="Link to this heading"></a></h3>
-<p>完全确定性需要 <strong>V0</strong> 训练器后端（<code class="docutils literal notranslate"><span class="pre">trainer.use_v1=false</span></code>，即 <code class="docutils literal notranslate"><span class="pre">AgentLoopManager</span></code>）。默认 V1 后端（<code class="docutils literal notranslate"><span class="pre">AgentLoopManagerTQ</span></code>）通过无需等待的 TransferQueue（传输队列）将 rollout 提交与收集解耦：输出<strong>按完成顺序</strong>收集，该顺序取决于每个请求的延迟，在不同运行间会变化，因此输出拼接顺序及训练批次也会变化。V0 改用 <code class="docutils literal notranslate"><span class="pre">asyncio.gather</span></code>，它按<strong>提交顺序</strong>返回输出，在不同运行间保持稳定。</p>
-<p>请显式设置 <code class="docutils literal notranslate"><span class="pre">trainer.use_v1=false</span></code>，在启用 <code class="docutils literal notranslate"><span class="pre">full_determinism</span></code> 时。</p>
-</section>
-<section id="batch-invariance">
-<h3>批次不变性<a class="headerlink" href="#batch-invariance" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">VLLM_BATCH_INVARIANT=1</span></code> 使 vLLM 输出不依赖批次组成。支持范围取决于模型和硬件，见 <a class="reference external" href="https://docs.vllm.ai/en/latest/features/batch_invariance/">vLLM batch invariance docs</a>（以及 <a class="reference external" href="https://docs.vllm.ai/en/latest/features/batch_invariance/#tested-models">tested models</a>）。若不支持，请设置 <code class="docutils literal notranslate"><span class="pre">max_num_seqs=1</span></code> 以串行执行。</p>
-<p>特别针对奖励：</p>
-<ul class="simple">
-<li><p><strong>判别式 RM</strong>（输出分数，例如 Skywork-Reward；没有自定义奖励函数）：<code class="docutils literal notranslate"><span class="pre">max_num_seqs</span></code> <strong>强制设为 1</strong>；批次不变性是在生成模型上验证的，而非输出分数的 RM 架构。</p></li>
-<li><p><strong>生成式 RM</strong>（通过自定义奖励函数输出文本分数的 VLM）：<code class="docutils literal notranslate"><span class="pre">max_num_seqs</span></code> <strong>不会强制设置</strong>，由用户管理；依赖批次不变性和逐请求随机种子。</p></li>
-</ul>
-</section>
-</section>
-<section id="side-effects">
-<h2>副作用<a class="headerlink" href="#side-effects" title="Link to this heading"></a></h2>
-<ul class="simple">
-<li><p><strong>性能</strong>：确定性 PyTorch 内核更慢，且 cuDNN 性能基准测试被禁用。在 full_determinism 下，判别式 RM 串行执行（<code class="docutils literal notranslate"><span class="pre">max_num_seqs=1</span></code>）。</p></li>
-<li><p><strong>建议</strong>：仅在调试、回归测试或研究时启用。生产训练中保持关闭。</p></li>
-</ul>
-</section>
-<section id="limitations">
-<h2>限制<a class="headerlink" href="#limitations" title="Link to this heading"></a></h2>
-<ul class="simple">
-<li><p><strong>硬件</strong>：vLLM 的批次不变性（以及部分确定性 GPU 运算）要求特定硬件，具体要求见 <a class="reference external" href="https://docs.vllm.ai/en/latest/features/batch_invariance/">vLLM batch invariance docs</a>。对于不支持的硬件，请设置 <code class="docutils literal notranslate"><span class="pre">max_num_seqs=1</span></code> 以串行执行。<code class="docutils literal notranslate"><span class="pre">torch.use_deterministic_algorithms(True,</span> <span class="pre">warn_only=True)</span></code> 会在确定性内核不可用时发出警告。</p></li>
-<li><p><strong>后端</strong>：仅支持 vLLM。</p></li>
-<li><p><strong>训练器后端</strong>：需要 V0 训练器（<code class="docutils literal notranslate"><span class="pre">trainer.use_v1=false</span></code>）。默认 V1 后端的 TransferQueue 按完成顺序收集输出，具有非确定性（见上文 <a class="reference internal" href="#trainer-backend-v0-required"><span class="xref myst">Trainer backend</span></a>）。</p></li>
-<li><p><strong>多轮智能体</strong>：不支持。完全确定性仅适用于单轮 rollout（<code class="docutils literal notranslate"><span class="pre">single_turn_agent_loop</span></code>）。多轮 rollout（<code class="docutils literal notranslate"><span class="pre">tool_agent_loop</span></code>）<strong>无法</strong>逐位复现：<code class="docutils literal notranslate"><span class="pre">tool_agent_loop</span></code> 将每条轨迹的随机 UUID（通用唯一标识符）用作 <code class="docutils literal notranslate"><span class="pre">request_id</span></code>，不传入 <code class="docutils literal notranslate"><span class="pre">priority</span></code>，且每一轮都穿插外部工具调用，其耗时在不同运行间会变化。请使用 <code class="docutils literal notranslate"><span class="pre">single_turn_agent_loop</span></code> 实现逐位可复现的 rollout。</p></li>
-</ul>
-</section>
-<section id="verifying-determinism">
-<h2>验证确定性<a class="headerlink" href="#verifying-determinism" title="Link to this heading"></a></h2>
-<p>Rollout 确定性（逐位可复现的 vLLM 生成）：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">VLLM_DETERMINISM_DENSE_MODEL_PATH</span><span class="o">=</span><span class="si">${</span><span class="nv">HOME</span><span class="si">}</span>/models/Qwen/Qwen2.5-0.5B-Instruct<span class="w"> </span><span class="se">\</span>
-<span class="nv">VLLM_DETERMINISM_N_GPUS</span><span class="o">=</span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
-pytest<span class="w"> </span>tests/workers/rollout/rollout_vllm/test_vllm_generation_determinism.py<span class="w"> </span>-v<span class="w"> </span>-s
-</pre></div>
-</div>
-<p>E2E（端到端）训练（两次完整 PPO（近端策略优化）运行的奖励曲线逐位一致）。使用相同种子运行两次 PPO，以 float32 比较逐步奖励曲线；退出码 0 = 一致，1 = 不一致/错误（可作为 CI（持续集成）检查关卡）：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>tests/experimental/reward_loop/run_determinism_e2e_with_rm.py<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--policy_model<span class="w"> </span>~/models/Qwen/Qwen2.5-0.5B-Instruct<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--rm_model<span class="w"> </span>~/models/Skywork/Skywork-Reward-V2-Llama-3.2-1B<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--train_files<span class="w"> </span>~/data/gsm8k/train.parquet<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--val_files<span class="w"> </span>~/data/gsm8k/test.parquet<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--n_gpus<span class="w"> </span><span class="m">2</span><span class="w"> </span>--n_steps<span class="w"> </span><span class="m">2</span>
-</pre></div>
-</div>
-<p>完整参数参考见脚本的模块文档字符串（如 <code class="docutils literal notranslate"><span class="pre">--plot</span></code>、<code class="docutils literal notranslate"><span class="pre">--save_metrics</span></code>、多副本支持范围，以及为什么 RM 的 <code class="docutils literal notranslate"><span class="pre">max_num_seqs</span></code> 对判别式 RM 强制设为 1，而对生成式 RM 允许 <code class="docutils literal notranslate"><span class="pre">&gt;1</span></code>）。</p>
+<p><code class="docutils literal notranslate"><span class="pre">batch_invariant</span></code> 不接触 NCCL 设置； <code class="docutils literal notranslate"><span class="pre">full_determinism</span></code> 仍然拥有它们。在两种情况下 <code class="docutils literal notranslate"><span class="pre">CUBLAS_WORKSPACE_CONFIG=:16:8</span></code> 都相同。</p>
 </section>
 </section>
 

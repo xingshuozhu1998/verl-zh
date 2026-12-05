@@ -77,7 +77,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
@@ -103,7 +103,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
@@ -129,21 +129,27 @@
 <li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">一步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">完全异步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">动态资源调度</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">低精度</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/qat.html">低精度采样与量化感知训练</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
 <ul>
@@ -157,7 +163,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager：缓存和重放展开</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
@@ -182,9 +189,8 @@
 <li class="toctree-l3"><a class="reference internal" href="#verl.trainer.ppo.core_algos.agg_loss"><code class="docutils literal notranslate"><span class="pre">agg_loss()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#verl.trainer.ppo.core_algos.compute_policy_loss"><code class="docutils literal notranslate"><span class="pre">compute_policy_loss()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#verl.trainer.ppo.core_algos.kl_penalty"><code class="docutils literal notranslate"><span class="pre">kl_penalty()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#verl.trainer.ppo.reward.load_reward_manager"><code class="docutils literal notranslate"><span class="pre">load_reward_manager()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#verl.workers.reward_manager.NaiveRewardManager"><code class="docutils literal notranslate"><span class="pre">NaiveRewardManager</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#verl.workers.reward_manager.DAPORewardManager"><code class="docutils literal notranslate"><span class="pre">DAPORewardManager</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#verl.experimental.reward_loop.reward_manager.NaiveRewardManager"><code class="docutils literal notranslate"><span class="pre">NaiveRewardManager</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#verl.experimental.reward_loop.reward_manager.DAPORewardManager"><code class="docutils literal notranslate"><span class="pre">DAPORewardManager</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -333,34 +339,16 @@
 </dl>
 </dd></dl>
 
-<dl class="py function" id="module-verl.trainer.ppo.reward">
-<dt class="sig sig-object py" id="verl.trainer.ppo.reward.load_reward_manager">
-<span class="sig-prename descclassname"><span class="pre">verl.trainer.ppo.reward.</span></span><span class="sig-name descname"><span class="pre">load_reward_manager</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DictConfig</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tokenizer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">reward_kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">RewardManagerBase</span></span></span><a class="reference internal" href="../_modules/verl/trainer/ppo/reward.html#load_reward_manager"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#verl.trainer.ppo.reward.load_reward_manager" title="Link to this definition"></a></dt>
-<dd><p>根据配置加载并初始化 reward manager（奖励管理器）。</p>
-<dl class="field-list simple">
-<dt class="field-odd">参数<span class="colon">：</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>config</strong> —— 包含 reward_model 字段的 PPO trainer 配置对象。</p></li>
-<li><p><strong>tokenizer</strong> —— 用于处理文本的 tokenizer 对象。</p></li>
-<li><p><strong>**reward_kwargs</strong> —— reward manager 的附加关键字参数。</p></li>
-</ul>
-</dd>
-<dt class="field-even">返回值<span class="colon">：</span></dt>
-<dd class="field-even"><p>指定 reward manager 类的实例。</p>
-</dd>
-</dl>
-</dd></dl>
-
 <dl class="py class">
-<dt class="sig sig-object py" id="verl.workers.reward_manager.NaiveRewardManager">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">verl.workers.reward_manager.</span></span><span class="sig-name descname"><span class="pre">NaiveRewardManager</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tokenizer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_examine</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">compute_score</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reward_fn_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'data_source'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">compute_score_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/verl/workers/reward_manager/naive.html#NaiveRewardManager"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#verl.workers.reward_manager.NaiveRewardManager" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="verl.experimental.reward_loop.reward_manager.NaiveRewardManager">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">verl.experimental.reward_loop.reward_manager.</span></span><span class="sig-name descname"><span class="pre">NaiveRewardManager</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tokenizer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">compute_score</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reward_router_address</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reward_model_tokenizer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/verl/experimental/reward_loop/reward_manager/naive.html#NaiveRewardManager"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#verl.experimental.reward_loop.reward_manager.NaiveRewardManager" title="Link to this definition"></a></dt>
 <dd><p>reward manager。</p>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="verl.workers.reward_manager.DAPORewardManager">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">verl.workers.reward_manager.</span></span><span class="sig-name descname"><span class="pre">DAPORewardManager</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tokenizer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_examine</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">compute_score</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reward_fn_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'data_source'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_resp_len</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">overlong_buffer_cfg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/verl/workers/reward_manager/dapo.html#DAPORewardManager"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#verl.workers.reward_manager.DAPORewardManager" title="Link to this definition"></a></dt>
-<dd><p>reward manager。</p>
+<dt class="sig sig-object py" id="verl.experimental.reward_loop.reward_manager.DAPORewardManager">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">verl.experimental.reward_loop.reward_manager.</span></span><span class="sig-name descname"><span class="pre">DAPORewardManager</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tokenizer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">compute_score</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reward_router_address</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reward_model_tokenizer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/verl/experimental/reward_loop/reward_manager/dapo.html#DAPORewardManager"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#verl.experimental.reward_loop.reward_manager.DAPORewardManager" title="Link to this definition"></a></dt>
+<dd><p>DAPO 奖励管理器。</p>
 </dd></dl>
 
 </section>

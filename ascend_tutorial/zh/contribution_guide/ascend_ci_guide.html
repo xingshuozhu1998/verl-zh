@@ -7,7 +7,7 @@
   <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NPU-CI 添加指导 &mdash; verl  documentation</title>
+  <title>NPU-CI添加指导 &mdash; verl  documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=27552b18" />
@@ -77,7 +77,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../examples/gsm8k_example.html">GSM8K 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../examples/multi_modal_example.html">多模态示例架构</a></li>
@@ -103,7 +103,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../workers/model_engine.html">Model Engine（模型引擎）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
@@ -129,21 +129,27 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/one_step_off.html">一步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/fully_async.html">完全异步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/dynamic_schedule.html">动态资源调度</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">低精度</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../low_precision/mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../low_precision/mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../low_precision/mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../low_precision/nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../low_precision/qat.html">低精度采样与量化感知训练</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
 <ul>
@@ -157,7 +163,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/skip_manager.html">SkipManager：缓存和重放展开</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
@@ -172,30 +179,30 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a><ul class="current">
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="../README.html">Ascend 使用教程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../README.html">Ascend使用教程</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../get_start/dockerfile_build_guidance.html">昇腾镜像说明</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../get_start/install_guidance.html">昇腾安装指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../get_start/quick_start.html">昇腾快速上手说明</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../get_start/install_guidance_950.html">昇腾安装指南(Ascend 950PR&amp;DT系列产品)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../get_start/install_guidance_950.html">昇腾安装指南(Ascend 950PR&amp;950DT系列产品)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../feature_support/ascend_backend_features.html">昇腾后端特性指南</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../feature_support/npu_advance_features.html">NPU 高级特性指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../feature_support/npu_advance_features.html">NPU高级特性指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../model_support/model_and_algorithm_support.html">NPU 模型与算法支持情况</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../model_support/examples/ascend_retool_best_practice.html">昇腾 ReTool 最佳实践</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../model_support/examples/ascend_sglang_best_practices.html">昇腾 SGLang 最佳实践</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../model_support/examples/ascend_vllm_best_practices.html">昇腾 vLLM 最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_support/examples/ascend_retool_best_practice.html">昇腾ReTool最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_support/examples/ascend_sglang_best_practices.html">昇腾SGLang最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_support/examples/ascend_vllm_best_practices.html">昇腾vLLM最佳实践</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../model_support/examples/dapo_multi_model_optimization_practice.html">DAPO 模型优化实践</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../model_support/examples/gspo_optimization_practice.html">NPU Qwen3-32B GSPO 优化实践</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../model_support/examples/multi-machine_task_startup_practice.html">多机任务拉起操作指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../model_support/examples/qwen3_5_megatron_npu.html">Qwen3.5 Megatron NPU 使用指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../dev_guide/model_dev/evaluation.html">模型评测</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../dev_guide/model_dev/parameter_and_metrics.html">训练配置参数与指标说明</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../dev_guide/model_dev/transfer_to_npu_guide.html">模型迁移至 NPU 指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dev_guide/model_dev/transfer_to_npu_guide.html">模型迁移至NPU指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../dev_guide/precision_analysis/precision_alignment.html">精度对齐指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../dev_guide/performance/ascend_performance_analysis_guide.html">昇腾性能分析指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../dev_guide/performance/perf_tuning_on_ascend.html">昇腾性能调优指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../dev_guide/performance/ascend_profiling.html">Profiling采集指导</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../faq/faq.html">NPU 常见问题解答</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">NPU-CI 添加指导</a><ul>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">NPU-CI添加指导</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#id1">添加新用例指南</a></li>
 </ul>
 </li>
@@ -245,7 +252,7 @@
       <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
           <li class="breadcrumb-item"><a href="../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
-      <li class="breadcrumb-item active">NPU-CI 添加指导</li>
+      <li class="breadcrumb-item active">NPU-CI添加指导</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../../../_sources/ascend_tutorial/zh/contribution_guide/ascend_ci_guide.rst.txt" rel="nofollow"> 查看原文源码</a>
       </li>
@@ -256,20 +263,20 @@
            <div itemprop="articleBody">
              
   <section id="npu-ci">
-<h1>NPU-CI 添加指导<a class="headerlink" href="#npu-ci" title="Link to this heading"></a></h1>
-<p>最后更新： 09/16/2026.</p>
-<p>我们在 verl 上提供基于华为昇腾设备的CI用例添加指导。</p>
-<p>verl 仓库使用 GitHub Actions 作为 CI 平台，通过分层测试架构保障代码质量与系统稳定性。
-NPU 相关的工作流主要包括：</p>
+<h1>NPU-CI添加指导<a class="headerlink" href="#npu-ci" title="Link to this heading"></a></h1>
+<p>最后更新于 2026 年 11 月 17 日。</p>
+<p>我们在verl上提供基于华为昇腾设备的CI用例添加指导。</p>
+<p>verl仓库使用GitHub Actions作为CI平台，通过分层测试架构保障代码质量与系统稳定性。
+NPU相关的工作流主要包括：</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">npu_unit_tests.yml</span></code>：运行单元测试。</p></li>
-<li><p>以 <code class="docutils literal notranslate"><span class="pre">_ascend.yml</span></code> 结尾的文件：运行针对 Ascend NPU 的端到端测试或专项测试。</p></li>
+<li><p>以 <code class="docutils literal notranslate"><span class="pre">_ascend.yml</span></code> 结尾的文件：运行针对Ascend NPU的端到端测试或专项测试。</p></li>
 </ul>
 <section id="id1">
 <h2>添加新用例指南<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <section id="id2">
 <h3>1. 数据集与权重<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
-<p>流水机器上的权重与绝对路径：</p>
+<p>流水线机器上的权重与绝对路径：</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>模型名称</p></th>
@@ -336,7 +343,7 @@ NPU 相关的工作流主要包括：</p>
 </tr>
 </tbody>
 </table>
-<p>流水机器上的数据集与绝对路径：</p>
+<p>流水线机器上的数据集与绝对路径：</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>数据集名称</p></th>
@@ -345,27 +352,29 @@ NPU 相关的工作流主要包括：</p>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>gsm8k</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">${HOME}/.cache/datasets/openai/gsm8k</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">${HOME}/.cache/modelscope/dataset/openai/gsm8k</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>geo3k</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">${HOME}/.cache/datasets/hiyouga/geometry3k</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">${HOME}/.cache/modelscope/dataset/hiyouga/geometry3k</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>dapo-math-17k</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">$HOME/.cache/datasets/dapo-math-17k.parquet</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">${HOME}/.cache/modelscope/dataset/dapo-math-17k.parquet</span></code></p></td>
 </tr>
 </tbody>
 </table>
 <p><strong>说明</strong></p>
 <blockquote>
-<div><p>${HOME}是root</p>
-<p>GPU用例中权重在~/models/路径下，如需适配可以用软链接，<code class="docutils literal notranslate"><span class="pre">ln</span> <span class="pre">-s</span> <span class="pre">/root/.cache/modelscope/hub/modelscope/hub/models</span> <span class="pre">~/models</span></code></p>
-<p>以下为原始数据集，请按需进行数据处理，示例如下。</p>
-<p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">examples/data_preprocess/gsm8k_multiturn_sft.py</span> <span class="pre">--local_dataset_path</span> <span class="pre">${HOME}/.cache/datasets/openai/gsm8k</span></code></p>
+<div><p><code class="docutils literal notranslate"><span class="pre">${HOME}</span></code> 为 CI 运行用户的主目录，以 root 运行时为 <code class="docutils literal notranslate"><span class="pre">/root</span></code>。</p>
+<p>GPU 用例从 <code class="docutils literal notranslate"><span class="pre">~/models/</span></code> 读取权重。若该路径尚不存在，可执行 <code class="docutils literal notranslate"><span class="pre">ln</span> <span class="pre">-sT</span> <span class="pre">&quot;${HOME}/.cache/modelscope/hub/models&quot;</span> <span class="pre">&quot;${HOME}/models&quot;</span></code>。已有该目录时，只将缺少的模型链接到用例预期的位置（如 <code class="docutils literal notranslate"><span class="pre">~/models/Qwen/Qwen3-0.6B</span></code>）。</p>
+<p>数据预处理命令需在 verl 仓库根目录执行。</p>
+<p>以下命令预处理 GSM8K 原始数据。 <code class="docutils literal notranslate"><span class="pre">--local_dataset_path</span></code> 是可选的字符串参数，指向可由 <code class="docutils literal notranslate"><span class="pre">datasets.load_dataset</span></code> 加载的本地 GSM8K 数据集目录，其中的 <code class="docutils literal notranslate"><span class="pre">main</span></code> 配置需提供 <code class="docutils literal notranslate"><span class="pre">train</span></code> 和 <code class="docutils literal notranslate"><span class="pre">test</span></code> 两个划分。省略时参数默认为 <code class="docutils literal notranslate"><span class="pre">None</span></code>，脚本通过数据集名称 <code class="docutils literal notranslate"><span class="pre">openai/gsm8k</span></code> 加载相同配置。</p>
+<p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">examples/data_preprocess/gsm8k_multiturn_sft.py</span> <span class="pre">--local_dataset_path</span> <span class="pre">${HOME}/.cache/modelscope/dataset/openai/gsm8k</span></code></p>
 </div></blockquote>
 </section>
 <section id="yaml">
-<h3>1. 工作流 YAML 模板<a class="headerlink" href="#yaml" title="Link to this heading"></a></h3>
+<h3>2. 工作流YAML模板<a class="headerlink" href="#yaml" title="Link to this heading"></a></h3>
 <p>如需新增一个工作流，可参考以下模板创建 <code class="docutils literal notranslate"><span class="pre">.github/workflows/your_yml_ascend.yml</span></code> 文件。</p>
+<p><code class="docutils literal notranslate"><span class="pre">linux-aarch64-a2-4</span></code> 是本项目自托管 GitHub Actions NPU runner 的标签。迁移模板时需替换为已注册的 runner 标签，它不是通用的 GitHub 托管 runner。</p>
 <p>主要修改部分包括：</p>
 <ul class="simple">
 <li><p>工作流名称（<code class="docutils literal notranslate"><span class="pre">name</span></code>）</p></li>
@@ -399,20 +408,20 @@ NPU 相关的工作流主要包括：</p>
 <span class="linenos">23</span><span class="nt">jobs</span><span class="p">:</span>
 <span class="linenos">24</span><span class="w">  </span><span class="nt">your_job_name</span><span class="p">:</span><span class="w">  </span><span class="c1"># 任务唯一标识</span>
 <span class="linenos">25</span><span class="w">    </span><span class="nt">if</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">github.repository_owner == 'verl-project'</span><span class="w">  </span><span class="c1"># 仅在主仓库运行</span>
-<span class="linenos">26</span><span class="w">    </span><span class="nt">runs-on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">linux-aarch64-a2-4</span><span class="w">  </span><span class="c1"># 硬件规格：a2实例，4卡NPU</span>
-<span class="linenos">27</span><span class="w">    </span><span class="nt">timeout-minutes</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">60</span><span class="w">          </span><span class="c1"># 任务超时阈值（分钟）</span>
+<span class="linenos">26</span><span class="w">    </span><span class="nt">runs-on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">linux-aarch64-a2-4</span><span class="w">  </span><span class="c1"># 示例标签；请替换为本项目已注册的 runner 标签，如 linux-aarch64-a3-800i-8 / linux-aarch64-a3-800i-16</span>
+<span class="linenos">27</span><span class="w">    </span><span class="nt">timeout-minutes</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">40</span><span class="w">          </span><span class="c1"># 任务超时阈值（分钟）</span>
 <span class="linenos">28</span><span class="w">    </span><span class="nt">container</span><span class="p">:</span>
 <span class="linenos">29</span><span class="w">      </span><span class="c1">#运行镜像 该示例为vllm的镜像</span>
-<span class="linenos">30</span><span class="w">      </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">swr.ap-southeast-1.myhuaweicloud.com/base_image/ascend-ci/verl/verl:latest-cann9.0.0-torch_npu2.9.0post2-910b-ubuntu22.04-py3.11-vllm</span>
+<span class="linenos">30</span><span class="w">      </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">swr.cn-southwest-2.myhuaweicloud.com/base_image/ascend-ci/verl/verl:latest-cann9.0.0-torch_npu2.9.0post2-910b-ubuntu22.04-py3.11-vllm</span>
 <span class="linenos">31</span><span class="w">      </span><span class="nt">options</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">&gt;-</span>
-<span class="linenos">32</span><span class="w">        </span><span class="no">--shm-size 16g  # 共享内存配置</span>
+<span class="linenos">32</span><span class="w">        </span><span class="no">--shm-size 16GB  # 共享内存配置</span>
 <span class="linenos">33</span><span class="w">    </span><span class="nt">env</span><span class="p">:</span>
 <span class="linenos">34</span><span class="w">      </span><span class="nt">HF_ENDPOINT</span><span class="p">:</span><span class="w"> </span><span class="s">"https://hf-mirror.com"</span>
 <span class="linenos">35</span><span class="w">      </span><span class="nt">HF_HUB_ENABLE_HF_TRANSFER</span><span class="p">:</span><span class="w"> </span><span class="s">"0"</span>
 <span class="linenos">36</span><span class="w">    </span><span class="nt">steps</span><span class="p">:</span>
 <span class="linenos">37</span><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Check npu and CANN info</span>
 <span class="linenos">38</span><span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
-<span class="linenos">39</span><span class="w">          </span><span class="no">cat /usr/local/Ascend/ascend-toolkit/latest/"$(uname -i)"-linux/ascend_toolkit_install.info</span>
+<span class="linenos">39</span><span class="w">          </span><span class="no">cat /usr/local/Ascend/ascend-toolkit/latest/"$(uname -m)"-linux/ascend_toolkit_install.info</span>
 <span class="linenos">40</span><span class="w">          </span><span class="no">npu-smi info</span>
 <span class="linenos">41</span><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Check initial pip list from image</span>
 <span class="linenos">42</span><span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pip list</span>
@@ -424,15 +433,16 @@ NPU 相关的工作流主要包括：</p>
 <span class="linenos">48</span><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Install dependencies</span>
 <span class="linenos">49</span><span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
 <span class="linenos">50</span><span class="w">          </span><span class="no">pip install --no-deps -e .</span>
-<span class="linenos">51</span><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Verify environment</span>
-<span class="linenos">52</span><span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pip list</span>
-<span class="linenos">53</span><span class="w">      </span><span class="c1"># 以下为具体测试步骤（根据需求定制）</span>
-<span class="linenos">54</span><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Preprocess dataset</span>
-<span class="linenos">55</span><span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">python examples/data_preprocess/your_script.py --local_dataset_path ${HOME}/.cache/datasets/your_dataset</span>
-<span class="linenos">56</span><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Execute NPU test</span>
-<span class="linenos">57</span><span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
-<span class="linenos">58</span><span class="w">          </span><span class="no">ray stop --force</span>
-<span class="linenos">59</span><span class="w">          </span><span class="no">bash tests/special_npu/your_test_script.sh</span>
+<span class="linenos">51</span><span class="w">          </span><span class="no">pip install mlflow pytest-asyncio</span>
+<span class="linenos">52</span><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Verify environment</span>
+<span class="linenos">53</span><span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pip list</span>
+<span class="linenos">54</span><span class="w">      </span><span class="c1"># 以下为具体测试步骤（根据需求定制）</span>
+<span class="linenos">55</span><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Preprocess dataset</span>
+<span class="linenos">56</span><span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">python examples/data_preprocess/your_script.py --local_dataset_path ${HOME}/.cache/modelscope/dataset/your_dataset</span>
+<span class="linenos">57</span><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Execute NPU test</span>
+<span class="linenos">58</span><span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="linenos">59</span><span class="w">          </span><span class="no">ray stop --force</span>
+<span class="linenos">60</span><span class="w">          </span><span class="no">bash tests/special_npu/your_test_script.sh</span>
 </pre></div>
 </div>
 <p><strong>说明</strong></p>
@@ -448,12 +458,14 @@ NPU 相关的工作流主要包括：</p>
 <li><p>若测试文件路径未被 <code class="docutils literal notranslate"><span class="pre">npu_unit_tests.yml</span></code> 中的 <code class="docutils literal notranslate"><span class="pre">--ignore-glob</span></code> 规则排除，则会在以下命令中自动执行：</p></li>
 </ol>
 <blockquote>
-<div><div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="l l-Scalar l-Scalar-Plain">pytest -s -x --ignore-glob="xxx" --ignore-glob="xxx" tests/</span>
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># "xxx"/"yyy" 为占位符；请从 npu_unit_tests.yml 抄录完整的 --ignore-glob 列表</span>
+<span class="c1"># 与 CI 一致，通过 scripts.ascend_pytest 调用 pytest.main()，避免 torch_npu 的日志对象在进程退出时析构崩溃。</span>
+python<span class="w"> </span>-m<span class="w"> </span>scripts.ascend_pytest<span class="w"> </span>-s<span class="w"> </span>-x<span class="w"> </span>--ignore-glob<span class="o">=</span><span class="s2">"xxx"</span><span class="w"> </span>--ignore-glob<span class="o">=</span><span class="s2">"yyy"</span><span class="w"> </span>tests/<span class="w"> </span>-k<span class="w"> </span><span class="s2">"not test_sender_accepts_strided_tensor"</span>
 </pre></div>
 </div>
 </div></blockquote>
 <ol class="arabic simple" start="3">
-<li><p>若测试路径在 <code class="docutils literal notranslate"><span class="pre">--ignore-glob</span></code> 排除范围内，需在 <code class="docutils literal notranslate"><span class="pre">npu_unit_tests.yml</span></code> 中新增一个 step 来显式运行该测试。</p></li>
+<li><p>若测试路径在 <code class="docutils literal notranslate"><span class="pre">--ignore-glob</span></code> 排除范围内，需在 <code class="docutils literal notranslate"><span class="pre">npu_unit_tests.yml</span></code> 中新增一个step来显式运行该测试。</p></li>
 <li><p>如新增一批相关用例，建议单独创建专门的工作流文件以保持清晰。</p></li>
 </ol>
 </section>
@@ -462,7 +474,7 @@ NPU 相关的工作流主要包括：</p>
 <p>步骤：</p>
 <ol class="arabic simple">
 <li><p>在 <code class="docutils literal notranslate"><span class="pre">tests/special_npu/</span></code> 目录下创建端到端测试脚本。</p></li>
-<li><p>在 <code class="docutils literal notranslate"><span class="pre">.github/workflows/</span></code> 目录中找到功能最接近的以 <code class="docutils literal notranslate"><span class="pre">_ascend.yml</span></code> 结尾的工作流文件，在其中添加一个 step 调用该脚本。</p></li>
+<li><p>在 <code class="docutils literal notranslate"><span class="pre">.github/workflows/</span></code> 目录中找到功能最接近的以 <code class="docutils literal notranslate"><span class="pre">_ascend.yml</span></code> 结尾的工作流文件，在其中添加一个step调用该脚本。</p></li>
 <li><p>若测试场景独立或较复杂，可考虑单独创建新的工作流文件。</p></li>
 </ol>
 </section>
@@ -470,10 +482,10 @@ NPU 相关的工作流主要包括：</p>
 <h3>5. 测试策略建议<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p><strong>单元测试</strong>：覆盖核心函数、类与方法，确保逻辑正确。</p></li>
-<li><p><strong>集成/端到端测试</strong>：覆盖典型训练、推理 pipeline，验证多模块协同与硬件适配。</p></li>
-<li><p><strong>资源管理</strong>：一个workflow里的多个job为并行运行，请合理设置超时时间，避免任务长时间挂起，请控制单个 job 的运行时间在 40min 以内。</p></li>
+<li><p><strong>集成/端到端测试</strong>：覆盖典型训练、推理pipeline，验证多模块协同与硬件适配。</p></li>
+<li><p><strong>资源管理</strong>：一个工作流里的多个任务为并行运行，请合理设置超时时间，避免任务长时间挂起，请控制单个任务的运行时间在40min以内。</p></li>
 </ul>
-<p>通过以上步骤，可系统化地为 verl 仓库添加 NPU 相关的自动化测试，确保代码变更在合并前经过充分验证。</p>
+<p>通过以上步骤，可系统化地为verl仓库添加NPU相关的自动化测试，确保代码变更在合并前经过充分验证。</p>
 </section>
 </section>
 </section>

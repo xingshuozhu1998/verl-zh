@@ -77,7 +77,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
@@ -103,7 +103,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model_engine.html">Model Engine（模型引擎）</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Engine Workers（引擎工作进程）</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#class-hierarchy">类继承关系</a></li>
@@ -144,21 +144,27 @@
 <li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">一步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">完全异步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">动态资源调度</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">低精度</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/qat.html">低精度采样与量化感知训练</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
 <ul>
@@ -172,7 +178,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager：缓存和重放展开</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
@@ -237,7 +244,7 @@
              
   <section id="engine-workers">
 <h1>Engine Workers（引擎工作进程）<a class="headerlink" href="#engine-workers" title="Link to this heading"></a></h1>
-<p>最后更新：04/20/2026。</p>
+<p>最后更新于 2026 年 4 月 20 日。</p>
 <p><code class="xref py py-mod docutils literal notranslate"><span class="pre">verl.workers.engine_workers</span></code> 提供 worker（工作进程）层的类，由 <code class="docutils literal notranslate"><span class="pre">RayWorkerGroup</span></code> 实例化，用于 PPO（近端策略优化）/ GRPO（组相对策略优化）/ SFT（监督微调）风格的 RL（强化学习）训练。它们<strong>不依赖具体引擎</strong>：FSDP（完全分片数据并行）、FSDP2（第二代完全分片数据并行）、Megatron-LM（大规模语言模型训练框架）、Automodel（模型训练后端）、TorchTitan（分布式模型训练框架）和 VeOmni（模型训练框架）都通过相同入口接入。具体后端在运行时根据 <code class="docutils literal notranslate"><span class="pre">actor.strategy</span></code> / <code class="docutils literal notranslate"><span class="pre">critic.strategy</span></code> 选择，并由 <code class="xref py py-class docutils literal notranslate"><span class="pre">verl.workers.engine.EngineRegistry</span></code> 解析。</p>
 <p>引擎层的设计，包括 <code class="docutils literal notranslate"><span class="pre">BaseEngine</span></code> 子类如何实现 <code class="docutils literal notranslate"><span class="pre">forward_step</span></code>、并行化、checkpoint（训练检查点）、权重导出等，见 <a class="reference internal" href="model_engine.html"><span class="doc">Model Engine（模型引擎）</span></a>。</p>
 <section id="class-hierarchy">
@@ -320,7 +327,7 @@ TrainingWorker                 # generic "one engine + optimizer + profiler" wor
 <ul class="simple">
 <li><p>对于<strong>colocated sync training（共享设备的同步训练）</strong>（<code class="docutils literal notranslate"><span class="pre">checkpoint_engine.backend</span> <span class="pre">==</span>
 <span class="pre">&quot;naive&quot;</span></code>）：通过 <code class="docutils literal notranslate"><span class="pre">engine.get_per_tensor_param</span></code> 导出各张量参数，并直接调用 <code class="docutils literal notranslate"><span class="pre">rollout.update_weights</span></code>。当 <code class="docutils literal notranslate"><span class="pre">model.lora.merge=True</span></code> 时，会预先将 LoRA（低秩适配）适配器合并到基础权重中。</p></li>
-<li><p>对于<strong>disaggregated async training（分离部署的异步训练）</strong>：改为通过 <code class="docutils literal notranslate"><span class="pre">self.checkpoint_engine.send_weights</span></code> 发送权重。传输方式由 <code class="docutils literal notranslate"><span class="pre">checkpoint_engine.backend</span></code> 选择，例如使用 <code class="docutils literal notranslate"><span class="pre">nccl</span></code> 广播完整权重，或使用 <code class="docutils literal notranslate"><span class="pre">delta</span></code> 仅广播自上次同步后发生变化的参数，见 <a class="reference internal" href="../advance/one_step_off.html"><span class="doc">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</span></a>。</p></li>
+<li><p>对于 <strong> 分布式异步训练 </strong>: 将权重通过 <code class="docutils literal notranslate"><span class="pre">self.checkpoint_engine.send_weights</span></code> 发送。传输方式由 <code class="docutils literal notranslate"><span class="pre">checkpoint_engine.backend</span></code> 选择 (例如，使用 <code class="docutils literal notranslate"><span class="pre">nccl</span></code> 进行全量权重广播，或使用 <code class="docutils literal notranslate"><span class="pre">delta</span></code> 只广播自上次同步以来更改的参数 —— 见 <a class="reference internal" href="../advance/one_step_off.html"><span class="doc">一步训练</span></a>)。</p></li>
 </ul>
 </li>
 <li><p><code class="docutils literal notranslate"><span class="pre">save_checkpoint</span></code> / <code class="docutils literal notranslate"><span class="pre">load_checkpoint</span></code></p>
@@ -456,7 +463,7 @@ TrainingWorker                 # generic "one engine + optimizer + profiler" wor
 <td><p><code class="docutils literal notranslate"><span class="pre">MegatronEngineWithValueHead</span></code> + <code class="docutils literal notranslate"><span class="pre">TrainingWorker</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">verl.workers.sharding_manager.FSDPUlyssesShardingManager</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">verl.utils.ulysses.FSDPUlyssesShardingManager</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">verl.workers.engine.fsdp.utils.ulysses.FSDPUlyssesShardingManager</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Dispatch.MEGATRON_PP_AS_DP_PROTO</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">make_nd_compute_dataproto_dispatch_fn(mesh_name=...)</span></code>（由引擎派生）</p></td>

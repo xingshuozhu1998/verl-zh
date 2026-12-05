@@ -77,7 +77,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
@@ -103,7 +103,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
@@ -129,21 +129,27 @@
 <li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">一步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">完全异步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">动态资源调度</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">低精度</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/qat.html">低精度采样与量化感知训练</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
 <ul class="current">
@@ -174,7 +180,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager：缓存和重放展开</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
@@ -239,7 +246,7 @@
              
   <section id="multi-turn-rollout-support">
 <h1>多轮 Rollout（轨迹采样）支持<a class="headerlink" href="#multi-turn-rollout-support" title="Link to this heading"></a></h1>
-<p>最后更新： 05/09/2026.</p>
+<p>最后更新于 2026 年 5 月 9 日。</p>
 <section id="basic-configuration">
 <h2>基本配置<a class="headerlink" href="#basic-configuration" title="Link to this heading"></a></h2>
 <p>要启用多轮 rollout（策略采样生成），请在 rollout 配置中设置以下字段：</p>
@@ -253,7 +260,7 @@
 </section>
 <section id="custom-tool-configuration">
 <h2>自定义工具配置<a class="headerlink" href="#custom-tool-configuration" title="Link to this heading"></a></h2>
-<p>自定义环境交互工具可基于 <code class="docutils literal notranslate"><span class="pre">verl.tools.base_tool.BaseTool</span></code> 实现，然后在 YAML 文件指定工具配置：</p>
+<p>对于自定义环境交互工具，您可以基于 <code class="docutils literal notranslate"><span class="pre">verl.experimental.agent_loop.tools.base_tool.BaseTool</span></code> 实现自己的工具，然后在一个 YAML 文件中指定您的工具配置：</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">tools</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">class_name</span><span class="p">:</span><span class="w"> </span><span class="s">""</span>
 <span class="w">    </span><span class="nt">config</span><span class="p">:</span>
@@ -313,7 +320,7 @@
 </pre></div>
 </div>
 <p>在 <code class="docutils literal notranslate"><span class="pre">path/to/your_tools.py</span></code> 定义工具。装饰器可直接使用或显式指定名称；直接使用时，以函数名为工具名：</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">verl.tools.function_tool</span><span class="w"> </span><span class="kn">import</span> <span class="n">function_tool</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">verl.experimental.agent_loop.tools.function_tool</span><span class="w"> </span><span class="kn">import</span> <span class="n">function_tool</span>
 
 <span class="nd">@function_tool</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_weather</span><span class="p">(</span><span class="n">city</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
@@ -382,16 +389,17 @@
 <span class="n">loss_mask</span> <span class="o">+=</span> <span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">token_ids</span><span class="p">)</span>  <span class="c1"># Mask only the new assistant tokens</span>
 </pre></div>
 </div>
-<p>已验证其与完整消息分词结果一致，但未来模型模板可能破坏兼容性。为防静默不一致，默认每次 rollout 结束比较增量与完整分词结果。</p>
-<p>看到以下警告时，可检查日志中的不匹配子字符串：</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Inconsistent</span> <span class="n">training</span> <span class="ow">and</span> <span class="n">inference</span> <span class="n">tokenization</span> <span class="n">detected</span><span class="o">.</span> <span class="n">This</span> <span class="n">may</span> <span class="n">lead</span> <span class="n">to</span> <span class="n">unexpected</span> <span class="n">behavior</span> <span class="n">during</span> <span class="n">training</span><span class="o">.</span> <span class="n">Please</span> <span class="n">review</span> <span class="n">your</span> <span class="n">chat</span> <span class="n">template</span> <span class="n">to</span> <span class="n">determine</span> <span class="k">if</span> <span class="n">this</span> <span class="ow">is</span> <span class="n">intentional</span><span class="o">.</span> <span class="n">For</span> <span class="n">more</span> <span class="n">information</span><span class="p">,</span> <span class="n">refer</span> <span class="n">to</span> <span class="n">the</span> <span class="n">multiturn</span> <span class="n">README</span><span class="o">.</span><span class="n">md</span><span class="o">.</span>
+<p>Agent loop 的采样过程使用 Continuous Token 构建器生成这些增量，其选择依据是模型的 <code class="docutils literal notranslate"><span class="pre">config.json</span></code> <code class="docutils literal notranslate"><span class="pre">model_type</span></code>。若构建器与对话模板不匹配，例如 <code class="docutils literal notranslate"><span class="pre">model_type</span></code> 回退到默认构建器，训练会使用模板本身不会生成的轮次边界，例如在轮次结束 token 后缺少 <code class="docutils literal notranslate"><span class="pre">\n</span></code>，而运行时不会报错。为发现此问题，只要任务可能分派给会追加工具或用户轮次的 agent loop，每个 agent loop worker 都会在首次采样前，用自己的构建器重放几段固定对话，逐个将轮次边界与同一对话经 <code class="docutils literal notranslate"><span class="pre">apply_chat_template</span></code> 一次性渲染的结果比较。若边界不符，会报错并展示解码后的 token，例如：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Continuous</span> <span class="n">Token</span> <span class="n">builder</span> <span class="n">ContinuousTokenBuilder</span> <span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">json</span> <span class="n">model_type</span><span class="o">=</span><span class="s1">'granite'</span><span class="p">)</span> <span class="n">does</span> <span class="ow">not</span> <span class="n">reproduce</span> <span class="n">the</span> <span class="n">chat</span> <span class="n">template</span> <span class="n">at</span> <span class="n">multi</span><span class="o">-</span><span class="n">turn</span> <span class="n">boundaries</span><span class="p">,</span> <span class="n">so</span> <span class="n">multi</span><span class="o">-</span><span class="n">turn</span> <span class="n">rollouts</span> <span class="n">would</span> <span class="n">train</span> <span class="n">on</span> <span class="n">token</span> <span class="n">sequences</span> <span class="n">the</span> <span class="n">template</span> <span class="n">never</span> <span class="n">produces</span><span class="p">:</span>
 </pre></div>
 </div>
-<p>用 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.multi_turn.tokenization_sanity_check_mode</span></code> 配置分词 sanity check（合理性检查）模式，接受以下值：</p>
+<p>仅限于早期转场的差异，例如模板从历史记录中省略了 <code class="docutils literal notranslate"><span class="pre">&lt;think&gt;</span></code> 块，这是预期的，因为生成的标记保持不变，因此只会记录警告。</p>
+<p>Agent loop 通过类属性 <code class="docutils literal notranslate"><span class="pre">merges_context_messages</span> <span class="pre">=</span> <span class="pre">True</span></code> 声明自身会追加工具或用户轮次。<code class="docutils literal notranslate"><span class="pre">ToolAgentLoop</span></code> 设置了该属性。只要配置了工具或设置了 <code class="docutils literal notranslate"><span class="pre">multi_turn.enable</span></code>，它就属于候选，因为数据集会把多轮样本路由给它。默认 agent loop 和 <code class="docutils literal notranslate"><span class="pre">agent.agent_loop_config_path</span></code> 中的循环也属于候选，因此调用 <code class="docutils literal notranslate"><span class="pre">ct_merge_context_msg</span></code> 的自定义循环应设置该属性（<code class="docutils literal notranslate"><span class="pre">ToolAgentLoop</span></code> 的子类会继承它）。单轮循环不会合并上下文，因此无需检查。</p>
+<p>检查配置为 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.multi_turn.tokenization_sanity_check_mode</span></code>，接受以下值：</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">strict</span></code>（默认）：严格比较增量及完整分词，任何差异均警告。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">ignore_strippable</span></code>：忽略空白字符（<code class="docutils literal notranslate"><span class="pre">\n</span></code>、<code class="docutils literal notranslate"><span class="pre">\t</span></code>、<code class="docutils literal notranslate"><span class="pre">\r</span></code>、空格）差异，但仍检查实质文本不匹配。适用于调试预期且可接受空白变化的模板问题。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">disable</span></code>：完全禁用分词检查。仅在充分验证差异符合预期且不影响训练后使用。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">strict</span></code> (默认)：如果任何回合边界与聊天模板不同，则抛出异常。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ignore_strippable</span></code>：仅在边界差异仅为空格字符（<code class="docutils literal notranslate"><span class="pre">\n</span></code>、<code class="docutils literal notranslate"><span class="pre">\t</span></code>、<code class="docutils literal notranslate"><span class="pre">\r</span></code>、空格）时发出警告，其他差异仍会抛出异常。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">disable</span></code>：跳过检查。仅在此处已验证边界差异是预期的且不会影响训练时使用此选项。</p></li>
 </ul>
 <p>配置示例：</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">actor_rollout_ref</span><span class="p">:</span>

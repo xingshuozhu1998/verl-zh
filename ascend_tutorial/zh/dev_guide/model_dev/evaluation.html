@@ -77,7 +77,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../examples/gsm8k_example.html">GSM8K 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../examples/multi_modal_example.html">多模态示例架构</a></li>
@@ -103,7 +103,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../workers/model_engine.html">Model Engine（模型引擎）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
@@ -129,21 +129,27 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/one_step_off.html">一步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/fully_async.html">完全异步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/dynamic_schedule.html">动态资源调度</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">低精度</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/qat.html">低精度采样与量化感知训练</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
 <ul>
@@ -157,7 +163,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/skip_manager.html">SkipManager：缓存和重放展开</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
@@ -172,37 +179,37 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a><ul class="current">
 <li class="toctree-l2 current"><a class="reference internal" href="../../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="../../README.html">Ascend 使用教程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../README.html">Ascend使用教程</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../get_start/dockerfile_build_guidance.html">昇腾镜像说明</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../get_start/install_guidance.html">昇腾安装指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../get_start/quick_start.html">昇腾快速上手说明</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../get_start/install_guidance_950.html">昇腾安装指南(Ascend 950PR&amp;DT系列产品)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_start/install_guidance_950.html">昇腾安装指南(Ascend 950PR&amp;950DT系列产品)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../feature_support/ascend_backend_features.html">昇腾后端特性指南</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../feature_support/npu_advance_features.html">NPU 高级特性指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../feature_support/npu_advance_features.html">NPU高级特性指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../model_support/model_and_algorithm_support.html">NPU 模型与算法支持情况</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/ascend_retool_best_practice.html">昇腾 ReTool 最佳实践</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/ascend_sglang_best_practices.html">昇腾 SGLang 最佳实践</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/ascend_vllm_best_practices.html">昇腾 vLLM 最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/ascend_retool_best_practice.html">昇腾ReTool最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/ascend_sglang_best_practices.html">昇腾SGLang最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/ascend_vllm_best_practices.html">昇腾vLLM最佳实践</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/dapo_multi_model_optimization_practice.html">DAPO 模型优化实践</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/gspo_optimization_practice.html">NPU Qwen3-32B GSPO 优化实践</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/multi-machine_task_startup_practice.html">多机任务拉起操作指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/qwen3_5_megatron_npu.html">Qwen3.5 Megatron NPU 使用指南</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">模型评测</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#id2">1.安装方法</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id3">2.下载评估数据集</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id4">3.权重转换</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#vllm">4.vllm推理评测</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#sglang">5.sglang推理评测</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#aisbench">1. 安装 AISBench</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id2">2. 准备评测数据集</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id3">3. 导出或转换权重</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vllm">4. vLLM 评测</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#sglang">5. SGLang 评测</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="parameter_and_metrics.html">训练配置参数与指标说明</a></li>
-<li class="toctree-l3"><a class="reference internal" href="transfer_to_npu_guide.html">模型迁移至 NPU 指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="transfer_to_npu_guide.html">模型迁移至NPU指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../precision_analysis/precision_alignment.html">精度对齐指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../performance/ascend_performance_analysis_guide.html">昇腾性能分析指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../performance/perf_tuning_on_ascend.html">昇腾性能调优指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../performance/ascend_profiling.html">Profiling采集指导</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../faq/faq.html">NPU 常见问题解答</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../contribution_guide/ascend_ci_guide.html">NPU-CI 添加指导</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contribution_guide/ascend_ci_guide.html">NPU-CI添加指导</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../en/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
@@ -261,40 +268,69 @@
              
   <section class="tex2jax_ignore mathjax_ignore" id="id1">
 <h1>模型评测<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
-<p>最后更新： 07/14/2026.</p>
-<p>不同模型步骤一致，仅以Qwen3-30B为例列举</p>
-<p>我们通过 AISBench 评估模型，该工具支持vllm/sglang多种推理后端的评估</p>
-<section id="id2">
-<h2>1.安装方法<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://gitee.com/aisbench/benchmark.git
-<span class="nb">cd</span><span class="w"> </span>benchmark
+<p>最后更新于 2026 年 11 月 17 日。</p>
+<p>以下以 Qwen3-30B 为例，将 <code class="docutils literal notranslate"><span class="pre">/path/to/Qwen3-30B</span></code> 替换为训练后导出的 HF 模型目录。先按<a class="reference internal" href="../../get_start/install_guidance.html"><span class="std std-doc">昇腾安装指南</span></a>安装所选的 vLLM-Ascend 或 SGLang 后端，在服务端环境挂载驱动/CANN 库并 source 已安装 CANN 的 <code class="docutils literal notranslate"><span class="pre">set_env.sh</span></code>。启动服务前验证 <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-c</span> <span class="pre">&quot;import</span> <span class="pre">torch,</span> <span class="pre">torch_npu;</span> <span class="pre">assert</span> <span class="pre">torch.npu.is_available()&quot;</span></code>。AISBench 客户端可使用独立环境。</p>
+<section id="aisbench">
+<h2>1. 安装 AISBench<a class="headerlink" href="#aisbench" title="Link to this heading"></a></h2>
+<p>在实际执行评测客户端的 shell/容器中安装 AISBench，也可在能访问推理服务的独立主机安装。AISBench 要求 Python 3.10 及以上，但其依赖 pandas&lt;2.0.0 无 Python 3.12 轮子，3.12 下 pip install -e . 会失败，因此请先准备 3.10/3.11 解释器环境，勿直接使用系统自带的 Python 3.9。复用本地仓库时设置 <code class="docutils literal notranslate"><span class="pre">AIS_BENCH_ROOT</span></code>。<a class="reference external" href="https://gitee.com/aisbench/benchmark">官方 Gitee 仓库</a>也是获取渠道。网络均不可达时，在联网机器下载源码及依赖后传入。下方 Python 配置遵循<a class="reference external" href="https://github.com/AISBench/benchmark/blob/5205238fbaaff7dfb1894c5f7745cc1eae00529b/ais_bench/benchmark/configs/models/vllm_api/vllm_api_stream_chat.py">已核对的上游流式模板</a>，旧版的类名和导入路径可能不同，需与所选 AISBench 版本自带模板保持一致。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">AIS_BENCH_ROOT</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">AIS_BENCH_ROOT</span><span class="k">:-</span><span class="si">${</span><span class="nv">HOME</span><span class="si">}</span><span class="p">/benchmark</span><span class="si">}</span><span class="s2">"</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>!<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">AIS_BENCH_ROOT</span><span class="si">}</span><span class="s2">/ais_bench"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/aisbench/benchmark.git<span class="w"> </span><span class="s2">"</span><span class="nv">$AIS_BENCH_ROOT</span><span class="s2">"</span>
+<span class="k">fi</span>
+<span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$AIS_BENCH_ROOT</span><span class="s2">"</span>
 pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pyarrow&lt;16"</span>
+pip<span class="w"> </span>install<span class="w"> </span>math_verify<span class="w"> </span>latex2sympy2_extended
+pip<span class="w"> </span>check
+<span class="c1"># aarch64 昇腾平台上 AISBench 依赖链会装入 CUDA 专用轮子（nvidia-cusparselt-cu13），pip check 会返回非零并输出 "not supported on this platform"，属预期告警、可忽略；如需零退出可写成 pip check || true。</span>
+ais_bench<span class="w"> </span>--help
 </pre></div>
 </div>
+</section>
+<section id="id2">
+<h2>2. 准备评测数据集<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$AIS_BENCH_ROOT</span><span class="s2">"</span>
+mkdir<span class="w"> </span>-p<span class="w"> </span>ais_bench/datasets
+wget<span class="w"> </span>--tries<span class="o">=</span><span class="m">3</span><span class="w"> </span>--timeout<span class="o">=</span><span class="m">30</span><span class="w"> </span>-c<span class="w"> </span>https://opencompass.oss-cn-shanghai.aliyuncs.com/datasets/data/math.zip<span class="w"> </span>-O<span class="w"> </span>ais_bench/datasets/math.zip
+unzip<span class="w"> </span>-o<span class="w"> </span>ais_bench/datasets/math.zip<span class="w"> </span>-d<span class="w"> </span>ais_bench/datasets
+<span class="nb">test</span><span class="w"> </span>-f<span class="w"> </span>ais_bench/datasets/math/test_prm800k_500.jsonl
+</pre></div>
+</div>
+<p>最后一条命令验证数据集配置所需的文件。下载超时时可重试，或在联网机器下载同一压缩包并传至 <code class="docutils literal notranslate"><span class="pre">$AIS_BENCH_ROOT/ais_bench/datasets</span></code>，解压后需存在 <code class="docutils literal notranslate"><span class="pre">ais_bench/datasets/math/test_prm800k_500.jsonl</span></code>，也可修改数据集配置为绝对路径。数据集配置名（如 <code class="docutils literal notranslate"><span class="pre">math500_gen_0_shot_cot_chat_prompt</span></code>）不是压缩包文件名。</p>
 </section>
 <section id="id3">
-<h2>2.下载评估数据集<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>path/to/benchmark/ais_bench/datasets
-wget<span class="w"> </span>https://opencompass.oss-cn-shanghai.aliyuncs.com/datasets/data/math.zip
-unzip<span class="w"> </span>math.zip
-rm<span class="w"> </span>math.zip
+<h2>3. 导出或转换权重<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>当前 verl 使用 <strong>Megatron-Bridge</strong>（<code class="docutils literal notranslate"><span class="pre">megatron.bridge</span></code> 模块，NPU 结合 MindSpeed-Bridge），不是旧的可选 <code class="docutils literal notranslate"><span class="pre">mbridge</span></code> 包。使用 Megatron 后端时，按昇腾安装指南安装对应依赖，设置 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.use_mbridge=True</span></code>，并在 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.checkpoint.save_contents</span></code> 中包含 <code class="docutils literal notranslate"><span class="pre">hf_model</span></code> 以导出 HF 权重，Megatron 导出目录为 <code class="docutils literal notranslate"><span class="pre">actor/model/huggingface/</span></code>。已有 HF 导出可直接用于推理。</p>
+<p>若为 FSDP 分片权重，先合并 <strong>actor</strong> checkpoint 目录：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>verl.model_merger<span class="w"> </span>merge<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--backend<span class="w"> </span>fsdp<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--local_dir<span class="w"> </span>/path/to/global_step_N/actor<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--target_dir<span class="w"> </span>/path/to/Qwen3-30B
 </pre></div>
 </div>
-</section>
-<section id="id4">
-<h2>3.权重转换<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<p>当前verl已经支持mbridge直接保存hf格式模型权重，无需转换即可使用。</p>
-<p>如果模型权重不是hf格式，需要先转换为hf格式，再进行评估。</p>
-<p>此处参照verl原生<a class="reference internal" href="../../../../advance/checkpoint.html"><span class="std std-doc">转换方法</span></a></p>
+<p>Megatron 分片 checkpoint 参见 <a class="reference internal" href="../../../../advance/checkpoint.html#convert-fsdp-and-megatron-checkpoints-to-huggingface-format-model"><span class="std std-ref">checkpoint 转 HF 章节</span></a>。该文档引用的迁移脚本在当前源码中存在，仅旧目录布局需要迁移。合并工具需在匹配的 verl/Transformers 环境执行，缺少 <code class="docutils literal notranslate"><span class="pre">AutoModelForVision2Seq</span></code> 等导入错误表明依赖版本不匹配。</p>
 </section>
 <section id="vllm">
-<h2>4.vllm推理评测<a class="headerlink" href="#vllm" title="Link to this heading"></a></h2>
-<p><strong>启动vllm_server服务</strong></p>
-<p>通过以下命令拉起推理服务端，需要修改的参数：model和tensor-parallel-size。</p>
-<p>model：保存训练后权重转换完的huggingface模型地址；</p>
-<p>tensor-parallel-size：张量并行副本数，TP建议和训练时infer的配置保持一致；</p>
-<p>data-parallel-size：数据并行副本数，DP建议和训练时infer的配置保持一致，默认为1；</p>
-<p>port：可任意设置空闲端口；</p>
+<h2>4. vLLM 评测<a class="headerlink" href="#vllm" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>vllm<span class="w"> </span>serve<span class="w"> </span>/path/to/Qwen3-30B<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--served-model-name<span class="w"> </span>qwen3-30b<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--gpu-memory-utilization<span class="w"> </span><span class="m">0</span>.9<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--max-num-seqs<span class="w"> </span><span class="m">24</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--max-model-len<span class="w"> </span><span class="m">22528</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--max-num-batched-tokens<span class="w"> </span><span class="m">22528</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--enforce-eager<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--trust-remote-code<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--distributed-executor-backend<span class="w"> </span>mp<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--tensor-parallel-size<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--data-parallel-size<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--generation-config<span class="w"> </span>vllm<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--port<span class="w"> </span><span class="m">8080</span>
+</pre></div>
+</div>
+<p>根据可见逻辑 NPU 数和模型内存需求调整张量并行度。<code class="docutils literal notranslate"><span class="pre">--gpu-memory-utilization</span></code> 在 NPU 上沿用上游名称，<code class="docutils literal notranslate"><span class="pre">mp</span></code> 支持单机多进程执行，<code class="docutils literal notranslate"><span class="pre">--trust-remote-code</span></code> 和 <code class="docutils literal notranslate"><span class="pre">--generation-config</span> <span class="pre">vllm</span></code> 也是有效的 vLLM 参数。</p>
+<p>修改 <code class="docutils literal notranslate"><span class="pre">$AIS_BENCH_ROOT/ais_bench/benchmark/configs/models/vllm_api/vllm_api_stream_chat.py</span></code>，写入以下 Python 配置。<code class="docutils literal notranslate"><span class="pre">path</span></code> 替换为实际导出的模型/tokenizer 目录，<code class="docutils literal notranslate"><span class="pre">model</span></code> 与 <code class="docutils literal notranslate"><span class="pre">--served-model-name</span></code> 一致，<code class="docutils literal notranslate"><span class="pre">host_ip</span></code>/<code class="docutils literal notranslate"><span class="pre">host_port</span></code> 指向推理服务：</p>
+<p>data-parallel-size：数据并行副本数，DP建议和训练时infer的配置保持一致，默认为1。</p>
+<p>port：可任意设置空闲端口。</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>vllm<span class="w"> </span>serve<span class="w"> </span>/path/to/Qwen3-30B/<span class="w"> </span><span class="se">\</span>
 <span class="w">       </span>--served-model-name<span class="w"> </span>auto<span class="w"> </span><span class="se">\</span>
 <span class="w">       </span>--gpu-memory-utilization<span class="w"> </span><span class="m">0</span>.9<span class="w"> </span><span class="se">\</span>
@@ -311,45 +347,61 @@ rm<span class="w"> </span>math.zip
 </pre></div>
 </div>
 <p><strong>修改AISBench推理配置启动vllm_client评测</strong></p>
-<p>打开推理配置文件 benchmark/ais_bench/benchmark/configs/models/vllm_api/vllm_api_stream_chat.py</p>
-<p>host_port需与服务端的port一致，根据模型配置修改max_seq_len和max_out_len</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>from<span class="w"> </span>ais_bench.benchmark.models<span class="w"> </span>import<span class="w"> </span>VLLMCustomAPIChatStream
-from<span class="w"> </span>ais_bench.benchmark.utils.model_postprocessors<span class="w"> </span>import<span class="w"> </span>extract_non_reasoning_content
+<p>编辑 <code class="docutils literal notranslate"><span class="pre">benchmark/ais_bench/benchmark/configs/models/vllm_api/vllm_api_stream_chat.py</span></code>，配置AISBench通过流式Chat接口调用vLLM。以下为示例取值，输入和输出的token总数须在服务端 <code class="docutils literal notranslate"><span class="pre">--max-model-len</span></code> 限制内。参数说明见<a class="reference external" href="https://ais-bench-benchmark.readthedocs.io/zh-cn/latest/base_tutorials/all_params/models.html">AISBench 模型配置文档</a>。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">ais_bench.benchmark.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">VLLMCustomAPIChat</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ais_bench.benchmark.utils.postprocess.model_postprocessors</span><span class="w"> </span><span class="kn">import</span> <span class="n">extract_non_reasoning_content</span>
 
-<span class="nv">models</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span>
-<span class="w">    </span>dict<span class="o">(</span>
-<span class="w">        </span><span class="nv">attr</span><span class="o">=</span><span class="s2">"service"</span>,
-<span class="w">        </span><span class="nv">type</span><span class="o">=</span>VLLMCustomAPIChatStream,
-<span class="w">        </span><span class="nv">abbr</span><span class="o">=</span><span class="s1">'vllm-api-stream-chat'</span>,
-<span class="w">        </span><span class="nv">path</span><span class="o">=</span><span class="s2">""</span>,
-<span class="w">        </span><span class="nv">model</span><span class="o">=</span><span class="s2">""</span>,
-<span class="w">        </span><span class="nv">request_rate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>,
-<span class="w">        </span><span class="nv">retry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span>,
-<span class="w">        </span><span class="nv">host_ip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"localhost"</span>,
-<span class="w">        </span><span class="nv">host_port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">8080</span>,
-<span class="w">        </span><span class="nv">max_out_len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">512</span>,
-<span class="w">        </span><span class="nv">batch_size</span><span class="o">=</span><span class="m">1</span>,
-<span class="w">        </span><span class="nv">trust_remote_code</span><span class="o">=</span>False,
-<span class="w">        </span><span class="nv">generation_kwargs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>dict<span class="o">(</span>
-<span class="w">            </span><span class="nv">temperature</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>.5,
-<span class="w">            </span><span class="nv">top_k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">10</span>,
-<span class="w">            </span><span class="nv">top_p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>.95,
-<span class="w">            </span><span class="nv">seed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>None,
-<span class="w">            </span><span class="nv">repetition_penalty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span>.03,
-<span class="w">        </span><span class="o">)</span>,
-<span class="w">        </span><span class="nv">pred_postprocessor</span><span class="o">=</span>dict<span class="o">(</span><span class="nv">type</span><span class="o">=</span>extract_non_reasoning_content<span class="o">)</span>
-<span class="w">    </span><span class="o">)</span>
-<span class="o">]</span>
+<span class="n">models</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="nb">dict</span><span class="p">(</span>
+        <span class="n">attr</span><span class="o">=</span><span class="s2">"service"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="n">VLLMCustomAPIChat</span><span class="p">,</span>
+        <span class="n">abbr</span><span class="o">=</span><span class="s1">'vllm-api-stream-chat'</span><span class="p">,</span>
+        <span class="n">path</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
+        <span class="n">model</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
+        <span class="n">stream</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">request_rate</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>  <span class="c1"># 每秒发送的请求数，0 表示不限速</span>
+        <span class="n">retry</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>  <span class="c1"># 连接失败后的最大重试次数</span>
+        <span class="n">host_ip</span> <span class="o">=</span> <span class="s2">"localhost"</span><span class="p">,</span>
+        <span class="n">host_port</span> <span class="o">=</span> <span class="mi">8080</span><span class="p">,</span>  <span class="c1"># 与 vLLM 服务端的 --port 一致</span>
+        <span class="n">max_out_len</span> <span class="o">=</span> <span class="mi">512</span><span class="p">,</span>  <span class="c1"># 单次响应最多生成的 token 数</span>
+        <span class="n">batch_size</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>  <span class="c1"># 最多同时发送的请求数</span>
+        <span class="n">trust_remote_code</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">generation_kwargs</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span>
+            <span class="n">temperature</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span>  <span class="c1"># 采样温度，0 表示贪心解码</span>
+            <span class="n">top_k</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>  <span class="c1"># 仅从概率最高的 10 个 token 中采样</span>
+            <span class="n">top_p</span> <span class="o">=</span> <span class="mf">0.95</span><span class="p">,</span>  <span class="c1"># 按概率从高到低选取候选 token，直到累计概率达到 0.95</span>
+            <span class="n">seed</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">repetition_penalty</span> <span class="o">=</span> <span class="mf">1.03</span><span class="p">,</span>  <span class="c1"># 大于 1 时降低已出现 token 再次被选中的概率</span>
+        <span class="p">),</span>
+        <span class="n">pred_postprocessor</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="nb">type</span><span class="o">=</span><span class="n">extract_non_reasoning_content</span><span class="p">)</span>
+    <span class="p">)</span>
+<span class="p">]</span>
 </pre></div>
 </div>
-<p>另起一个窗口进行评测，开启评测命令：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="w">    </span>ais_bench<span class="w"> </span>--models<span class="w"> </span>vllm_api_stream_chat<span class="w"> </span>--datasets<span class="w"> </span>math500_gen_0_shot_cot_chat_prompt
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$AIS_BENCH_ROOT</span><span class="s2">"</span>
+ais_bench<span class="w"> </span>--models<span class="w"> </span>vllm_api_stream_chat<span class="w"> </span>--datasets<span class="w"> </span>math500_gen_0_shot_cot_chat_prompt
 </pre></div>
 </div>
 </section>
 <section id="sglang">
-<h2>5.sglang推理评测<a class="headerlink" href="#sglang" title="Link to this heading"></a></h2>
-<p>参照 <a class="reference internal" href="../../model_support/examples/ascend_sglang_best_practices.html"><span class="std std-doc">昇腾 SGLang 最佳实践</span></a>中评测进行</p>
+<h2>5. SGLang 评测<a class="headerlink" href="#sglang" title="Link to this heading"></a></h2>
+<p>NPU 上使用 SGLang 后端前，须先按安装指南“SGLang 使用注意事项”导出必需环境变量（HCCL_HOST_SOCKET_PORT_RANGE=60000-60050、HCCL_NPU_SOCKET_PORT_RANGE=61000-61050、RAY_EXPERIMENTAL_NOSET_ASCEND_RT_VISIBLE_DEVICES=1，并按实际设备与所需卡数设置 ASCEND_RT_VISIBLE_DEVICES）。</p>
+<p>在按<a class="reference internal" href="../../get_start/install_guidance.html"><span class="std std-doc">安装指南</span></a>安装好 SGLang 的独立服务端环境中启动 OpenAI 兼容接口：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>sglang.launch_server<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--model-path<span class="w"> </span>/path/to/Qwen3-30B<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--served-model-name<span class="w"> </span>qwen3-30b<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--device<span class="w"> </span>npu<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--attention-backend<span class="w"> </span>ascend<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--tp-size<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dp-size<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--port<span class="w"> </span><span class="m">8005</span>
+</pre></div>
+</div>
+<p>复用上面的流式 AISBench 配置，将 <code class="docutils literal notranslate"><span class="pre">host_port</span></code> 改为 <code class="docutils literal notranslate"><span class="pre">8005</span></code>。两种后端均提供 <code class="docutils literal notranslate"><span class="pre">/v1/chat/completions</span></code>，无需导入旧版 SGLang 专用客户端。在 AISBench 根目录执行：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$AIS_BENCH_ROOT</span><span class="s2">"</span>
+ais_bench<span class="w"> </span>--models<span class="w"> </span>vllm_api_stream_chat<span class="w"> </span>--datasets<span class="w"> </span>math500_gen_0_shot_cot_chat_prompt
+</pre></div>
+</div>
 </section>
 </section>
 

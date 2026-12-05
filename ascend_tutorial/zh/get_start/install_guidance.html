@@ -77,7 +77,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../examples/gsm8k_example.html">GSM8K 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../examples/multi_modal_example.html">多模态示例架构</a></li>
@@ -103,7 +103,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../workers/model_engine.html">Model Engine（模型引擎）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
@@ -129,21 +129,27 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/one_step_off.html">一步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/fully_async.html">完全异步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/dynamic_schedule.html">动态资源调度</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">低精度</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../low_precision/mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../low_precision/mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../low_precision/mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../low_precision/nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../low_precision/qat.html">低精度采样与量化感知训练</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
 <ul>
@@ -157,7 +163,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/skip_manager.html">SkipManager：缓存和重放展开</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
@@ -172,38 +179,38 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a><ul class="current">
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="../README.html">Ascend 使用教程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../README.html">Ascend使用教程</a></li>
 <li class="toctree-l3"><a class="reference internal" href="dockerfile_build_guidance.html">昇腾镜像说明</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">昇腾安装指南</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#id2">关键更新</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id3">目录</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id8">硬件支持</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id9">框架后端支持说明</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id10">部署指南</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id25">附录</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id3">关键更新</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id4">硬件支持</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id5">框架后端支持说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id7">运行环境与源码前提</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id8">部署指南</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id17">附录</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="quick_start.html">昇腾快速上手说明</a></li>
-<li class="toctree-l3"><a class="reference internal" href="install_guidance_950.html">昇腾安装指南(Ascend 950PR&amp;DT系列产品)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="install_guidance_950.html">昇腾安装指南(Ascend 950PR&amp;950DT系列产品)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../feature_support/ascend_backend_features.html">昇腾后端特性指南</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../feature_support/npu_advance_features.html">NPU 高级特性指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../feature_support/npu_advance_features.html">NPU高级特性指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../model_support/model_and_algorithm_support.html">NPU 模型与算法支持情况</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../model_support/examples/ascend_retool_best_practice.html">昇腾 ReTool 最佳实践</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../model_support/examples/ascend_sglang_best_practices.html">昇腾 SGLang 最佳实践</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../model_support/examples/ascend_vllm_best_practices.html">昇腾 vLLM 最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_support/examples/ascend_retool_best_practice.html">昇腾ReTool最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_support/examples/ascend_sglang_best_practices.html">昇腾SGLang最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_support/examples/ascend_vllm_best_practices.html">昇腾vLLM最佳实践</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../model_support/examples/dapo_multi_model_optimization_practice.html">DAPO 模型优化实践</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../model_support/examples/gspo_optimization_practice.html">NPU Qwen3-32B GSPO 优化实践</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../model_support/examples/multi-machine_task_startup_practice.html">多机任务拉起操作指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../model_support/examples/qwen3_5_megatron_npu.html">Qwen3.5 Megatron NPU 使用指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../dev_guide/model_dev/evaluation.html">模型评测</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../dev_guide/model_dev/parameter_and_metrics.html">训练配置参数与指标说明</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../dev_guide/model_dev/transfer_to_npu_guide.html">模型迁移至 NPU 指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dev_guide/model_dev/transfer_to_npu_guide.html">模型迁移至NPU指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../dev_guide/precision_analysis/precision_alignment.html">精度对齐指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../dev_guide/performance/ascend_performance_analysis_guide.html">昇腾性能分析指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../dev_guide/performance/perf_tuning_on_ascend.html">昇腾性能调优指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../dev_guide/performance/ascend_profiling.html">Profiling采集指导</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../faq/faq.html">NPU 常见问题解答</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../contribution_guide/ascend_ci_guide.html">NPU-CI 添加指导</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../contribution_guide/ascend_ci_guide.html">NPU-CI添加指导</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../en/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
@@ -262,12 +269,37 @@
              
   <section id="id1">
 <h1>昇腾安装指南<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
-<p>最后更新： 09/29/2026.</p>
-<section id="id2">
-<h2>关键更新<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>最后更新于 2026 年 11 月 17 日。</p>
+<nav class="contents local" id="id2">
+<p class="topic-title">目录</p>
 <ul class="simple">
+<li><p><a class="reference internal" href="#id3" id="id19">关键更新</a></p></li>
+<li><p><a class="reference internal" href="#id4" id="id20">硬件支持</a></p></li>
+<li><p><a class="reference internal" href="#id5" id="id21">框架后端支持说明</a></p></li>
+<li><p><a class="reference internal" href="#id7" id="id22">运行环境与源码前提</a></p></li>
+<li><p><a class="reference internal" href="#id8" id="id23">部署指南</a></p>
+<ul>
+<li><p><a class="reference internal" href="#docker" id="id24">1. Docker镜像获取、构建和使用</a></p></li>
+<li><p><a class="reference internal" href="#vllm-fsdp-megatron" id="id25">2. 自定义安装-vLLM + FSDP/Megatron</a></p></li>
+<li><p><a class="reference internal" href="#sglang-fsdp-megatron" id="id26">3. 自定义安装-SGLang + FSDP/Megatron</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#id17" id="id27">附录</a></p>
+<ul>
+<li><p><a class="reference internal" href="#id18" id="id28">昇腾暂不支持生态库说明</a></p></li>
+</ul>
+</li>
+</ul>
+</nav>
+<section id="id3">
+<h2><a class="toc-backref" href="#id19" role="doc-backlink">关键更新</a><a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>2026/11/03：本分支将 vLLM / vLLM-Ascend 目标版本调整为 <code class="docutils literal notranslate"><span class="pre">0.30.0</span></code>，
+torch_npu 对齐 <code class="docutils literal notranslate"><span class="pre">2.10.0.post7</span></code>，transformers 对齐 <code class="docutils literal notranslate"><span class="pre">5.16.1</span></code>，xgrammar 对齐 <code class="docutils literal notranslate"><span class="pre">&gt;=0.2.1,&lt;1.0.0</span></code>，
+triton-ascend 使用 <code class="docutils literal notranslate"><span class="pre">3.6.0.post2</span></code>；Megatron-LM 使用 <code class="docutils literal notranslate"><span class="pre">core_v0.18.2</span></code>；MindSpeed 保持 <code class="docutils literal notranslate"><span class="pre">core_r0.18.0</span></code>。</p></li>
 <li><p>2026/08/29：将 MindSpeed / Megatron-LM 从 <code class="docutils literal notranslate"><span class="pre">core_r0.16.0</span></code> 更新为
-<code class="docutils literal notranslate"><span class="pre">core_r0.18.0</span></code>。弃用mbridge，改用Megatron-Bridge，Megatron-Bridge 版本为 <code class="docutils literal notranslate"><span class="pre">0.5.0</span></code>。</p></li>
+<code class="docutils literal notranslate"><span class="pre">core_r0.18.0</span></code>。弃用mbridge，改用Megatron-Bridge，Megatron-Bridge 版本为 <code class="docutils literal notranslate"><span class="pre">0.5.0</span></code>。
+torch_npu 更新为 <code class="docutils literal notranslate"><span class="pre">2.10.0.post4</span></code>。</p></li>
 <li><p>2026/08/03：将 vLLM / vLLM-Ascend 从 <code class="docutils literal notranslate"><span class="pre">0.18.0</span></code> 更新为 <code class="docutils literal notranslate"><span class="pre">0.23.0</span></code>，vLLM
 对应基础环境版本同步调整为 torch <code class="docutils literal notranslate"><span class="pre">2.10.0</span></code>、torch_npu <code class="docutils literal notranslate"><span class="pre">2.10.0.post2</span></code>。</p></li>
 <li><p>2026/05/13：vLLM 已按 <a class="reference external" href="https://github.com/verl-project/verl/pull/6291">PR
@@ -275,46 +307,28 @@
 vLLM-Ascend 从 <code class="docutils literal notranslate"><span class="pre">0.13.0</span></code> 更新为 <code class="docutils literal notranslate"><span class="pre">0.18.0</span></code>，vLLM
 对应基础环境版本同步调整为 torch <code class="docutils literal notranslate"><span class="pre">2.9.0</span></code>、torch_npu
 <code class="docutils literal notranslate"><span class="pre">2.9.0.post2</span></code>。</p></li>
-<li><p>2025/12/11：verl 存量场景目前支持自动识别 NPU 设备类型。原则上，GPU
+<li><p>2025/12/11：verl存量场景目前支持自动识别NPU设备类型。原则上，GPU
 脚本在昇腾上运行时不再需要显式设置
 <code class="docutils literal notranslate"><span class="pre">trainer.device=npu</span></code>；新增特性仍可通过设置 <code class="docutils literal notranslate"><span class="pre">trainer.device</span></code>
 优先指定设备类型。</p></li>
 </ul>
 <blockquote>
-<div><p>[说明] 自动识别 NPU 设备类型的前提，是运行程序所在环境包含
+<div><p>[说明] 自动识别NPU设备类型的前提，是运行程序所在环境包含
 <code class="docutils literal notranslate"><span class="pre">torch_npu</span></code> 软件包。如环境中不包含 <code class="docutils literal notranslate"><span class="pre">torch_npu</span></code>，仍需显式指定
 <code class="docutils literal notranslate"><span class="pre">trainer.device=npu</span></code>。</p>
 </div></blockquote>
 </section>
-<section id="id3">
-<h2>目录<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<ul class="simple">
-<li><p><a class="reference external" href="#硬件支持">硬件支持</a></p></li>
-<li><p><a class="reference external" href="#框架后端支持说明">框架后端支持说明</a></p></li>
-<li><dl class="simple">
-<dt><a class="reference external" href="#部署指南">部署指南</a></dt><dd><ul>
-<li><p><a class="reference external" href="#1-docker镜像获取构建和使用">Docker镜像获取、构建和使用</a></p></li>
-<li><p><a class="reference external" href="#2-自定义安装-vllm--fsdpmegatron">自定义安装-vLLM + FSDP/Megatron</a></p></li>
-<li><p><a class="reference external" href="#3-自定义安装-sglang--fsdpmegatron">自定义安装-SGLang + FSDP/Megatron</a></p></li>
-</ul>
-</dd>
-</dl>
-</li>
-<li><p><a class="reference external" href="#附录">附录</a></p></li>
-</ul>
-</section>
-<section id="id8">
-<h2>硬件支持<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
-<p>Atlas 200T A2 Box16</p>
-<p>Atlas 900 A2 PoD</p>
-<p>Atlas 800T A3</p>
+<section id="id4">
+<h2><a class="toc-backref" href="#id20" role="doc-backlink">硬件支持</a><a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>Atlas A2训练系列产品</p>
+<p>Atlas A3训练系列产品</p>
 <blockquote>
-<div><p>[说明] Ascend 950PR&amp;DT系列产品的软件安装请参考 <a class="reference external" href="install_guidance_950.html">安装指南（Ascend 950PR&amp;DT系列产品）</a>。</p>
+<div><p>[说明] Ascend 950PR&amp;950DT系列产品的软件安装请参考 <a class="reference external" href="https://verl.readthedocs.io/en/latest/ascend_tutorial/zh/get_start/install_guidance_950.html">安装指南（Ascend 950PR&amp;950DT系列产品）</a>。</p>
 </div></blockquote>
 </section>
-<section id="id9">
-<h2>框架后端支持说明<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
-<p>当前NPU上支持以下常见训推后端的部署，您可以根据我们的 <a class="reference external" href="dockerfile_build_guidance.html">昇腾镜像说明</a> 直接获取发布的镜像，也可以根据下文进行自定义安装。</p>
+<section id="id5">
+<h2><a class="toc-backref" href="#id21" role="doc-backlink">框架后端支持说明</a><a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>当前NPU上支持以下常见训推后端的部署，您可以根据我们的 <a class="reference external" href="https://verl.readthedocs.io/en/latest/ascend_tutorial/zh/get_start/dockerfile_build_guidance.html">昇腾镜像说明</a> 直接获取发布的镜像，也可以根据下文进行自定义安装。</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>推理引擎</p></th>
@@ -331,17 +345,49 @@ vLLM-Ascend 从 <code class="docutils literal notranslate"><span class="pre">0.1
 </tbody>
 </table>
 </section>
-<section id="id10">
-<h2>部署指南<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
-<section id="id11">
-<h3>1. Docker镜像获取、构建和使用<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
-<p>您可以从 <a class="reference external" href="https://quay.io/repository/ascend/verl?tab=tags&amp;tag=latest">quay.io/ascend/verl</a> 获取相关镜像，或者自行从DockerFile构建，相关说明参照
-<a class="reference external" href="dockerfile_build_guidance.html">昇腾镜像说明</a>。</p>
+<section id="id7">
+<h2><a class="toc-backref" href="#id22" role="doc-backlink">运行环境与源码前提</a><a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<p>使用与本文档匹配的源码。镜像内的 checkout 可能较旧，需克隆或挂载所需版本，
+并在仓库根目录执行命令。recipe 示例需先执行
+<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">submodule</span> <span class="pre">update</span> <span class="pre">--init</span> <span class="pre">--recursive</span></code>。</p>
+<p>驱动和固件安装在宿主机上。容器需映射 NPU 设备和驱动库，并在容器内安装或挂载兼容的 CANN。
+每次启动 Python 或 Ray 前，都要在当前 shell 中 source 已安装 CANN 的 <code class="docutils literal notranslate"><span class="pre">set_env.sh</span></code>，
+路径按实际安装位置调整：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>/usr/local/Ascend/ascend-toolkit/set_env.sh
+npu-smi<span class="w"> </span>info
+<span class="c1"># 安装匹配的 torch / torch_npu 后验证：</span>
+python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import torch, torch_npu; print(torch.__version__, torch_npu.__version__); assert torch.npu.is_available()"</span>
+</pre></div>
+</div>
+<p>缺少 <code class="docutils literal notranslate"><span class="pre">libhccl.so</span></code> 表示 CANN 库或环境变量未配置完整；<code class="docutils literal notranslate"><span class="pre">libtorch_npu.so</span></code> 的 undefined symbol
+还可能由 torch 与 torch_npu 构建不匹配引起。修复安装后再训练，禁用后端自动加载不能使 NPU 训练正常运行。
+vLLM 与 SGLang 的依赖组合应分别安装在独立环境中。</p>
+<p>版本表描述目标依赖及源码 ref，不代表任意现有容器的包清单。昇腾适配组件的 <code class="docutils literal notranslate"><span class="pre">26.2.0_*</span></code>
+是 Git 分支或标签，不一定等于 <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">show</span></code> 显示的发行包版本。除包版本外，还应通过
+<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">-C</span> <span class="pre">&lt;component-dir&gt;</span> <span class="pre">describe</span> <span class="pre">--always</span> <span class="pre">--tags</span></code> 和
+<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">-C</span> <span class="pre">&lt;component-dir&gt;</span> <span class="pre">rev-parse</span> <span class="pre">HEAD</span></code> 核对源码版本。</p>
+<p>下文 yum 命令适用于 openEuler/RHEL 类宿主机。Ubuntu 应按官方下载页面使用对应安装包和前置依赖，
+不要在应用容器内执行 yum 或安装宿主机驱动。后端版本表所需的 Python 需单独准备，不能依赖系统 Python 版本。</p>
+<p>网络受限时，可在联网机器下载选定版本源码（含 Git 子模块）、wheel 和数据集，再传入实际运行命令的环境。
+已存在的本地仓库可在核对版本后复用。按需配置 Git/pip 的代理和可信 CA；
+证书报错应通过校准系统时钟和配置 CA 证书解决。</p>
 </section>
-<section id="id12">
-<h3>2. 自定义安装-vLLM + FSDP/Megatron<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
-<section id="id13">
-<h4>关键版本支持与依赖<a class="headerlink" href="#id13" title="Link to this heading"></a></h4>
+<section id="id8">
+<h2><a class="toc-backref" href="#id23" role="doc-backlink">部署指南</a><a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<section id="docker">
+<h3><a class="toc-backref" href="#id24" role="doc-backlink">1. Docker镜像获取、构建和使用</a><a class="headerlink" href="#docker" title="Link to this heading"></a></h3>
+<p>推荐优先使用 <a class="reference external" href="https://quay.io/repository/ascend/verl?tab=tags&amp;tag=latest">quay.io/ascend/verl</a> 提供的已有镜像，以减少环境配置和依赖安装工作。
+如需自定义环境，也可以根据Dockerfile自行构建镜像。镜像获取、构建和使用方法请参照
+<a class="reference external" href="https://verl.readthedocs.io/en/latest/ascend_tutorial/zh/get_start/dockerfile_build_guidance.html">昇腾镜像说明</a>。</p>
+<p>A2 用户请使用镜像指南中的 910b 标签。例如，A3 的 verl v0.9.1 镜像包含 CANN 9.1.0 和 vLLM 0.23.0：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>pull<span class="w"> </span>quay.io/ascend/verl:v0.9.1-cann9.1.0-torch_npu2.10.0.post4-a3-ubuntu22.04-py3.12-vllm
+</pre></div>
+</div>
+</section>
+<section id="vllm-fsdp-megatron">
+<h3><a class="toc-backref" href="#id25" role="doc-backlink">2. 自定义安装-vLLM + FSDP/Megatron</a><a class="headerlink" href="#vllm-fsdp-megatron" title="Link to this heading"></a></h3>
+<section id="id10">
+<h4>关键版本支持与依赖<a class="headerlink" href="#id10" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>依赖</p></th>
@@ -351,11 +397,11 @@ vLLM-Ascend 从 <code class="docutils literal notranslate"><span class="pre">0.1
 </thead>
 <tbody>
 <tr class="row-even"><td><p>HDK（硬件开发套件）</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">26.0.rc1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">26.2.rc1</span></code></p></td>
 <td><p>NPU硬件驱动与固件</p></td>
 </tr>
 <tr class="row-odd"><td><p>CANN（昇腾异构计算架构）</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">9.1.0</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">9.2.1</span></code></p></td>
 <td><p>CANN软件，帮助开发者实现在昇腾软硬件平台上开发和运行AI业务</p></td>
 </tr>
 <tr class="row-even"><td><p>Python</p></td>
@@ -366,8 +412,8 @@ vLLM-Ascend 从 <code class="docutils literal notranslate"><span class="pre">0.1
 <td><p><code class="docutils literal notranslate"><span class="pre">2.10.0</span></code></p></td>
 <td><p>PyTorch 深度学习框架基础包</p></td>
 </tr>
-<tr class="row-even"><td><p>torch_npu（PyTorch 昇腾适配库）</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">2.10.0.post4</span></code></p></td>
+<tr class="row-even"><td><p>torch_npu</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2.10.0.post7</span></code></p></td>
 <td><p>NPU PyTorch 适配插件</p></td>
 </tr>
 <tr class="row-odd"><td><p>torchvision（PyTorch 视觉库）</p></td>
@@ -378,62 +424,98 @@ vLLM-Ascend 从 <code class="docutils literal notranslate"><span class="pre">0.1
 <td><p><code class="docutils literal notranslate"><span class="pre">2.10.0</span></code></p></td>
 <td><p>PyTorch 音频处理库</p></td>
 </tr>
-<tr class="row-odd"><td><p>triton（GPU 算子编程语言与编译器）</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">3.5.0</span></code></p></td>
-<td><p>Triton，用于编写自定义算子</p></td>
+<tr class="row-odd"><td><p>triton-ascend（Triton 昇腾适配库）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3.6.0.post2</span></code></p></td>
+<td><p>NPU Triton适配，安装命令需参考脚本 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/scripts/install_vllm_mcore_npu.sh">安装脚本</a></p></td>
 </tr>
-<tr class="row-even"><td><p>triton-ascend（Triton 昇腾适配库）</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">3.2.2</span></code></p></td>
-<td><p>NPU Triton 适配，安装命令需参考脚本 <a class="reference external" href="../../../../scripts/install_vllm_mcore_npu.sh">安装脚本</a></p></td>
+<tr class="row-even"><td><p>flash-linear-attention-npu</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">26.10.0</span></code></p></td>
+<td><p>vLLM-Ascend使用的FLA NPU后端</p></td>
 </tr>
 <tr class="row-odd"><td><p>transformers（预训练模型库）</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">5.10.4</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5.16.1</span></code></p></td>
 <td><p>Hugging Face 大模型库，提供模型架构与预训练权重</p></td>
 </tr>
-<tr class="row-even"><td><p>vLLM</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">0.23.0</span></code></p></td>
+<tr class="row-even"><td><p>xgrammar</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&gt;=0.2.1,&lt;1.0.0</span></code></p></td>
+<td><p>vLLM 结构化输出依赖</p></td>
+</tr>
+<tr class="row-odd"><td><p>vLLM</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.30.0</span></code></p></td>
 <td><p>高性能 LLM 推理与服务引擎</p></td>
 </tr>
-<tr class="row-odd"><td><p>vLLM-Ascend</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">0.23.0</span></code></p></td>
+<tr class="row-even"><td><p>vLLM-Ascend</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.30.0</span></code></p></td>
 <td><p>NPU vLLM 后端适配</p></td>
 </tr>
-<tr class="row-even"><td><p>Megatron-LM</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">core_r0.18.0</span></code></p></td>
+<tr class="row-odd"><td><p>Megatron-LM</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">core_v0.18.2</span></code></p></td>
 <td><p>大规模分布式训练框架</p></td>
 </tr>
-<tr class="row-odd"><td><p>MindSpeed（昇腾分布式训练加速框架）</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">core_r0.18.0</span></code></p></td>
-<td><p>Megatron-LM 在昇腾 NPU 上的适配和优化组件</p></td>
+<tr class="row-even"><td><p>MindSpeed（昇腾分布式训练加速框架）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">26.2.0_core_r0.18.0</span></code></p></td>
+<td><p>Megatron-LM在昇腾NPU上的适配和优化组件</p></td>
 </tr>
 </tbody>
 </table>
+<div class="admonition note">
+<p class="admonition-title">说明</p>
+<p>MegatronAdaptor使用 <code class="docutils literal notranslate"><span class="pre">26.2.0_core_r0.18.0</span></code>。
+MindSpeed-Bridge使用 <code class="docutils literal notranslate"><span class="pre">26.2.0_v0.5.0</span></code>。
+TransformerEngineNPU使用 <code class="docutils literal notranslate"><span class="pre">26.2.0_release_v2.17</span></code>。
+MindSpeed-Ops使用 <code class="docutils literal notranslate"><span class="pre">26.2.0</span></code>。</p>
+<p>表中的 <code class="docutils literal notranslate"><span class="pre">flash-linear-attention-npu</span></code> 按硬件型号安装，版本均为 <code class="docutils literal notranslate"><span class="pre">26.10.0</span></code>：
+A2使用 <code class="docutils literal notranslate"><span class="pre">flash-linear-attention-npu-a2</span></code>，A3使用 <code class="docutils literal notranslate"><span class="pre">flash-linear-attention-npu-a3</span></code>。
+该组件为vLLM-Ascend提供FLA NPU后端，FSDP和Megatron安装方式均需安装。</p>
+<p>本表按 <a class="reference external" href="https://github.com/vllm-project/vllm-ascend/blob/releases/v0.30.0/requirements.txt">vLLM-Ascend 0.30.0 安装依赖</a>
+对齐torch、torch_npu、torchvision、torchaudio、triton-ascend和transformers；xgrammar使用
+<a class="reference external" href="https://github.com/vllm-project/vllm/blob/v0.30.0/requirements/common.txt">vLLM 0.30.0 的依赖范围</a>。
+使用 triton-ascend 提供的 Triton 实现，无需另行安装 triton 软件包。
+vLLM 与 SGLang 共用 <code class="docutils literal notranslate"><span class="pre">requirements-npu.txt</span></code>；vLLM 在全部依赖安装完成后补装 <code class="docutils literal notranslate"><span class="pre">triton-ascend==3.6.0.post2</span></code>，SGLang 保持原依赖版本。</p>
+</div>
 </section>
 <section id="hdk-cann">
 <h4>安装前准备（HDK &amp; CANN）<a class="headerlink" href="#hdk-cann" title="Link to this heading"></a></h4>
-<p>CANN是NPU上的异构计算架构，以下为arm平台A3安装指令，请参照如下指令下载HDK和CANN并安装，
-或者根据系统硬件型号从 <a class="reference external" href="https://www.hiascend.com/cann/download?versionId=723&amp;ids=d803%2Ch0501%2Ch0601%2Ch0702">CANN社区</a> 下载安装</p>
+<p>CANN是NPU上的异构计算架构，以下为ARM平台A3安装指令，请参照如下指令下载HDK和CANN并安装，
+或者根据系统硬件型号从 <a class="reference external" href="https://www.hiascend.com/cann/download">CANN社区</a> 下载安装。</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#配置用户属组</span>
 sudo<span class="w"> </span>groupadd<span class="w"> </span>HwHiAiUser
 sudo<span class="w"> </span>useradd<span class="w"> </span>-g<span class="w"> </span>HwHiAiUser<span class="w"> </span>-d<span class="w"> </span>/home/HwHiAiUser<span class="w"> </span>-m<span class="w"> </span>HwHiAiUser<span class="w"> </span>-s<span class="w"> </span>/bin/bash
 <span class="c1"># 安装依赖&amp;配源</span>
 sudo<span class="w"> </span>yum<span class="w"> </span>makecache
-sudo<span class="w"> </span>yum<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>gcc<span class="w"> </span>python3<span class="w"> </span>python3-pip<span class="w"> </span>kernel-headers-<span class="k">$(</span>uname<span class="w"> </span>-r<span class="k">)</span><span class="w"> </span>kernel-devel-<span class="k">$(</span>uname<span class="w"> </span>-r<span class="k">)</span>
-sudo<span class="w"> </span>curl<span class="w"> </span>https://repo.oepkgs.net/ascend/cann/ascend.repo<span class="w"> </span>-o<span class="w"> </span>/etc/yum.repos.d/ascend.repo<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>yum<span class="w"> </span>makecache
+sudo<span class="w"> </span>yum<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>gcc<span class="w"> </span>gcc-c++<span class="w"> </span>make<span class="w"> </span>cmake<span class="w"> </span>patch<span class="w"> </span>python3<span class="w"> </span>python3-pip<span class="w"> </span>kernel-headers-<span class="k">$(</span>uname<span class="w"> </span>-r<span class="k">)</span><span class="w"> </span>kernel-devel-<span class="k">$(</span>uname<span class="w"> </span>-r<span class="k">)</span>
+sudo<span class="w"> </span>curl<span class="w"> </span>https://repo.oepkgs.net/ascend/cann/ascend.repo<span class="w"> </span>-o<span class="w"> </span>/etc/yum.repos.d/ascend.repo<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>yum<span class="w"> </span>makecache
 <span class="c1"># 安装NPU驱动</span>
-sudo<span class="w"> </span>yum<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>Atlas-A3-hdk-npu-driver-26.0.rc1
+sudo<span class="w"> </span>yum<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>Atlas-A3-hdk-npu-driver-26.2.rc1
 <span class="c1"># 安装Toolkit，可指定--install-path 自定义路径</span>
-sudo<span class="w"> </span>yum<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>Ascend-cann-toolkit-9.1.0
-sudo<span class="w"> </span>yum<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>Ascend-cann-A3-ops-9.1.0
-<span class="c1"># 安装后验证</span>
+sudo<span class="w"> </span>yum<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>Ascend-cann-toolkit-9.2.1
+sudo<span class="w"> </span>yum<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>Ascend-cann-A3-ops-9.2.1
+<span class="c1"># 安装 nnal 前需先使能 CANN 环境（设置 ASCEND_TOOLKIT_HOME）</span>
 <span class="nb">source</span><span class="w"> </span>/usr/local/Ascend/ascend-toolkit/set_env.sh
+sudo<span class="w"> </span>-E<span class="w"> </span>yum<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>Ascend-cann-nnal-9.2.1
+<span class="c1"># 安装后验证</span>
 python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import acl;print(acl.get_soc_name())"</span>
 </pre></div>
 </div>
 </section>
-<section id="id15">
-<h4>源码安装<a class="headerlink" href="#id15" title="Link to this heading"></a></h4>
-<p>我们提供了基于conda一键部署 <a class="reference external" href="../../../../scripts/install_vllm_mcore_npu.sh">安装脚本</a> ， 脚本分步骤安装环境，如果中途遇到安装报错，请根据当前步骤报错信息提示查看原因，或通过issue给我们留言，我们将尽快解决。</p>
+<section id="id11">
+<h4>源码安装<a class="headerlink" href="#id11" title="Link to this heading"></a></h4>
+<p>我们提供了基于conda一键部署 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/scripts/install_vllm_mcore_npu.sh">安装脚本</a> ， 脚本分步骤安装环境，如果中途遇到安装报错，请根据当前步骤报错信息提示查看原因，或通过issue给我们留言，我们将尽快解决。</p>
+<div class="admonition note">
+<p class="admonition-title">说明</p>
+<p>启用Megatron后端时，安装脚本会自动向Megatron-Bridge <code class="docutils literal notranslate"><span class="pre">v0.5.0</span></code> 应用
+<a class="reference external" href="https://github.com/verl-project/verl/blob/main/docker/ascend/patches/megatron_bridge_qwen3_asr.patch">megatron_bridge_qwen3_asr.patch</a>。
+在本文使用的 Transformers <code class="docutils literal notranslate"><span class="pre">5.16.1</span></code> 环境中，补丁会保留已有的原生 Qwen3-ASR 注册，
+并在该配置已注册时跳过内置的 AutoConfig、AutoModel 和 AutoProcessor 注册，
+避免导入 Megatron-Bridge 时出现 <code class="docutils literal notranslate"><span class="pre">qwen3_asr</span></code> 重复注册错误。
+运行安装脚本时，请保留克隆的 verl 仓库中的该补丁文件。
+本节命令依赖 conda，需先安装 conda（或准备已有的 Python 3.12 环境）后再执行
+<code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">create</span> <span class="pre">-n</span> <span class="pre">verl-vllm-npu</span> <span class="pre">python=3.12</span> <span class="pre">-y</span></code>。</p>
+<p>安装脚本还会安装 vLLM-Ascend 所需的 FLA NPU 后端（版本 <code class="docutils literal notranslate"><span class="pre">26.10.0</span></code>）。
+运行脚本前须设置 <code class="docutils literal notranslate"><span class="pre">FLA_NPU_DEVICE</span></code>：A2 使用 <code class="docutils literal notranslate"><span class="pre">a2</span></code>，A3 使用 <code class="docutils literal notranslate"><span class="pre">a3</span></code>，
+分别安装 <code class="docutils literal notranslate"><span class="pre">flash-linear-attention-npu-a2</span></code> 或 <code class="docutils literal notranslate"><span class="pre">flash-linear-attention-npu-a3</span></code>。
+FSDP 和 Megatron 安装方式均会安装该依赖。</p>
+</div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 注意：在 x86 平台安装时，pip 需要配置额外的源，指令如下：</span>
 <span class="c1"># pip config set global.extra-index-url "https://download.pytorch.org/whl/cpu/"</span>
 <span class="c1"># 使能CANN环境， 如果您自定义了CANN的路径，请根据自定义路径修改以下使能命令</span>
@@ -442,24 +524,26 @@ python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"impor
 conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>verl-vllm-npu<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.12<span class="w"> </span>-y
 conda<span class="w"> </span>activate<span class="w"> </span>verl-vllm-npu
 git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/verl-project/verl.git
+<span class="c1"># 根据实际硬件选择 a2 或 a3，以下以 A3 为例</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">FLA_NPU_DEVICE</span><span class="o">=</span>a3
 bash<span class="w"> </span>verl/scripts/install_vllm_mcore_npu.sh
 <span class="c1"># 如果您仅需要使用FSDP后端</span>
 <span class="c1"># USE_MEGATRON=0 bash verl/scripts/install_vllm_mcore_npu.sh</span>
 </pre></div>
 </div>
 </section>
-<section id="id17">
-<h4>日志过滤<a class="headerlink" href="#id17" title="Link to this heading"></a></h4>
-<p>transformers版本升级5.10.4后，可能出现大量别名废弃告警，可添加环境变量过滤冗余日志</p>
+<section id="id12">
+<h4>日志过滤<a class="headerlink" href="#id12" title="Link to this heading"></a></h4>
+<p>使用transformers时，若出现大量别名废弃告警，可添加环境变量过滤冗余日志。</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">TRANSFORMERS_VERBOSITY</span><span class="o">=</span>error
 </pre></div>
 </div>
 </section>
 </section>
-<section id="id18">
-<h3>3. 自定义安装-SGLang + FSDP/Megatron<a class="headerlink" href="#id18" title="Link to this heading"></a></h3>
-<section id="id19">
-<h4>关键版本支持与依赖<a class="headerlink" href="#id19" title="Link to this heading"></a></h4>
+<section id="sglang-fsdp-megatron">
+<h3><a class="toc-backref" href="#id26" role="doc-backlink">3. 自定义安装-SGLang + FSDP/Megatron</a><a class="headerlink" href="#sglang-fsdp-megatron" title="Link to this heading"></a></h3>
+<section id="id13">
+<h4>关键版本支持与依赖<a class="headerlink" href="#id13" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>依赖</p></th>
@@ -477,32 +561,32 @@ bash<span class="w"> </span>verl/scripts/install_vllm_mcore_npu.sh
 <td><p>CANN软件，帮助开发者实现在昇腾软硬件平台上开发和运行AI业务</p></td>
 </tr>
 <tr class="row-even"><td><p>Python</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">&gt;=3.10,</span> <span class="pre">&lt;3.12</span></code>，推荐 <code class="docutils literal notranslate"><span class="pre">3.11</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&gt;=3.12</span></code>，推荐 <code class="docutils literal notranslate"><span class="pre">3.12</span></code></p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>torch</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">2.8.0</span></code></p></td>
-<td><p>PyTorch 深度学习框架基础包</p></td>
+<td><p>PyTorch深度学习框架基础包</p></td>
 </tr>
-<tr class="row-even"><td><p>torch_npu（PyTorch 昇腾适配库）</p></td>
+<tr class="row-even"><td><p>torch_npu</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">2.8.0.post2</span></code></p></td>
-<td><p>NPU PyTorch 适配插件</p></td>
+<td><p>NPU PyTorch适配插件</p></td>
 </tr>
 <tr class="row-odd"><td><p>SGLang</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">v0.5.10</span></code></p></td>
-<td><p>高性能 LLM 推理引擎</p></td>
+<td><p>高性能LLM推理引擎</p></td>
 </tr>
-<tr class="row-even"><td><p>triton（GPU 算子编程语言与编译器）</p></td>
+<tr class="row-even"><td><p>triton</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">3.5.0</span></code></p></td>
 <td><p>Triton，用于编写自定义算子</p></td>
 </tr>
 <tr class="row-odd"><td><p>triton-ascend（Triton 昇腾适配库）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">3.2.2</span></code></p></td>
-<td><p>NPU Triton 适配，安装命令需参考脚本 <a class="reference external" href="../../../../scripts/install_vllm_mcore_npu.sh">安装脚本</a></p></td>
+<td><p>NPU Triton适配，安装命令需参考脚本 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/scripts/install_sglang_mcore_npu.sh">安装脚本</a></p></td>
 </tr>
 <tr class="row-even"><td><p>transformers（预训练模型库）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">5.10.4</span></code></p></td>
-<td><p>Hugging Face 大模型库，提供模型架构与预训练权重</p></td>
+<td><p>Hugging Face大模型库，提供模型架构与预训练权重</p></td>
 </tr>
 <tr class="row-odd"><td><p>Megatron-LM</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">core_r0.18.0</span></code></p></td>
@@ -510,40 +594,54 @@ bash<span class="w"> </span>verl/scripts/install_vllm_mcore_npu.sh
 </tr>
 <tr class="row-even"><td><p>MindSpeed（昇腾分布式训练加速框架）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">core_r0.18.0</span></code></p></td>
-<td><p>Megatron-LM 在昇腾 NPU 上的适配和优化组件</p></td>
+<td><p>Megatron-LM在昇腾NPU上的适配和优化组件</p></td>
 </tr>
 </tbody>
 </table>
-<p>昇腾 Megatron 依赖组合以 <code class="docutils literal notranslate"><span class="pre">install_vllm_mcore_npu.sh</span></code> 为基准：
-Megatron-LM、MindSpeed、MegatronAdaptor 使用 <code class="docutils literal notranslate"><span class="pre">core_r0.18.0</span></code>，
-Megatron-Bridge 使用 <code class="docutils literal notranslate"><span class="pre">v0.5.0</span></code>；MindSpeed-Bridge 使用仓库默认分支，
-当前未固定 tag 或 commit。SGLang 安装脚本和当前 CI 镜像构建文件使用同一组合。</p>
+<p>昇腾Megatron依赖组合以 <code class="docutils literal notranslate"><span class="pre">install_sglang_mcore_npu.sh</span></code> 为基准：
+Megatron-LM、MindSpeed、MegatronAdaptor使用 <code class="docutils literal notranslate"><span class="pre">core_r0.18.0</span></code>，
+Megatron-Bridge使用 <code class="docutils literal notranslate"><span class="pre">v0.5.0</span></code>；MindSpeed-Bridge使用仓库默认分支，
+当前未固定tag或commit。SGLang安装脚本和当前CI镜像构建文件使用同一组合。</p>
 </section>
-<section id="id21">
-<h4>安装前准备（HDK &amp; CANN）<a class="headerlink" href="#id21" title="Link to this heading"></a></h4>
-<p>CANN是NPU上的异构计算架构，以下为arm平台A3安装指令，请参照如下指令下载HDK和CANN并安装，
-或者根据系统硬件型号从 <a class="reference external" href="https://www.hiascend.com/cann/download?versionId=680&amp;ids=d803%2Ch0501%2Ch0601%2Ch0702">CANN社区</a> 下载安装</p>
+<section id="id14">
+<h4>安装前准备（HDK &amp; CANN）<a class="headerlink" href="#id14" title="Link to this heading"></a></h4>
+<p>CANN是NPU上的异构计算架构，以下为ARM平台A3安装指令，请参照如下指令下载HDK和CANN并安装，
+或者根据系统硬件型号从 <a class="reference external" href="https://www.hiascend.com/cann/download?versionId=680&amp;ids=d803%2Ch0501%2Ch0601%2Ch0702">CANN社区</a> 下载安装。</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#配置用户属组</span>
 sudo<span class="w"> </span>groupadd<span class="w"> </span>HwHiAiUser
 sudo<span class="w"> </span>useradd<span class="w"> </span>-g<span class="w"> </span>HwHiAiUser<span class="w"> </span>-d<span class="w"> </span>/home/HwHiAiUser<span class="w"> </span>-m<span class="w"> </span>HwHiAiUser<span class="w"> </span>-s<span class="w"> </span>/bin/bash
 <span class="c1"># 安装依赖&amp;配源</span>
 sudo<span class="w"> </span>yum<span class="w"> </span>makecache
-sudo<span class="w"> </span>yum<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>gcc<span class="w"> </span>python3<span class="w"> </span>python3-pip<span class="w"> </span>kernel-headers-<span class="k">$(</span>uname<span class="w"> </span>-r<span class="k">)</span><span class="w"> </span>kernel-devel-<span class="k">$(</span>uname<span class="w"> </span>-r<span class="k">)</span>
-sudo<span class="w"> </span>curl<span class="w"> </span>https://repo.oepkgs.net/ascend/cann/ascend.repo<span class="w"> </span>-o<span class="w"> </span>/etc/yum.repos.d/ascend.repo<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>yum<span class="w"> </span>makecache
+sudo<span class="w"> </span>yum<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>gcc<span class="w"> </span>gcc-c++<span class="w"> </span>make<span class="w"> </span>cmake<span class="w"> </span>patch<span class="w"> </span>python3<span class="w"> </span>python3-pip<span class="w"> </span>kernel-headers-<span class="k">$(</span>uname<span class="w"> </span>-r<span class="k">)</span><span class="w"> </span>kernel-devel-<span class="k">$(</span>uname<span class="w"> </span>-r<span class="k">)</span>
+sudo<span class="w"> </span>curl<span class="w"> </span>https://repo.oepkgs.net/ascend/cann/ascend.repo<span class="w"> </span>-o<span class="w"> </span>/etc/yum.repos.d/ascend.repo<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>yum<span class="w"> </span>makecache
 <span class="c1"># 安装NPU驱动</span>
 sudo<span class="w"> </span>yum<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>Atlas-A3-hdk-npu-driver-25.5.0
 <span class="c1"># 安装Toolkit，可指定--install-path 自定义路径</span>
 sudo<span class="w"> </span>yum<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>Ascend-cann-toolkit-8.5.0
 sudo<span class="w"> </span>yum<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>Ascend-cann-A3-ops-8.5.0
-<span class="c1"># 安装后验证</span>
+<span class="c1"># 安装 nnal 前需先使能 CANN 环境（设置 ASCEND_TOOLKIT_HOME）</span>
 <span class="nb">source</span><span class="w"> </span>/usr/local/Ascend/ascend-toolkit/set_env.sh
+sudo<span class="w"> </span>-E<span class="w"> </span>yum<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>Ascend-cann-nnal-8.5.0
+<span class="c1"># 安装后验证</span>
 python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import acl;print(acl.get_soc_name())"</span>
 </pre></div>
 </div>
 </section>
-<section id="id23">
-<h4>源码安装<a class="headerlink" href="#id23" title="Link to this heading"></a></h4>
-<p>我们提供了基于conda一键部署 <a class="reference external" href="../../../../scripts/install_sglang_mcore_npu.sh">安装脚本</a> ，脚本分步骤安装环境，如果中途遇到安装报错，请根据当前步骤报错信息提示查看原因，或通过issue给我们留言，我们将尽快解决。</p>
+<section id="id16">
+<h4>源码安装<a class="headerlink" href="#id16" title="Link to this heading"></a></h4>
+<p>我们提供了基于conda一键部署 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/scripts/install_sglang_mcore_npu.sh">安装脚本</a>，脚本分步骤安装环境，如果中途遇到安装报错，请根据当前步骤报错信息提示查看原因，或通过issue给我们留言，我们将尽快解决。</p>
+<div class="admonition note">
+<p class="admonition-title">说明</p>
+<p>脚本只在预先激活的环境中安装包，不负责创建或激活 conda 环境。请先安装 conda，
+或使用已有的 Python 3.11 环境。脚本使用的 sgl-kernel-npu 预编译包对应 Python 3.11、
+torch 2.8.0 和 CANN 8.5.0，下载地址默认选择 A3（<code class="docutils literal notranslate"><span class="pre">-a3-${ARCH}.zip</span></code>）。
+A2 用户执行脚本前需从
+<a class="reference external" href="https://github.com/sgl-project/sgl-kernel-npu/releases/tag/2026.02.01">2026.02.01 release</a>
+选择对应的 <code class="docutils literal notranslate"><span class="pre">910b</span></code> 包（<code class="docutils literal notranslate"><span class="pre">-910b-${ARCH}.zip</span></code>），或使用 A2 SGLang 镜像。
+其他 Python 配置（例如 3.12）需另行选择或编译与该解释器及 torch、CANN 匹配的 wheel。
+此路线由 <code class="docutils literal notranslate"><span class="pre">requirements-npu.txt</span></code> 安装 <code class="docutils literal notranslate"><span class="pre">triton-ascend==3.2.2</span></code>，
+不应直接替换为 vLLM 路线的依赖版本。</p>
+</div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 注意：在 x86 平台安装时，pip 需要配置额外的源，指令如下：</span>
 <span class="c1"># pip config set global.extra-index-url "https://download.pytorch.org/whl/cpu/"</span>
 <span class="c1"># 使能CANN环境， 如果您自定义了CANN的路径，请根据自定义路径修改以下使能命令</span>
@@ -552,6 +650,10 @@ python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"impor
 conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>verl-sgl-npu<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.11<span class="w"> </span>-y
 conda<span class="w"> </span>activate<span class="w"> </span>verl-sgl-npu
 git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/verl-project/verl.git
+<span class="c1"># 解析 SGLang 依赖前，先安装与之匹配的基础包。</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="nv">torch</span><span class="o">==</span><span class="m">2</span>.8.0<span class="w"> </span><span class="nv">torch_npu</span><span class="o">==</span><span class="m">2</span>.8.0.post2<span class="w"> </span><span class="nv">torchvision</span><span class="o">==</span><span class="m">0</span>.23.0
+<span class="c1"># 仅 A2：执行前用下一行替换脚本中的 A3 wheel URL（取消注释后执行）。</span>
+<span class="c1"># sed -i 's/-cann8.5.0-a3-/-cann8.5.0-910b-/g' verl/scripts/install_sglang_mcore_npu.sh</span>
 bash<span class="w"> </span>verl/scripts/install_sglang_mcore_npu.sh
 <span class="c1"># 如果您仅需要使用FSDP后端</span>
 <span class="c1"># USE_MEGATRON=0 bash verl/scripts/install_sglang_mcore_npu.sh</span>
@@ -559,8 +661,8 @@ bash<span class="w"> </span>verl/scripts/install_sglang_mcore_npu.sh
 </div>
 </section>
 <section id="sglang">
-<h4>SGLang 使用注意事项<a class="headerlink" href="#sglang" title="Link to this heading"></a></h4>
-<p>当前 NPU 上支持 SGLang 后端必须添加以下环境变量：</p>
+<h4>SGLang使用注意事项<a class="headerlink" href="#sglang" title="Link to this heading"></a></h4>
+<p>在 NPU 上使用 SGLang 后端时，必须添加以下环境变量：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 支持 NPU 单卡多进程</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">HCCL_HOST_SOCKET_PORT_RANGE</span><span class="o">=</span><span class="m">60000</span>-60050
 <span class="nb">export</span><span class="w"> </span><span class="nv">HCCL_NPU_SOCKET_PORT_RANGE</span><span class="o">=</span><span class="m">61000</span>-61050
@@ -580,11 +682,11 @@ bash<span class="w"> </span>verl/scripts/install_sglang_mcore_npu.sh
 </section>
 </section>
 </section>
-<section id="id25">
-<h2>附录<a class="headerlink" href="#id25" title="Link to this heading"></a></h2>
-<section id="id26">
-<h3>昇腾暂不支持生态库说明<a class="headerlink" href="#id26" title="Link to this heading"></a></h3>
-<p>verl 中昇腾暂不支持生态库如下：</p>
+<section id="id17">
+<h2><a class="toc-backref" href="#id27" role="doc-backlink">附录</a><a class="headerlink" href="#id17" title="Link to this heading"></a></h2>
+<section id="id18">
+<h3><a class="toc-backref" href="#id28" role="doc-backlink">昇腾暂不支持生态库说明</a><a class="headerlink" href="#id18" title="Link to this heading"></a></h3>
+<p>verl中昇腾暂不支持的生态库如下：</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>软件</p></th>
@@ -593,8 +695,8 @@ bash<span class="w"> </span>verl/scripts/install_sglang_mcore_npu.sh
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flash_attn</span></code></p></td>
-<td><p>不支持通过独立 <code class="docutils literal notranslate"><span class="pre">flash_attn</span></code> 包使能 flash
-attention 加速，支持通过 transformers 使用</p></td>
+<td><p>不支持通过独立 <code class="docutils literal notranslate"><span class="pre">flash_attn</span></code> 包使能flash
+attention加速，支持通过transformers使用</p></td>
 </tr>
 </tbody>
 </table>

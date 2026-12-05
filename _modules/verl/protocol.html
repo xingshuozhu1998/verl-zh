@@ -74,7 +74,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../examples/gsm8k_example.html">GSM8K 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../examples/multi_modal_example.html">多模态示例架构</a></li>
@@ -100,7 +100,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../workers/model_engine.html">Model Engine（模型引擎）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
@@ -126,21 +126,27 @@
 <li class="toctree-l1"><a class="reference internal" href="../../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../advance/rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../advance/one_step_off.html">一步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../advance/sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../advance/v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../advance/fully_async.html">完全异步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../advance/dynamic_schedule.html">动态资源调度</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">低精度</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../low_precision/mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../low_precision/mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../low_precision/mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../low_precision/nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../low_precision/qat.html">低精度采样与量化感知训练</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
 <ul>
@@ -154,7 +160,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../advance/vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../advance/skip_manager.html">SkipManager：缓存和重放展开</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
@@ -255,10 +262,10 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">tensordict</span><span class="w"> </span><span class="kn">import</span> <span class="n">TensorDict</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch.utils.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataLoader</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">verl.utils.device</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_device_id</span><span class="p">,</span> <span class="n">get_torch_device</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">verl.utils.py_functional</span><span class="w"> </span><span class="kn">import</span> <span class="n">list_of_dict_to_dict_of_list</span><span class="p">,</span> <span class="n">union_two_dict</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">verl.utils.torch_functional</span><span class="w"> </span><span class="kn">import</span> <span class="n">allgather_dict_tensors</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">verl.utils.transferqueue_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">BatchMeta</span><span class="p">,</span> <span class="n">KVBatchMeta</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">verl.utils.distributed.device</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_device_id</span><span class="p">,</span> <span class="n">get_torch_device</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">verl.utils.misc.py_functional</span><span class="w"> </span><span class="kn">import</span> <span class="n">list_of_dict_to_dict_of_list</span><span class="p">,</span> <span class="n">union_two_dict</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">verl.utils.misc.transferqueue_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">BatchMeta</span><span class="p">,</span> <span class="n">KVBatchMeta</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">verl.utils.tensor.torch_functional</span><span class="w"> </span><span class="kn">import</span> <span class="n">allgather_dict_tensors</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"DataProto"</span><span class="p">,</span> <span class="s2">"union_tensor_dict"</span><span class="p">]</span>
 
@@ -266,29 +273,6 @@
     <span class="n">tensordict</span><span class="o">.</span><span class="n">set_lazy_legacy</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">set</span><span class="p">()</span>
     <span class="k">if</span> <span class="n">parse_version</span><span class="p">(</span><span class="n">tensordict</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">parse_version</span><span class="p">(</span><span class="s2">"0.10.0"</span><span class="p">):</span>
         <span class="n">tensordict</span><span class="o">.</span><span class="n">set_list_to_stack</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">set</span><span class="p">()</span>
-
-
-<span class="k">class</span><span class="w"> </span><span class="nc">_DataProtoConfigMeta</span><span class="p">(</span><span class="nb">type</span><span class="p">):</span>
-    <span class="n">_config</span> <span class="o">=</span> <span class="p">{}</span>
-
-    <span class="n">auto_padding_key</span> <span class="o">=</span> <span class="s2">"_verl_auto_padding"</span>
-
-    <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">auto_padding</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
-        <span class="n">enabled_by_env</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">"VERL_AUTO_PADDING"</span><span class="p">,</span> <span class="s2">"FALSE"</span><span class="p">)</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"TRUE"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">]</span>
-        <span class="k">return</span> <span class="n">enabled_by_env</span> <span class="ow">or</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">auto_padding_key</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
-
-    <span class="nd">@auto_padding</span><span class="o">.</span><span class="n">setter</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">auto_padding</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">enabled</span><span class="p">:</span> <span class="nb">bool</span><span class="p">):</span>
-        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">enabled</span><span class="p">,</span> <span class="nb">bool</span><span class="p">),</span> <span class="sa">f</span><span class="s2">"enabled must be a boolean, got </span><span class="si">{</span><span class="n">enabled</span><span class="si">}</span><span class="s2"> as </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">enabled</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
-        <span class="bp">cls</span><span class="o">.</span><span class="n">_config</span><span class="p">[</span><span class="bp">cls</span><span class="o">.</span><span class="n">auto_padding_key</span><span class="p">]</span> <span class="o">=</span> <span class="n">enabled</span>
-
-
-<span class="k">class</span><span class="w"> </span><span class="nc">DataProtoConfig</span><span class="p">(</span><span class="n">metaclass</span><span class="o">=</span><span class="n">_DataProtoConfigMeta</span><span class="p">):</span>
-    <span class="k">pass</span>
-
-
-<span class="n">_padding_size_key</span> <span class="o">=</span> <span class="s2">"_padding_size_key_x123d"</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">pad_dataproto_to_divisor</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="s2">"DataProto"</span><span class="p">,</span> <span class="n">size_divisor</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
@@ -696,7 +680,7 @@
                 <span class="p">)</span>
 
     <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">from_single_dict</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span> <span class="n">meta_info</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">auto_padding</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_single_dict</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span> <span class="n">meta_info</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Create a DataProto from a dict of tensors and non_tensors"""</span>
         <span class="n">tensors</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="n">non_tensors</span> <span class="o">=</span> <span class="p">{}</span>
@@ -709,7 +693,7 @@
             <span class="k">else</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported type in data </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">val</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">tensors</span><span class="o">=</span><span class="n">tensors</span><span class="p">,</span> <span class="n">non_tensors</span><span class="o">=</span><span class="n">non_tensors</span><span class="p">,</span> <span class="n">meta_info</span><span class="o">=</span><span class="n">meta_info</span><span class="p">,</span> <span class="n">auto_padding</span><span class="o">=</span><span class="n">auto_padding</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">tensors</span><span class="o">=</span><span class="n">tensors</span><span class="p">,</span> <span class="n">non_tensors</span><span class="o">=</span><span class="n">non_tensors</span><span class="p">,</span> <span class="n">meta_info</span><span class="o">=</span><span class="n">meta_info</span><span class="p">)</span>
 
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">from_dict</span><span class="p">(</span>
@@ -718,7 +702,6 @@
         <span class="n">non_tensors</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
         <span class="n">meta_info</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
         <span class="n">num_batch_dims</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-        <span class="n">auto_padding</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
     <span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Create a DataProto from a dict of tensors. This assumes that</span>
 <span class="sd">        1. All the tensor in tensors have the same dim0</span>
@@ -757,8 +740,6 @@
                 <span class="n">non_tensors</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>
 
         <span class="n">tensor_dict</span> <span class="o">=</span> <span class="n">TensorDict</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="n">tensors</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="n">batch_size</span><span class="p">)</span> <span class="k">if</span> <span class="n">tensors</span> <span class="k">else</span> <span class="kc">None</span>
-        <span class="k">if</span> <span class="n">auto_padding</span><span class="p">:</span>
-            <span class="n">meta_info</span><span class="p">[</span><span class="n">DataProtoConfig</span><span class="o">.</span><span class="n">auto_padding_key</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
         <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">batch</span><span class="o">=</span><span class="n">tensor_dict</span><span class="p">,</span> <span class="n">non_tensor_batch</span><span class="o">=</span><span class="n">non_tensors</span><span class="p">,</span> <span class="n">meta_info</span><span class="o">=</span><span class="n">meta_info</span><span class="p">)</span>
 
     <span class="nd">@classmethod</span>
@@ -1068,15 +1049,6 @@
         <span class="k">return</span> <span class="nb">iter</span><span class="p">(</span><span class="n">get_data</span><span class="p">())</span></div>
 
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">is_padding_enabled</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Check if padding is enabled for the DataProto.</span>
-<span class="sd">        Returns:</span>
-<span class="sd">            bool: True if padding is enabled, False otherwise.</span>
-<span class="sd">        """</span>
-        <span class="n">dataproto_specific_padding</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">meta_info</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">DataProtoConfig</span><span class="o">.</span><span class="n">auto_padding_key</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">dataproto_specific_padding</span> <span class="ow">or</span> <span class="n">DataProtoConfig</span><span class="o">.</span><span class="n">auto_padding</span>
-
     <span class="k">def</span><span class="w"> </span><span class="nf">padding</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">padding_size</span><span class="p">,</span> <span class="n">padding_candidate</span><span class="o">=</span><span class="s2">""</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Pad the DataProto by concating with padding_candidate.repeat(padding_size)</span>
 
@@ -1101,10 +1073,9 @@
 <span class="sd">        Returns:</span>
 <span class="sd">            List[DataProto]: a list of DataProto after splitting</span>
 <span class="sd">        """</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_padding_enabled</span><span class="p">():</span>
-            <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">%</span> <span class="n">chunks</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"only support equal chunk. Got size of DataProto </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="si">}</span><span class="s2"> and chunk </span><span class="si">{</span><span class="n">chunks</span><span class="si">}</span><span class="s2">."</span>
-            <span class="p">)</span>
+        <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">%</span> <span class="n">chunks</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"only support equal chunk. Got size of DataProto </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="si">}</span><span class="s2"> and chunk </span><span class="si">{</span><span class="n">chunks</span><span class="si">}</span><span class="s2">."</span>
+        <span class="p">)</span>
 
         <span class="n">bsz_in_batch</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">batch</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -1347,7 +1318,7 @@
 
         <span class="kn">from</span><span class="w"> </span><span class="nn">tensordict.tensorclass</span><span class="w"> </span><span class="kn">import</span> <span class="n">NonTensorData</span><span class="p">,</span> <span class="n">NonTensorStack</span>
 
-        <span class="kn">from</span><span class="w"> </span><span class="nn">verl.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">tensordict_utils</span> <span class="k">as</span> <span class="n">tu</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">verl.utils.tensor</span><span class="w"> </span><span class="kn">import</span> <span class="n">tensordict_utils</span> <span class="k">as</span> <span class="n">tu</span>
 
         <span class="n">common_keys</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">tensor_batch</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span> <span class="o">&amp;</span> <span class="nb">set</span><span class="p">(</span><span class="n">non_tensor_batch</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
         <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">common_keys</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"tensor_batch and non_tensor_batch have common keys </span><span class="si">{</span><span class="n">common_keys</span><span class="si">}</span><span class="s2">"</span>
@@ -1452,7 +1423,7 @@
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">output</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">DataProto</span><span class="p">):</span>
             <span class="n">output</span> <span class="o">=</span> <span class="n">DataProto</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">output</span><span class="p">)</span>  <span class="c1"># select dp, concat</span>
         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">output</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">TensorDict</span><span class="p">):</span>
-            <span class="kn">from</span><span class="w"> </span><span class="nn">verl.utils.tensordict_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">concat_tensordict</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">verl.utils.tensor.tensordict_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">concat_tensordict</span>
 
             <span class="n">output</span> <span class="o">=</span> <span class="n">concat_tensordict</span><span class="p">(</span><span class="n">output</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
@@ -1510,14 +1481,14 @@
 <span class="sd">        """</span>
         <span class="n">data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_data</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">TensorDict</span><span class="p">):</span>
-            <span class="kn">from</span><span class="w"> </span><span class="nn">verl.utils.tensordict_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">chunk_tensordict</span><span class="p">,</span> <span class="n">contiguous</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">verl.utils.tensor.tensordict_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">chunk_tensordict</span>
 
             <span class="n">raw_chunks</span> <span class="o">=</span> <span class="n">chunk_tensordict</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">chunks</span><span class="p">)</span>
-            <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">contiguous</span><span class="p">(</span><span class="n">val</span><span class="p">)</span><span class="o">.</span><span class="n">consolidate</span><span class="p">()</span> <span class="k">for</span> <span class="n">val</span> <span class="ow">in</span> <span class="n">raw_chunks</span><span class="p">)</span>
+            <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">val</span><span class="o">.</span><span class="n">consolidate</span><span class="p">()</span> <span class="k">for</span> <span class="n">val</span> <span class="ow">in</span> <span class="n">raw_chunks</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">KVBatchMeta</span><span class="p">):</span>
             <span class="c1"># early translate KVBatchMeta -&gt; BatchMeta to prevent frequent</span>
             <span class="c1"># controller communication during PUT/GET in each rank</span>
-            <span class="kn">from</span><span class="w"> </span><span class="nn">verl.utils.transferqueue_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">kv_batch_meta2batch_meta</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">verl.utils.misc.transferqueue_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">kv_batch_meta2batch_meta</span>
 
             <span class="n">data</span> <span class="o">=</span> <span class="n">kv_batch_meta2batch_meta</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
         <span class="c1"># DataProto, DataProtoFuture, etc. all expose .chunk()</span>
@@ -1535,7 +1506,7 @@
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="n">ray</span><span class="o">.</span><span class="n">ObjectRef</span><span class="p">):</span>
             <span class="k">return</span> <span class="n">DataProtoFuture</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="n">TensorDict</span><span class="p">):</span>
-            <span class="kn">from</span><span class="w"> </span><span class="nn">verl.utils.tensordict_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">concat_tensordict</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">verl.utils.tensor.tensordict_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">concat_tensordict</span>
 
             <span class="k">return</span> <span class="n">concat_tensordict</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="n">BatchMeta</span><span class="p">):</span>
@@ -1549,7 +1520,7 @@
             <span class="c1"># translate BatchMeta -&gt; KVBatchMeta</span>
             <span class="n">batch_meta</span> <span class="o">=</span> <span class="n">BatchMeta</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
             <span class="n">batch_meta</span><span class="o">.</span><span class="n">extra_info</span> <span class="o">=</span> <span class="n">merged_extra_info</span>
-            <span class="kn">from</span><span class="w"> </span><span class="nn">verl.utils.transferqueue_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">batch_meta2kv_batch_meta</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">verl.utils.misc.transferqueue_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">batch_meta2kv_batch_meta</span>
 
             <span class="k">return</span> <span class="n">batch_meta2kv_batch_meta</span><span class="p">(</span><span class="n">batch_meta</span><span class="p">)</span>
         <span class="c1"># DataProto, etc. expose .concat() as classmethod / staticmethod</span>

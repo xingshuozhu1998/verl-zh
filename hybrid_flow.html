@@ -75,7 +75,7 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#codebase-walkthrough-ppo">代码库导读（PPO）</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#entry-function">入口函数</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#ray-trainer">Ray trainer（训练器）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ray-trainer">Ray（分布式计算框架） trainer（训练器）</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#worker-and-workergroup-construction">构建 Worker 和 WorkerGroup</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#worker-definition">Worker 定义</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#ppo-main-loop">PPO 主循环</a></li>
@@ -98,7 +98,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/gsm8k_example.html">GSM8K 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/multi_modal_example.html">多模态示例架构</a></li>
@@ -124,7 +124,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
 <li class="toctree-l1"><a class="reference internal" href="workers/model_engine.html">Model Engine（模型引擎）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
@@ -150,21 +150,27 @@
 <li class="toctree-l1"><a class="reference internal" href="advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
 <li class="toctree-l1"><a class="reference internal" href="advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/one_step_off.html">一步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/fully_async.html">完全异步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
-<li class="toctree-l1"><a class="reference internal" href="advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/dynamic_schedule.html">动态资源调度</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">低精度</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="low_precision/mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="low_precision/mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="low_precision/mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="low_precision/nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="low_precision/qat.html">低精度采样与量化感知训练</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
 <ul>
@@ -178,7 +184,8 @@
 <li class="toctree-l1"><a class="reference internal" href="examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
 <li class="toctree-l1"><a class="reference internal" href="advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
-<li class="toctree-l1"><a class="reference internal" href="advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/skip_manager.html">SkipManager：缓存和重放展开</a></li>
 <li class="toctree-l1"><a class="reference internal" href="advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
@@ -243,7 +250,7 @@
              
   <section id="hybridflow-programming-guide">
 <h1>HybridFlow（混合流）编程指南<a class="headerlink" href="#hybridflow-programming-guide" title="Link to this heading"></a></h1>
-<p>最后更新：06/02/2025。</p>
+<p>最后更新于 2025 年 6 月 2 日。</p>
 <p>作者：<a class="reference external" href="https://github.com/vermouth1992">Chi Zhang</a></p>
 <p>verl（大模型强化学习训练框架） 是论文 <a class="reference external" href="https://arxiv.org/abs/2409.19256v2">HybridFlow</a> <a class="footnote-reference brackets" href="#id6" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> 的开源实现。本节介绍 HybridFlow 的基本概念、动机，以及如何使用 verl API（应用编程接口）编程。</p>
 <section id="motivation-and-design">
@@ -333,18 +340,17 @@
 <section id="entry-function">
 <h3>入口函数<a class="headerlink" href="#entry-function" title="Link to this heading"></a></h3>
 <p>代码：<a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/trainer/main_ppo.py">https://github.com/verl-project/verl/blob/main/verl/trainer/main_ppo.py</a></p>
-<p>本文件定义远程函数 <cite>main_task</cite>，作为上图中的控制器（driver）进程。还定义 <code class="docutils literal notranslate"><span class="pre">RewardManager</span></code>，用户可按数据集来源自定义奖励函数。<cite>RewardManager</cite> 应返回 RL 算法优化的最终 token（词元）级奖励。用户可结合模型奖励与规则奖励。<code class="docutils literal notranslate"><span class="pre">main_task</span></code> 构建 RayPPOTrainer 实例并启动 fit。注意 <code class="docutils literal notranslate"><span class="pre">main_task</span></code> <strong>以单进程运行</strong>。</p>
-<p>强烈建议勿将 <code class="docutils literal notranslate"><span class="pre">main_task</span></code> 调度到 Ray（分布式计算框架） 集群 head（主节点），因为 <code class="docutils literal notranslate"><span class="pre">main_task</span></code> 消耗大量内存，而 head 通常资源很少。</p>
+<p><code class="docutils literal notranslate"><span class="pre">TaskRunnerV1</span></code> 是远程控制进程。它初始化 TransferQueue，通过 <code class="docutils literal notranslate"><span class="pre">trainer.v1.trainer_mode</span></code> 选择训练器，初始化各 worker，创建 <code class="docutils literal notranslate"><span class="pre">AgentLoopManagerTQ</span></code>，最后调用 <code class="docutils literal notranslate"><span class="pre">trainer.fit()</span></code>。</p>
 </section>
 <section id="ray-trainer">
-<h3>Ray trainer（训练器）<a class="headerlink" href="#ray-trainer" title="Link to this heading"></a></h3>
-<p>代码：<a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/trainer/ppo/ray_trainer.py">https://github.com/verl-project/verl/blob/main/verl/trainer/ppo/ray_trainer.py</a></p>
-<p>RayPPOTrainer 管理</p>
+<h3>Ray（分布式计算框架） trainer（训练器）<a class="headerlink" href="#ray-trainer" title="Link to this heading"></a></h3>
+<p>代码： <a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/trainer/ppo/v1/trainer_base.py">https://github.com/verl-project/verl/blob/main/verl/trainer/ppo/v1/trainer_base.py</a></p>
+<p>PPOTrainer 管理</p>
 <ul class="simple">
 <li><p>Worker 和 WorkerGroup 的构建</p></li>
 <li><p>运行 PPO 算法主循环</p></li>
 </ul>
-<p>注意，RayPPOTrainer 的 fit 函数 <strong>以单进程运行</strong>。</p>
+<p>请注意，PPOTrainer 的 fit 函数 <strong> 在单个进程中运行。 </strong></p>
 </section>
 <section id="worker-and-workergroup-construction">
 <h3>构建 Worker 和 WorkerGroup<a class="headerlink" href="#worker-and-workergroup-construction" title="Link to this heading"></a></h3>
@@ -437,7 +443,7 @@
 <span class="w">  </span>trainer
 <span class="w">    </span>main_ppo.py<span class="w">  </span><span class="c1"># the entrypoint for RL training</span>
 <span class="w">    </span>ppo
-<span class="w">      </span>ray_trainer.py<span class="w">  </span><span class="c1"># the training loop for RL algorithms such as PPO</span>
+<span class="w">      </span>v1/<span class="w">  </span><span class="c1"># PPO trainer implementations</span>
 <span class="w">    </span>sft_trainer.py<span class="w">  </span><span class="c1"># the SFT trainer with FSDP backend</span>
 <span class="w">  </span>config
 <span class="w">    </span>generation.yaml<span class="w">  </span><span class="c1"># configuration template for rollout</span>
@@ -454,8 +460,7 @@
 <span class="w">    </span>rollout
 <span class="w">      </span>vllm
 <span class="w">        </span>vllm_rollout.py<span class="w">  </span><span class="c1"># rollout with vllm backend</span>
-<span class="w">      </span>hf_rollout.py<span class="w">  </span><span class="c1"># rollout with huggingface TGI backend</span>
-<span class="w">      </span>sglang_rollout<span class="w">        </span><span class="c1"># rollout with SGLang backend</span>
+<span class="w">      </span>sglang<span class="w">           </span><span class="c1"># rollout with SGLang backend</span>
 <span class="w">  </span>utils
 <span class="w">    </span>dataset<span class="w">  </span><span class="c1"># datasets for SFT/RM/RL</span>
 <span class="w">    </span>reward_score<span class="w">  </span><span class="c1"># function based reward</span>

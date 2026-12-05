@@ -77,7 +77,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
@@ -208,7 +208,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
@@ -234,21 +234,27 @@
 <li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">一步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">完全异步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">动态资源调度</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">低精度</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/qat.html">低精度采样与量化感知训练</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
 <ul>
@@ -262,7 +268,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager：缓存和重放展开</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
@@ -328,7 +335,7 @@
   <section class="tex2jax_ignore mathjax_ignore" id="rollout-correction">
 <h1>Rollout Correction（策略采样分布修正）<a class="headerlink" href="#rollout-correction" title="Link to this heading"></a></h1>
 <p><strong>作者：</strong> <a class="reference external" href="https://richardli.xyz/">Yingru Li</a></p>
-<p>最后更新：09/23/2026。</p>
+<p>最后更新于 2026 年 10 月 11 日。</p>
 <hr class="docutils" />
 <blockquote>
 <div><p><strong>📖 文档结构</strong></p>
@@ -529,7 +536,7 @@
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">verl/trainer/ppo/rollout_corr_helper.py</span></code> — 包含 <code class="docutils literal notranslate"><span class="pre">compute_rollout_correction_and_rejection_mask()</span></code> 和 <code class="docutils literal notranslate"><span class="pre">compute_offpolicy_metrics()</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">verl/trainer/ppo/core_algos.py</span></code> — Rollout Correction 与 PPO 和 REINFORCE（蒙特卡洛策略梯度算法）模式的集成（<code class="docutils literal notranslate"><span class="pre">compute_policy_loss_bypass_mode()</span></code>、<code class="docutils literal notranslate"><span class="pre">compute_policy_loss_reinforce()</span></code>）</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">verl/trainer/ppo/ray_trainer.py</span></code> — Bypass 模式实现（跳过 <code class="docutils literal notranslate"><span class="pre">old_log_prob</span></code> 计算）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verl/trainer/ppo/v1/trainer_base.py</span></code> - 跳过计算的旁路模式实现<code class="docutils literal notranslate"><span class="pre">old_log_prob</span></code> 的</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">verl/workers/utils/losses.py</span></code> — <code class="docutils literal notranslate"><span class="pre">ppo_loss</span></code> 损失函数，连接到 actor（策略模型）的 <code class="docutils literal notranslate"><span class="pre">TrainingWorker</span></code>，通过 <code class="docutils literal notranslate"><span class="pre">verl.workers.engine_workers.ActorRolloutRefWorker.init_model</span></code> 实现</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">verl/trainer/ppo/core_algos.py</span></code> — <code class="docutils literal notranslate"><span class="pre">&#64;register_policy_loss(&quot;bypass_mode&quot;)</span></code> 策略损失，调用 <code class="docutils literal notranslate"><span class="pre">compute_rollout_correction_and_rejection_mask</span></code> 并输出 off-policy 指标</p></li>
 </ul>
@@ -537,7 +544,7 @@
 <section id="configuration-files">
 <h3><strong>配置文件</strong><a class="headerlink" href="#configuration-files" title="Link to this heading"></a></h3>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">verl/trainer/config/algorithm.py</span></code> — <code class="docutils literal notranslate"><span class="pre">RolloutCorrectionConfig</span></code> 中的 Rollout Correction 参数</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verl/workers/config/rollout_correction.py</span></code> - 在 <code class="docutils literal notranslate"><span class="pre">RolloutCorrectionConfig</span></code> 中的展开校正参数 (在 <code class="docutils literal notranslate"><span class="pre">verl/trainer/config/algorithm.py</span></code> 中重新导出)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">verl/workers/config/actor.py</span></code> — <code class="docutils literal notranslate"><span class="pre">PolicyLossConfig</span></code> 中的 Rollout Correction 参数</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">verl/trainer/config/actor/actor.yaml</span></code> — Rollout Correction 配置部分</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">verl/trainer/config/ppo_trainer.yaml</span></code> — 带 Rollout Correction 的算法配置</p></li>
@@ -648,12 +655,15 @@
 <h3><code class="docutils literal notranslate"><span class="pre">score_centering</span></code>（bool）<a class="headerlink" href="#score-centering-bool" title="Link to this heading"></a></h3>
 <p>从各 token 分数中减去采样器下的期望分数（<a class="reference external" href="https://arxiv.org/abs/2609.20807">Marek &amp; Ryabinin, 2026</a>），默认：<code class="docutils literal notranslate"><span class="pre">False</span></code></p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">True</span></code>：精确移除训练与推理之间的漂移项；on-policy（同策略）时不执行操作</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">True</span></code>：使用采样器记录的概率对分数进行居中；当表示的采样器和训练师分布一致时，这是一个空操作</p></li>
 <li><p>需要 <code class="docutils literal notranslate"><span class="pre">bypass_mode=True</span></code> 和 <code class="docutils literal notranslate"><span class="pre">loss_type=&quot;reinforce&quot;</span></code>（否则抛出 <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>）</p></li>
 <li><p>要求 <code class="docutils literal notranslate"><span class="pre">rollout_is</span></code> 为 <code class="docutils literal notranslate"><span class="pre">None</span></code> 或 <code class="docutils literal notranslate"><span class="pre">&quot;token&quot;</span></code>（抛出 <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>，若为 <code class="docutils literal notranslate"><span class="pre">&quot;sequence&quot;</span></code>），并需要 <code class="docutils literal notranslate"><span class="pre">rollout_is_batch_normalize=False</span></code></p></li>
 <li><p>需要 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.topk_log_probs</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>（采样器 top-k（概率最高 k 项）对数概率，仅 vLLM）</p></li>
-<li><p>仅支持 FSDP actor；不兼容 <code class="docutils literal notranslate"><span class="pre">use_fused_kernels</span></code> 和蒸馏；仅支持单轮 agent loop（智能体运行循环）</p></li>
+<li><p>FSDP 或 Megatron 演员；与 <code class="docutils literal notranslate"><span class="pre">use_fused_kernels</span></code> 和蒸馏不兼容；仅单轮代理循环</p></li>
 </ul>
+<p>分数居中会自动尝试与实际采样支持对齐。当展开提供者验证记录的头部覆盖了它时，训练师会在该支持上进行归一化、采样评分和适用的重要性权重。否则，预设近似使用记录的采样器头部和训练师对数概率。记录头部大小是当前的支持预算；采样参数永远不会更改以适应它。</p>
+<p>此近似保留了采样器的头部概率和采样标记的概率。它使用全词汇表训练师尾部来建模未记录的概率，同时保留现有的接近零尾部质量的 epsilon 底限。这也近似了一个未知的采样支持：所建模的尾部可能包含超出该支持的标记。其训练师分数和重要性权重始终采用全词汇表归一化。不完整的头部永远不会被归一化为整个采样支持。</p>
+<p>当记录的<code class="docutils literal notranslate"><span class="pre">topk_log_probs</span></code>小于启用的有限采样 <code class="docutils literal notranslate"><span class="pre">top_k</span></code>时，会发出警告建议增加记录预算，因为对有界头部进行对齐通常代价较低。此警告不会选择估计器：实际覆盖率决定了每个标记的对齐情况。仅配置的 top-k 值或接近 1 的头部质量并不能证明完全覆盖。</p>
 </section>
 </section>
 <section id="understanding-the-framework-components-and-combinations">
@@ -1070,17 +1080,19 @@
 </div>
 <p><strong>性质：</strong></p>
 <ul class="simple">
-<li><p>精确移除训练与推理不匹配引入的策略梯度漂移项 <code class="docutils literal notranslate"><span class="pre">E_q[R]</span> <span class="pre">*</span> <span class="pre">E_q[∇log</span> <span class="pre">p]</span></code>，无需额外超参数</p></li>
-<li><p>on-policy（π_θ = π_rollout）时不执行操作</p></li>
+<li><p>中心化策略梯度分数以解决由训练-推理不匹配引入的漂移项 <code class="docutils literal notranslate"><span class="pre">E_q[R]</span> <span class="pre">*</span> <span class="pre">E_q[∇log</span> <span class="pre">p]</span></code>。当支持集经过验证且完整时，评估结果精确；否则使用预设的训练器尾部近似值</p></li>
+<li><p>当采样器和训练器分布由估计器表示一致时，此操作为空操作</p></li>
 <li><p>通过对已加权的 score 中心化，与 token 级 TIS / IcePop 组合</p></li>
 <li><p>论文报告其在采样器量化下保持稳定</p></li>
-<li><p>训练器仅评估采样器每个 token 的 top-<code class="docutils literal notranslate"><span class="pre">k</span></code> 头部对数概率；尾部使用训练器尾部分布建模，并缩放到采样器尾部概率总量</p></li>
+<li><p>每个标记记录一个 top-<code class="docutils literal notranslate"><span class="pre">k</span></code> 头。分数中心化尝试与实际支持对齐，否则使用头部加上建模的训练器尾部。训练器头的概率仍然需要词汇表归一化；一个小的记录头部并不意味着计算量仅与 <code class="docutils literal notranslate"><span class="pre">k</span></code> 成正比</p></li>
+<li><p>对齐需要提供完整的实际支持覆盖证明。当 vLLM 全局 top-k 提供商包含零概率条目或覆盖整个词汇表时，它可以证明这一点。如果没有此类证据的饱和有限头部即使其概率质量接近 1 也会使用近似值；没有收据的旧记录也是如此</p></li>
+<li><p>当结合 top-k 和 top-p 时，vLLM 首先应用 top-k，然后在剩余归一化分布内应用 top-p。截断冲突可能会扩大实际支持范围超过配置的 top-k 值</p></li>
 </ul>
 <p><strong>理论：</strong>见 <a class="reference external" href="https://arxiv.org/abs/2609.20807">Marek &amp; Ryabinin, 2026</a>。</p>
 <p><strong>额外要求：</strong></p>
 <ul>
 <li><p>设置 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.calculate_log_probs:</span> <span class="pre">true</span></code> 和 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.topk_log_probs:</span> <span class="pre">128</span></code>（仅 vLLM rollout；<code class="docutils literal notranslate"><span class="pre">k=128</span></code> 与论文一致，<code class="docutils literal notranslate"><span class="pre">k=32</span></code> 也一致）</p></li>
-<li><p>设置 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.temperature</span></code> &gt; 0、<code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.top_p:</span> <span class="pre">1.0</span></code>、<code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.top_k:</span> <span class="pre">-1</span></code></p></li>
+<li><p>设置 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.temperature</span></code> &gt; 0 并独立选择采样参数，与记录预算无关。验证和贪婪奖励基线请求不记录头部</p></li>
 <li><p>设置 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.policy_loss.loss_mode:</span> <span class="pre">bypass_mode</span></code>，并将 <code class="docutils literal notranslate"><span class="pre">bypass_mode</span></code>、<code class="docutils literal notranslate"><span class="pre">loss_type</span></code>、<code class="docutils literal notranslate"><span class="pre">rollout_is</span></code>、<code class="docutils literal notranslate"><span class="pre">rollout_is_threshold</span></code>、<code class="docutils literal notranslate"><span class="pre">score_centering</span></code> 从 <code class="docutils literal notranslate"><span class="pre">algorithm.rollout_correction</span></code> 同步设置到 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.policy_loss.rollout_correction</span></code>：</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">actor_rollout_ref</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">actor</span><span class="p">:</span>
@@ -1095,11 +1107,12 @@
 </pre></div>
 </div>
 </li>
-<li><p>设置 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.use_fused_kernels:</span> <span class="pre">false</span></code>（不兼容融合内核）</p></li>
-<li><p>仅支持带 FSDP actor 的 v1 训练器（<code class="docutils literal notranslate"><span class="pre">trainer.use_v1:</span> <span class="pre">true</span></code>）；仅支持单轮 agent loop</p></li>
-<li><p>内存：主控进程中，每个填充后的提示词及回复位置占 <code class="docutils literal notranslate"><span class="pre">8k</span></code> 字节（<code class="docutils literal notranslate"><span class="pre">k=128</span></code>：每位置 1 KB）</p></li>
+<li><p>融合内核是可选的。Megatron 分数中心化支持 CUDA（NVIDIA 的并行计算平台） 上的 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.use_fused_kernels:</span> <span class="pre">true</span></code>，将 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.fused_kernel_options.impl_backend</span></code> 设置为 <code class="docutils literal notranslate"><span class="pre">triton</span></code> 或 <code class="docutils literal notranslate"><span class="pre">tilelang</span></code>；对于无法返回记录 top-k 标签的概率的融合后端使用 <code class="docutils literal notranslate"><span class="pre">false</span></code></p></li>
+<li><p>支持 Megatron 静态 <code class="docutils literal notranslate"><span class="pre">pad_to_length</span></code>。采样器头部和路由器重放张量与学生行使用相同的桶填充方式。动态上下文并行性仍不支持</p></li>
+<li><p>FSDP 或 Megatron 行为者；单轮代理循环。在 Megatron 张量并行模式下，头部概率在词汇表并行碎片上归一化</p></li>
+<li><p>头部负载：每个填充的提示+响应位置在驱动器上占用 <code class="docutils literal notranslate"><span class="pre">8k</span></code> 字节（<code class="docutils literal notranslate"><span class="pre">k=128</span></code>：每个位置 1 KB），加上一个布尔完整性收据</p></li>
 <li><p>训练器以每块 4096 个位置评估头部对数概率，fp32 工作区约为 <code class="docutils literal notranslate"><span class="pre">4096</span> <span class="pre">×</span> <span class="pre">vocab</span> <span class="pre">×</span> <span class="pre">4</span></code> 字节</p></li>
-<li><p>指标：<code class="docutils literal notranslate"><span class="pre">actor/sc_correction</span></code>、<code class="docutils literal notranslate"><span class="pre">actor/sc_sampler_head_mass</span></code>、<code class="docutils literal notranslate"><span class="pre">actor/sc_train_head_mass</span></code></p></li>
+<li><p>指标：<code class="docutils literal notranslate"><span class="pre">actor/sc_correction</span></code>，<code class="docutils literal notranslate"><span class="pre">actor/sc_sampler_head_mass</span></code>，<code class="docutils literal notranslate"><span class="pre">actor/sc_train_head_mass</span></code>，<code class="docutils literal notranslate"><span class="pre">actor/sc_support_aligned</span></code>，<code class="docutils literal notranslate"><span class="pre">actor/sc_sampler_tail_mass</span></code>，<code class="docutils literal notranslate"><span class="pre">actor/sc_support_unknown</span></code>。<code class="docutils literal notranslate"><span class="pre">sc_support_aligned</span></code> 报告响应标记中经过验证的支持对齐的比例； <code class="docutils literal notranslate"><span class="pre">sc_sampler_tail_mass</span></code> 测量超出记录头部的概率。<code class="docutils literal notranslate"><span class="pre">sc_support_unknown</span></code> 报告近似行的头质量接近 1 但没有覆盖证明。训练器头质量是经过对齐行的实际支持全词汇表的质量，以及对于近似行则是记录的头部质量。头质量接近 1 单独来看并不是完整性测试</p></li>
 </ul>
 </section>
 </section>
@@ -1380,6 +1393,7 @@
 <li><p><strong>诊断指标</strong>：KL divergence（KL 散度）、困惑度差异（衡量异策略差距）</p></li>
 <li><p><strong>校正统计</strong>：IS 权重、拒绝率（衡量所应用的校正）</p></li>
 </ul>
+<p>计算跨序列的均值、标准差、极值以及逐序列数值所占比例时，只统计 <code class="docutils literal notranslate"><span class="pre">response_mask</span></code> 中至少有一个有效 token 的序列。拒绝采样指标也使用这一规则。没有有效 token 的行（例如为固定微批次形状而添加的填充行）不会改变这些统计值。</p>
 <section id="core-is-weight-metrics">
 <h4><strong>核心 IS 权重指标</strong><a class="headerlink" href="#core-is-weight-metrics" title="Link to this heading"></a></h4>
 <ul class="simple">

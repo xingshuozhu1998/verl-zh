@@ -24,8 +24,8 @@
     <script src="../_static/js/versions.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="V1 Async Trainer" href="v1_async_trainer.html" />
-    <link rel="prev" title="Recipe: One Step Off Policy Async Trainer" href="one_step_off.html" /> 
+    <link rel="next" title="Sharded NIXL Weight Sync" href="sharded_nixl_weight_sync.html" />
+    <link rel="prev" title="One-step-off training" href="one_step_off.html" /> 
 <script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/advance/delta_weight_sync.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../chinese-font.css"><script defer src="../offline.js"></script></head>
 
 <body class="wy-body-for-nav"> 
@@ -77,7 +77,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
@@ -103,7 +103,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
@@ -129,11 +129,12 @@
 <li class="toctree-l1"><a class="reference internal" href="fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
 <li class="toctree-l1"><a class="reference internal" href="megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="one_step_off.html">一步训练</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Delta Weight Sync（增量权重同步）</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#motivation">动机</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#wire-contract-what-a-rank-sends-to-rank-0">传输约定：各 rank 向 rank 0 发送什么</a></li>
@@ -147,15 +148,20 @@
 <li class="toctree-l2"><a class="reference internal" href="#roadmap">路线图</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fully_async.html">完全异步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
-<li class="toctree-l1"><a class="reference internal" href="dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dynamic_schedule.html">动态资源调度</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">低精度</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/qat.html">低精度采样与量化感知训练</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
 <ul>
@@ -169,7 +175,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
-<li class="toctree-l1"><a class="reference internal" href="skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skip_manager.html">SkipManager：缓存和重放展开</a></li>
 <li class="toctree-l1"><a class="reference internal" href="agent_loop.html">Agent Loop（智能体运行循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="reward_loop.html">Reward Loop（奖励计算循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
@@ -234,7 +241,7 @@
              
   <section class="tex2jax_ignore mathjax_ignore" id="delta-weight-sync">
 <h1>Delta Weight Sync（增量权重同步）<a class="headerlink" href="#delta-weight-sync" title="Link to this heading"></a></h1>
-<p>最后更新：08/23/2026。</p>
+<p>最后更新于 2026 年 8 月 23 日。</p>
 <section id="motivation">
 <h2>动机<a class="headerlink" href="#motivation" title="Link to this heading"></a></h2>
 <p>在解耦部署中（<code class="docutils literal notranslate"><span class="pre">hybrid_engine=False</span></code>），训练器每步结束后都必须向 rollout（策略采样生成）引擎广播更新后的权重。默认采用完整权重广播，其成本随模型规模增长。由于 RL（强化学习）更新高度稀疏，在典型学习率下，超过 99% 的 BF16（16 位脑浮点数）权重字节在相邻步骤间保持不变，因此可以仅广播变化的参数（<em>delta（增量）</em>），将权重同步流量降至稀疏比例，同时保持无损（逐位精确；接收端会验证每次发送的校验和）。</p>
@@ -263,7 +270,7 @@
 <li><p><strong>差分（由后端负责）</strong>：默认策略（<code class="docutils literal notranslate"><span class="pre">BaseEngine.get_per_tensor_param_delta_shard</span></code>，通过 <code class="docutils literal notranslate"><span class="pre">verl.workers.engine.utils.hf_delta_export</span></code> 提供，因此实现分片导出的后端自动获得该能力）将各 rank <strong>自己的分片</strong>与其锁页 CPU（中央处理器）快照逐字节比较，快照在每次导出时更新（任何 rank 都不持有完整模型快照）。比较逐位精确（使用整数视图判断不等），因此重建天然无损，没有阈值，也没有漂移。若后端已保留前一步的权重（例如 Decoupled PPO（解耦的近端策略优化）），可以改用该检查点作为差分基准，省去专用快照。</p></li>
 <li><p><strong>稀疏收集与编码</strong>：仅将发生变化的 <code class="docutils literal notranslate"><span class="pre">(position,</span> <span class="pre">value)</span></code> 对收集到 rank 0（批量、变长），转换成完整张量坐标，并打包为共享 <code class="docutils literal notranslate"><span class="pre">(positions,</span> <span class="pre">values)</span></code> 载荷及逐参数清单（<code class="docutils literal notranslate"><span class="pre">indices</span></code> 编码：int32 绝对位置）。</p></li>
 <li><p><strong>传输</strong>：稀疏载荷通过已有的 NCCL（GPU（图形处理器） 集合通信库）集合通信组，按桶大小分批广播（流式发送：每批生成后立即发送并释放，因此发送端内存峰值保持约 2 个桶，与模型规模无关）。</p></li>
-<li><p><strong>应用</strong>：每个 rollout worker（工作进程）通过同 GPU（图形处理器）IPC（进程间通信）转发本地副本。SGLang（大模型推理与服务框架）使用通过原生 <code class="docutils literal notranslate"><span class="pre">--custom-weight-loader</span></code> 钩子注册的 VERL 加载器，无需修改 SGLang。vLLM（大模型推理引擎）使用 VERL 的 <code class="docutils literal notranslate"><span class="pre">WeightTransferEngine</span></code> 适配器和 vLLM 检查点修改 API（应用编程接口）。原生模型加载器仍负责检查点名称、打包参数和 TP 切片。两条路径都验证校验和并更新运行中的权重，不保留完整的 rollout 模型副本。</p></li>
+<li><p><strong>应用</strong>：使用SGLang（大模型推理与服务框架），每个展开工作进程将本地副本通过同一GPU IPC转发给注册的VERL加载器，该加载器通过默认 <code class="docutils literal notranslate"><span class="pre">--custom-weight-loader</span></code> 挂钩（无需SGLang补丁），验证校验和并更新实时权重而无需保留完整的展开模型副本。对于vLLM（大模型推理引擎），请使用 <code class="docutils literal notranslate"><span class="pre">checkpoint_engine.backend=vllm_sparse_nccl</span></code>，它直接从训练者广播稀疏补丁到vLLM的原生 <code class="docutils literal notranslate"><span class="pre">SparseNCCLWeightTransferEngine</span></code> 而不需要通过展开侧IPC跳转或自定义vLLM适配器。</p></li>
 <li><p><strong>初始化</strong>：首次同步是显式的<strong>稠密</strong>传输：原始权重通过相同的分桶传输格式流式发送，不附带位置（仅发送数值），同时逐步填充训练器侧快照。因此，使用占位初始化的 rollout 可以获得正确基准，无需承担稀疏编码开销。后续同步采用稀疏形式。</p></li>
 </ul>
 </section>
@@ -396,8 +403,11 @@
 </section>
 <section id="usage">
 <h2>使用方法<a class="headerlink" href="#usage" title="Link to this heading"></a></h2>
-<p>可运行示例为 <code class="docutils literal notranslate"><span class="pre">verl/experimental/one_step_off_policy/shell/grpo_0.6b_gsm8k_fsdp2_sglang_delta_sharded_2_6.sh</span></code>，即使用 <code class="docutils literal notranslate"><span class="pre">backend=delta_sharded</span></code> 的 SGLang 2+6 解耦 GRPO 实践方案。</p>
-<p>当前范围是解耦（<code class="docutils literal notranslate"><span class="pre">hybrid_engine=False</span></code>）的 BF16 rollout。生产端支持 FSDP1、FSDP2 和 TorchTitan 训练引擎，rollout 消费端可使用 SGLang 或 vLLM。vLLM 路径需要 CUDA（GPU 并行计算平台）IPC、<code class="docutils literal notranslate"><span class="pre">data_parallel_size=1</span></code>、<code class="docutils literal notranslate"><span class="pre">pipeline_parallel_size=1</span></code>、非量化模型，以及 vLLM 的检查点修改 API。稀疏更新要求模型加载器在运行时最后执行的写入是浮点 <code class="docutils literal notranslate"><span class="pre">copy_</span></code>，且源与目标形状相同。vLLM 路径不支持 <code class="docutils literal notranslate"><span class="pre">verify_every</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>、PD disaggregation（预填充与解码分离）、推测解码或 EPLB（专家并行负载均衡）。vLLM 的 MoE delta 更新需要 Triton（GPU 内核编程与编译框架）后端。选择其他 rollout 引擎会在 worker 启动时抛出 <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code>。</p>
+<p>该<a class="reference external" href="https://github.com/verl-project/verl-recipe/tree/main/one_step_off_policy/shell/grpo_0.6b_gsm8k_fsdp2_sglang_delta_sharded_2_6.sh">SGLang 2+6 disaggregated GRPO example</a>
+使用了<code class="docutils literal notranslate"><span class="pre">backend=delta_sharded</span></code>并固定在verl v0.9.1版本。<a class="reference external" href="https://github.com/verl-project/verl-recipe/tree/main/one_step_off_policy/README.md#required-verl-version">recipe setup</a>
+并从固定版本的verl检出目录中运行，具体配置为<code class="docutils literal notranslate"><span class="pre">recipe/</span></code>.</p>
+<p>当前范围是分拆的 (<code class="docutils literal notranslate"><span class="pre">hybrid_engine=False</span></code>) BF16 部署。生产者方面支持 FSDP1、FSDP2 和 TorchTitan 训练引擎。
+<code class="docutils literal notranslate"><span class="pre">checkpoint_engine.backend=delta_sharded</span></code> 目标为 SGLang；对于 vLLM，请使用 <code class="docutils literal notranslate"><span class="pre">checkpoint_engine.backend=vllm_sparse_nccl</span></code>（vLLM 的原生 <code class="docutils literal notranslate"><span class="pre">sparse_nccl</span></code> 重量转移后端，同时包括 <code class="docutils literal notranslate"><span class="pre">vllm_ipc</span></code>、<code class="docutils literal notranslate"><span class="pre">vllm_nccl</span></code>、<code class="docutils literal notranslate"><span class="pre">vllm_sharded_rdt</span></code> 和 <code class="docutils literal notranslate"><span class="pre">vllm_nccl_m2n</span></code>）。选择任何其他部署引擎与 <code class="docutils literal notranslate"><span class="pre">delta_sharded</span></code> 一起会导致在工作启动时出现 <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code>。</p>
 </section>
 <section id="roadmap">
 <h2>路线图<a class="headerlink" href="#roadmap" title="Link to this heading"></a></h2>
@@ -413,8 +423,8 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="one_step_off.html" class="btn btn-neutral float-left" title="Recipe: One Step Off Policy Async Trainer" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="v1_async_trainer.html" class="btn btn-neutral float-right" title="V1 Async Trainer" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="one_step_off.html" class="btn btn-neutral float-left" title="One-step-off training" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="sharded_nixl_weight_sync.html" class="btn btn-neutral float-right" title="Sharded NIXL Weight Sync" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

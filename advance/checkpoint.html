@@ -25,7 +25,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="RoPE Scaling override" href="rope.html" />
-    <link rel="prev" title="NVFP4 QAT (Quantization-Aware Training) in verl" href="../low_precision/nvfp4_qat.html" /> 
+    <link rel="prev" title="Low-Precision Rollout and Quantization-Aware Training" href="../low_precision/qat.html" /> 
 <script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/advance/checkpoint.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../chinese-font.css"><script defer src="../offline.js"></script></head>
 
 <body class="wy-body-for-nav"> 
@@ -77,7 +77,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
@@ -103,7 +103,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
@@ -129,21 +129,27 @@
 <li class="toctree-l1"><a class="reference internal" href="fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
 <li class="toctree-l1"><a class="reference internal" href="megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="one_step_off.html">一步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fully_async.html">完全异步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
-<li class="toctree-l1"><a class="reference internal" href="dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dynamic_schedule.html">动态资源调度</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">低精度</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/qat.html">低精度采样与量化感知训练</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
 <ul class="current">
@@ -169,7 +175,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
-<li class="toctree-l1"><a class="reference internal" href="skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skip_manager.html">SkipManager：缓存和重放展开</a></li>
 <li class="toctree-l1"><a class="reference internal" href="agent_loop.html">Agent Loop（智能体运行循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="reward_loop.html">Reward Loop（奖励计算循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
@@ -234,7 +241,7 @@
              
   <section id="using-checkpoints-to-support-fault-tolerance-training">
 <span id="checkpoint-page"></span><h1>使用 Checkpoint（检查点）支持容错训练<a class="headerlink" href="#using-checkpoints-to-support-fault-tolerance-training" title="Link to this heading"></a></h1>
-<p>最后更新：08/24/2026。</p>
+<p>最后更新于 2026 年 8 月 24 日。</p>
 <p>整个 RLHF（基于人类反馈的强化学习）训练过程中可能出现训练错误或机器故障，因此建议启用检查点，以尽量减少损失。</p>
 <p>API（应用编程接口）已在 <a class="reference internal" href="../examples/config.html#config-explain-page"><span class="std std-ref">配置说明</span></a> 中列出，此处不再重复。不过，还有一些技术细节需要说明。</p>
 <p><code class="docutils literal notranslate"><span class="pre">checkpoint.save_contents</span></code> / <code class="docutils literal notranslate"><span class="pre">checkpoint.load_contents</span></code> 字段接受 <code class="docutils literal notranslate"><span class="pre">model</span></code>、<code class="docutils literal notranslate"><span class="pre">optimizer</span></code>、<code class="docutils literal notranslate"><span class="pre">extra</span></code> 和 <code class="docutils literal notranslate"><span class="pre">hf_model</span></code> 的任意组合。FSDP（完全分片数据并行）和 Megatron（大规模模型训练框架）的语义一致：</p>
@@ -250,7 +257,7 @@
 </div>
 <section id="checkpoint-callback">
 <h2>检查点回调<a class="headerlink" href="#checkpoint-callback" title="Link to this heading"></a></h2>
-<p>将 <code class="docutils literal notranslate"><span class="pre">trainer.checkpoint_callback_class</span></code> 设置为 <code class="docutils literal notranslate"><span class="pre">verl.trainer.ppo.checkpoint_callback.CheckpointCallback</span></code> 子类的完整限定类名，即可在每次训练器保存检查点后（v1 训练器，<code class="docutils literal notranslate"><span class="pre">trainer.use_v1=true</span></code>）运行自定义代码，例如上传检查点到对象存储、登记到模型注册中心，或触发评估。此接口对应 <code class="docutils literal notranslate"><span class="pre">on_save</span></code> 事件，来自 HuggingFace 的 <code class="docutils literal notranslate"><span class="pre">transformers</span></code> <code class="docutils literal notranslate"><span class="pre">TrainerCallback</span></code>：</p>
+<p>将 <code class="docutils literal notranslate"><span class="pre">trainer.checkpoint_callback_class</span></code> 设为 <code class="docutils literal notranslate"><span class="pre">verl.trainer.ppo.checkpoint_callback.CheckpointCallback</span></code> 子类的完整限定类名，即可在训练器每次保存检查点后执行自定义代码，例如上传检查点到对象存储、在模型注册表中登记，或触发评估。该接口对应 HuggingFace 的 <code class="docutils literal notranslate"><span class="pre">on_save</span></code> 事件，所属模块为 <code class="docutils literal notranslate"><span class="pre">transformers</span></code>，回调类为 <code class="docutils literal notranslate"><span class="pre">TrainerCallback</span></code>：</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">trainer</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">checkpoint_callback_class</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my_pkg.callbacks.MyCheckpointCallback</span>
 </pre></div>
@@ -432,15 +439,17 @@
 <h2>将 FSDP 和 Megatron 检查点转换为 HuggingFace 格式模型<a class="headerlink" href="#convert-fsdp-and-megatron-checkpoints-to-huggingface-format-model" title="Link to this heading"></a></h2>
 <p>我们提供了将 FSDP 和 Megatron 检查点转换为 HuggingFace 格式模型的工具，位于 <code class="docutils literal notranslate"><span class="pre">verl/model_merger</span></code>。对于检查点中不包含 fsdp_config.json 的旧版 verl，可使用位于 <code class="docutils literal notranslate"><span class="pre">verl/scripts/legacy_model_merger.py</span></code> 的旧版模型合并工具。</p>
 <p>脚本支持两个主要子命令：<cite>merge</cite>（转换并保存检查点）和 <cite>test</cite>（与参考模型对比，验证合并后的检查点）。<cite>merge</cite> 子命令的参数如下：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>usage:<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>verl.model_merger<span class="w"> </span>merge<span class="w"> </span><span class="o">[</span>-h<span class="o">]</span><span class="w"> </span>--backend<span class="w"> </span><span class="o">{</span>fsdp,megatron<span class="o">}</span><span class="w"> </span><span class="o">[</span>--local_dir<span class="w"> </span>LOCAL_DIR<span class="o">]</span><span class="w"> </span><span class="o">[</span>--tie-word-embedding<span class="o">]</span><span class="w"> </span><span class="o">[</span>--is-value-model<span class="o">]</span><span class="w"> </span><span class="o">[</span>--use_cpu_initialization<span class="o">]</span><span class="w"> </span><span class="o">[</span>--target_dir<span class="w"> </span>TARGET_DIR<span class="o">]</span>
-<span class="w">                     </span><span class="o">[</span>--hf_upload_path<span class="w"> </span>HF_UPLOAD_PATH<span class="o">]</span><span class="w"> </span><span class="o">[</span>--private<span class="o">]</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>usage:<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>verl.model_merger<span class="w"> </span>merge<span class="w"> </span><span class="o">[</span>-h<span class="o">]</span><span class="w"> </span>--backend<span class="w"> </span><span class="o">{</span>fsdp,megatron,veomni<span class="o">}</span><span class="w"> </span><span class="o">[</span>--local_dir<span class="w"> </span>LOCAL_DIR<span class="o">]</span><span class="w"> </span><span class="o">[</span>--base_model_path<span class="w"> </span>BASE_MODEL_PATH<span class="o">]</span><span class="w"> </span><span class="o">[</span>--tie-word-embedding<span class="o">]</span><span class="w"> </span><span class="o">[</span>--is-value-model<span class="o">]</span>
+<span class="w">                     </span><span class="o">[</span>--use_cpu_initialization<span class="o">]</span><span class="w"> </span><span class="o">[</span>--target_dir<span class="w"> </span>TARGET_DIR<span class="o">]</span><span class="w"> </span><span class="o">[</span>--hf_upload_path<span class="w"> </span>HF_UPLOAD_PATH<span class="o">]</span><span class="w"> </span><span class="o">[</span>--private<span class="o">]</span>
 
 options:
 -h,<span class="w"> </span>--help<span class="w">            </span>show<span class="w"> </span>this<span class="w"> </span><span class="nb">help</span><span class="w"> </span>message<span class="w"> </span>and<span class="w"> </span><span class="nb">exit</span>
---backend<span class="w"> </span><span class="o">{</span>fsdp,megatron<span class="o">}</span>
+--backend<span class="w"> </span><span class="o">{</span>fsdp,megatron,veomni<span class="o">}</span>
 <span class="w">                        </span>The<span class="w"> </span>backend<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>model
 --local_dir<span class="w"> </span>LOCAL_DIR
 <span class="w">                        </span>Path<span class="w"> </span>to<span class="w"> </span>the<span class="w"> </span>saved<span class="w"> </span>model<span class="w"> </span>checkpoints
+--base_model_path<span class="w"> </span>BASE_MODEL_PATH
+<span class="w">                        </span>Path<span class="w"> </span>to<span class="w"> </span>the<span class="w"> </span>HuggingFace<span class="w"> </span>model<span class="w"> </span>the<span class="w"> </span>training<span class="w"> </span>started<span class="w"> </span>from.<span class="w"> </span>Required<span class="w"> </span>by<span class="w"> </span>the<span class="w"> </span>veomni<span class="w"> </span>backend<span class="w"> </span><span class="k">for</span><span class="w"> </span>models<span class="w"> </span>exported<span class="w"> </span><span class="k">in</span><span class="w"> </span>their<span class="w"> </span>original<span class="w"> </span>quantized<span class="w"> </span>layout<span class="w"> </span><span class="o">(</span>DeepSeek-V4<span class="o">)</span>.
 --tie-word-embedding<span class="w">  </span>Whether<span class="w"> </span>to<span class="w"> </span>tie<span class="w"> </span>word<span class="w"> </span>embedding<span class="w"> </span>weights<span class="w"> </span><span class="o">(</span>currently<span class="w"> </span>only<span class="w"> </span>Megatron<span class="w"> </span>supported<span class="o">)</span>
 --is-value-model<span class="w">      </span>Whether<span class="w"> </span>the<span class="w"> </span>model<span class="w"> </span>is<span class="w"> </span>a<span class="w"> </span>value<span class="w"> </span>model<span class="w"> </span><span class="o">(</span>currently<span class="w"> </span>only<span class="w"> </span>Megatron<span class="w"> </span>supported<span class="o">)</span>
 --use_cpu_initialization
@@ -475,21 +484,48 @@ options:
 <span class="w">    </span>--target_dir<span class="w"> </span>/path/to/merged_hf_model
 </pre></div>
 </div>
+<p>VeOmni 检查点合并的示例用法：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>verl.model_merger<span class="w"> </span>merge<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--backend<span class="w"> </span>veomni<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--local_dir<span class="w"> </span>checkpoints/<span class="si">${</span><span class="nv">project_name</span><span class="si">}</span>/<span class="si">${</span><span class="nv">exp_name</span><span class="si">}</span>/global_step_10/actor<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--base_model_path<span class="w"> </span>/path/to/DeepSeek-V4-Flash<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--target_dir<span class="w"> </span>/path/to/merged_hf_model
+</pre></div>
+</div>
+<p>VeOmni 合并器还会重新组装专家并行碎片（路由在 <code class="docutils literal notranslate"><span class="pre">ep_fsdp</span></code> 网格上的专家）。它从内存映射的rank文件中流式传输张量，因此主机内存无需持有整个检查点。权重通过模型的 VeOmni 检查点张量转换器导出，这是与展开权重同步相同的路径，所以合并器没有特定于模型的逻辑。定义了 <code class="docutils literal notranslate"><span class="pre">export_weights</span></code> 的模型（例如 DeepSeek-V4，重新量化为 <code class="docutils literal notranslate"><span class="pre">--base_model_path</span></code> 的 FP8/FP4 布局）需要 <code class="docutils literal notranslate"><span class="pre">--base_model_path</span></code>；未训练的张量（例如 MTP 层）和非权重文件随后从基础模型复制，因此输出可以像基础模型一样由 vLLM（大模型推理引擎） 提供服务。DeepSeek-V4 导出需要 SM90+ GPU（图形处理器） 进行量化。其他模型以 bf16 格式导出为 HuggingFace 格式。</p>
 </section>
 <section id="megatron-merger-details">
 <h2>Megatron 合并工具详解<a class="headerlink" href="#megatron-merger-details" title="Link to this heading"></a></h2>
-<p>当前解码器层的实现使用 <code class="docutils literal notranslate"><span class="pre">nn.ModuleList</span></code> 存储各层，因此每个 PP（流水线并行）rank 和 VPP（虚拟流水线并行）rank 上模型层的索引都从 0 开始。</p>
-<p>有 3 种方式可以修正此行为：</p>
-<ol class="arabic simple">
-<li><p>修改解码器层的 state_dict（状态字典），为各层索引加上 <code class="docutils literal notranslate"><span class="pre">offset</span></code>，从而重写 <code class="docutils literal notranslate"><span class="pre">nn.ModuleList</span></code> 的实现。</p></li>
-<li><p>保存检查点时修改层索引，加载检查点时恢复。</p></li>
-<li><p>检查点合并工具完成此工作，计算实际的 <code class="docutils literal notranslate"><span class="pre">offset</span></code>，仅依据 <code class="docutils literal notranslate"><span class="pre">state_dict</span></code>，这种方式稍复杂。</p></li>
-</ol>
-<p>当前实现采用方案 2。</p>
+<p>Megatron 合并器使用 Megatron-Bridge 构建模型并将它们的权重映射。安装用于训练所需的相同 Megatron-Core/Bridge 环境，并使用支持该模型架构的 Bridge 版本。这包括当其 Bridge 实现支持完整 HF 导出时的视觉语言模型。</p>
+<p>合并器以 <code class="docutils literal notranslate"><span class="pre">model/dist_ckpt</span></code> 中的权重和 <code class="docutils literal notranslate"><span class="pre">model/huggingface</span></code> 中的 HF 产物读取 v2 检查点。训练检查点和 <code class="docutils literal notranslate"><span class="pre">scripts/converter_hf_to_mcore.py</span></code> 均使用此布局。合并器仅接受 v2 格式。在合并旧版 Megatron 训练检查点之前，将其迁移到 v2：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts/migrate_megatron_checkpoint_layout.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--checkpoint<span class="w"> </span>/path/to/legacy_checkpoint
+</pre></div>
+</div>
+<p>所有rank都参与转换。在 <code class="docutils literal notranslate"><span class="pre">torchrun</span></code> 下，合并器使用管道并行性来分布模型；MCore 加载并重新分片存储的权重。Bridge 拥有参数映射，包括 QKV、MoE（混合专家模型） 专家和视觉权重。输出包括 HF 权重、配置、分词器和处理器产物。</p>
+<p>要将检查点与参考 HF 模型进行比较，包括拆分的safetensors：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>torchrun<span class="w"> </span>--standalone<span class="w"> </span>--nproc_per_node<span class="o">=</span><span class="m">4</span><span class="w"> </span>-m<span class="w"> </span>verl.model_merger<span class="w"> </span><span class="nb">test</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--backend<span class="w"> </span>megatron<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--local_dir<span class="w"> </span>/path/to/mcore_checkpoint<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--test_hf_dir<span class="w"> </span>/path/to/reference_hf_model
+</pre></div>
+</div>
 </section>
 <section id="huggingface-to-megatron-distcheckpoint-details">
 <h2>HuggingFace 到 Megatron DistCheckpoint（分布式检查点）的详细说明<a class="headerlink" href="#huggingface-to-megatron-distcheckpoint-details" title="Link to this heading"></a></h2>
-<p>通过 <code class="docutils literal notranslate"><span class="pre">megatron-bridge</span></code>，可以在训练过程中直接将 mcore 模型保存为 huggingface 格式，无需转换为 Megatron 分布式检查点格式。</p>
+<p>训练引擎可以直接通过 Megatron-Bridge 载入 HF 权重，因此初始转换是可选的。对于需要 MCore 分布式权重的工作流，转换器使用 Bridge 载入 HF 权重并以 verl 的 v2 目录布局保存一个仅模型的检查点。</p>
+<p>转换器接受 <code class="docutils literal notranslate"><span class="pre">--tp_size</span></code>、<code class="docutils literal notranslate"><span class="pre">--pp_size</span></code>、<code class="docutils literal notranslate"><span class="pre">--ep_size</span></code> 和 <code class="docutils literal notranslate"><span class="pre">--etp_size</span></code>。所有四个默认值为 1。当 PP（流水线并行） 为 1 时，它被推断为 <code class="docutils literal notranslate"><span class="pre">WORLD_SIZE</span> <span class="pre">//</span> <span class="pre">lcm(TP,</span> <span class="pre">ETP</span> <span class="pre">*</span> <span class="pre">EP)</span></code>。总进程数必须同时可被 <code class="docutils literal notranslate"><span class="pre">TP</span> <span class="pre">*</span> <span class="pre">PP</span></code> 和 <code class="docutils literal notranslate"><span class="pre">ETP</span> <span class="pre">*</span> <span class="pre">EP</span> <span class="pre">*</span> <span class="pre">PP</span></code> 整除。转换期间禁用虚拟管道并行性。</p>
+<p>例如，在 8 块 GPU 上将具有 TP2/PP2/EP4/ETP1 的 MoE 模型进行转换：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>torchrun<span class="w"> </span>--standalone<span class="w"> </span>--nproc_per_node<span class="o">=</span><span class="m">8</span><span class="w"> </span>scripts/converter_hf_to_mcore.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--hf_model_path<span class="w"> </span>Qwen/Qwen3-30B-A3B<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output_path<span class="w"> </span>/path/to/mcore_checkpoint<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--tp_size<span class="w"> </span><span class="m">2</span><span class="w"> </span>--pp_size<span class="w"> </span><span class="m">2</span><span class="w"> </span>--ep_size<span class="w"> </span><span class="m">4</span><span class="w"> </span>--etp_size<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--test
+</pre></div>
+</div>
+<p>转换器使用 BF16。<code class="docutils literal notranslate"><span class="pre">--test</span></code> 加载保存的检查点，并与通过 Bridge 载入的 HF 模型比较每个参数。它还可以验证现有转换输出而不覆盖它。</p>
+<p>输出包含分布式模型状态的 <code class="docutils literal notranslate"><span class="pre">model/dist_ckpt</span></code> 和配置、分词器和处理器 artefact 的 <code class="docutils literal notranslate"><span class="pre">model/huggingface</span></code>。将输出根传递给合并器的 <code class="docutils literal notranslate"><span class="pre">--local_dir</span></code>。对于引擎初始化，请设置 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.dist_checkpointing_path</span></code> 为 <code class="docutils literal notranslate"><span class="pre">/path/to/mcore_checkpoint/model/dist_ckpt</span></code> 并启用 <code class="docutils literal notranslate"><span class="pre">use_dist_checkpointing</span></code>。转换后的检查点包含模型权重，但不包括优化器状态或训练进度。</p>
+<p>这两个工具都保留了 <code class="docutils literal notranslate"><span class="pre">--use_cpu_initialization</span></code> 来减少 GPU 上的模型分配；在进行转换集体操作时仍需一个分布式加速器环境。</p>
 <div class="admonition note">
 <p class="admonition-title">说明</p>
 <p>Megatron 提供多种优化器检查点格式，由以下选项控制：</p>
@@ -501,7 +537,7 @@ options:
 </ul>
 </li>
 <li><p><code class="docutils literal notranslate"><span class="pre">distrib_optim_fully_reshardable_mem_efficient</span></code>:</p>
-<p>使用 fully-reshardable 格式时，启用此选项会将通信从 NCCL（GPU（图形处理器） 集合通信库）切换到 Gloo（分布式通信库），以减少 CUDA（GPU 并行计算平台）显存使用，但会牺牲性能。</p>
+<p>使用 fully-reshardable 格式时，启用此选项会将通信从 NCCL（GPU 集合通信库）切换到 Gloo（分布式通信库），以减少 CUDA（GPU 并行计算平台）显存使用，但会牺牲性能。</p>
 </li>
 </ul>
 </div>
@@ -517,7 +553,7 @@ options:
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../low_precision/nvfp4_qat.html" class="btn btn-neutral float-left" title="NVFP4 QAT (Quantization-Aware Training) in verl" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../low_precision/qat.html" class="btn btn-neutral float-left" title="Low-Precision Rollout and Quantization-Aware Training" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="rope.html" class="btn btn-neutral float-right" title="RoPE Scaling override" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

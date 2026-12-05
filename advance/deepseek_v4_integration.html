@@ -24,7 +24,7 @@
     <script src="../_static/js/versions.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Experimental Megatron Agent Compose preview" href="megatron_lite_backend.html" />
+    <link rel="next" title="Zero-mismatch RL on DeepSeek-V4 &amp; DeepSeek-V4.1 with RL-Kernel" href="rl_kernel_zero_mismatch.html" />
     <link rel="prev" title="Add models with the Megatron-LM backend" href="megatron_extension.html" /> 
 <script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/advance/deepseek_v4_integration.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../chinese-font.css"><script defer src="../offline.js"></script></head>
 
@@ -77,7 +77,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
@@ -103,7 +103,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
@@ -133,23 +133,30 @@
 <li class="toctree-l2"><a class="reference internal" href="#replaying-expert-routes">重放专家路由</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#model-and-kernel-compatibility">模型与内核兼容性</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#verification">验证</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#running-deepseek-v4-pro-at-scale">大规模运行 DeepSeek-V4-Pro</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
 <li class="toctree-l1"><a class="reference internal" href="megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="one_step_off.html">一步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fully_async.html">完全异步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
-<li class="toctree-l1"><a class="reference internal" href="dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dynamic_schedule.html">动态资源调度</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">低精度</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/qat.html">低精度采样与量化感知训练</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
 <ul>
@@ -163,7 +170,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
-<li class="toctree-l1"><a class="reference internal" href="skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skip_manager.html">SkipManager：缓存和重放展开</a></li>
 <li class="toctree-l1"><a class="reference internal" href="agent_loop.html">Agent Loop（智能体运行循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="reward_loop.html">Reward Loop（奖励计算循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
@@ -228,7 +236,7 @@
              
   <section id="adding-deepseek-v4-support">
 <h1>添加 DeepSeek V4（大语言模型）支持<a class="headerlink" href="#adding-deepseek-v4-support" title="Link to this heading"></a></h1>
-<p>最后更新：07/12/2026。</p>
+<p>最后更新于 2026 年 11 月 4 日。</p>
 <p>本指南介绍 DeepSeek-V4-Flash 与 Megatron（大规模模型训练框架）actor（策略模型）及 vLLM（大模型推理引擎）rollout（策略采样生成）模型的集成。模型专属工作主要集中在两个边界：</p>
 <ul class="simple">
 <li><p>从 Megatron 向 vLLM 同步量化权重；以及</p></li>
@@ -253,7 +261,7 @@
 <li><p>最后一个桶加载完毕后，再一次性重建 MXFP4 或 MegaMoE 表示。</p></li>
 </ol>
 <p>每个桶加载后都运行后处理是不正确的：后续桶会加载到已经被先前后处理转换过的参数中。按桶传输的路径必须在第一个桶前准备模型，仅在最后一个桶后完成收尾。</p>
-<p><code class="docutils literal notranslate"><span class="pre">verl/utils/vllm/vllm_quant_utils.py</span></code> 是入口：它量化输出的权重流，并将准备/收尾操作分派给各层所属的方案。<code class="docutils literal notranslate"><span class="pre">verl/utils/vllm/vllm_fp8_utils.py</span></code> 处理块 FP8 线性层和 MoE 方法，<code class="docutils literal notranslate"><span class="pre">verl/utils/vllm/vllm_fp4_utils.py</span></code> 处理 MXFP4 路由专家，桶级协调逻辑位于 <code class="docutils literal notranslate"><span class="pre">verl/workers/rollout/vllm_rollout/utils.py</span></code>。</p>
+<p>vLLM 的重新加载同时做了两件事：在第一个桶恢复之前 <code class="docutils literal notranslate"><span class="pre">start_reload</span></code> 加载器期望的检查点布局，以及在最后一个桶恢复之后 <code class="docutils literal notranslate"><span class="pre">finish_reload</span></code> 将内核布局原地应用（详见 <code class="docutils literal notranslate"><span class="pre">VLLM_RELOAD_MODE=direct</span></code>，这是部署策略的一部分）。桶级别的协调工作在 <code class="docutils literal notranslate"><span class="pre">verl/workers/rollout/vllm/utils/vllm_utils.py</span></code> 中进行。</p>
 <p>错误的同步可能立即导致专家形状不匹配，例如 <code class="docutils literal notranslate"><span class="pre">target</span> <span class="pre">1024</span> <span class="pre">vs</span> <span class="pre">loaded</span> <span class="pre">2048</span></code>。也可能完成 <code class="docutils literal notranslate"><span class="pre">load_weights</span></code>，但专家布局或缩放因子仍然错误。这时可观察到 rollout/actor 对数概率相关性严重下降。因此，成功加载本身不足以证明同步正确。</p>
 </section>
 <section id="replaying-expert-routes">
@@ -268,7 +276,7 @@
 </ol>
 <p>缺少哈希路由器条目时，vLLM 会报告每个 MoE 层的路由，而 Megatron 会遗漏前三层。因此，之后每条路由都会在错误的层上重放，即使路由张量的形状兼容也一样。</p>
 <p>R3 还需要因果重放掩码。掩码必须包含会影响回复 token logits 的行，而不只是标记为回复 token 的行。若重放的 top-k 结果包含重复的专家索引，分派器的 token 计数必须根据生成的路由映射计算，不能假定等于 <code class="docutils literal notranslate"><span class="pre">num_tokens</span> <span class="pre">*</span> <span class="pre">topk</span></code>。</p>
-<p>解码器输入和哈希路由器拦截在 <code class="docutils literal notranslate"><span class="pre">verl/models/mcore/model_forward_fused.py</span></code> 和 <code class="docutils literal notranslate"><span class="pre">verl/utils/megatron/router_replay_patch.py</span></code> 中实现。R3 掩码构造及路由分发在 <code class="docutils literal notranslate"><span class="pre">verl/utils/megatron/router_replay_utils.py</span></code> 中实现。</p>
+<p>解码器输入和哈希路由器拦截实现于 <code class="docutils literal notranslate"><span class="pre">verl/workers/engine/megatron/models/model_forward_fused.py</span></code> 和 <code class="docutils literal notranslate"><span class="pre">verl/workers/engine/megatron/patch/router_replay_patch.py</span></code>。R3 遮罩构建和路由分配实现于 <code class="docutils literal notranslate"><span class="pre">verl/workers/engine/megatron/utils/router_replay_utils.py</span></code>。</p>
 </section>
 <section id="model-and-kernel-compatibility">
 <h2>模型与内核兼容性<a class="headerlink" href="#model-and-kernel-compatibility" title="Link to this heading"></a></h2>
@@ -291,6 +299,60 @@
 <li><p>使用能代表目标工作负载的提示词和回复长度运行。简短的冒烟测试可能漏掉序列打包、注意力窗口和路由专家方面的问题。</p></li>
 </ol>
 </section>
+<section id="running-deepseek-v4-pro-at-scale">
+<h2>大规模运行 DeepSeek-V4-Pro <a class="headerlink" href="#running-deepseek-v4-pro-at-scale" title="Link to this heading"></a></h2>
+<p>DeepSeek-V4-Pro（61 层，384 个路由专家，约 1.6T 参数）通过与 Flash 相同的集成进行；变化在于规模。参考启动器为 <code class="docutils literal notranslate"><span class="pre">examples/grpo_trainer/run_deepseek_v4_pro_megatron.sh</span></code>，具有两个硬件配置文件： <code class="docutils literal notranslate"><span class="pre">HW=h100</span></code>（64 节点 x 8 H100 80 GB）和 <code class="docutils literal notranslate"><span class="pre">HW=gb200</span></code>（64 节点 x 4 GB200）。两者均通过 DAPO-Math-17k 进行了 GRPO（组相对策略优化） 验证；下面的数字是针对各自配置文件的单变量后续跟踪。</p>
+<p><strong>拓扑结构。</strong>DSV4 在 Megatron 方面修复了问题<code class="docutils literal notranslate"><span class="pre">tensor_model_parallel_size=1</span></code>，因此一个 Pro 演员仅通过管道和专家并行性进行分割：PP32 x EP8
+(DP2) 在 512 块 H100 上，PP16 x EP16 (DP1) 在 256 块 GB200 上。管道的第 0 阶段必须包含嵌入和三个哈希路由层；Megatron-Bridge 生成 PP16 的布局，PP32 的布局在启动器中详细说明。
+一个 vLLM 复制体的 Pro 不适合在一个节点上，因此部署使用跨节点的数据并行复制体（TP8 x DP8 x EP64 在 H100 上，TP1 x DP32 x EP32 在 GB200 上）<code class="docutils literal notranslate"><span class="pre">expert_parallel_size</span> <span class="pre">=</span> <span class="pre">TP</span> <span class="pre">x</span> <span class="pre">DP</span></code>规则。这需要 verl（大模型强化学习训练框架） <code class="docutils literal notranslate"><span class="pre">main</span></code>在或
+之后 #8234 (合并于 2026-10-26)：在此之前，vLLM 0.29 拒绝了 verl 在复制体其他节点上启动的无头引擎。</p>
+<p><strong>Memory.</strong>与<code class="docutils literal notranslate"><span class="pre">param_offload</span></code>和<code class="docutils literal notranslate"><span class="pre">optimizer_offload</span></code>，GPU（图形处理器）很少成为限制：在H100上（响应4096，EP8；每个GPU包括stage-0节点上的休眠vLLM工作者77GB），演员峰值约为26 GB；在GB200上为34-63 GB。例外情况是80 GB GPU上的响应长度8192，在这种情况下，stage 0（嵌入加上三个哈希层，EP8下的约11.6B参数）无法紧邻休眠后vLLM保留的约17 GiB；<code class="docutils literal notranslate"><span class="pre">ACTOR_EP=16</span></code>
+(DP1)将其减半。主机通常是限制因素，因为Megatron的HybridDeviceOptimizer在CPU（中央处理器）上为每个rank保持fp32主副本和Adam动量（每个参数每rank约12字节，与DP（数据并行）无关）。需要三个杠杆：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">override_ddp_config.grad_reduce_in_fp32=False</span></code> (bf16 grad buffers); 在80 GB GPU上，如果没有它，stage 0将无法运行。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">use_precision_aware_optimizer=True</span></code> 使用 <code class="docutils literal notranslate"><span class="pre">main_grads_dtype=bf16</span></code>：fp32
+主分片从GPU移动到卸载优化器状态中。在H100上是必需的，在GB200上则是可选的（4层时减少约30% GPU使用和22%主机内存使用，大约+8%步进时间）。DSV4则生成混合bf16/fp32梯度组，直到
+<a class="reference external" href="https://github.com/NVIDIA/Megatron-LM/pull/7279">https://github.com/NVIDIA/Megatron-LM/pull/7279</a> 实现，Megatron-LM（大规模语言模型训练框架）的grad-norm内核在此之前不接受这些梯度组。量化的主要参数分支构建非叶分片，直到
+<a class="reference external" href="https://github.com/NVIDIA/Megatron-LM/pull/8245">https://github.com/NVIDIA/Megatron-LM/pull/8245</a> 实现。在两者合并之前，请从
+<code class="docutils literal notranslate"><span class="pre">linmuchuiyang/Megatron-LM&#64;dsv4-pro-optimizer-fixes</span></code> 安装Megatron-LM：该提交（43e45e13）加上这两个修复以及示例所需的其他待定修复（脚本头部列出了它们）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">optimizer_offload_fraction</span> <span class="pre">&lt;</span> <span class="pre">1</span></code> 保持Adam状态的一部分在GPU上（由 <a class="reference external" href="https://github.com/verl-project/verl/pull/8286">https://github.com/verl-project/verl/pull/8286</a> 解决）。</p></li>
+</ul>
+<p>启动集群时，请将Ray（分布式计算框架）对象存储大小保持较小（32 GiB）；其默认值为主机内存的30%，这会与优化器竞争。</p>
+<p><strong> 检查点。</strong> <code class="docutils literal notranslate"><span class="pre">save_contents=[model,extra]</span></code> 是启动程序的默认设置：Pro的优化器状态约为22 TB，恢复卸载优化器需要verl <code class="docutils literal notranslate"><span class="pre">main</span></code> 在或之后#8235（合并于2026-10-26）。仅保存模型通过Megatron-Bridge进行Hugging Face导出（约800 GB，大约在64个H100节点上运行30分钟），或者当actor是使用 <code class="docutils literal notranslate"><span class="pre">use_dist_checkpointing</span></code> 加载时，则为bf16 Megatron分布式检查点（2.9 TB，大约40秒）。在GB200上，保存需要精度感知优化器或128个节点（PP16 x EP32）；否则，在保存过程中主节点会耗尽主机内存。</p>
+<p><strong>部署内核。</strong>verl 默认使用低精度的 DeepGEMM
+(<code class="docutils literal notranslate"><span class="pre">moe_backend=deep_gemm</span></code>); Pro 启动器在两个配置文件中将 MoE 内核覆盖为 Marlin
+(W4A16)。vLLM 0.29 的 DeepGEMM MXFP4 内核仅适用于 SM100+，因此在 H100 上每个 vLLM 工作进程都以默认设置失败。<code class="docutils literal notranslate"><span class="pre">load_model</span></code>，而在 GB200 上该内核因非法内存访问在 vLLM 的性能测试中 10,240 批量大小的样本（提示 2048 + 响应 8192）中崩溃；它运行的地方，在 3,072 批量大小的情况下，每步比 Marlin 慢 5-9%。其他 MXFP4 内核不适用于原生 DSV4 检查点：FlashInfer TRT-LLM（大型语言模型） 无法重新配置，并且 FlashInfer CUTLASS 内核不可选择（命令行界面仅接受其 BF16-激活变体，该变体拒绝了 MXFP4 权重方案）。密集的 FP8 层保持 verl 的 DeepGEMM 默认设置(<code class="docutils literal notranslate"><span class="pre">linear_backend=deep_gemm</span></code>).</p>
+<p><strong> 奖励的意义。</strong> 在DAPO-Math-17k上，每步的 <code class="docutils literal notranslate"><span class="pre">critic/score/mean</span></code> 几乎正好等于 <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">-</span> <span class="pre">2</span> <span class="pre">x</span> <span class="pre">clip_ratio</span></code>：在检查的192个样本中，每个达到最终答案的响应都是正确的，而被截断的响应都被计为-1分。因此得分反映了截断率而不是准确性；单独跟踪完成响应的准确性（<code class="docutils literal notranslate"><span class="pre">trainer.rollout_data_dir</span></code>），并预期需要更难的问题提示或更大的响应预算才能使曲线移动。</p>
+<p> <strong> 长期运行。 </strong> 在具有墙钟限制的集群上，将作业作为一系列段落运行，使用 <code class="docutils literal notranslate"><span class="pre">trainer.save_freq</span></code> 和 <code class="docutils literal notranslate"><span class="pre">trainer.resume_mode=auto</span></code>；每个段落从最新的 <code class="docutils literal notranslate"><span class="pre">global_step_*</span></code> 恢复，并且在恢复后的第一个步骤的成本是稳定步进的1.5-4倍（初始权重同步加上新任务必须重新执行的所有JIT编译；在GB200上大约为2倍，在H100上约为3.7倍）。</p>
+<p>在两个配置文件（verl <code class="docutils literal notranslate"><span class="pre">main</span></code> a4b9354 + #8234，Megatron-Bridge 0.6.2，vLLM 0.29.0，Marlin MoE 内核，R3，每步3个GRPO步骤）上测量：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>配置文件</p></th>
+<th class="head"><p>响应长度</p></th>
+<th class="head"><p>稳定的每步时间</p></th>
+<th class="head"><p>其中 <code class="docutils literal notranslate"><span class="pre">gen</span></code> / <code class="docutils literal notranslate"><span class="pre">update_weights</span></code></p></th>
+<th class="head"><p>展开/演员对数概率皮尔逊（R3）</p></th>
+<th class="head"><p>主机峰值每节点</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">h100</span></code> (64 x 8 H100，PP32 x EP8，展开TP8 x DP8)</p></td>
+<td><p>4096</p></td>
+<td><p>~690秒（第一步骤为2585秒，使用JIT）</p></td>
+<td><p>~280 s / ~235 s</p></td>
+<td><p>0.998</p></td>
+<td><p>两个管道阶段-0节点上558 GB，其他节点上244-409 GB（平均383 GB）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gb200</span></code> (64 x 4 GB200，PP16 x EP16，展开DP32)</p></td>
+<td><p>8192</p></td>
+<td><p>~965秒（第一步骤为1991秒）</p></td>
+<td><p>~500 s / ~251 s</p></td>
+<td><p>0.998</p></td>
+<td><p>头节点上929 GB（默认优化器；此形状下没有足够的空间进行保存，请参阅检查点）</p></td>
+</tr>
+</tbody>
+</table>
+</section>
 </section>
 
 
@@ -298,7 +360,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="megatron_extension.html" class="btn btn-neutral float-left" title="Add models with the Megatron-LM backend" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="megatron_lite_backend.html" class="btn btn-neutral float-right" title="Experimental Megatron Agent Compose preview" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="rl_kernel_zero_mismatch.html" class="btn btn-neutral float-right" title="Zero-mismatch RL on DeepSeek-V4 &amp; DeepSeek-V4.1 with RL-Kernel" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

@@ -1,0 +1,694 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>低精度采样与量化感知训练 &mdash; verl  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=27552b18" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/runllm-widget.js?v=53011e60"></script>
+      <script src="../_static/js/resizable-sidebar.js?v=5610fd81"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Using Checkpoints to Support Fault Tolerance Training" href="../advance/checkpoint.html" />
+    <link rel="prev" title="NVFP4 RL on Blackwell" href="nvfp4.html" /> 
+<script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/low_precision/qat.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../chinese-font.css"><script defer src="../offline.js"></script></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            verl
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">快速开始</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../start/install.html">安装</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">快速入门：在 GSM8K（小学数学题数据集）上进行 PPO（近端策略优化）训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/multinode.html">多节点训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/ray_debug_tutorial.html">Ray（分布式计算框架）调试教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/more_resources.html">更多资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/agentic_rl.html">Agentic RL（智能体强化学习）训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">编程指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../extend_guide.html">如何扩展 verl（大模型强化学习训练框架）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hybrid_flow.html">HybridFlow（混合流）编程指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../single_controller.html">The Design of <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">数据准备</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/prepare_data.html">准备后训练数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/reward_function.html">为数据集实现奖励函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">配置</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/config.html">配置说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/skypilot_examples.html">SkyPilot（集群任务管理工具）示例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">算法</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../algo/ppo.html">Proximal Policy Optimization（近端策略优化，PPO（近端策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/grpo.html">Group Relative Policy Optimization（组相对策略优化，GRPO（组相对策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dapo.html">实践方案：Decoupled Clip and Dynamic Sampling Policy Optimization（解耦裁剪与动态采样策略优化，DAPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/spin.html">实践方案：Self-Play Fine-Tuning（自博弈微调，SPIN）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/sppo.html">实践方案：Self-Play Preference Optimization（自博弈偏好优化，SPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/entropy.html">实践方案：熵机制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opo.html">On-Policy RL（强化学习） with Optimal Reward Baseline（使用最优奖励基线的同策略强化学习，OPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/baseline.html">算法基线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/gpg.html">GPG：Group Policy Gradient（组策略梯度）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr.html">Rollout Correction（策略采样分布修正）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr_math.html">Mathematical Formulations of Rollout Correction Methods in <code class="docutils literal notranslate"><span class="pre">verl</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/otb.html">Optimal Token Baseline（最优词元基线，OTB）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dppo.html">Divergence Proximal Policy Optimization（散度近端策略优化，DPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opd.html">On-Policy Distillation（同策略蒸馏，OPD）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dro.html">Direct Reward Optimization（直接奖励优化）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/torchtitan_workers.html">TorchTitan（PyTorch（深度学习框架） 原生大模型训练框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/sglang_worker.html">SGLang（大模型推理与服务框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/trtllm_worker.html">TensorRT-LLM（大模型推理优化框架） 后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">性能调优指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../perf/dpsk.html">训练 DeepSeek 671b</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_context_parallel.html">Dynamic Context Parallelism（动态上下文并行）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/best_practices.html">Verl LLM（大语言模型）最佳实践（DAPO（解耦裁剪与动态采样策略优化）+ Qwen3-235B（通义千问模型））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/perf_tuning.html">性能调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/rollout_kv_offload.html">通过 Mooncake-Store 卸载 Rollout KV Cache</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../README_vllm0.8.html">升级到 vLLM（大模型推理引擎）&gt;= 0.8</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/device_tuning.html">RL（强化学习）所需硬件资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/verl_profiler_system.html">verl（大模型强化学习训练框架） Profiler System（性能剖析系统）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/nsight_profiling.html">verl（大模型强化学习训练框架） 中的 NVIDIA（英伟达） Nsight Systems（系统性能剖析工具）profiling（性能剖析）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/torch_profiling.html">verl（大模型强化学习训练框架） 中的 PyTorch（深度学习框架） Profiling（性能剖析）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">添加新模型</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">一步训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">完全异步训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">动态资源调度</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">低精度</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">低精度采样与量化感知训练</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#background-model-weight-formats">背景：模型权重格式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#how-it-works">工作原理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#support-matrix">支持矩阵</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#configuration">配置</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#rollout-quantization">回退量化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#custom-quantization-config">Custom <code class="docutils literal notranslate"><span class="pre">quantization_config</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#qat-megatron">在 Megatron 上进行量化感知训练</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#nvfp4-qat">NVFP4 量化感知训练</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#engine-notes">引擎配置说明</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#example">示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#measuring-the-mismatch">测量不匹配度</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#limitations">限制</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advance/checkpoint.html">使用 Checkpoint（检查点）支持容错训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rope.html">RoPE Scaling（旋转位置编码缩放）覆盖配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/attention_implementation.html">覆盖注意力实现</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/ppo_lora.html">支持 LoRA（低秩适配）的 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/multiturn.html">多轮 Rollout（轨迹采样）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/placement.html">Ray（分布式计算框架）API（应用编程接口）设计教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dpo_extension.html">扩展到其他 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager：缓存和重放展开</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/grafana_prometheus.html">使用 Prometheus（指标采集系统）和 Grafana（监控可视化平台）监控 Rollout（策略采样生成）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/mtp.html">在 SFT（监督微调）/RL（强化学习）训练与推理中使用 MTP（多 token 预测）的指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/determinism.html">用于可复现 RL（强化学习）训练的完全确定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_turbo_backend.html">FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">硬件支持</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../hardware/multi_chip_support.html">多芯片支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ascend_tutorial/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/data.html">数据接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/single_controller.html">Single Controller（单控制器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/trainer.html">Trainer（训练器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/utils.html">工具函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">博客</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../blog/v0.7.html">verl（大模型强化学习训练框架） 0.7 发布博客</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">常见问题</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../faq/faq.html">常见问题</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">贡献</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/editing-agent-instructions.html">编辑 Agent Instructions（智能体指令）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发笔记</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/sandbox_fusion.html">Sandbox Fusion（代码沙箱服务）工具集成</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动端导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">verl</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">低精度采样与量化感知训练</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/low_precision/qat.md.txt" rel="nofollow"> 查看原文源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="low-precision-rollout-and-quantization-aware-training">
+<h1>低精度采样与量化感知训练<a class="headerlink" href="#low-precision-rollout-and-quantization-aware-training" title="Link to this heading"></a></h1>
+<p>最后更新于 2026 年 11 月 2 日。</p>
+<p>在强化学习训练中，rollout通常主导了步进时间，对于大型MoE（混合专家模型）模型而言，则受限于内存容量和带宽。以低精度运行rollout：</p>
+<ul class="simple">
+<li><p>缩小权重内存占用，为KV缓存和更高并发留出更多空间；</p></li>
+<li><p>减少解码过程中的内存流量，提高吞吐量；</p></li>
+<li><p>在Hopper/Blackwell上使用FP8/FP4张量核加速预填充。</p></li>
+</ul>
+<p>代价是在高精度训练器和低精度rollout之间存在数值差距（训练-推理不匹配）。这使得重要性采样和离策校正不够准确，在最坏的情况下会不稳定训练。量化感知训练(QAT)通过使用与rollout相同的量化方式来训练模型，从而缩小这一差距。</p>
+<section id="background-model-weight-formats">
+<h2>背景：模型权重格式<a class="headerlink" href="#background-model-weight-formats" title="Link to this heading"></a></h2>
+<p>HuggingFace（模型与工具平台）检查点有两种类型：</p>
+<ol class="arabic simple">
+<li><p><strong>高精度</strong>：权重为 BF16，未指定 <code class="docutils literal notranslate"><span class="pre">quantization_config</span></code>（位于 <code class="docutils literal notranslate"><span class="pre">config.json</span></code> 中）。</p></li>
+<li><p><strong>低精度</strong>：<code class="docutils literal notranslate"><span class="pre">config.json</span></code> 带有 <code class="docutils literal notranslate"><span class="pre">quantization_config</span></code>，用于描述各层的量化方式。线性层（注意力、稠密 MLP、共享专家）和 MoE 的路由专家经常采用不同格式。</p></li>
+</ol>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>模型</p></th>
+<th class="head"><p>架构</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">quant_method</span></code></p></th>
+<th class="head"><p>线性</p></th>
+<th class="head"><p>MoE (路由专家)</p></th>
+<th class="head"><p>未量化</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B/blob/main/config.json">Qwen/Qwen3.8-2.4T-A95B</a></p></td>
+<td><p>92层，512个专家，top-10</p></td>
+<td><p>无</p></td>
+<td><p>BF16（16 位脑浮点数）</p></td>
+<td><p>BF16（16 位脑浮点数）</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://huggingface.co/zai-org/GLM-5.2/blob/main/config.json">zai-org/GLM-5.2</a></p></td>
+<td><p>78层，256个专家，top-8，前3个密集层</p></td>
+<td><p>无</p></td>
+<td><p>BF16（16 位脑浮点数）</p></td>
+<td><p>BF16（16 位脑浮点数）</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://huggingface.co/zai-org/GLM-5.3/blob/main/config.json">zai-org/GLM-5.3</a></p></td>
+<td><p>与GLM-5.2相同</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fp8</span></code></p></td>
+<td><p>FP8 E4M3，128x128块，FP32比例（<code class="docutils literal notranslate"><span class="pre">weight_scale_inv</span></code>），动态激活</p></td>
+<td><p>与线性层相同</p></td>
+<td><p>路由器 <code class="docutils literal notranslate"><span class="pre">mlp.gate</span></code>， <code class="docutils literal notranslate"><span class="pre">indexers_proj</span></code>， <code class="docutils literal notranslate"><span class="pre">embed_tokens</span></code>， <code class="docutils literal notranslate"><span class="pre">lm_head</span></code>，MTP <code class="docutils literal notranslate"><span class="pre">eh_proj</span></code>，归一化 (<code class="docutils literal notranslate"><span class="pre">modules_to_not_convert</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://huggingface.co/moonshotai/Kimi-K3/blob/main/config.json">moonshotai/Kimi-K3</a></p></td>
+<td><p>93层，896个专家，第一层密集层</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">compressed-tensors</span></code></p></td>
+<td><p>BF16（16 位脑浮点数）</p></td>
+<td><p>MXFP4 W4A16：FP4 E2M1，1x32组，标准MX E8M0比例（<code class="docutils literal notranslate"><span class="pre">weight_packed</span></code> + <code class="docutils literal notranslate"><span class="pre">weight_scale</span></code>）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">self_attn</span></code>, <code class="docutils literal notranslate"><span class="pre">shared_experts</span></code>, 密集 <code class="docutils literal notranslate"><span class="pre">mlp</span></code>, <code class="docutils literal notranslate"><span class="pre">lm_head</span></code>, <code class="docutils literal notranslate"><span class="pre">vision_tower</span></code>, <code class="docutils literal notranslate"><span class="pre">mm_projector</span></code> (<code class="docutils literal notranslate"><span class="pre">ignore</span></code> 正则表达式)</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/config.json">deepseek-ai/DeepSeek-V4.1-Flash</a></p></td>
+<td><p>40 层，384 专家，top-6</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fp8</span></code></p></td>
+<td><p>FP8 E4M3，32x32 块（<code class="docutils literal notranslate"><span class="pre">wo_a</span></code> 可能为 128x128），UE8M0 规模（<code class="docutils literal notranslate"><span class="pre">scale_fmt:</span> <span class="pre">ue8m0</span></code>）</p></td>
+<td><p>FP4 E2M1，1x32 组，UE8M0 规模（<code class="docutils literal notranslate"><span class="pre">expert_dtype:</span> <span class="pre">fp4</span></code>），与 MXFP4 布局相同</p></td>
+<td><p>路由器 <code class="docutils literal notranslate"><span class="pre">ffn.gate</span></code>，索引器 <code class="docutils literal notranslate"><span class="pre">wk</span></code>/<code class="docutils literal notranslate"><span class="pre">weights_proj</span></code>， <code class="docutils literal notranslate"><span class="pre">compressor</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p>GLM-5.3 使用标准的 HF FineGrainedFP8 格式（与 DeepSeek-V3 相同），vLLM（大模型推理引擎） 和 SGLang（大模型推理与服务框架） 均能解析。</p></li>
+<li><p>Kimi-K3 使用压缩张量：一个 <code class="docutils literal notranslate"><span class="pre">Linear</span></code> 针对的目标配置组加上一个排除非专家层的 <code class="docutils literal notranslate"><span class="pre">ignore</span></code> 列表，生成“线性 BF16 + MoE MXFP4”。</p></li>
+<li><p>DeepSeek-V4.1-Flash 的 <code class="docutils literal notranslate"><span class="pre">fp8</span></code> 配置具有私有字段（<code class="docutils literal notranslate"><span class="pre">scale_fmt</span></code>, <code class="docutils literal notranslate"><span class="pre">expert_dtype</span></code>），需要专用引擎支持。</p></li>
+</ul>
+<p>训练器始终在高精度下进行训练；低精度检查点在训练前去量化。回放使用模型自身的 <code class="docutils literal notranslate"><span class="pre">quantization_config</span></code>，如果有的话；BF16 模型可以在 BF16 中运行回放，或者为了更高的吞吐量，在 <code class="docutils literal notranslate"><span class="pre">rollout.quantization</span></code> 下以较低精度运行。</p>
+</section>
+<section id="how-it-works">
+<h2>工作原理 <a class="headerlink" href="#how-it-works" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>训练端</strong>：始终以高精度（BF16）训练。启用 QAT 后，前向使用伪量化权重（先量化再反量化），反向通过直通估计器传递梯度。</p></li>
+<li><p><strong>采样端</strong>：推理引擎以占位权重启动，使用模型原生的 <code class="docutils literal notranslate"><span class="pre">quantization_config</span></code> 或由 <code class="docutils literal notranslate"><span class="pre">rollout.quantization</span></code> 提供的覆盖配置。它按加载该低精度检查点时的方式分配参数，例如分配 FP8 的 <code class="docutils literal notranslate"><span class="pre">weight</span></code> 和 <code class="docutils literal notranslate"><span class="pre">weight_scale_inv</span></code>。</p></li>
+<li><p><strong>导出供采样端重新装载的权重</strong>：训练后端首先按标准 HuggingFace 名称导出权重。训练端的 <code class="docutils literal notranslate"><span class="pre">WeightQuantizer</span></code> 根据实际生效的采样端 <code class="docutils literal notranslate"><span class="pre">quantization_config</span></code> 选择，将每个同步桶转换为采样引擎所需的检查点张量。标准原生 FP8 使用 <code class="docutils literal notranslate"><span class="pre">Fp8Config</span></code> 布局，原生与显式覆盖的 compressed-tensors 配置共用同一导出器。FP8_BLOCK、MXFP8 和 MXFP4 复用 QAT 的 TileLang 量化与打包内核。NVFP4 使用识别全局缩放因子的 compressed-tensors 路径。DeepSeek-V4 已由 Megatron-Bridge 完成量化，其导出器只规范化打包后的字节类型。因此采样 worker 直接加载预量化张量。</p></li>
+</ul>
+<p><img alt="weight_quant" src="https://github.com/verl-project/verl-data/blob/main/images/weight_quantizer_refit.png?raw=true" /></p>
+<p>此导出/加载边界旨在将两个部分解耦。目标架构是训练后端 <code class="docutils literal notranslate"><span class="pre">[Megatron,</span> <span class="pre">VeOmni,</span> <span class="pre">TorchTitan]</span></code> 和回放引擎 <code class="docutils literal notranslate"><span class="pre">[vLLM,</span> <span class="pre">SGLang]</span></code> 的笛卡尔积：每个训练器导出标准命名的张量，每个 <code class="docutils literal notranslate"><span class="pre">WeightQuantizer</span></code> 定义一个检查点线缆格式，并且每个回放引擎仅实现该格式的加载/重新拟合。下面的支持矩阵记录了当前验证过的组合；它并不意味着完整的目标矩阵已经实现。</p>
+<p>对于基于覆盖的回放，HuggingFace 检查点保持在 BF16 中；不需要离线量化或标定步骤。覆盖格式使用开放 <a class="reference external" href="https://github.com/neuralmagic/compressed-tensors">compressed-tensors</a> 架构描述，可以表达不同方案的线性和路由 MoE 层。</p>
+</section>
+<section id="support-matrix">
+<h2>支持矩阵<a class="headerlink" href="#support-matrix" title="Link to this heading"></a></h2>
+<p>训练器必须是 Megatron（此功能尚未支持 FSDP（完全分片数据并行））。rollout 引擎可以是 vLLM 或 SGLang；如果在 <code class="docutils literal notranslate"><span class="pre">rollout.quantization</span></code> 中设置，TRT-LLM（大型语言模型） 会报错。引擎列出了每个引擎实现的压缩张量方案。</p>
+<p>verl（大模型强化学习训练框架） 默认启用支持 FP8、MXFP8 和 MXFP4 线性/MoE 内核的 DeepGEMM。
+训练路径迁移到相同的后端，因此默认设置避免了激活量化、尺度布局和融合 MoE 后置操作在训练与推理之间漂移的问题。这也防止了一个引擎的 <code class="docutils literal notranslate"><span class="pre">auto</span></code> 政策在不同版本或 GPU（图形处理器） 架构间改变内核。
+显式指定的 rollout 引擎参数优先级更高，可以独立选择线性和 MoE 后端。例外情况是 vLLM MXFP8 线性，在 vLLM 0.29 版本中没有 DeepGEMM 内核；以及 NVFP4，两个引擎均未提供 DeepGEMM 实现。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>精度</p></th>
+<th class="head"><p>预设</p></th>
+<th class="head"><p>量化感知模式</p></th>
+<th class="head"><p>GPU</p></th>
+<th class="head"><p>vLLM 线性</p></th>
+<th class="head"><p>vLLM MoE</p></th>
+<th class="head"><p>SGLang 线性</p></th>
+<th class="head"><p>SGLang MoE</p></th>
+<th class="head"><p>vLLM 在 verl 中的状态</p></th>
+<th class="head"><p>SGLang 在 verl 中的状态</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>FP8 块（E4M3，128x128 权重块，动态 1x128 激活）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FP8_BLOCK</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fp8</span></code></p></td>
+<td><p>霍普金 / 黑尔维尔</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">W8A8Fp8</span></code><br><code class="docutils literal notranslate"><span class="pre">linear_backend=deep_gemm</span></code>²</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">W8A8Fp8MoE</span></code><br><code class="docutils literal notranslate"><span class="pre">moe_backend=deep_gemm</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">W8A8Fp8</span></code><br><code class="docutils literal notranslate"><span class="pre">fp8_gemm_runner_backend=deep_gemm</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">W8A8Fp8MoE</span></code><br><code class="docutils literal notranslate"><span class="pre">moe_runner_backend=deep_gemm</span></code></p></td>
+<td><p>✅ 霍普金 / 黑尔维尔²</p></td>
+<td><p>✅ 霍普金</p></td>
+</tr>
+<tr class="row-odd"><td><p>MXFP8</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MXFP8</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mxfp8</span></code></p></td>
+<td><p>黑尔维尔</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">W8A8Mxfp8</span></code><br>FlashInfer CuteDSL¹</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">W8A8Mxfp8MoE</span></code><br><code class="docutils literal notranslate"><span class="pre">moe_backend=deep_gemm</span></code></p></td>
+<td><p>原生 <code class="docutils literal notranslate"><span class="pre">quant_method=mxfp8</span></code><br><code class="docutils literal notranslate"><span class="pre">fp8_gemm_runner_backend=deep_gemm</span></code></p></td>
+<td><p>原生 <code class="docutils literal notranslate"><span class="pre">quant_method=mxfp8</span></code><br><code class="docutils literal notranslate"><span class="pre">moe_runner_backend=deep_gemm</span></code></p></td>
+<td><p>✅ Blackwell</p></td>
+<td><p>✅ Blackwell</p></td>
+</tr>
+<tr class="row-even"><td><p>MXFP4 (仅MoE)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MXFP4</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mxfp4</span></code> / <code class="docutils literal notranslate"><span class="pre">mxfp4_mxfp8</span></code></p></td>
+<td><p>黑尔维尔</p></td>
+<td><p>❌ (BF16密集型)</p></td>
+<td><p>MXFP4×FP8<br><code class="docutils literal notranslate"><span class="pre">moe_backend=deep_gemm</span></code></p></td>
+<td><p>❌ (BF16密集型)</p></td>
+<td><p>MXFP4×FP8<br><code class="docutils literal notranslate"><span class="pre">moe_runner_backend=deep_gemm</span></code></p></td>
+<td><p>✅ Blackwell (仅MoE)</p></td>
+<td><p>✅ Blackwell (仅MoE)</p></td>
+</tr>
+<tr class="row-odd"><td><p>NVFP4 (仅MoE，按令牌激活)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NVFP4</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nvfp4</span></code></p></td>
+<td><p>黑尔维尔</p></td>
+<td><p>❌</p></td>
+<td><p>W4A4<br><code class="docutils literal notranslate"><span class="pre">(moe_backend=flashinfer_trtllm)</span></code></p></td>
+<td><p>❌</p></td>
+<td><p>❌</p></td>
+<td><p>✅ Blackwell (仅MoE)</p></td>
+<td><p>❌</p></td>
+</tr>
+</tbody>
+</table>
+<p>MXFP8、MXFP4和NVFP4需要Blackwell（SM100）以确保上述路径的有效性。在Hopper架构上，vLLM可能会回退到Marlin的权重仅算子内核，其数值与Blackwell W8A8 / W4A4不同；这些路径超出了本支持和验证矩阵范围。<code class="docutils literal notranslate"><span class="pre">MXFP4</span></code>预设没有这样的回退：它的MXFP4权重×FP8激活专家仅由vLLM的DeepGEMM FP4 MoE内核（SM100/SM120）提供服务，而Marlin和Triton拒绝了FP8 1x128激活方案，在Hopper架构上，回退将在引擎启动时失败。</p>
+<p>¹ verl通过 <code class="docutils literal notranslate"><span class="pre">linear_backend=deep_gemm</span></code>传递，但vLLM 0.29没有DeepGEMM
+MXFP8线性内核，并故意回退到其MXFP8自动选择。
+在Blackwell上，这会选择FlashInfer CuteDSL。路由的MoE路径确实使用了
+DeepGEMM。</p>
+<p>² 在Hopper架构上，verl将 <code class="docutils literal notranslate"><span class="pre">VLLM_USE_DEEP_GEMM_E8M0=0</span></code>设置为FP32块级配置以保持DeepGEMM的规模值。在其他架构上，verl不会覆盖此选项：vLLM默认选择Blackwell上的Packed E8M0。</p>
+<p>MXFP4和NVFP4的支持仅限于路由专家。两个引擎都支持BF16线性+MXFP4 MoE，以及vLLM的BF16线性+NVFP4 MoE；vLLM还支持MXFP8线性+MXFP4 MoE（QAT模式 <code class="docutils literal notranslate"><span class="pre">mxfp4_mxfp8</span></code>）。SGLang不支持这种混合覆盖。FP4线性QAT、导出和重新拟合超出了范围。verl的 <code class="docutils literal notranslate"><span class="pre">MXFP4</span></code>检查点预设存储了具有32组大小和E8M0比例因子的MXFP4专家权重。DeepGEMM动态地将它们的专家激活量化为具有128组大小的FP8；训练时的MXFP4模式使用相同的运行时配方。这与压缩张量的 <code class="docutils literal notranslate"><span class="pre">MXFP4</span></code>预设不同，后者是W4A4，以及vLLM的原生 <code class="docutils literal notranslate"><span class="pre">Mxfp4Config</span></code>，其检查点格式名义上是W4A16。</p>
+</section>
+<section id="configuration">
+<h2>配置<a class="headerlink" href="#configuration" title="Link to this heading"></a></h2>
+<section id="rollout-quantization">
+<h3>回退量化<a class="headerlink" href="#rollout-quantization" title="Link to this heading"></a></h3>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">actor_rollout_ref</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">rollout</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">quantization</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">linear</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">FP8_BLOCK</span><span class="w">   </span><span class="c1"># attention, dense MLP, shared experts</span>
+<span class="w">      </span><span class="nt">moe</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">FP8_BLOCK</span><span class="w">      </span><span class="c1"># routed experts</span>
+<span class="w">      </span><span class="nt">ignore</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[]</span><span class="w">          </span><span class="c1"># extra layers kept in BF16: exact names or "re:&lt;regex&gt;"</span>
+<span class="w">      </span><span class="nt">config_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">   </span><span class="c1"># path to a compressed-tensors quantization_config JSON</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>当 <code class="docutils literal notranslate"><span class="pre">linear</span></code>、 <code class="docutils literal notranslate"><span class="pre">moe</span></code> 和 <code class="docutils literal notranslate"><span class="pre">config_file</span></code> 都为 <code class="docutils literal notranslate"><span class="pre">null</span></code>（默认值）时，回退将在模型的原生精度下运行。</p></li>
+<li><p>可以独立设置 <code class="docutils literal notranslate"><span class="pre">linear</span></code> 和 <code class="docutils literal notranslate"><span class="pre">moe</span></code>。将其中一个设为 <code class="docutils literal notranslate"><span class="pre">null</span></code> 会保留这些层在BF16中，例如 <code class="docutils literal notranslate"><span class="pre">linear:</span> <span class="pre">null,</span> <span class="pre">moe:</span> <span class="pre">FP8_BLOCK</span></code> 只量化路由专家。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MXFP4</span></code> 和 <code class="docutils literal notranslate"><span class="pre">NVFP4</span></code> 仅对 <code class="docutils literal notranslate"><span class="pre">moe</span></code> 有效。使用 <code class="docutils literal notranslate"><span class="pre">linear:</span> <span class="pre">null</span></code> 对于BF16密集型层。 <code class="docutils literal notranslate"><span class="pre">NVFP4</span></code> 总是按令牌动态量化专家激活（默认值 <code class="docutils literal notranslate"><span class="pre">moe_activation:</span> <span class="pre">nvfp4_per_token</span></code>）。vLLM还支持 <code class="docutils literal notranslate"><span class="pre">linear:</span> <span class="pre">MXFP8,</span> <span class="pre">moe:</span> <span class="pre">MXFP4</span></code>；这种混合覆盖不被SGLang支持。</p></li>
+<li><p>以下层始终保留为BF16：<code class="docutils literal notranslate"><span class="pre">lm_head</span></code>、嵌入、MoE路由器（<code class="docutils literal notranslate"><span class="pre">mlp.gate</span></code>、 <code class="docutils literal notranslate"><span class="pre">shared_expert_gate</span></code>）、视觉塔和MTP层。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ignore</span></code> 可使用 HuggingFace 层名追加要排除的层。与所选方案不兼容的层需要显式列出。例如，在 Qwen3.5 上使用 MXFP8 时必须指定 <code class="docutils literal notranslate"><span class="pre">[&quot;re:.*linear_attn\\.in_proj_[ab]$&quot;]</span></code>，因为这些投影层的尺寸小于 vLLM 内核所要求的尺寸。</p></li>
+<li><p>对于全MXFP8 SGLang回退，正则表达式忽略必须有一个已知的SGLang模块名翻译。其他忽略使用精确的SGLang模块名称；不支持的正则表达式模式将在启动前被拒绝。</p></li>
+</ul>
+<p>通过命令行设置：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>actor_rollout_ref.rollout.quantization.linear<span class="o">=</span>FP8_BLOCK<span class="w"> </span><span class="se">\</span>
+actor_rollout_ref.rollout.quantization.moe<span class="o">=</span>FP8_BLOCK
+</pre></div>
+</div>
+<p>Qwen3.5 使用 MXFP8 时：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>actor_rollout_ref.rollout.quantization.linear<span class="o">=</span>MXFP8<span class="w"> </span><span class="se">\</span>
+actor_rollout_ref.rollout.quantization.moe<span class="o">=</span>MXFP8<span class="w"> </span><span class="se">\</span>
+<span class="s1">'actor_rollout_ref.rollout.quantization.ignore=["re:.*linear_attn\\.in_proj_[ab]$"]'</span>
+</pre></div>
+</div>
+</section>
+<section id="custom-quantization-config">
+<h3>自定义 <code class="docutils literal notranslate"><span class="pre">quantization_config</span></code><a class="headerlink" href="#custom-quantization-config" title="Link to this heading"></a></h3>
+<p>要完整控制量化配置，可让 <code class="docutils literal notranslate"><span class="pre">config_file</span></code> 指向 compressed-tensors 的 <code class="docutils literal notranslate"><span class="pre">quantization_config</span></code>。它可以是 <code class="docutils literal notranslate"><span class="pre">quantization_config</span></code> 对象本身，也可以是包含该对象的 HuggingFace <code class="docutils literal notranslate"><span class="pre">config.json</span></code>。<code class="docutils literal notranslate"><span class="pre">config_file</span></code> 不能与 <code class="docutils literal notranslate"><span class="pre">linear</span></code>、<code class="docutils literal notranslate"><span class="pre">moe</span></code> 或 <code class="docutils literal notranslate"><span class="pre">ignore</span></code> 同时使用。系统直接使用给定配置，不会追加默认的忽略列表。每个配置组的数值行为都必须与某个受支持的预设一致。</p>
+<p>以下 Qwen3.5 配置与 <code class="docutils literal notranslate"><span class="pre">linear:</span> <span class="pre">FP8_BLOCK,</span> <span class="pre">moe:</span> <span class="pre">FP8_BLOCK</span></code> 等效：</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"quant_method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"compressed-tensors"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"float-quantized"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"config_groups"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"group_0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"targets"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"Linear"</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"weights"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"num_bits"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"float"</span><span class="p">,</span><span class="w"> </span><span class="nt">"symmetric"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"strategy"</span><span class="p">:</span><span class="w"> </span><span class="s2">"block"</span><span class="p">,</span><span class="w"> </span><span class="nt">"block_structure"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">128</span><span class="p">,</span><span class="w"> </span><span class="mi">128</span><span class="p">],</span><span class="w"> </span><span class="nt">"dynamic"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"input_activations"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"num_bits"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"float"</span><span class="p">,</span><span class="w"> </span><span class="nt">"symmetric"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">                            </span><span class="nt">"strategy"</span><span class="p">:</span><span class="w"> </span><span class="s2">"group"</span><span class="p">,</span><span class="w"> </span><span class="nt">"group_size"</span><span class="p">:</span><span class="w"> </span><span class="mi">128</span><span class="p">,</span><span class="w"> </span><span class="nt">"dynamic"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"float-quantized"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"ignore"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">"re:.*lm_head$"</span><span class="p">,</span><span class="w"> </span><span class="s2">"re:.*embed_tokens$"</span><span class="p">,</span><span class="w"> </span><span class="s2">"re:.*visual\\..*"</span><span class="p">,</span><span class="w"> </span><span class="s2">"re:^mtp\\..*"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"re:.*mlp\\.gate$"</span><span class="p">,</span><span class="w"> </span><span class="s2">"re:.*shared_expert_gate$"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"re:.*linear_attn\\.in_proj_a$"</span><span class="p">,</span><span class="w"> </span><span class="s2">"re:.*linear_attn\\.in_proj_b$"</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="qat-megatron">
+<h3>在 Megatron 上进行量化感知训练<a class="headerlink" href="#qat-megatron" title="Link to this heading"></a></h3>
+<p>可按需在 actor 上启用量化感知训练（QAT），并选择与采样端预设匹配的模式：</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">actor_rollout_ref</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">actor</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">megatron</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">qat</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">enable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">        </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fp8</span><span class="w">   </span><span class="c1"># FP8_BLOCK -&gt; fp8, MXFP8 -&gt; mxfp8, MXFP4 -&gt; mxfp4, NVFP4 -&gt; nvfp4</span>
+</pre></div>
+</div>
+<p>QAT 要求采样端使用量化。请设置 <code class="docutils literal notranslate"><span class="pre">rollout.quantization</span></code>，或使用自带 <code class="docutils literal notranslate"><span class="pre">quantization_config</span></code> 且 verl 支持导出和重新装载的检查点。verl 在启动时检查 QAT 模式是否与采样端实际采用的配置一致。Megatron QAT 通过 <a class="reference external" href="https://github.com/NVIDIA/Model-Optimizer">NVIDIA ModelOpt</a> 安装并调用伪量化器。FP8_BLOCK、MXFP8 和 MXFP4 使用 verl 的 TileLang 内核，将量化与反量化融合，并采用直通梯度估计。导出参数时调用相同内核，但跳过反量化，从而保证量化值和缩放因子逐位一致。NVFP4 见下文。两种 FP4 模式均仅适用于路由专家。MXFP8 和 MXFP4 按 DeepSeek 的规则向上取整至 2 的幂，生成 E8M0 缩放因子。MXFP4 专家的激活值使用 MXFP8 的 1×32 内核。若 vLLM 端的稠密线性层也使用 MXFP8，请选用 <code class="docutils literal notranslate"><span class="pre">mxfp4_mxfp8</span></code>。其 <code class="docutils literal notranslate"><span class="pre">ignore_patterns</span></code> 使用 Megatron 模块名和 <code class="docutils literal notranslate"><span class="pre">fnmatch</span></code> 语法。该列表应与采样端的忽略列表一致。Qwen3.5 使用 MXFP8 时，请添加 <code class="docutils literal notranslate"><span class="pre">*linear_attn.in_proj_a</span></code> 和 <code class="docutils literal notranslate"><span class="pre">*linear_attn.in_proj_b</span></code>。</p>
+<section id="nvfp4-qat">
+<h4>NVFP4 量化感知训练<a class="headerlink" href="#nvfp4-qat" title="Link to this heading"></a></h4>
+<p>将 <code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">nvfp4</span></code> 与 <code class="docutils literal notranslate"><span class="pre">rollout.quantization.moe:</span> <span class="pre">NVFP4</span></code> 配合使用，可针对 <a class="reference internal" href="nvfp4.html"><span class="std std-doc">NVFP4 training</span></a> 所用的采样配置训练 W4A4 路由专家。沿用相同的前置条件，并将专家张量并行度设为 1。</p>
+<ul class="simple">
+<li><p>权重采用 E2M1，每 16 个值一组，组内使用 E4M3 缩放因子，每个专家矩阵另有一个全局缩放因子。<code class="docutils literal notranslate"><span class="pre">gate_proj</span></code> 和 <code class="docutils literal notranslate"><span class="pre">up_proj</span></code> 共用一个全局缩放因子。伪量化与训练端导出使用相同内核，因此采样端收到的权重与训练时使用的权重一致。</p></li>
+<li><p>与采样端 MoE 内核一样，每个 token 根据自身的最大绝对值确定全局缩放因子。伪量化与 FlashInfer 的逐 token 量化结果逐位一致，包括 <code class="docutils literal notranslate"><span class="pre">FLASHINFER_DISABLE_FP4_QUANT_FAST_MATH</span></code> 的影响。训练端和采样端应使用相同设置。采样端在融合内核内量化 <code class="docutils literal notranslate"><span class="pre">down_proj</span></code> 的输入，因此该输入只能近似匹配。</p></li>
+</ul>
+</section>
+</section>
+<section id="engine-notes">
+<h3>引擎配置说明<a class="headerlink" href="#engine-notes" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>vLLM</strong>：FP8、MXFP8 和 MXFP4 量化采样默认使用 <code class="docutils literal notranslate"><span class="pre">linear_backend=deep_gemm</span></code> 和 <code class="docutils literal notranslate"><span class="pre">moe_backend=deep_gemm</span></code>。可在 <code class="docutils literal notranslate"><span class="pre">engine_kwargs.vllm</span></code> 下分别覆盖这两项设置。MXFP8 线性层按前文所述回退；MXFP4 预设的稠密层使用 BF16。在 Hopper 上使用 FP32 缩放因子的 FP8 分块量化配置会显式禁用 DeepGEMM E8M0，其他情况沿用 vLLM 对相应架构的默认设置。AMD ROCm（AMD GPU 计算软件平台） 不提供 DeepGEMM，因此 verl 不设置上述两项，由 vLLM 选择 AITER 或 Triton 内核。</p></li>
+<li><p><strong>SGLang</strong>：对于 FP8、MXFP8 和 MXFP4 量化采样，<code class="docutils literal notranslate"><span class="pre">fp8_gemm_runner_backend</span></code> 和 <code class="docutils literal notranslate"><span class="pre">moe_runner_backend</span></code> 同样默认为 <code class="docutils literal notranslate"><span class="pre">deep_gemm</span></code>。在 <code class="docutils literal notranslate"><span class="pre">engine_kwargs.sglang</span></code> 下显式指定的值优先。</p></li>
+<li><p><strong>vLLM MXFP4</strong>: vLLM 0.29 的压缩张量路径会忽略请求的专家激活方案。verl 将 MXFP4 专家路由通过 DeepGEMM FP4 后端，该后端动态 FP8 激活使用组大小 128。</p></li>
+<li><p><strong>vLLM NVFP4</strong>: verl 只支持在 FlashInfer TRT-LLM 上路由的 W4A4 专家，并且每个标记激活。W4A16、静态激活比例、密集 NVFP4 和其他 MoE 后端被拒绝。</p></li>
+</ul>
+</section>
+</section>
+<section id="example">
+<h2>示例<a class="headerlink" href="#example" title="Link to this heading"></a></h2>
+<p>Qwen3.5-35B-A3B 在 8 块 GPU 上使用 FP8 块模拟和 FP8 QAT：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>verl.trainer.main_ppo<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="nv">model_engine</span><span class="o">=</span>megatron<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>actor_rollout_ref.model.path<span class="o">=</span>Qwen/Qwen3.5-35B-A3B<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>actor_rollout_ref.actor.megatron.expert_model_parallel_size<span class="o">=</span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>actor_rollout_ref.actor.megatron.qat.enable<span class="o">=</span>True<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>actor_rollout_ref.actor.megatron.qat.mode<span class="o">=</span>fp8<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>actor_rollout_ref.rollout.name<span class="o">=</span>vllm<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>actor_rollout_ref.rollout.quantization.linear<span class="o">=</span>FP8_BLOCK<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>actor_rollout_ref.rollout.quantization.moe<span class="o">=</span>FP8_BLOCK<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>...
+</pre></div>
+</div>
+</section>
+<section id="measuring-the-mismatch">
+<h2>测量不匹配度 <a class="headerlink" href="#measuring-the-mismatch" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">scripts/rollout_logprob_diff.py</span></code> 运行一次模拟，重新计算 Megatron 行为的 log-probs，并报告差距（<code class="docutils literal notranslate"><span class="pre">kl</span></code>、<code class="docutils literal notranslate"><span class="pre">k3_kl</span></code>、绝对 log-prob 差异等）。在长时间运行前使用它来检查配置：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts/rollout_logprob_diff.py<span class="w"> </span>--model-path<span class="w"> </span>~/models/Qwen3.5-35B-A3B<span class="w"> </span>--ep<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--quant-linear<span class="w"> </span>FP8_BLOCK<span class="w"> </span>--quant-moe<span class="w"> </span>FP8_BLOCK<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--quant-ignore<span class="w"> </span><span class="s1">'re:.*linear_attn\.in_proj_[ab]$'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--qat-mode<span class="w"> </span>fp8<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--qat-ignore<span class="w"> </span><span class="s1">'*linear_attn.in_proj_a'</span><span class="w"> </span>--qat-ignore<span class="w"> </span><span class="s1">'*linear_attn.in_proj_b'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--r3-router-replay
+</pre></div>
+</div>
+<p>传递 <code class="docutils literal notranslate"><span class="pre">--engine</span> <span class="pre">sglang</span></code> 作为 SGLang 参数，并将任何额外的 Hydra 覆盖作为尾随参数。参考 <code class="docutils literal notranslate"><span class="pre">k3_kl</span></code> 中关于 Qwen3.5-35B-A3B（EP（专家并行）=8；vLLM 和 Blackwell SGLang 模拟 TP（张量并行）=2；Blackwell
+SGLang 使用默认 CUDA（NVIDIA 的并行计算平台） 图配置）的信息：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>GPU</p></th>
+<th class="head"><p>引擎</p></th>
+<th class="head"><p>R3</p></th>
+<th class="head"><p>Rollout</p></th>
+<th class="head"><p>后端</p></th>
+<th class="head"><p>k3_kl</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>FP8_BLOCK + FP8 QAT</p></td>
+<td><p>vLLM</p></td>
+<td><p>✅</p></td>
+<td><p>BF16（16 位脑浮点数）</p></td>
+<td><p>-</p></td>
+<td><p>0.00031</p></td>
+</tr>
+<tr class="row-odd"><td><p>FP8_BLOCK + FP8 QAT</p></td>
+<td><p>SGLang</p></td>
+<td><p>✅</p></td>
+<td><p>BF16（16 位脑浮点数）</p></td>
+<td><p>-</p></td>
+<td><p>0.00031</p></td>
+</tr>
+<tr class="row-even"><td><p>FP8_BLOCK + FP8 QAT</p></td>
+<td><p>vLLM</p></td>
+<td><p>✅</p></td>
+<td><p>FP8_BLOCK</p></td>
+<td><p>DeepGEMM</p></td>
+<td><p>0.00225</p></td>
+</tr>
+<tr class="row-odd"><td><p>FP8_BLOCK + FP8 QAT</p></td>
+<td><p>SGLang</p></td>
+<td><p>✅</p></td>
+<td><p>FP8_BLOCK</p></td>
+<td><p>DeepGEMM</p></td>
+<td><p>0.00231</p></td>
+</tr>
+<tr class="row-even"><td><p>FP8_BLOCK + FP8 QAT</p></td>
+<td><p>vLLM</p></td>
+<td><p>✅</p></td>
+<td><p>FP8 块 + FP8 QAT</p></td>
+<td><p>DeepGEMM</p></td>
+<td><p>0.00187</p></td>
+</tr>
+<tr class="row-odd"><td><p>FP8_BLOCK + FP8 QAT</p></td>
+<td><p>SGLang</p></td>
+<td><p>✅</p></td>
+<td><p>FP8 块 + FP8 QAT</p></td>
+<td><p>DeepGEMM</p></td>
+<td><p>0.00188</p></td>
+</tr>
+<tr class="row-even"><td><p>黑尔维尔</p></td>
+<td><p>vLLM</p></td>
+<td><p>❌</p></td>
+<td><p>MXFP8 线性 + MoE</p></td>
+<td><p>FlashInfer CuteDSL / DeepGEMM</p></td>
+<td><p>0.00387</p></td>
+</tr>
+<tr class="row-odd"><td><p>黑尔维尔</p></td>
+<td><p>vLLM</p></td>
+<td><p>❌</p></td>
+<td><p>MXFP8 线性 + MoE + MXFP8 QAT</p></td>
+<td><p>FlashInfer CuteDSL / DeepGEMM</p></td>
+<td><p>0.00325</p></td>
+</tr>
+<tr class="row-even"><td><p>黑尔维尔</p></td>
+<td><p>SGLang</p></td>
+<td><p>❌</p></td>
+<td><p>MXFP8 线性 + MoE</p></td>
+<td><p>DeepGEMM（线性 + MoE）</p></td>
+<td><p>0.00324</p></td>
+</tr>
+<tr class="row-odd"><td><p>黑尔维尔</p></td>
+<td><p>SGLang</p></td>
+<td><p>❌</p></td>
+<td><p>MXFP8 线性 + MoE + MXFP8 QAT</p></td>
+<td><p>DeepGEMM（线性 + MoE）</p></td>
+<td><p>0.00327</p></td>
+</tr>
+<tr class="row-even"><td><p>黑尔维尔</p></td>
+<td><p>vLLM</p></td>
+<td><p>❌</p></td>
+<td><p>MXFP4 MoE</p></td>
+<td><p>DeepGEMM（MoE；BF16 线性）</p></td>
+<td><p>0.00790</p></td>
+</tr>
+<tr class="row-odd"><td><p>黑尔维尔</p></td>
+<td><p>vLLM</p></td>
+<td><p>❌</p></td>
+<td><p>MXFP4 MoE + MXFP4 QAT</p></td>
+<td><p>DeepGEMM（MoE；BF16 线性）</p></td>
+<td><p>0.00140</p></td>
+</tr>
+<tr class="row-even"><td><p>黑尔维尔</p></td>
+<td><p>SGLang</p></td>
+<td><p>❌</p></td>
+<td><p>MXFP4 MoE</p></td>
+<td><p>DeepGEMM（MoE；BF16 线性）</p></td>
+<td><p>0.00571</p></td>
+</tr>
+<tr class="row-odd"><td><p>黑尔维尔</p></td>
+<td><p>SGLang</p></td>
+<td><p>❌</p></td>
+<td><p>MXFP4 MoE + MXFP4 QAT</p></td>
+<td><p>DeepGEMM（MoE；BF16 线性）</p></td>
+<td><p>0.00200</p></td>
+</tr>
+<tr class="row-even"><td><p>黑尔维尔</p></td>
+<td><p>vLLM</p></td>
+<td><p>❌</p></td>
+<td><p>NVFP4 MoE</p></td>
+<td><p>FlashInfer TRT-LLM (MoE; BF16 线性)</p></td>
+<td><p>0.00966</p></td>
+</tr>
+<tr class="row-odd"><td><p>黑尔维尔</p></td>
+<td><p>vLLM</p></td>
+<td><p>❌</p></td>
+<td><p>NVFP4 MoE + NVFP4 QAT</p></td>
+<td><p>FlashInfer TRT-LLM (MoE; BF16 线性)</p></td>
+<td><p>0.00766</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="limitations">
+<h2>限制<a class="headerlink" href="#limitations" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>SGLang MXFP8 和 MXFP4 自定义重置需要默认的分桶权重同步，以便在最终
+分桶后重建所有派生内核布局。检查点引擎的 <code class="docutils literal notranslate"><span class="pre">delta_flush</span></code> 线路格式不被支持。</p></li>
+<li><p>原生 vLLM <code class="docutils literal notranslate"><span class="pre">Fp8Config</span></code> 模拟无需覆盖即可支持。标准
+128x128 块-FP8 模型由训练器端导出程序进行量化；DeepSeek-V4 保持 Megatron-Bridge 已经导出的私有混合 FP8/FP4 排列。</p></li>
+<li><p>Megatron QAT 和模拟使用单独的忽略列表和命名约定。用户必须使它们对齐。</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="nvfp4.html" class="btn btn-neutral float-left" title="NVFP4 RL on Blackwell" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../advance/checkpoint.html" class="btn btn-neutral float-right" title="Using Checkpoints to Support Fault Tolerance Training" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024 ByteDance Seed Foundation MLSys Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

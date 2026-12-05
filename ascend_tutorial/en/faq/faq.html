@@ -1,0 +1,480 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NPU（神经网络处理器） 常见问题解答 &mdash; verl  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=27552b18" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../_static/js/runllm-widget.js?v=53011e60"></script>
+      <script src="../../../_static/js/resizable-sidebar.js?v=5610fd81"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <script src="../../../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="NPU-CI Contribution Guide" href="../contribution_guide/ascend_ci_guide.html" />
+    <link rel="prev" title="Profiling Collection Guide" href="../dev_guide/performance/ascend_profiling.html" /> 
+<script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/ascend_tutorial/en/faq/faq.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../../../chinese-font.css"><script defer src="../../../offline.js"></script></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            verl
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">快速开始</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../start/install.html">安装</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../start/quickstart.html">快速入门：在 GSM8K（小学数学题数据集）上进行 PPO（近端策略优化）训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../start/multinode.html">多节点训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../start/ray_debug_tutorial.html">Ray（分布式计算框架）调试教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../start/more_resources.html">更多资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../start/agentic_rl.html">Agentic RL（智能体强化学习）训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">编程指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../extend_guide.html">如何扩展 verl（大模型强化学习训练框架）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../hybrid_flow.html">HybridFlow（混合流）编程指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../single_controller.html">The Design of <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">数据准备</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../preparation/prepare_data.html">准备后训练数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../preparation/reward_function.html">为数据集实现奖励函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">配置</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/config.html">配置说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/gsm8k_example.html">GSM8K 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/multi_modal_example.html">多模态示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/skypilot_examples.html">SkyPilot（集群任务管理工具）示例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">算法</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/ppo.html">Proximal Policy Optimization（近端策略优化，PPO（近端策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/grpo.html">Group Relative Policy Optimization（组相对策略优化，GRPO（组相对策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/dapo.html">实践方案：Decoupled Clip and Dynamic Sampling Policy Optimization（解耦裁剪与动态采样策略优化，DAPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/spin.html">实践方案：Self-Play Fine-Tuning（自博弈微调，SPIN）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/sppo.html">实践方案：Self-Play Preference Optimization（自博弈偏好优化，SPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/entropy.html">实践方案：熵机制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/opo.html">On-Policy RL（强化学习） with Optimal Reward Baseline（使用最优奖励基线的同策略强化学习，OPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/baseline.html">算法基线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/gpg.html">GPG：Group Policy Gradient（组策略梯度）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/rollout_corr.html">Rollout Correction（策略采样分布修正）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/rollout_corr_math.html">Mathematical Formulations of Rollout Correction Methods in <code class="docutils literal notranslate"><span class="pre">verl</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/otb.html">Optimal Token Baseline（最优词元基线，OTB）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/dppo.html">Divergence Proximal Policy Optimization（散度近端策略优化，DPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/opd.html">On-Policy Distillation（同策略蒸馏，OPD）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/dro.html">Direct Reward Optimization（直接奖励优化）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../workers/model_engine.html">Model Engine（模型引擎）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../workers/torchtitan_workers.html">TorchTitan（PyTorch（深度学习框架） 原生大模型训练框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../workers/sglang_worker.html">SGLang（大模型推理与服务框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../workers/trtllm_worker.html">TensorRT-LLM（大模型推理优化框架） 后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">性能调优指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../perf/dpsk.html">训练 DeepSeek 671b</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/dynamic_context_parallel.html">Dynamic Context Parallelism（动态上下文并行）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../perf/best_practices.html">Verl LLM（大语言模型）最佳实践（DAPO（解耦裁剪与动态采样策略优化）+ Qwen3-235B（通义千问模型））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../perf/perf_tuning.html">性能调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../perf/rollout_kv_offload.html">通过 Mooncake-Store 卸载 Rollout KV Cache</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../README_vllm0.8.html">升级到 vLLM（大模型推理引擎）&gt;= 0.8</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../perf/device_tuning.html">RL（强化学习）所需硬件资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../perf/verl_profiler_system.html">verl（大模型强化学习训练框架） Profiler System（性能剖析系统）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../perf/nsight_profiling.html">verl（大模型强化学习训练框架） 中的 NVIDIA（英伟达） Nsight Systems（系统性能剖析工具）profiling（性能剖析）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../perf/torch_profiling.html">verl（大模型强化学习训练框架） 中的 PyTorch（深度学习框架） Profiling（性能剖析）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">添加新模型</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/one_step_off.html">一步训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/fully_async.html">完全异步训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/dynamic_schedule.html">动态资源调度</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">低精度</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../low_precision/mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../low_precision/mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../low_precision/mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../low_precision/nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../low_precision/qat.html">低精度采样与量化感知训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/checkpoint.html">使用 Checkpoint（检查点）支持容错训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/rope.html">RoPE Scaling（旋转位置编码缩放）覆盖配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/attention_implementation.html">覆盖注意力实现</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/ppo_lora.html">支持 LoRA（低秩适配）的 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../sglang_multiturn/multiturn.html">多轮 Rollout（轨迹采样）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/placement.html">Ray（分布式计算框架）API（应用编程接口）设计教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/dpo_extension.html">扩展到其他 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/skip_manager.html">SkipManager：缓存和重放展开</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/grafana_prometheus.html">使用 Prometheus（指标采集系统）和 Grafana（监控可视化平台）监控 Rollout（策略采样生成）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/mtp.html">在 SFT（监督微调）/RL（强化学习）训练与推理中使用 MTP（多 token 预测）的指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/determinism.html">用于可复现 RL（强化学习）训练的完全确定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/fsdp_turbo_backend.html">FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">硬件支持</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../hardware/multi_chip_support.html">多芯片支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../zh/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../README.html">Ascend 教程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../get_start/dockerfile_build_guidance.html">Ascend 图像指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../get_start/install_guidance.html">Ascend 安装指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../get_start/quick_start.html">Ascend 快速入门指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../get_start/install_guidance_950.html">Ascend 安装指南（适用于 Ascend 950PR&amp;950DT 产品）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../feature_support/ascend_backend_features.html">Ascend后端功能指南：</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../feature_support/npu_advance_features.html">Ascend NPU（神经网络处理器）高级特性指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_support/model_and_algorithm_support.html">NPU（神经网络处理器） 模型与算法支持</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_support/examples/ascend_retool_best_practice.html">Ascend ReTool 最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_support/examples/ascend_sglang_best_practices.html">Ascend SGLang（大模型推理与服务框架） 最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_support/examples/ascend_vllm_best_practices.html">Ascend vLLM（大模型推理引擎） 最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_support/examples/dapo_multi_model_optimization_practice.html">DAPO 模型优化实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_support/examples/gspo_optimization_practice.html">NPU（神经网络处理器） Qwen3-32B GSPO 优化实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_support/examples/multi-machine_task_startup_practice.html">多节点任务启动指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_support/examples/qwen3_5_megatron_npu.html">Qwen3.5 Megatron NPU（神经网络处理器） 使用指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dev_guide/model_dev/evaluation.html">模型评估</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dev_guide/model_dev/parameter_and_metrics.html">训练配置参数和指标</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dev_guide/model_dev/transfer_to_npu_guide.html">迁移模型至 NPU（神经网络处理器） 指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dev_guide/precision_analysis/precision_alignment.html">精度对齐指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dev_guide/precision_analysis/precision_debugger.html">verl（大模型强化学习训练框架） 中的 Precision Debugger（精度调试器，msprobe）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dev_guide/performance/ascend_performance_analysis_guide.html">昇腾性能分析指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dev_guide/performance/perf_tuning_on_ascend.html">昇腾性能调优指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dev_guide/performance/ascend_profiling.html">性能分析收集指南</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">NPU（神经网络处理器） 常见问题解答</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#environment-configuration-issues">环境配置问题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#debugging-and-diagnostics">调试与诊断</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#common-error-messages">常见错误消息</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#references">参考资料</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#getting-more-help">获取更多帮助：</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../contribution_guide/ascend_ci_guide.html">NPU（神经网络处理器）-CI 贡献指南</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/data.html">数据接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/single_controller.html">Single Controller（单控制器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/trainer.html">Trainer（训练器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/utils.html">工具函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">博客</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../blog/v0.7.html">verl（大模型强化学习训练框架） 0.7 发布博客</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">常见问题</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../faq/faq.html">常见问题</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">贡献</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing/editing-agent-instructions.html">编辑 Agent Instructions（智能体指令）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发笔记</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../sglang_multiturn/sandbox_fusion.html">Sandbox Fusion（代码沙箱服务）工具集成</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动端导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">verl</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+      <li class="breadcrumb-item active">NPU（神经网络处理器） 常见问题解答</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/ascend_tutorial/en/faq/faq.rst.txt" rel="nofollow"> 查看原文源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="npu-faq">
+<h1>NPU（神经网络处理器） 常见问题解答<a class="headerlink" href="#npu-faq" title="Link to this heading"></a></h1>
+<p>最后更新于 2026 年 11 月 17 日。</p>
+<p>本文件总结了在 NPU 上运行 verl（大模型强化学习训练框架） 训练和推理时遇到的常见问题及其解决方案。</p>
+<section id="environment-configuration-issues">
+<h2>环境配置问题 <a class="headerlink" href="#environment-configuration-issues" title="Link to this heading"></a></h2>
+<section id="q1-what-should-i-do-if-the-npu-device-is-not-visible">
+<h3>Q1: 如果 NPU 设备不可见，我该怎么办？<a class="headerlink" href="#q1-what-should-i-do-if-the-npu-device-is-not-visible" title="Link to this heading"></a></h3>
+<p><strong>症状 </strong>： <code class="docutils literal notranslate"><span class="pre">torch_npu.npu.is_available()</span></code> 返回 <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
+<p><strong>解决方案 </strong>：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Check device visibility</span>
+<span class="nb">echo</span><span class="w"> </span><span class="nv">$ASCEND_RT_VISIBLE_DEVICES</span>
+
+<span class="c1"># Set visible devices and disable automatic setting by ray</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">ASCEND_RT_VISIBLE_DEVICES</span><span class="o">=</span><span class="m">0</span>,1,2,3,4,5,6,7
+<span class="nb">export</span><span class="w"> </span><span class="nv">RAY_EXPERIMENTAL_NOSET_ASCEND_RT_VISIBLE_DEVICES</span><span class="o">=</span><span class="m">1</span>
+
+<span class="c1"># Check driver status</span>
+npu-smi<span class="w"> </span>info
+</pre></div>
+</div>
+</section>
+</section>
+<section id="debugging-and-diagnostics">
+<h2>调试与诊断 <a class="headerlink" href="#debugging-and-diagnostics" title="Link to this heading"></a></h2>
+<section id="q2-how-do-i-enable-npu-profiling">
+<h3>Q2: 如何启用 NPU 采样？<a class="headerlink" href="#q2-how-do-i-enable-npu-profiling" title="Link to this heading"></a></h3>
+<p>在训练命令中添加这些 Hydra 覆盖（参见其他工人的采样指南）：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>global_profiler.tool=npu \
+global_profiler.steps=[1] \
+actor_rollout_ref.actor.profiler.tool=npu \
+actor_rollout_ref.actor.profiler.enable=true \
+actor_rollout_ref.actor.profiler.all_ranks=true \
+actor_rollout_ref.actor.profiler.save_path=/path/to/output \
+actor_rollout_ref.actor.profiler.tool_config.npu.discrete=true \
+'actor_rollout_ref.actor.profiler.tool_config.npu.contents=[npu,cpu]' \
+actor_rollout_ref.actor.profiler.tool_config.npu.level=level1 \
+actor_rollout_ref.actor.profiler.tool_config.npu.analysis=true
+</pre></div>
+</div>
+</section>
+<section id="q3-how-do-i-troubleshoot-npu-training-failures">
+<h3>Q3: 如何排查 NPU 训练失败的问题？ <a class="headerlink" href="#q3-how-do-i-troubleshoot-npu-training-failures" title="Link to this heading"></a></h3>
+<p><strong>故障排除步骤 </strong>：</p>
+<ol class="arabic simple">
+<li><p>检查环境变量配置</p></li>
+<li><p>验证设备可见性</p></li>
+<li><p>检查 CANN（昇腾异构计算架构） 版本兼容性</p></li>
+<li><p>审查日志中的具体错误信息</p></li>
+<li><p>使用最小化示例重现问题</p></li>
+</ol>
+<p><strong>启用详细日志记录 </strong>：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># verl framework logs</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">VERL_LOGGING_LEVEL</span><span class="o">=</span>DEBUG
+
+<span class="c1"># Ascend NPU logs (0=DEBUG, 1=INFO, 2=WARNING, 3=ERROR)</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">ASCEND_GLOBAL_LOG_LEVEL</span><span class="o">=</span><span class="m">0</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">ASCEND_SLOG_PRINT_TO_STDOUT</span><span class="o">=</span><span class="m">1</span>
+
+<span class="c1"># HCCL communication logs</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">HCCL_DEBUG</span><span class="o">=</span>INFO
+</pre></div>
+</div>
+</section>
+</section>
+<section id="common-error-messages">
+<h2>常见错误消息 <a class="headerlink" href="#common-error-messages" title="Link to this heading"></a></h2>
+<section id="q4-torch-npu-detected-but-npu-device-is-not-available-or-visible">
+<h3>Q4: “torch_npu 检测到，但 NPU 设备不可用或不可见” <a class="headerlink" href="#q4-torch-npu-detected-but-npu-device-is-not-available-or-visible" title="Link to this heading"></a></h3>
+<p><strong>原因 </strong>： NPU 驱动程序安装不正确，或者设备不可见。</p>
+<p><strong>解决方案 </strong>: 检查驱动程序的安装状态和 <code class="docutils literal notranslate"><span class="pre">ASCEND_RT_VISIBLE_DEVICES</span></code> 的设置。</p>
+</section>
+<section id="q5-keyerror-decoder-layers-0-self-attention-q-layernorm-weight">
+<h3>Q5: “解码器层0自注意力q层归一化权重未找到错误：decoder.layers.0.self_attention.q_layernorm.weight”<a class="headerlink" href="#q5-keyerror-decoder-layers-0-self-attention-q-layernorm-weight" title="Link to this heading"></a></h3>
+<p><strong> Cause</strong>: MindSpeed 版本过旧。</p>
+<p><strong>Solution</strong>: 切换至MindSpeed<code class="docutils literal notranslate"><span class="pre">2.3.0_core_r0.12.1</span></code>.</p>
+</section>
+<section id="q6-assertionerror-weight-is-too-large-to-fit-in-the-bucket">
+<h3>Q6: ‘断言错误：权重……太大而无法放入桶中’<a class="headerlink" href="#q6-assertionerror-weight-is-too-large-to-fit-in-the-bucket" title="Link to this heading"></a></h3>
+<p><strong>症状</strong>: 在分布式训练中进行权重同步时出现以下错误：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>AssertionError: Weight model.embed_tokens.weight(torch.Size([151936, 4096]), torch.float32) is too large to fit in the bucket.
+Please increase rollout.update_weights_bucket_megabytes(2048 MB).
+</pre></div>
+</div>
+<p><strong>Cause</strong>: 一个权重张量的大小超过了权重传输桶（默认容量为2048 MB）的最大容量。在verl中，模型权重通过桶（缓冲区）以分块形式进行传输。当单个权重张量大于桶的大小时，断言检查会失败。</p>
+<p><strong>如何计算权重大小</strong>:</p>
+<p>权重张量的内存占用（字节） = 所有维度大小的乘积 × 每个元素的字节数。</p>
+<p>每种数据类型的字节数为：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">torch.float32</span></code> → 4 字节</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">torch.float16</span></code> / <code class="docutils literal notranslate"><span class="pre">torch.bfloat16</span></code> → 2 字节</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">torch.int8</span></code> → 1 字节</p></li>
+</ul>
+<p>以 <code class="docutils literal notranslate"><span class="pre">model.embed_tokens.weight</span></code> 为例：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Tensor shape: torch.Size([151936, 4096])
+Data type: torch.float32 (4 bytes)
+Weight size = 151936 × 4096 × 4 = 2,489,319,424 bytes ≈ 2374 MB
+
+Default bucket size = 2048 MB &lt; 2374 MB → assertion failure triggered
+</pre></div>
+</div>
+<p><strong>Solution</strong>: 增加启动训练时的 <code class="docutils literal notranslate"><span class="pre">update_weights_bucket_megabytes</span></code> 参数，使得桶容量大于最大权重张量的内存占用:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>actor_rollout_ref.rollout.checkpoint_engine.update_weights_bucket_megabytes=4096
+</pre></div>
+</div>
+<p><strong>选择参数值的建议</strong>:</p>
+<ol class="arabic simple">
+<li><p><strong>计算模型中最大权重张量的内存占用</strong>: 遍历所有模型参数，找到其中最大的<code class="docutils literal notranslate"><span class="pre">nbytes</span></code>, 然后转换为MB（除以1024²）。</p></li>
+<li><p><strong>向上取最接近的2的幂</strong>: 为了更方便地进行内存分配和管理，将结果四舍五入到最近的2的幂（例如，2048, 4096, 8192）。例如，如果最大的权重是2374 MB，则选择4096 MB。</p></li>
+<li><p><strong>留出适当的余量</strong>: 考虑内存对齐和运行时开销，桶的大小至少应为最大权重的1.2–1.5倍，然后向上取最接近的2的幂。</p></li>
+<li><p><strong>请留意内存限制</strong>: 桶大小直接影响工作节点的内存使用。设置得过大可能会导致OOM。选择能满足权重转移要求的最小值。</p></li>
+</ol>
+<p><strong>常见模型推荐值</strong>:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>模型大小</p></th>
+<th class="head"><p>典型的最大权重形状</p></th>
+<th class="head"><p>推荐的桶大小</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>7B (Qwen2，等等)</p></td>
+<td><p>[152064, 3584] float32</p></td>
+<td><p>4096 MB</p></td>
+</tr>
+<tr class="row-odd"><td><p>14B</p></td>
+<td><p>[152064, 5120] float32</p></td>
+<td><p>4096 MB</p></td>
+</tr>
+<tr class="row-even"><td><p>72B</p></td>
+<td><p>[152064, 8192] float32</p></td>
+<td><p>8192 MB</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="q7-checkpoint-files-are-missing-on-non-shared-storage">
+<h3>Q7: 缺失非共享存储上的检查点文件<a class="headerlink" href="#q7-checkpoint-files-are-missing-on-non-shared-storage" title="Link to this heading"></a></h3>
+<p><strong>Cause</strong>: 每个进程必须能够读取检查点元数据以及用于恢复其状态的分片。分布在节点本地目录中的检查点并不自动意味着每个节点上的完整检查点。</p>
+<p>当前Megatron检查点布局包括：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/path/to/ckpt/
+├── ckpt_contents.json
+├── transformer_config.json   # when extra is saved
+├── model/dist_ckpt/          # when model shards are saved
+├── optimizer/dist_ckpt/      # when optimizer state is saved
+└── extra/dist_ckpt/          # when extra state is saved
+</pre></div>
+</div>
+<p>读取<code class="docutils literal notranslate"><span class="pre">ckpt_contents.json</span></code>以定位保存的内容。Megatron 管理
+<code class="docutils literal notranslate"><span class="pre">.metadata</span></code>和其他分布式检查点元数据在相关的
+<code class="docutils literal notranslate"><span class="pre">dist_ckpt/</span></code>子目录中；不要假设它们位于检查点根目录。
+HF 模型导出，在启用时，位于<code class="docutils literal notranslate"><span class="pre">model/huggingface/</span></code>.</p>
+<p><strong>Solution</strong>: 建议使用所有节点上相同路径可访问的共享存储。
+对于节点本地存储，从保存节点收集所有必需的分片，并同步完整的检查点树，包括元数据、转换配置（如果存在）以及每个已保存子树的元数据。仅复制根级别的元数据文件是不够的。在同步之前等待检查点保存完成，并在每次保存后重复此操作。</p>
+<p>有关布局和 <a class="reference internal" href="../../../advance/checkpoint.html"><span class="doc">Checkpoint management</span></a> 请参阅迁移指南。</p>
+</section>
+</section>
+<section id="references">
+<h2>参考资料<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://verl.readthedocs.io/en/latest/ascend_tutorial/en/dev_guide/performance/perf_tuning_on_ascend.html">Ascend Performance Tuning Guide</a></p></li>
+<li><p><a class="reference external" href="https://verl.readthedocs.io/en/latest/ascend_tutorial/en/get_start/quick_start.html">Ascend Quick Start Guide</a></p></li>
+<li><p><a class="reference external" href="https://verl.readthedocs.io/en/latest/ascend_tutorial/en/contribution_guide/ascend_ci_guide.html">NPU-CI Contribution Guide</a></p></li>
+<li><p>Ascend NPU文档：<a class="reference external" href="https://www.hiascend.com/en/document">https://www.hiascend.com/en/document</a></p></li>
+<li><p>CANN工具包文档：<a class="reference external" href="https://www.hiascend.com/eng/cann">https://www.hiascend.com/eng/cann</a></p></li>
+</ul>
+</section>
+<section id="getting-more-help">
+<h2>获取更多帮助：<a class="headerlink" href="#getting-more-help" title="Link to this heading"></a></h2>
+<p>如果上述常见问题解答没有解决您的问题：</p>
+<ol class="arabic simple">
+<li><p>审查完整的错误日志</p></li>
+<li><p>在GitHub Issues中搜索类似的问题</p></li>
+<li><p>提供详细的错误信息和环境配置</p></li>
+<li><p>提供一个最小的可复现示例</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../dev_guide/performance/ascend_profiling.html" class="btn btn-neutral float-left" title="Profiling Collection Guide" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../contribution_guide/ascend_ci_guide.html" class="btn btn-neutral float-right" title="NPU-CI Contribution Guide" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024 ByteDance Seed Foundation MLSys Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

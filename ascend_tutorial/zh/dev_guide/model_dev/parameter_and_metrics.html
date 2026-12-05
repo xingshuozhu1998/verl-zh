@@ -24,7 +24,7 @@
     <script src="../../../../_static/js/versions.js"></script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="模型迁移至 NPU 指南" href="transfer_to_npu_guide.html" />
+    <link rel="next" title="模型迁移至NPU指南" href="transfer_to_npu_guide.html" />
     <link rel="prev" title="模型评测" href="evaluation.html" /> 
 <script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/ascend_tutorial/zh/dev_guide/model_dev/parameter_and_metrics.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../../../../chinese-font.css"><script defer src="../../../../offline.js"></script></head>
 
@@ -77,7 +77,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../examples/gsm8k_example.html">GSM8K 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../examples/multi_modal_example.html">多模态示例架构</a></li>
@@ -103,7 +103,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../workers/model_engine.html">Model Engine（模型引擎）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
@@ -129,21 +129,27 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/one_step_off.html">一步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/fully_async.html">完全异步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/dynamic_schedule.html">动态资源调度</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">低精度</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/qat.html">低精度采样与量化感知训练</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
 <ul>
@@ -157,7 +163,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/skip_manager.html">SkipManager：缓存和重放展开</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
@@ -172,17 +179,17 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a><ul class="current">
 <li class="toctree-l2 current"><a class="reference internal" href="../../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="../../README.html">Ascend 使用教程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../README.html">Ascend使用教程</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../get_start/dockerfile_build_guidance.html">昇腾镜像说明</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../get_start/install_guidance.html">昇腾安装指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../get_start/quick_start.html">昇腾快速上手说明</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../get_start/install_guidance_950.html">昇腾安装指南(Ascend 950PR&amp;DT系列产品)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_start/install_guidance_950.html">昇腾安装指南(Ascend 950PR&amp;950DT系列产品)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../feature_support/ascend_backend_features.html">昇腾后端特性指南</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../feature_support/npu_advance_features.html">NPU 高级特性指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../feature_support/npu_advance_features.html">NPU高级特性指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../model_support/model_and_algorithm_support.html">NPU 模型与算法支持情况</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/ascend_retool_best_practice.html">昇腾 ReTool 最佳实践</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/ascend_sglang_best_practices.html">昇腾 SGLang 最佳实践</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/ascend_vllm_best_practices.html">昇腾 vLLM 最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/ascend_retool_best_practice.html">昇腾ReTool最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/ascend_sglang_best_practices.html">昇腾SGLang最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/ascend_vllm_best_practices.html">昇腾vLLM最佳实践</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/dapo_multi_model_optimization_practice.html">DAPO 模型优化实践</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/gspo_optimization_practice.html">NPU Qwen3-32B GSPO 优化实践</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/multi-machine_task_startup_practice.html">多机任务拉起操作指南</a></li>
@@ -193,13 +200,13 @@
 <li class="toctree-l4"><a class="reference internal" href="#id17">2. 训练指标说明</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="transfer_to_npu_guide.html">模型迁移至 NPU 指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="transfer_to_npu_guide.html">模型迁移至NPU指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../precision_analysis/precision_alignment.html">精度对齐指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../performance/ascend_performance_analysis_guide.html">昇腾性能分析指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../performance/perf_tuning_on_ascend.html">昇腾性能调优指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../performance/ascend_profiling.html">Profiling采集指导</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../faq/faq.html">NPU 常见问题解答</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../contribution_guide/ascend_ci_guide.html">NPU-CI 添加指导</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contribution_guide/ascend_ci_guide.html">NPU-CI添加指导</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../en/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
@@ -258,17 +265,17 @@
              
   <section class="tex2jax_ignore mathjax_ignore" id="id1">
 <h1>训练配置参数与指标说明<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
-<p>最后更新： 07/02/2026.</p>
-<p>如需查看 NPU 相关特性，请访问：<a class="reference internal" href="../../feature_support/npu_advance_features.html"><span class="std std-doc">NPU 高级特性指南</span></a> 。</p>
-<p>verl 通过层级化的 YAML 配置文件管理所有参数，涉及到的所有配置文件均在 <code class="docutils literal notranslate"><span class="pre">verl/trainer/config</span></code> 目录下。</p>
+<p>最后更新于 2026 年 11 月 17 日。</p>
+<p>如需查看 NPU 相关特性，请访问：<a class="reference internal" href="../../feature_support/npu_advance_features.html"><span class="std std-doc">NPU 高级特性指南</span></a>。</p>
+<p>verl 通过层级化的 YAML 配置文件管理所有参数，涉及到的所有配置文件均在 <code class="docutils literal notranslate"><span class="pre">verl/trainer/config</span></code> 目录下。本文档基于 verl 0.10.0.dev 整理，其他版本的默认值可能不同。</p>
 <hr class="docutils" />
 <section id="id2">
 <h2>1. 配置参数说明<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <section id="id3">
 <h3>1.1 公共配置参数<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
-<p>以下参数在 FSDP 方案和 Megatron 方案中均存在且含义一致。</p>
+<p>除标注引擎专属者外，以下参数在 FSDP 方案和 Megatron 方案中均存在且含义一致。</p>
 <section id="actor">
-<h4>1.1.1 Actor 优化器配置<a class="headerlink" href="#actor" title="Link to this heading"></a></h4>
+<h4>1.1.1 Actor优化器配置<a class="headerlink" href="#actor" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>参数名</p></th>
@@ -279,7 +286,7 @@
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.optim.lr</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1.0e-06</span></code></p></td>
-<td><p>Actor 学习率</p></td>
+<td><p>Actor学习率</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.optim.lr_warmup_steps_ratio</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
@@ -287,7 +294,7 @@
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.optim.total_training_steps</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
-<td><p>总训练步数，-1 表示自动计算</p></td>
+<td><p>总训练步数，-1表示自动计算</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.optim.weight_decay</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0.01</span></code></p></td>
@@ -295,11 +302,11 @@
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.optim.lr_warmup_steps</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
-<td><p>学习率预热步数，-1 表示由 ratio 自动计算</p></td>
+<td><p>学习率预热步数，-1表示由ratio自动计算</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.optim.betas</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">[0.9,</span> <span class="pre">0.999]</span></code></p></td>
-<td><p>Adam 优化器的一阶和二阶动量系数</p></td>
+<td><p>Adam优化器的一阶和二阶动量系数</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.optim.clip_grad</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
@@ -307,13 +314,13 @@
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.optim.override_optimizer_config</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code> / <code class="docutils literal notranslate"><span class="pre">{}</span></code></p></td>
-<td><p>覆盖优化器配置（FSDP 为 null，Megatron 为 {}）</p></td>
+<td><p>覆盖优化器配置（FSDP为null，Megatron为 {}）</p></td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="id4">
-<h4>1.1.2 Actor 策略配置<a class="headerlink" href="#id4" title="Link to this heading"></a></h4>
+<h4>1.1.2 Actor策略配置<a class="headerlink" href="#id4" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>参数名</p></th>
@@ -324,47 +331,47 @@
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.strategy</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">fsdp</span></code> / <code class="docutils literal notranslate"><span class="pre">megatron</span></code></p></td>
-<td><p>训练策略，FSDP 方案为 fsdp，Megatron 方案为 megatron</p></td>
+<td><p>训练策略，FSDP方案为fsdp，Megatron方案为megatron</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.ppo_mini_batch_size</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">256</span></code></p></td>
-<td><p>PPO 训练的 mini batch 大小</p></td>
+<td><p>PPO训练的mini batch大小</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.ppo_micro_batch_size</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
-<td><p>PPO 训练的 micro batch 大小</p></td>
+<td><p>PPO训练的micro batch大小</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.ppo_micro_batch_size_per_gpu</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
-<td><p>每 GPU 的 PPO micro batch（微批次）大小</p></td>
+<td><p>每GPU的PPO micro batch大小</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.use_dynamic_bsz</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>是否使用动态 batch size</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>是否使用动态batch size</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.ppo_max_token_len_per_gpu</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">16384</span></code></p></td>
-<td><p>每 GPU 的 PPO 最大 token 长度</p></td>
+<td><p>每GPU的PPO最大token长度</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.clip_ratio</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0.2</span></code></p></td>
-<td><p>PPO 裁剪比例，控制策略更新幅度，一般取值范围 [0.1, 0.3]</p></td>
+<td><p>PPO裁剪比例，控制策略更新幅度，一般取值范围 [0.1, 0.3]</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.clip_ratio_low</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0.2</span></code></p></td>
-<td><p>PPO 下界裁剪比例</p></td>
+<td><p>PPO下界裁剪比例</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.clip_ratio_high</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0.2</span></code></p></td>
-<td><p>PPO 上界裁剪比例</p></td>
+<td><p>PPO上界裁剪比例</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.tau_pos</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
-<td><p>正优势裁剪的 tau 参数</p></td>
+<td><p>正优势裁剪的tau参数</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.tau_neg</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1.05</span></code></p></td>
-<td><p>负优势裁剪的 tau 参数</p></td>
+<td><p>负优势裁剪的tau参数</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.freeze_vision_tower</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
@@ -376,7 +383,7 @@
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.loss_agg_mode</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">token-mean</span></code></p></td>
-<td><p>损失聚合模式，可选 token-mean 等</p></td>
+<td><p>损失聚合模式，可选token-mean等</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.loss_scale_factor</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
@@ -392,71 +399,114 @@
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.use_kl_loss</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>是否使用 KL 散度损失</p></td>
+<td><p>是否使用KL散度损失</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.use_prefix_grouper</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>是否使用前缀分组器</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.use_torch_compile</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.use_torch_compile</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
-<td><p>是否使用 torch.compile 加速</p></td>
+<td><p>是否使用torch.compile加速</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.kl_loss_coef</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.kl_loss_coef</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0.001</span></code></p></td>
-<td><p>KL 损失系数</p></td>
+<td><p>KL损失系数</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.kl_loss_type</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.kl_loss_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">low_var_kl</span></code></p></td>
-<td><p>KL 损失类型，可选 low_var_kl 等</p></td>
+<td><p>KL损失类型，可选low_var_kl等</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.ppo_epochs</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.ppo_epochs</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
-<td><p>PPO 更新轮数</p></td>
+<td><p>PPO更新轮数</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.shuffle</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.shuffle</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>训练时是否对 mini batch 进行 shuffle</p></td>
+<td><p>训练时是否对mini batch进行shuffle</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.data_loader_seed</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.data_loader_seed</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">42</span></code></p></td>
 <td><p>数据加载器随机种子</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.grad_clip</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.grad_clip</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
 <td><p>梯度裁剪值</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.ulysses_sequence_parallel_size</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.ulysses_sequence_parallel_size</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
-<td><p>Ulysses 序列并行大小</p></td>
+<td><p>Ulysses序列并行大小</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.entropy_from_logits_with_chunking</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.entropy_from_logits_with_chunking</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>是否使用分块方式从 logits 计算熵</p></td>
+<td><p>是否使用分块方式从logits计算熵</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.entropy_from_logits_chunk_size</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.entropy_from_logits_chunk_size</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">2048</span></code></p></td>
 <td><p>熵计算分块大小</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.entropy_checkpointing</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.entropy_checkpointing</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
 <td><p>是否对熵计算使用梯度检查点</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.use_remove_padding</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.use_remove_padding</span></code></p></td>
 <td><p>引用自 <code class="docutils literal notranslate"><span class="pre">model.use_remove_padding</span></code></p></td>
-<td><p>是否移除 padding</p></td>
+<td><p>是否移除padding</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.calculate_sum_pi_squared</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.calculate_sum_pi_squared</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
 <td><p>是否计算策略概率平方和</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.sum_pi_squared_checkpointing</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>是否对策略概率平方和计算使用梯度检查点</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.use_fused_kernels</span></code></p></td>
 <td><p>引用自 <code class="docutils literal notranslate"><span class="pre">model.use_fused_kernels</span></code></p></td>
 <td><p>是否使用融合内核</p></td>
+</tr>
+</tbody>
+</table>
+<p>Actor 的 checkpoint/profiler 使用以下完整路径，通用结构在 1.4 节继续说明。Router replay 属于所选引擎（<code class="docutils literal notranslate"><span class="pre">actor.megatron.router_replay</span></code> 或 <code class="docutils literal notranslate"><span class="pre">actor.veomni.router_replay</span></code>），不是 <code class="docutils literal notranslate"><span class="pre">actor.router_replay</span></code>。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>参数名</p></th>
+<th class="head"><p>默认值</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.checkpoint.save_contents</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[model,</span> <span class="pre">optimizer,</span> <span class="pre">extra]</span></code></p></td>
+<td><p>保存内容</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.checkpoint.load_contents</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">${.save_contents}</span></code></p></td>
+<td><p>加载内容</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.checkpoint.async_save</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Megatron 异步保存</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.profiler.tool</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">${global_profiler.tool}</span></code></p></td>
+<td><p>采集工具</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.profiler.enable</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>开启 actor 采集</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.profiler.all_ranks</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>采集所有 rank</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.profiler.ranks</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
+<td><p>采集 rank 列表</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.profiler.save_path</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">${global_profiler.save_path}</span></code></p></td>
+<td><p>采集输出目录</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.router_replay.mode</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">disabled</span></code></p></td>
+<td><p>Megatron 路由重放模式</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.veomni.router_replay.mode</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">disabled</span></code></p></td>
+<td><p>VeOmni 路由重放模式</p></td>
 </tr>
 </tbody>
 </table>
@@ -473,7 +523,7 @@
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.policy_loss.loss_mode</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">vanilla</span></code></p></td>
-<td><p>策略损失模式，可选 vanilla、clip_cov、kl_cov、dppo_tv、dppo_kl、gspo、sapo、geo_mean、cispo、gpg、bypass_mode、reinforce_is 等</p></td>
+<td><p>策略损失模式，可选 vanilla、clip_cov、kl_cov、dppo_tv、dppo_kl、gspo、sapo、geo_mean、cispo、gpg、bypass_mode、dro 等</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.policy_loss.clip_cov_ratio</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0.0002</span></code></p></td>
@@ -499,7 +549,7 @@
 </table>
 </section>
 <section id="rollout">
-<h4>1.1.4 Rollout 配置<a class="headerlink" href="#rollout" title="Link to this heading"></a></h4>
+<h4>1.1.4 Rollout配置<a class="headerlink" href="#rollout" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>参数名</p></th>
@@ -510,19 +560,19 @@
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.name</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">???</span></code></p></td>
-<td><p>Rollout 引擎名称，需用户指定</p></td>
+<td><p>Rollout引擎名称，需用户指定</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.mode</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">async</span></code></p></td>
-<td><p>Rollout 模式，可选 async、sync 等</p></td>
+<td><p>Rollout模式，可选async、sync等</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.nnodes</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
-<td><p>Rollout 使用的节点数</p></td>
+<td><p>Rollout使用的节点数</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.n_gpus_per_node</span></code></p></td>
 <td><p>引用自 <code class="docutils literal notranslate"><span class="pre">trainer.n_gpus_per_node</span></code></p></td>
-<td><p>每节点 GPU 数</p></td>
+<td><p>每节点GPU数</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.temperature</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
@@ -530,7 +580,7 @@
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.top_k</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
-<td><p>Top-K 采样参数，-1 表示不启用</p></td>
+<td><p>Top-K采样参数，-1表示不启用</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.top_p</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
@@ -562,7 +612,7 @@
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.cudagraph_capture_sizes</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
-<td><p>CUDA Graph 捕获大小列表</p></td>
+<td><p>后端图捕获大小列表（GPU CUDA Graph；支持该功能的 Ascend 引擎使用 ACL Graph）</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.free_cache_engine</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
@@ -570,7 +620,7 @@
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.tensor_model_parallel_size</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
-<td><p>推理时 TP 并行大小</p></td>
+<td><p>推理时TP并行大小</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.data_parallel_size</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
@@ -593,7 +643,7 @@
 <td><p>模型最大序列长度，null 表示自动推断</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.max_num_seqs</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">1024</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">256</span></code></p></td>
 <td><p>推理并发最大样本数</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.enable_chunked_prefill</span></code></p></td>
@@ -602,15 +652,15 @@
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.enable_prefix_caching</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
-<td><p>是否启用前缀缓存（KV Cache 复用）</p></td>
+<td><p>是否启用前缀缓存（KV Cache复用）</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.logprobs_mode</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">processed_logprobs</span></code></p></td>
-<td><p>logprobs 计算模式</p></td>
+<td><p>logprobs计算模式</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.scheduling_policy</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">fcfs</span></code></p></td>
-<td><p>调度策略，可选 fcfs 等</p></td>
+<td><p>调度策略，可选fcfs等</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.load_format</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">dummy</span></code></p></td>
@@ -618,19 +668,19 @@
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.log_prob_micro_batch_size</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
-<td><p>log prob 计算的 micro batch 大小</p></td>
+<td><p>log prob计算的micro batch大小</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.log_prob_micro_batch_size_per_gpu</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
-<td><p>每 GPU 的 log prob（对数概率）micro batch 大小</p></td>
+<td><p>每GPU的log prob micro batch大小</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.log_prob_use_dynamic_bsz</span></code></p></td>
 <td><p>引用自 <code class="docutils literal notranslate"><span class="pre">actor.use_dynamic_bsz</span></code></p></td>
-<td><p>log prob 是否使用动态 batch size</p></td>
+<td><p>log prob是否使用动态batch size</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.log_prob_max_token_len_per_gpu</span></code></p></td>
 <td><p>引用自 <code class="docutils literal notranslate"><span class="pre">actor.ppo_max_token_len_per_gpu</span></code></p></td>
-<td><p>每 GPU 的 log prob 最大 token 长度</p></td>
+<td><p>每GPU的log prob最大token长度</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.disable_log_stats</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
@@ -638,11 +688,11 @@
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.do_sample</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
-<td><p>是否进行采样（false 则为贪心解码）</p></td>
+<td><p>是否进行采样（false则为贪心解码）</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.n</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
-<td><p>每个 prompt 生成的 response 数量</p></td>
+<td><p>每个prompt生成的response数量</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.over_sample_rate</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
@@ -653,7 +703,7 @@
 <td><p>是否启用多阶段唤醒</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.calculate_log_probs</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
 <td><p>是否在 rollout 阶段计算 log probs</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.skip_tokenizer_init</span></code></p></td>
@@ -664,23 +714,19 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
 <td><p>是否启用 rollout 路由重放</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.quantization</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.quantization.linear</span></code> / <code class="docutils literal notranslate"><span class="pre">.moe</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
-<td><p>量化方式</p></td>
+<td><p>compressed-tensors 量化 preset（如 <code class="docutils literal notranslate"><span class="pre">FP8_BLOCK</span></code>）</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.quantization_config_file</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.quantization.config_file</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
-<td><p>量化配置文件路径</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.layered_summon</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>是否启用分层召唤（仅 FSDP 方案）</p></td>
+<td><p>compressed-tensors 量化配置文件路径</p></td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="id5">
-<h4>1.1.5 Rollout 验证采样配置<a class="headerlink" href="#id5" title="Link to this heading"></a></h4>
+<h4>1.1.5 Rollout验证采样配置<a class="headerlink" href="#id5" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>参数名</p></th>
@@ -691,19 +737,19 @@
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.val_kwargs.top_k</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
-<td><p>验证时 Top-K 采样参数</p></td>
+<td><p>验证时Top-K采样参数</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.val_kwargs.top_p</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
-<td><p>验证时 Top-P 采样参数</p></td>
+<td><p>验证时Top-P采样参数</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.val_kwargs.temperature</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
-<td><p>验证时采样温度，0 表示贪心解码</p></td>
+<td><p>验证时采样温度，0表示贪心解码</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.val_kwargs.n</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
-<td><p>验证时每个 prompt 生成的 response 数</p></td>
+<td><p>验证时每个prompt生成的response数</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.val_kwargs.do_sample</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
@@ -713,7 +759,7 @@
 </table>
 </section>
 <section id="multi-turn">
-<h4>1.1.6 Multi-Turn（多轮交互）配置<a class="headerlink" href="#multi-turn" title="Link to this heading"></a></h4>
+<h4>1.1.6 Multi-Turn配置<a class="headerlink" href="#multi-turn" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>参数名</p></th>
@@ -750,31 +796,27 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">middle</span></code></p></td>
 <td><p>工具响应截断方向</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.multi_turn.interaction_config_path</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
-<td><p>交互配置文件路径</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.multi_turn.use_inference_chat_template</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.multi_turn.use_inference_chat_template</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
 <td><p>是否使用推理聊天模板</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.multi_turn.tokenization_sanity_check_mode</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.multi_turn.tokenization_sanity_check_mode</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">strict</span></code></p></td>
 <td><p>分词完整性检查模式</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.multi_turn.format</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.multi_turn.format</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">hermes</span></code></p></td>
 <td><p>多轮对话格式</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.multi_turn.num_repeat_rollouts</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.multi_turn.num_repeat_rollouts</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
-<td><p>重复 rollout 次数</p></td>
+<td><p>重复rollout次数</p></td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="agent">
-<h4>1.1.7 Agent 配置<a class="headerlink" href="#agent" title="Link to this heading"></a></h4>
+<h4>1.1.7 Agent配置<a class="headerlink" href="#agent" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>参数名</p></th>
@@ -785,15 +827,15 @@
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.agent.num_workers</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">8</span></code></p></td>
-<td><p>Agent 工作进程数</p></td>
+<td><p>Agent工作进程数</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.agent.default_agent_loop</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">single_turn_agent</span></code></p></td>
-<td><p>默认 Agent 循环类型</p></td>
+<td><p>默认Agent循环类型</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.agent.agent_loop_config_path</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
-<td><p>Agent 循环配置文件路径</p></td>
+<td><p>Agent循环配置文件路径</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.agent.custom_async_server.path</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
@@ -807,7 +849,7 @@
 </table>
 </section>
 <section id="checkpoint-engine">
-<h4>1.1.8 Checkpoint Engine（检查点传输引擎）配置<a class="headerlink" href="#checkpoint-engine" title="Link to this heading"></a></h4>
+<h4>1.1.8 Checkpoint Engine配置<a class="headerlink" href="#checkpoint-engine" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>参数名</p></th>
@@ -818,7 +860,7 @@
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.checkpoint_engine.backend</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">naive</span></code></p></td>
-<td><p>Checkpoint 引擎后端</p></td>
+<td><p>Checkpoint引擎后端</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.checkpoint_engine.update_weights_bucket_megabytes</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">2048</span></code></p></td>
@@ -828,7 +870,7 @@
 </table>
 </section>
 <section id="trace">
-<h4>1.1.9 Trace 配置<a class="headerlink" href="#trace" title="Link to this heading"></a></h4>
+<h4>1.1.9 Trace配置<a class="headerlink" href="#trace" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>参数名</p></th>
@@ -851,17 +893,21 @@
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.trace.token2text</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>是否将 token 转为文本</p></td>
+<td><p>是否将token转为文本</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.trace.max_samples_per_step_per_worker</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
-<td><p>每步每 worker 最大样本数</p></td>
+<td><p>每步每worker最大样本数</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.trace.enable_otel</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>是否将vLLM请求span导出到RL-Insight OTLP端点（自动发现需启用 <code class="docutils literal notranslate"><span class="pre">rl_insight</span></code> logger）</p></td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="prometheus">
-<h4>1.1.10 Prometheus（监控系统）配置<a class="headerlink" href="#prometheus" title="Link to this heading"></a></h4>
+<h4>1.1.10 Prometheus配置<a class="headerlink" href="#prometheus" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>参数名</p></th>
@@ -872,15 +918,15 @@
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.prometheus.enable</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>是否启用 Prometheus 监控</p></td>
+<td><p>是否启用Prometheus监控</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.prometheus.port</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">9090</span></code></p></td>
-<td><p>Prometheus 端口</p></td>
+<td><p>Prometheus端口</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.prometheus.file</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/tmp/ray/session_latest/metrics/prometheus/prometheus.yml</span></code></p></td>
-<td><p>Prometheus 配置文件路径</p></td>
+<td><p>Prometheus配置文件路径</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.prometheus.served_model_name</span></code></p></td>
 <td><p>引用自 <code class="docutils literal notranslate"><span class="pre">model.path</span></code></p></td>
@@ -890,7 +936,7 @@
 </table>
 </section>
 <section id="reference">
-<h4>1.1.11 Reference 模型配置<a class="headerlink" href="#reference" title="Link to this heading"></a></h4>
+<h4>1.1.11 Reference模型配置<a class="headerlink" href="#reference" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>参数名</p></th>
@@ -901,7 +947,7 @@
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.ref.rollout_n</span></code></p></td>
 <td><p>引用自 <code class="docutils literal notranslate"><span class="pre">rollout.n</span></code></p></td>
-<td><p>Rollout 次数</p></td>
+<td><p>Rollout次数</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.ref.strategy</span></code></p></td>
 <td><p>引用自 <code class="docutils literal notranslate"><span class="pre">actor.strategy</span></code></p></td>
@@ -909,31 +955,31 @@
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.ref.use_torch_compile</span></code></p></td>
 <td><p>引用自 <code class="docutils literal notranslate"><span class="pre">actor.use_torch_compile</span></code></p></td>
-<td><p>是否使用 torch.compile</p></td>
+<td><p>是否使用torch.compile</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.ref.log_prob_micro_batch_size</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
-<td><p>log prob 计算的 micro batch 大小</p></td>
+<td><p>log prob计算的micro batch大小</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.ref.log_prob_micro_batch_size_per_gpu</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
-<td><p>每 GPU 的 log prob（对数概率）micro batch 大小</p></td>
+<td><p>每GPU的log prob micro batch大小</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.ref.log_prob_use_dynamic_bsz</span></code></p></td>
 <td><p>引用自 <code class="docutils literal notranslate"><span class="pre">actor.use_dynamic_bsz</span></code></p></td>
-<td><p>log prob 是否使用动态 batch size</p></td>
+<td><p>log prob是否使用动态batch size</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.ref.log_prob_max_token_len_per_gpu</span></code></p></td>
 <td><p>引用自 <code class="docutils literal notranslate"><span class="pre">actor.ppo_max_token_len_per_gpu</span></code></p></td>
-<td><p>每 GPU 的 log prob 最大 token 长度</p></td>
+<td><p>每GPU的log prob最大token长度</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.ref.ulysses_sequence_parallel_size</span></code></p></td>
 <td><p>引用自 <code class="docutils literal notranslate"><span class="pre">actor.ulysses_sequence_parallel_size</span></code></p></td>
-<td><p>Ulysses 序列并行大小</p></td>
+<td><p>Ulysses序列并行大小</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.ref.entropy_from_logits_with_chunking</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>是否使用分块方式从 logits 计算熵</p></td>
+<td><p>是否使用分块方式从logits计算熵</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.ref.entropy_checkpointing</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
@@ -943,7 +989,7 @@
 </table>
 </section>
 <section id="critic">
-<h4>1.1.12 Critic 优化器配置<a class="headerlink" href="#critic" title="Link to this heading"></a></h4>
+<h4>1.1.12 Critic优化器配置<a class="headerlink" href="#critic" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>参数名</p></th>
@@ -954,7 +1000,7 @@
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">critic.optim.lr</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1.0e-05</span></code></p></td>
-<td><p>Critic 学习率</p></td>
+<td><p>Critic学习率</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">critic.optim.lr_warmup_steps_ratio</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
@@ -974,7 +1020,7 @@
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">critic.optim.betas</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">[0.9,</span> <span class="pre">0.999]</span></code></p></td>
-<td><p>Adam 优化器动量系数</p></td>
+<td><p>Adam优化器动量系数</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">critic.optim.clip_grad</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
@@ -988,7 +1034,7 @@
 </table>
 </section>
 <section id="id6">
-<h4>1.1.13 Critic 策略配置<a class="headerlink" href="#id6" title="Link to this heading"></a></h4>
+<h4>1.1.13 Critic策略配置<a class="headerlink" href="#id6" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>参数名</p></th>
@@ -1003,39 +1049,39 @@
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">critic.enable</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
-<td><p>是否启用 Critic，null 表示自动决定</p></td>
+<td><p>是否启用Critic，null表示自动决定</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">critic.ppo_mini_batch_size</span></code></p></td>
 <td><p>引用自 <code class="docutils literal notranslate"><span class="pre">actor.ppo_mini_batch_size</span></code></p></td>
-<td><p>PPO mini batch（小批次）大小</p></td>
+<td><p>PPO mini batch大小</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">critic.ppo_micro_batch_size</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
-<td><p>PPO micro batch 大小</p></td>
+<td><p>PPO micro batch大小</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">critic.ppo_micro_batch_size_per_gpu</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
-<td><p>每 GPU 的 PPO micro batch（微批次）大小</p></td>
+<td><p>每GPU的PPO micro batch大小</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">critic.use_dynamic_bsz</span></code></p></td>
 <td><p>引用自 <code class="docutils literal notranslate"><span class="pre">actor.use_dynamic_bsz</span></code></p></td>
-<td><p>是否使用动态 batch size</p></td>
+<td><p>是否使用动态batch size</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">critic.ppo_max_token_len_per_gpu</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">32768</span></code></p></td>
-<td><p>每 GPU 的 PPO 最大 token 长度</p></td>
+<td><p>每GPU的PPO最大token长度</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">critic.forward_max_token_len_per_gpu</span></code></p></td>
 <td><p>引用自 <code class="docutils literal notranslate"><span class="pre">critic.ppo_max_token_len_per_gpu</span></code></p></td>
-<td><p>前向计算每 GPU 最大 token 长度</p></td>
+<td><p>前向计算每GPU最大token长度</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">critic.ppo_epochs</span></code></p></td>
 <td><p>引用自 <code class="docutils literal notranslate"><span class="pre">actor.ppo_epochs</span></code></p></td>
-<td><p>PPO 更新轮数</p></td>
+<td><p>PPO更新轮数</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">critic.shuffle</span></code></p></td>
 <td><p>引用自 <code class="docutils literal notranslate"><span class="pre">actor.shuffle</span></code></p></td>
-<td><p>是否 shuffle</p></td>
+<td><p>是否shuffle</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">critic.data_loader_seed</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">42</span></code> / 引用自 <code class="docutils literal notranslate"><span class="pre">actor.data_loader_seed</span></code></p></td>
@@ -1043,7 +1089,7 @@
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">critic.cliprange_value</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0.5</span></code></p></td>
-<td><p>Critic 值函数裁剪范围</p></td>
+<td><p>Critic值函数裁剪范围</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">critic.loss_agg_mode</span></code></p></td>
 <td><p>引用自 <code class="docutils literal notranslate"><span class="pre">actor.loss_agg_mode</span></code></p></td>
@@ -1055,21 +1101,21 @@
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">critic.ulysses_sequence_parallel_size</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
-<td><p>Ulysses 序列并行大小</p></td>
+<td><p>Ulysses序列并行大小</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">critic.forward_micro_batch_size</span></code></p></td>
 <td><p>引用自 <code class="docutils literal notranslate"><span class="pre">critic.ppo_micro_batch_size</span></code></p></td>
-<td><p>前向计算 micro batch 大小</p></td>
+<td><p>前向计算micro batch大小</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">critic.forward_micro_batch_size_per_gpu</span></code></p></td>
 <td><p>引用自 <code class="docutils literal notranslate"><span class="pre">critic.ppo_micro_batch_size_per_gpu</span></code></p></td>
-<td><p>前向计算每 GPU micro batch 大小</p></td>
+<td><p>前向计算每GPU micro batch大小</p></td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="id7">
-<h4>1.1.14 Critic 模型配置<a class="headerlink" href="#id7" title="Link to this heading"></a></h4>
+<h4>1.1.14 Critic模型配置<a class="headerlink" href="#id7" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>参数名</p></th>
@@ -1080,7 +1126,7 @@
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">critic.model.path</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">~/models/deepseek-llm-7b-chat</span></code></p></td>
-<td><p>Critic 模型路径</p></td>
+<td><p>Critic模型路径</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">critic.model.tokenizer_path</span></code></p></td>
 <td><p>引用自 <code class="docutils literal notranslate"><span class="pre">model.path</span></code></p></td>
@@ -1111,8 +1157,8 @@
 <td><p>是否启用激活卸载</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">critic.model.use_remove_padding</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code> / <code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
-<td><p>是否移除 padding</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>是否移除padding</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">critic.model.lora_rank</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
@@ -1120,19 +1166,11 @@
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">critic.model.lora_alpha</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">16</span></code></p></td>
-<td><p>LoRA alpha（缩放系数）</p></td>
+<td><p>LoRA alpha</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">critic.model.target_modules</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">all-linear</span></code></p></td>
-<td><p>LoRA 目标模块</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">critic.model.tiled_mlp.enabled</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>是否启用分片 MLP</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">critic.model.tiled_mlp.num_shards</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">4</span></code></p></td>
-<td><p>MLP 分片数</p></td>
+<td><p>LoRA目标模块</p></td>
 </tr>
 </tbody>
 </table>
@@ -1165,7 +1203,7 @@
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">data.train_max_samples</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
-<td><p>训练最大样本数，-1 表示不限制</p></td>
+<td><p>训练最大样本数，-1表示不限制</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">data.val_max_samples</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
@@ -1173,7 +1211,7 @@
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">data.prompt_key</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">prompt</span></code></p></td>
-<td><p>数据中 prompt 的键名</p></td>
+<td><p>数据中prompt的键名</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">data.reward_fn_key</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">data_source</span></code></p></td>
@@ -1181,19 +1219,19 @@
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">data.max_prompt_length</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">512</span></code></p></td>
-<td><p>最大 prompt 长度</p></td>
+<td><p>最大prompt长度</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">data.max_response_length</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">512</span></code></p></td>
-<td><p>最大 response 长度</p></td>
+<td><p>最大response长度</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">data.train_batch_size</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1024</span></code></p></td>
-<td><p>训练 batch 大小</p></td>
+<td><p>训练batch大小</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">data.val_batch_size</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
-<td><p>验证 batch 大小</p></td>
+<td><p>验证batch大小</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">data.tool_config_path</span></code></p></td>
 <td><p>引用自 <code class="docutils literal notranslate"><span class="pre">rollout.multi_turn.tool_config_path</span></code></p></td>
@@ -1201,7 +1239,7 @@
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">data.return_raw_input_ids</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>是否返回原始 input ids</p></td>
+<td><p>是否返回原始input ids</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">data.return_raw_chat</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
@@ -1209,15 +1247,15 @@
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">data.return_full_prompt</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>是否返回完整 prompt</p></td>
+<td><p>是否返回完整prompt</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">data.shuffle</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
-<td><p>是否 shuffle 训练数据</p></td>
+<td><p>是否shuffle训练数据</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">data.seed</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
-<td><p>数据 shuffle 随机种子</p></td>
+<td><p>数据shuffle随机种子</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">data.dataloader_num_workers</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">8</span></code></p></td>
@@ -1225,19 +1263,19 @@
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">data.image_patch_size</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">14</span></code></p></td>
-<td><p>图像 patch 大小</p></td>
+<td><p>图像patch大小</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">data.validation_shuffle</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>验证时是否 shuffle</p></td>
+<td><p>验证时是否shuffle</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">data.filter_overlong_prompts</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>是否过滤超长 prompt</p></td>
+<td><p>是否过滤超长prompt</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">data.filter_overlong_prompts_workers</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
-<td><p>过滤超长 prompt 的工作进程数</p></td>
+<td><p>过滤超长prompt的工作进程数</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">data.truncation</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">error</span></code></p></td>
@@ -1302,7 +1340,7 @@
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reward.reward_model.n_gpus_per_node</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">8</span></code></p></td>
-<td><p>奖励模型每节点 GPU 数</p></td>
+<td><p>奖励模型每节点GPU数</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reward.reward_model.nnodes</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
@@ -1314,15 +1352,15 @@
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reward.sandbox_fusion.url</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
-<td><p>Sandbox Fusion（代码执行沙箱）URL</p></td>
+<td><p>Sandbox Fusion URL</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reward.sandbox_fusion.max_concurrent</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">64</span></code></p></td>
-<td><p>Sandbox Fusion 最大并发数</p></td>
+<td><p>Sandbox Fusion最大并发数</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reward.sandbox_fusion.memory_limit_mb</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1024</span></code></p></td>
-<td><p>Sandbox Fusion 内存限制（MB）</p></td>
+<td><p>Sandbox Fusion内存限制（MB）</p></td>
 </tr>
 </tbody>
 </table>
@@ -1363,7 +1401,7 @@
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">algorithm.kl_ctrl.type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">fixed</span></code></p></td>
-<td><p>KL 控制器类型，可选 fixed、kl_adapter 等</p></td>
+<td><p>KL 控制器类型，可选 fixed、adaptive 等</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">algorithm.kl_ctrl.kl_coef</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0.001</span></code></p></td>
@@ -1393,7 +1431,7 @@
 </table>
 </section>
 <section id="rollout-correction">
-<h4>1.1.18 Rollout Correction（采样校正）配置<a class="headerlink" href="#rollout-correction" title="Link to this heading"></a></h4>
+<h4>1.1.18 Rollout Correction配置<a class="headerlink" href="#rollout-correction" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>参数名</p></th>
@@ -1404,11 +1442,11 @@
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">algorithm.rollout_correction.rollout_is</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
-<td><p>是否启用 IS 重要性采样校正</p></td>
+<td><p>是否启用IS重要性采样校正</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">algorithm.rollout_correction.rollout_is_threshold</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">2.0</span></code></p></td>
-<td><p>IS 权重阈值</p></td>
+<td><p>IS权重阈值</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">algorithm.rollout_correction.rollout_rs</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
@@ -1416,7 +1454,7 @@
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">algorithm.rollout_correction.rollout_rs_threshold</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
-<td><p>RS 阈值</p></td>
+<td><p>RS阈值</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">algorithm.rollout_correction.bypass_mode</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
@@ -1428,7 +1466,7 @@
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">algorithm.rollout_correction.rollout_is_batch_normalize</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>IS 权重是否批量归一化</p></td>
+<td><p>IS权重是否批量归一化</p></td>
 </tr>
 </tbody>
 </table>
@@ -1445,15 +1483,15 @@
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">trainer.balance_batch</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
-<td><p>是否平衡 batch</p></td>
+<td><p>是否平衡batch</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">trainer.total_epochs</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">30</span></code></p></td>
-<td><p>总训练 epoch 数</p></td>
+<td><p>总训练epoch数</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">trainer.total_training_steps</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
-<td><p>总训练步数，null 表示由 epoch 自动计算</p></td>
+<td><p>总训练步数，null表示由epoch自动计算</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">trainer.project_name</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">verl_examples</span></code></p></td>
@@ -1477,19 +1515,19 @@
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">trainer.n_gpus_per_node</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">8</span></code></p></td>
-<td><p>每节点 GPU 数</p></td>
+<td><p>每节点GPU数</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">trainer.save_freq</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
-<td><p>保存频率，-1 表示不保存</p></td>
+<td><p>保存频率，-1表示不保存</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">trainer.esi_redundant_time</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
-<td><p>ESI 冗余时间</p></td>
+<td><p>ESI冗余时间</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">trainer.resume_mode</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">auto</span></code></p></td>
-<td><p>恢复模式，可选 auto 等</p></td>
+<td><p>恢复模式，可选auto等</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">trainer.resume_from_path</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
@@ -1537,15 +1575,19 @@
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">trainer.device</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">cuda</span></code></p></td>
-<td><p>训练设备</p></td>
+<td><p>基础配置默认值；Ascend 使用 <code class="docutils literal notranslate"><span class="pre">npu</span></code>（入口可自动检测 torch_npu）</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">trainer.use_legacy_worker_impl</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">auto</span></code></p></td>
-<td><p>是否使用旧版 worker 实现</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">trainer.use_v1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>为兼容旧配置而保留。<code class="docutils literal notranslate"><span class="pre">main_ppo</span></code> 始终使用 V1 训练器，旧版 <code class="docutils literal notranslate"><span class="pre">use_legacy_worker_impl</span></code> 已移除。</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">trainer.rollout_data_dir</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
 <td><p>保存每轮 rollout 结果的地址配置</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">trainer.validation_data_dir</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
+<td><p>验证阶段 rollout 日志保存目录</p></td>
 </tr>
 </tbody>
 </table>
@@ -1566,7 +1608,7 @@
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.hf_config_path</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
-<td><p>HuggingFace 配置路径</p></td>
+<td><p>HuggingFace配置路径</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.tokenizer_path</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
@@ -1601,48 +1643,40 @@
 <td><p>是否启用激活卸载</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.use_remove_padding</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code> / <code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>是否移除 padding</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>是否移除padding</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.lora_rank</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
-<td><p>LoRA 秩，0 表示不使用 LoRA</p></td>
+<td><p>LoRA 秩，0表示不使用LoRA</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.lora_alpha</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">16</span></code></p></td>
-<td><p>LoRA alpha（缩放系数）</p></td>
+<td><p>LoRA alpha</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.target_modules</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">all-linear</span></code></p></td>
-<td><p>LoRA 目标模块</p></td>
+<td><p>LoRA目标模块</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.exclude_modules</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
-<td><p>LoRA 排除模块</p></td>
+<td><p>LoRA排除模块</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.lora_adapter_path</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
-<td><p>LoRA 适配器路径</p></td>
+<td><p>LoRA适配器路径</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.use_liger</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>是否使用 Liger 内核</p></td>
+<td><p>是否使用Liger内核</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.use_fused_kernels</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
 <td><p>是否使用融合内核</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.fused_kernel_options.impl_backend</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">torch</span></code></p></td>
-<td><p>融合内核实现后端</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.tiled_mlp.enabled</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>是否启用分片 MLP</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.tiled_mlp.num_shards</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">4</span></code></p></td>
-<td><p>MLP 分片数</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">auto</span></code></p></td>
+<td><p>融合内核实现后端；NVIDIA GPU和昇腾950默认使用TileLang，昇腾910及其他硬件默认使用Triton</p></td>
 </tr>
 </tbody>
 </table>
@@ -1663,7 +1697,7 @@
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.nccl_timeout</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">600</span></code></p></td>
-<td><p>NCCL 通信超时（秒）</p></td>
+<td><p>NCCL通信超时（秒）</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transfer_queue.enable</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
@@ -1675,10 +1709,10 @@
 </section>
 <hr class="docutils" />
 <section id="fsdp">
-<h3>1.2 FSDP 专属配置参数<a class="headerlink" href="#fsdp" title="Link to this heading"></a></h3>
-<p>以下参数仅在 FSDP 方案（<code class="docutils literal notranslate"><span class="pre">_generated_ppo_trainer.yaml</span></code>）中存在。</p>
+<h3>1.2 FSDP专属配置参数<a class="headerlink" href="#fsdp" title="Link to this heading"></a></h3>
+<p>以下参数仅在FSDP方案（<code class="docutils literal notranslate"><span class="pre">_generated_ppo_trainer.yaml</span></code>）中存在。</p>
 <section id="id14">
-<h4>1.2.1 FSDP 优化器配置<a class="headerlink" href="#id14" title="Link to this heading"></a></h4>
+<h4>1.2.1 FSDP优化器配置<a class="headerlink" href="#id14" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>参数名</p></th>
@@ -1709,7 +1743,7 @@
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.optim.zero_indexed_step</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
-<td><p>步数是否从 0 开始计数</p></td>
+<td><p>步数是否从0开始计数</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.optim.warmup_style</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
@@ -1719,7 +1753,7 @@
 </table>
 </section>
 <section id="actor-fsdp">
-<h4>1.2.2 Actor FSDP 引擎配置<a class="headerlink" href="#actor-fsdp" title="Link to this heading"></a></h4>
+<h4>1.2.2 Actor FSDP引擎配置<a class="headerlink" href="#actor-fsdp" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>参数名</p></th>
@@ -1730,15 +1764,15 @@
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.fsdp_config.wrap_policy.min_num_params</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
-<td><p>FSDP 包装的最小参数数</p></td>
+<td><p>FSDP包装的最小参数数</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.fsdp_config.param_offload</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>是否将参数卸载到 CPU</p></td>
+<td><p>是否将参数卸载到CPU</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.fsdp_config.optimizer_offload</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>是否将优化器状态卸载到 CPU</p></td>
+<td><p>是否将优化器状态卸载到CPU</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.fsdp_config.offload_policy</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
@@ -1750,7 +1784,7 @@
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.fsdp_config.fsdp_size</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
-<td><p>FSDP 组大小，-1 表示全局</p></td>
+<td><p>FSDP组大小，-1表示全局</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.fsdp_config.forward_prefetch</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
@@ -1774,7 +1808,7 @@
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.fsdp_config.forward_only</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>是否仅前向计算（Actor 为 false）</p></td>
+<td><p>是否仅前向计算（Actor为false）</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.fsdp_config.strategy</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">fsdp</span></code></p></td>
@@ -1784,12 +1818,16 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">bfloat16</span></code></p></td>
 <td><p>模型存储数据类型</p></td>
 </tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.layered_summon</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>是否启用分层召唤（仅 FSDP 方案）</p></td>
+</tr>
 </tbody>
 </table>
 </section>
 <section id="reference-fsdp">
-<h4>1.2.3 Reference FSDP 引擎配置<a class="headerlink" href="#reference-fsdp" title="Link to this heading"></a></h4>
-<p>与 Actor FSDP 引擎配置结构相同，主要区别：</p>
+<h4>1.2.3 Reference FSDP引擎配置<a class="headerlink" href="#reference-fsdp" title="Link to this heading"></a></h4>
+<p>与Actor FSDP引擎配置结构相同，主要区别：</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>参数名</p></th>
@@ -1800,15 +1838,15 @@
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.ref.fsdp_config.forward_only</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
-<td><p>Reference 模型仅前向计算</p></td>
+<td><p>Reference模型仅前向计算</p></td>
 </tr>
 </tbody>
 </table>
-<p>其余参数（<code class="docutils literal notranslate"><span class="pre">wrap_policy</span></code>、<code class="docutils literal notranslate"><span class="pre">param_offload</span></code>、<code class="docutils literal notranslate"><span class="pre">optimizer_offload</span></code>、<code class="docutils literal notranslate"><span class="pre">reshard_after_forward</span></code>、<code class="docutils literal notranslate"><span class="pre">fsdp_size</span></code>、<code class="docutils literal notranslate"><span class="pre">dtype</span></code> 等）默认值与 Actor FSDP 引擎配置一致。</p>
+<p>其余参数（<code class="docutils literal notranslate"><span class="pre">wrap_policy</span></code>、<code class="docutils literal notranslate"><span class="pre">param_offload</span></code>、<code class="docutils literal notranslate"><span class="pre">optimizer_offload</span></code>、<code class="docutils literal notranslate"><span class="pre">reshard_after_forward</span></code>、<code class="docutils literal notranslate"><span class="pre">fsdp_size</span></code>、<code class="docutils literal notranslate"><span class="pre">dtype</span></code> 等）默认值与Actor FSDP引擎配置一致。</p>
 </section>
 <section id="critic-fsdp">
-<h4>1.2.4 Critic FSDP 引擎配置<a class="headerlink" href="#critic-fsdp" title="Link to this heading"></a></h4>
-<p>与 Actor FSDP 引擎配置结构相同，主要区别：</p>
+<h4>1.2.4 Critic FSDP引擎配置<a class="headerlink" href="#critic-fsdp" title="Link to this heading"></a></h4>
+<p>与Actor FSDP引擎配置结构相同，主要区别：</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>参数名</p></th>
@@ -1817,25 +1855,25 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">critic.model.fsdp_config.forward_only</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">critic.fsdp.forward_only</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
 <td><p>Critic 模型需要训练</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">critic.model.fsdp_config.use_remove_padding</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>Critic（价值评估模型）不移除 padding（填充）</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">critic.model.use_remove_padding</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Critic 模型是否移除 padding</p></td>
 </tr>
 </tbody>
 </table>
-<p>其余参数默认值与 Actor FSDP 引擎配置一致。</p>
+<p>其余参数默认值与Actor FSDP引擎配置一致。</p>
 </section>
 </section>
 <hr class="docutils" />
 <section id="megatron">
-<h3>1.3 Megatron 专属配置参数<a class="headerlink" href="#megatron" title="Link to this heading"></a></h3>
-<p>以下参数仅在 Megatron 方案（<code class="docutils literal notranslate"><span class="pre">_generated_ppo_megatron_trainer.yaml</span></code>）中存在。</p>
+<h3>1.3 Megatron专属配置参数<a class="headerlink" href="#megatron" title="Link to this heading"></a></h3>
+<p>以下 1.3.1–1.3.7 的参数仅在 Megatron 方案（<code class="docutils literal notranslate"><span class="pre">_generated_ppo_megatron_trainer.yaml</span></code>）中存在。</p>
 <section id="id15">
-<h4>1.3.1 Megatron 优化器配置<a class="headerlink" href="#id15" title="Link to this heading"></a></h4>
+<h4>1.3.1 Megatron优化器配置<a class="headerlink" href="#id15" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>参数名</p></th>
@@ -1858,7 +1896,7 @@
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.optim.lr_decay_style</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">constant</span></code></p></td>
-<td><p>学习率衰减风格，可选 constant、cosine、exponential 等</p></td>
+<td><p>学习率衰减风格，可选constant、cosine、exponential等</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.optim.min_lr</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
@@ -1870,21 +1908,21 @@
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.optim.lr_wsd_decay_style</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">exponential</span></code></p></td>
-<td><p>WSD 学习率衰减风格</p></td>
+<td><p>WSD学习率衰减风格</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.optim.lr_wsd_decay_steps</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
-<td><p>WSD 学习率衰减步数</p></td>
+<td><p>WSD学习率衰减步数</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.optim.use_checkpoint_opt_param_scheduler</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>是否使用 checkpoint 优化器参数调度器</p></td>
+<td><p>是否使用checkpoint优化器参数调度器</p></td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="actor-megatron">
-<h4>1.3.2 Actor Megatron 引擎配置<a class="headerlink" href="#actor-megatron" title="Link to this heading"></a></h4>
+<h4>1.3.2 Actor Megatron引擎配置<a class="headerlink" href="#actor-megatron" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>参数名</p></th>
@@ -1895,15 +1933,15 @@
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.param_offload</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>是否将参数卸载到 CPU，并在角色非活跃时释放梯度缓冲区</p></td>
+<td><p>是否将参数卸载到CPU，并在角色非活跃时释放梯度缓冲区</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.optimizer_offload</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>是否将优化器状态卸载到 CPU</p></td>
+<td><p>是否将优化器状态卸载到CPU</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.tensor_model_parallel_size</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
-<td><p>TP 并行大小</p></td>
+<td><p>TP并行大小</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.expert_model_parallel_size</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
@@ -1911,15 +1949,15 @@
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.expert_tensor_parallel_size</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
-<td><p>专家 TP 并行大小</p></td>
+<td><p>专家TP并行大小</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.pipeline_model_parallel_size</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
-<td><p>PP 并行大小</p></td>
+<td><p>PP并行大小</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.virtual_pipeline_model_parallel_size</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
-<td><p>虚拟 PP 并行大小</p></td>
+<td><p>虚拟PP并行大小</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.context_parallel_size</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
@@ -1935,19 +1973,19 @@
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.use_dist_checkpointing</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>是否使用分布式 checkpoint</p></td>
+<td><p>是否使用分布式checkpoint</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.dist_checkpointing_path</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
-<td><p>分布式 checkpoint 路径</p></td>
+<td><p>分布式checkpoint路径</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.dist_checkpointing_prefix</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">''</span></code></p></td>
-<td><p>分布式 checkpoint 前缀</p></td>
+<td><p>分布式checkpoint前缀</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.dist_ckpt_optim_fully_reshardable</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>分布式 checkpoint 优化器是否完全可重分片</p></td>
+<td><p>分布式checkpoint优化器是否完全可重分片</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.distrib_optim_fully_reshardable_mem_efficient</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
@@ -1959,11 +1997,11 @@
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.use_mbridge</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
-<td><p>是否启用 Bridge 权重转换</p></td>
+<td><p>是否启用Bridge权重转换</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.use_remove_padding</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
-<td><p>是否移除 padding</p></td>
+<td><p>是否移除padding</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.forward_only</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
@@ -1973,15 +2011,11 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">bfloat16</span></code></p></td>
 <td><p>模型数据类型</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.load_weight</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
-<td><p>是否加载权重</p></td>
-</tr>
 </tbody>
 </table>
 </section>
 <section id="megatron-transformer">
-<h4>1.3.3 Megatron Transformer（Transformer 模型）覆盖配置<a class="headerlink" href="#megatron-transformer" title="Link to this heading"></a></h4>
+<h4>1.3.3 Megatron Transformer覆盖配置<a class="headerlink" href="#megatron-transformer" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>参数名</p></th>
@@ -2014,8 +2048,8 @@
 </table>
 </section>
 <section id="reference-megatron">
-<h4>1.3.4 Reference（参考模型）Megatron 引擎配置<a class="headerlink" href="#reference-megatron" title="Link to this heading"></a></h4>
-<p>与 Actor Megatron 引擎配置结构相同，主要区别：</p>
+<h4>1.3.4 Reference Megatron引擎配置<a class="headerlink" href="#reference-megatron" title="Link to this heading"></a></h4>
+<p>与Actor Megatron引擎配置结构相同，主要区别：</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>参数名</p></th>
@@ -2026,15 +2060,15 @@
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.ref.megatron.forward_only</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
-<td><p>Reference 模型仅前向计算</p></td>
+<td><p>Reference模型仅前向计算</p></td>
 </tr>
 </tbody>
 </table>
-<p>其余参数默认值引用自 Actor Megatron 引擎配置（如 <code class="docutils literal notranslate"><span class="pre">param_offload</span></code>、<code class="docutils literal notranslate"><span class="pre">tensor_model_parallel_size</span></code> 等）。</p>
+<p>其余参数默认值引用自Actor Megatron引擎配置（如 <code class="docutils literal notranslate"><span class="pre">param_offload</span></code>、<code class="docutils literal notranslate"><span class="pre">tensor_model_parallel_size</span></code> 等）。</p>
 </section>
 <section id="critic-megatron">
-<h4>1.3.5 Critic Megatron 引擎配置<a class="headerlink" href="#critic-megatron" title="Link to this heading"></a></h4>
-<p>与 Actor Megatron 引擎配置结构相同，主要区别：</p>
+<h4>1.3.5 Critic Megatron引擎配置<a class="headerlink" href="#critic-megatron" title="Link to this heading"></a></h4>
+<p>与Actor Megatron引擎配置结构相同，主要区别：</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>参数名</p></th>
@@ -2045,13 +2079,13 @@
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">critic.megatron.forward_only</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>Critic 模型需要训练</p></td>
+<td><p>Critic模型需要训练</p></td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="megatron-lora">
-<h4>1.3.6 Megatron LoRA 配置<a class="headerlink" href="#megatron-lora" title="Link to this heading"></a></h4>
+<h4>1.3.6 Megatron LoRA配置<a class="headerlink" href="#megatron-lora" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>参数名</p></th>
@@ -2062,55 +2096,55 @@
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">model.lora.type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">lora</span></code></p></td>
-<td><p>LoRA 类型</p></td>
+<td><p>LoRA类型</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">model.lora.merge</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>是否合并 LoRA 权重</p></td>
+<td><p>是否合并LoRA权重</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">model.lora.rank</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
-<td><p>LoRA 秩，0 表示不使用</p></td>
+<td><p>LoRA秩，0表示不使用</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">model.lora.alpha</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">32</span></code></p></td>
-<td><p>LoRA alpha（缩放系数）</p></td>
+<td><p>LoRA alpha</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">model.lora.dropout</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
-<td><p>LoRA dropout（随机丢弃）</p></td>
+<td><p>LoRA dropout</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">model.lora.target_modules</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">[linear_qkv,</span> <span class="pre">linear_proj,</span> <span class="pre">linear_fc1,</span> <span class="pre">linear_fc2]</span></code></p></td>
-<td><p>LoRA 目标模块</p></td>
+<td><p>LoRA目标模块</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">model.lora.exclude_modules</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
-<td><p>LoRA 排除模块</p></td>
+<td><p>LoRA排除模块</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">model.lora.dropout_position</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">pre</span></code></p></td>
-<td><p>LoRA dropout 位置</p></td>
+<td><p>LoRA dropout位置</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">model.lora.lora_A_init_method</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">xavier</span></code></p></td>
-<td><p>LoRA A 矩阵初始化方法</p></td>
+<td><p>LoRA A矩阵初始化方法</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">model.lora.lora_B_init_method</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">zero</span></code></p></td>
-<td><p>LoRA B 矩阵初始化方法</p></td>
+<td><p>LoRA B矩阵初始化方法</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">model.lora.a2a_experimental</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>是否启用 a2a 实验性功能</p></td>
+<td><p>是否启用a2a实验性功能</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">model.lora.dtype</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
-<td><p>LoRA 数据类型</p></td>
+<td><p>LoRA数据类型</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">model.lora.adapter_path</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
-<td><p>LoRA 适配器路径</p></td>
+<td><p>LoRA适配器路径</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">model.lora.freeze_vision_model</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
@@ -2128,7 +2162,7 @@
 </table>
 </section>
 <section id="override-config-megatron">
-<h4>1.3.7 模型 override_config（Megatron 方案）<a class="headerlink" href="#override-config-megatron" title="Link to this heading"></a></h4>
+<h4>1.3.7 模型override_config（Megatron方案）<a class="headerlink" href="#override-config-megatron" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>参数名</p></th>
@@ -2143,38 +2177,21 @@
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">model.override_config.moe_config.freeze_moe_router</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>是否冻结 MoE 路由</p></td>
+<td><p>是否冻结MoE路由</p></td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="rollout-layer-name-map-megatron">
-<h4>1.3.8 Rollout layer_name_map（Megatron 方案）<a class="headerlink" href="#rollout-layer-name-map-megatron" title="Link to this heading"></a></h4>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>参数名</p></th>
-<th class="head"><p>默认值</p></th>
-<th class="head"><p>说明</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rollout.layer_name_map.qkv_layer_name</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">qkv</span></code></p></td>
-<td><p>QKV 层名称映射</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rollout.layer_name_map.gate_proj_layer_name</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">gate_up</span></code></p></td>
-<td><p>Gate 投影层名称映射</p></td>
-</tr>
-</tbody>
-</table>
+<section id="rollout-layer-name-map">
+<h4>1.3.8 展开层名映射<a class="headerlink" href="#rollout-layer-name-map" title="Link to this heading"></a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">rollout.layer_name_map</span></code> 是 <code class="docutils literal notranslate"><span class="pre">RolloutConfig</span></code> 的字典字段，基线 <code class="docutils literal notranslate"><span class="pre">verl/trainer/config</span></code> 中默认值为 <code class="docutils literal notranslate"><span class="pre">{}</span></code>，未定义 <code class="docutils literal notranslate"><span class="pre">qkv_layer_name</span></code> / <code class="docutils literal notranslate"><span class="pre">gate_proj_layer_name</span></code> 子键，verl 代码中也没有消费这两个子键；Megatron 引擎内部使用固定名称 <code class="docutils literal notranslate"><span class="pre">self_attention.linear_qkv.</span></code> 和 <code class="docutils literal notranslate"><span class="pre">linear_fc1.</span></code>。</p>
 </section>
 </section>
 <hr class="docutils" />
 <section id="id16">
 <h3>1.4 高级配置参数<a class="headerlink" href="#id16" title="Link to this heading"></a></h3>
 <section id="profiler">
-<h4>1.4.1 Profiler（性能分析器）配置<a class="headerlink" href="#profiler" title="Link to this heading"></a></h4>
+<h4>1.4.1 Profiler配置<a class="headerlink" href="#profiler" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>参数名</p></th>
@@ -2185,29 +2202,29 @@
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">profiler.enable</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>是否启用 Profiler</p></td>
+<td><p>是否启用Profiler</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">profiler.tool</span></code></p></td>
 <td><p>引用自 <code class="docutils literal notranslate"><span class="pre">global_profiler.tool</span></code></p></td>
-<td><p>Profiler 工具，可选 nsys、npu、torch、torch_memory</p></td>
+<td><p>Profiler工具，可选nsys、npu、torch、torch_memory</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">profiler.all_ranks</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>是否在所有 rank 上启用</p></td>
+<td><p>是否在所有rank上启用</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">profiler.ranks</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
-<td><p>指定启用的 rank 列表</p></td>
+<td><p>指定启用的rank列表</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">profiler.save_path</span></code></p></td>
 <td><p>引用自 <code class="docutils literal notranslate"><span class="pre">global_profiler.save_path</span></code></p></td>
-<td><p>Profiler 结果保存路径</p></td>
+<td><p>Profiler结果保存路径</p></td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="global-profiler">
-<h4>1.4.2 Global Profiler（全局性能分析器）配置<a class="headerlink" href="#global-profiler" title="Link to this heading"></a></h4>
+<h4>1.4.2 Global Profiler配置<a class="headerlink" href="#global-profiler" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>参数名</p></th>
@@ -2218,11 +2235,11 @@
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">global_profiler.tool</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
-<td><p>全局 Profiler 工具</p></td>
+<td><p>全局Profiler工具</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">global_profiler.steps</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
-<td><p>Profiler 采集步数</p></td>
+<td><p>Profiler采集步数</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">global_profiler.profile_continuous_steps</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
@@ -2236,7 +2253,7 @@
 </table>
 </section>
 <section id="router-replay">
-<h4>1.4.3 Router Replay（路由重放）配置<a class="headerlink" href="#router-replay" title="Link to this heading"></a></h4>
+<h4>1.4.3 Router Replay配置<a class="headerlink" href="#router-replay" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>参数名</p></th>
@@ -2247,7 +2264,7 @@
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor.megatron.router_replay.mode</span></code> / <code class="docutils literal notranslate"><span class="pre">actor.veomni.router_replay.mode</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">disabled</span></code></p></td>
-<td><p>引擎侧路由重放模式，可选 disabled、R2、R3</p></td>
+<td><p>引擎侧路由重放模式，可选disabled、R2、R3</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">router_replay.record_file</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
@@ -2261,7 +2278,7 @@
 </table>
 </section>
 <section id="checkpoint">
-<h4>1.4.4 Checkpoint（检查点）配置<a class="headerlink" href="#checkpoint" title="Link to this heading"></a></h4>
+<h4>1.4.4 Checkpoint配置<a class="headerlink" href="#checkpoint" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>参数名</p></th>
@@ -2272,58 +2289,21 @@
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">checkpoint.save_contents</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">[model,</span> <span class="pre">optimizer,</span> <span class="pre">extra]</span></code></p></td>
-<td><p>Checkpoint 保存内容</p></td>
+<td><p>Checkpoint保存内容</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">checkpoint.load_contents</span></code></p></td>
 <td><p>引用自 <code class="docutils literal notranslate"><span class="pre">checkpoint.save_contents</span></code></p></td>
-<td><p>Checkpoint 加载内容</p></td>
+<td><p>Checkpoint加载内容</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">checkpoint.async_save</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>是否异步保存 Checkpoint</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="qat">
-<h4>1.4.5 QAT 配置<a class="headerlink" href="#qat" title="Link to this heading"></a></h4>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>参数名</p></th>
-<th class="head"><p>默认值</p></th>
-<th class="head"><p>说明</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">qat.enable</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>是否启用量化感知训练（QAT）</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">qat.mode</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">w4a16</span></code></p></td>
-<td><p>量化模式</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">qat.group_size</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">16</span></code></p></td>
-<td><p>量化分组大小</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">qat.ignore_patterns</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">[lm_head,</span> <span class="pre">embed_tokens,</span> <span class="pre">re:.*mlp.gate$]</span></code></p></td>
-<td><p>量化忽略的模式列表</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">qat.activation_observer</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">static_minmax</span></code></p></td>
-<td><p>激活值观察器类型</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">qat.quantization_config_path</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
-<td><p>量化配置文件路径</p></td>
+<td><p>是否异步保存Checkpoint</p></td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="mtp">
-<h4>1.4.6 MTP 配置<a class="headerlink" href="#mtp" title="Link to this heading"></a></h4>
+<h4>1.4.5 MTP配置<a class="headerlink" href="#mtp" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>参数名</p></th>
@@ -2334,15 +2314,15 @@
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mtp.enable</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>是否启用多 token 预测（MTP）</p></td>
+<td><p>是否启用多token预测（MTP）</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mtp.enable_train</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>是否在训练中启用 MTP</p></td>
+<td><p>是否在训练中启用MTP</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mtp.enable_rollout</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>是否在推理中启用 MTP</p></td>
+<td><p>是否在推理中启用MTP</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mtp.detach_encoder</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
@@ -2350,7 +2330,7 @@
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mtp.mtp_loss_scaling_factor</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0.1</span></code></p></td>
-<td><p>MTP 损失缩放因子</p></td>
+<td><p>MTP损失缩放因子</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mtp.speculative_algorithm</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">EAGLE</span></code></p></td>
@@ -2362,19 +2342,19 @@
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mtp.speculative_eagle_topk</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
-<td><p>EAGLE Top-K（前 K 个候选）</p></td>
+<td><p>EAGLE Top-K</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mtp.speculative_num_draft_tokens</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">4</span></code></p></td>
-<td><p>推测 draft token 数</p></td>
+<td><p>推测draft token数</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mtp.method</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">mtp</span></code></p></td>
-<td><p>MTP 方法</p></td>
+<td><p>MTP方法</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mtp.num_speculative_tokens</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
-<td><p>推测 token 数</p></td>
+<td><p>推测token数</p></td>
 </tr>
 </tbody>
 </table>
@@ -2384,7 +2364,7 @@
 <hr class="docutils" />
 <section id="id17">
 <h2>2. 训练指标说明<a class="headerlink" href="#id17" title="Link to this heading"></a></h2>
-<p>强化学习算法每个 iteration 打印的日志指标说明如下：</p>
+<p>强化学习算法每个iteration打印的日志指标说明如下：</p>
 <section id="id18">
 <h3>2.1 训练基础指标<a class="headerlink" href="#id18" title="Link to this heading"></a></h3>
 <table class="docutils align-default">
@@ -2398,13 +2378,13 @@
 <td><p>当前全局训练步数</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">training/epoch</span></code></p></td>
-<td><p>当前训练 epoch</p></td>
+<td><p>当前训练epoch</p></td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="id19">
-<h3>2.2 Actor 模型指标<a class="headerlink" href="#id19" title="Link to this heading"></a></h3>
+<h3>2.2 Actor模型指标<a class="headerlink" href="#id19" title="Link to this heading"></a></h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>指标</p></th>
@@ -2416,40 +2396,40 @@
 <td><p>策略梯度损失（PPO clip loss），基于优势函数的策略梯度目标函数值</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor/kl_loss</span></code></p></td>
-<td><p>KL 散度损失，衡量当前策略与参考策略之间的偏离程度（仅 <code class="docutils literal notranslate"><span class="pre">use_kl_loss=True</span></code> 时打印）</p></td>
+<td><p>KL散度损失，衡量当前策略与参考策略之间的偏离程度（仅 <code class="docutils literal notranslate"><span class="pre">use_kl_loss=True</span></code> 时打印）</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor/entropy</span></code></p></td>
 <td><p>策略熵，表示策略的随机性或探索能力（仅 <code class="docutils literal notranslate"><span class="pre">calculate_entropy=True</span></code> 或 <code class="docutils literal notranslate"><span class="pre">entropy_coeff!=0</span></code> 时打印）</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor/grad_norm</span></code></p></td>
-<td><p>Actor 梯度范数（裁剪后），表示反向传播中参数梯度的整体幅度</p></td>
+<td><p>Actor梯度范数（裁剪后），表示反向传播中参数梯度的整体幅度</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor/lr</span></code></p></td>
-<td><p>Actor 当前学习率</p></td>
+<td><p>Actor当前学习率</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor/pg_clipfrac</span></code></p></td>
-<td><p>PPO 裁剪机制生效的比例，反映策略更新幅度的稳定性</p></td>
+<td><p>PPO裁剪机制生效的比例，反映策略更新幅度的稳定性</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor/ppo_kl</span></code></p></td>
-<td><p>PPO 算法的实际 KL 散度（当前策略 vs 旧策略）</p></td>
+<td><p>PPO算法的实际KL散度（当前策略vs旧策略）</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor/pg_clipfrac_lower</span></code></p></td>
-<td><p>PPO 下界裁剪比例（部分 <code class="docutils literal notranslate"><span class="pre">loss_mode</span></code> 有此指标）</p></td>
+<td><p>PPO下界裁剪比例（部分 <code class="docutils literal notranslate"><span class="pre">loss_mode</span></code> 有此指标）</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor/reward_kl_penalty</span></code></p></td>
-<td><p>KL 惩罚值，当前策略与参考策略的 KL 均值（仅 <code class="docutils literal notranslate"><span class="pre">use_kl_in_reward=True</span></code> 时打印）</p></td>
+<td><p>KL惩罚值，当前策略与参考策略的KL均值（仅 <code class="docutils literal notranslate"><span class="pre">use_kl_in_reward=True</span></code> 时打印）</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor/reward_kl_penalty_coeff</span></code></p></td>
-<td><p>KL 惩罚系数 beta（仅 <code class="docutils literal notranslate"><span class="pre">use_kl_in_reward=True</span></code> 时打印）</p></td>
+<td><p>KL惩罚系数beta（仅 <code class="docutils literal notranslate"><span class="pre">use_kl_in_reward=True</span></code> 时打印）</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor/kl_coef</span></code></p></td>
-<td><p>KL 损失系数（仅 <code class="docutils literal notranslate"><span class="pre">use_kl_loss=True</span></code> 时打印）</p></td>
+<td><p>KL损失系数（仅 <code class="docutils literal notranslate"><span class="pre">use_kl_loss=True</span></code> 时打印）</p></td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="id20">
-<h3>2.3 Critic 模型指标<a class="headerlink" href="#id20" title="Link to this heading"></a></h3>
+<h3>2.3 Critic模型指标<a class="headerlink" href="#id20" title="Link to this heading"></a></h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>指标</p></th>
@@ -2461,19 +2441,19 @@
 <td><p>值函数损失</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">critic/vf_clipfrac</span></code></p></td>
-<td><p>Critic 裁剪机制生效的比例，反映值函数更新幅度的稳定性</p></td>
+<td><p>Critic裁剪机制生效的比例，反映值函数更新幅度的稳定性</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">critic/vpred_mean</span></code></p></td>
 <td><p>预测值的均值</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">critic/grad_norm</span></code></p></td>
-<td><p>Critic 梯度范数（裁剪后）</p></td>
+<td><p>Critic梯度范数（裁剪后）</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">critic/lr</span></code></p></td>
-<td><p>Critic 当前学习率</p></td>
+<td><p>Critic当前学习率</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">critic/vf_explained_var</span></code></p></td>
-<td><p>值函数解释方差 1 - Var(returns-values)/Var(returns)（仅 <code class="docutils literal notranslate"><span class="pre">use_critic=True</span></code> 时打印）</p></td>
+<td><p>值函数解释方差1 - Var(returns-values)/Var(returns)（仅 <code class="docutils literal notranslate"><span class="pre">use_critic=True</span></code> 时打印）</p></td>
 </tr>
 </tbody>
 </table>
@@ -2506,31 +2486,31 @@
 <td><p>非中止样本的序列奖励最小值</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">critic/advantages/mean</span></code></p></td>
-<td><p>有效 token 的优势值均值</p></td>
+<td><p>有效token的优势值均值</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">critic/advantages/max</span></code></p></td>
-<td><p>有效 token 的优势值最大值</p></td>
+<td><p>有效token的优势值最大值</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">critic/advantages/min</span></code></p></td>
-<td><p>有效 token 的优势值最小值</p></td>
+<td><p>有效token的优势值最小值</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">critic/returns/mean</span></code></p></td>
-<td><p>有效 token 的回报均值</p></td>
+<td><p>有效token的回报均值</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">critic/returns/max</span></code></p></td>
-<td><p>有效 token 的回报最大值</p></td>
+<td><p>有效token的回报最大值</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">critic/returns/min</span></code></p></td>
-<td><p>有效 token 的回报最小值</p></td>
+<td><p>有效token的回报最小值</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">critic/values/mean</span></code></p></td>
-<td><p>有效 token 的 Critic 值均值（仅 <code class="docutils literal notranslate"><span class="pre">use_critic=True</span></code> 时打印）</p></td>
+<td><p>有效token的Critic值均值（仅 <code class="docutils literal notranslate"><span class="pre">use_critic=True</span></code> 时打印）</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">critic/values/max</span></code></p></td>
-<td><p>有效 token 的 Critic 值最大值（仅 <code class="docutils literal notranslate"><span class="pre">use_critic=True</span></code> 时打印）</p></td>
+<td><p>有效token的Critic值最大值（仅 <code class="docutils literal notranslate"><span class="pre">use_critic=True</span></code> 时打印）</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">critic/values/min</span></code></p></td>
-<td><p>有效 token 的 Critic 值最小值（仅 <code class="docutils literal notranslate"><span class="pre">use_critic=True</span></code> 时打印）</p></td>
+<td><p>有效token的Critic值最小值（仅 <code class="docutils literal notranslate"><span class="pre">use_critic=True</span></code> 时打印）</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">response_length/mean</span></code></p></td>
 <td><p>响应长度均值（含中止样本）</p></td>
@@ -2557,7 +2537,7 @@
 <td><p>非中止样本的响应长度达到最大长度的比例</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">response/aborted_ratio</span></code></p></td>
-<td><p>中止样本（响应长度为 0）的比例</p></td>
+<td><p>中止样本（响应长度为0）的比例</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">prompt_length/mean</span></code></p></td>
 <td><p>提示长度均值</p></td>
@@ -2605,25 +2585,25 @@
 <td><p>生成（rollout）耗时（秒）</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">timing_s/ref</span></code></p></td>
-<td><p>Reference 模型计算 log_p 耗时（秒）</p></td>
+<td><p>Reference模型计算log_p耗时（秒）</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">timing_s/values</span></code></p></td>
-<td><p>Critic 模型计算 values 耗时（秒）</p></td>
+<td><p>Critic模型计算values耗时（秒）</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">timing_s/adv</span></code></p></td>
 <td><p>计算优势值耗时（秒）</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">timing_s/update_critic</span></code></p></td>
-<td><p>Critic 模型更新耗时（秒）</p></td>
+<td><p>Critic模型更新耗时（秒）</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">timing_s/update_actor</span></code></p></td>
-<td><p>Actor 模型更新耗时（秒）</p></td>
+<td><p>Actor模型更新耗时（秒）</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">timing_s/step</span></code></p></td>
 <td><p>一步总耗时（秒）</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">timing_s/old_log_prob</span></code></p></td>
-<td><p>Actor 模型计算旧 log_p 耗时（秒）</p></td>
+<td><p>Actor模型计算旧log_p耗时（秒）</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">timing_s/reward</span></code></p></td>
 <td><p>奖励计算耗时（秒）</p></td>
@@ -2632,28 +2612,28 @@
 <td><p>验证耗时（秒）</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">timing_s/save_checkpoint</span></code></p></td>
-<td><p>保存 checkpoint 耗时（秒）</p></td>
+<td><p>保存checkpoint耗时（秒）</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">timing_s/update_weights</span></code></p></td>
 <td><p>权重同步耗时（秒）</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">timing_per_token_ms/gen</span></code></p></td>
-<td><p>生成阶段每 token 耗时（毫秒）</p></td>
+<td><p>生成阶段每token耗时（毫秒）</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">timing_per_token_ms/ref</span></code></p></td>
-<td><p>Reference 模型每 token 耗时（毫秒）</p></td>
+<td><p>Reference模型每token耗时（毫秒）</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">timing_per_token_ms/values</span></code></p></td>
-<td><p>Critic 模型每 token 耗时（毫秒）</p></td>
+<td><p>Critic模型每token耗时（毫秒）</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">timing_per_token_ms/adv</span></code></p></td>
-<td><p>优势值计算每 token 耗时（毫秒）</p></td>
+<td><p>优势值计算每token耗时（毫秒）</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">timing_per_token_ms/update_critic</span></code></p></td>
-<td><p>Critic 更新每 token 耗时（毫秒）</p></td>
+<td><p>Critic更新每token耗时（毫秒）</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">timing_per_token_ms/update_actor</span></code></p></td>
-<td><p>Actor 更新每 token 耗时（毫秒）</p></td>
+<td><p>Actor更新每token耗时（毫秒）</p></td>
 </tr>
 </tbody>
 </table>
@@ -2668,7 +2648,7 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">perf/total_num_tokens</span></code></p></td>
-<td><p>本步处理的总 token 数</p></td>
+<td><p>本步处理的总token数</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">perf/time_per_step</span></code></p></td>
 <td><p>本步总耗时（秒）</p></td>
@@ -2677,22 +2657,22 @@
 <td><p>吞吐量：tokens / (time * n_gpus)</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">perf/max_memory_allocated_gb</span></code></p></td>
-<td><p>GPU 最大已分配内存（GB）</p></td>
+<td><p>GPU最大已分配内存（GB）</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">perf/max_memory_reserved_gb</span></code></p></td>
-<td><p>GPU 最大预留内存（GB）</p></td>
+<td><p>GPU最大预留内存（GB）</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">perf/cpu_memory_used_gb</span></code></p></td>
-<td><p>CPU 已使用内存（GB）</p></td>
+<td><p>CPU已使用内存（GB）</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">perf/mfu/actor</span></code></p></td>
-<td><p>Actor 训练的 MFU（模型浮点利用率）</p></td>
+<td><p>Actor训练的MFU（模型浮点利用率）</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">perf/mfu/critic</span></code></p></td>
-<td><p>Critic 训练的 MFU</p></td>
+<td><p>Critic训练的MFU</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">perf/mfu/actor_infer</span></code></p></td>
-<td><p>Actor 推理阶段的 MFU</p></td>
+<td><p>Actor推理阶段的MFU</p></td>
 </tr>
 </tbody>
 </table>
@@ -2710,16 +2690,16 @@
 <td><p>信号强度：梯度均值的平方范数 ||g_mean||^2</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">variance_proxy/proxy2_total_power</span></code></p></td>
-<td><p>总功率：梯度平方范数的期望 E[||g_tau||^2]</p></td>
+<td><p>总功率：梯度平方范数的期望E[||g_tau||^2]</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">variance_proxy/proxy3_pure_noise</span></code></p></td>
 <td><p>纯噪声：梯度方差代理 (1/(N-1)) * (Proxy2 - Proxy1)</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">variance_proxy/expected_a_squared</span></code></p></td>
-<td><p>优势平方的期望 E[A^2]</p></td>
+<td><p>优势平方的期望E[A^2]</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">variance_proxy/expected_w</span></code></p></td>
-<td><p>W-score 代理的期望 E[W]</p></td>
+<td><p>W-score代理的期望E[W]</p></td>
 </tr>
 </tbody>
 </table>
@@ -2728,9 +2708,9 @@
 <h3>2.8 条件性指标<a class="headerlink" href="#id25" title="Link to this heading"></a></h3>
 <p>以下指标仅在特定条件满足时打印：</p>
 <section id="id26">
-<h4>2.8.1 Rollout Correction 指标<a class="headerlink" href="#id26" title="Link to this heading"></a></h4>
+<h4>2.8.1 Rollout Correction指标<a class="headerlink" href="#id26" title="Link to this heading"></a></h4>
 <p>仅启用 <code class="docutils literal notranslate"><span class="pre">rollout_correction</span></code> 时打印，均带 <code class="docutils literal notranslate"><span class="pre">rollout_corr/</span></code> 前缀。</p>
-<p><strong>IS 权重指标</strong>（仅启用 IS 校正时）：</p>
+<p><strong>IS权重指标</strong>（仅启用IS校正时）：</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>指标</p></th>
@@ -2739,53 +2719,53 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/rollout_is_mean</span></code></p></td>
-<td><p>IS 权重均值</p></td>
+<td><p>IS权重均值</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/rollout_is_max</span></code></p></td>
-<td><p>IS 权重最大值</p></td>
+<td><p>IS权重最大值</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/rollout_is_min</span></code></p></td>
-<td><p>IS 权重最小值</p></td>
+<td><p>IS权重最小值</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/rollout_is_std</span></code></p></td>
-<td><p>IS 权重标准差</p></td>
+<td><p>IS权重标准差</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/rollout_is_ratio_fraction_high</span></code></p></td>
-<td><p>超过上限阈值的 IS 权重比例</p></td>
+<td><p>超过上限阈值的IS权重比例</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/rollout_is_ratio_fraction_low</span></code></p></td>
-<td><p>低于下限阈值的 IS 权重比例</p></td>
+<td><p>低于下限阈值的IS权重比例</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/rollout_is_eff_sample_size</span></code></p></td>
 <td><p>有效样本大小（ESS）</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/rollout_is_seq_mean</span></code></p></td>
-<td><p>序列级 IS 权重均值</p></td>
+<td><p>序列级IS权重均值</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/rollout_is_seq_std</span></code></p></td>
-<td><p>序列级 IS 权重标准差</p></td>
+<td><p>序列级IS权重标准差</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/rollout_is_seq_max</span></code></p></td>
-<td><p>序列级 IS 权重最大值</p></td>
+<td><p>序列级IS权重最大值</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/rollout_is_seq_min</span></code></p></td>
-<td><p>序列级 IS 权重最小值</p></td>
+<td><p>序列级IS权重最小值</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/rollout_is_seq_max_deviation</span></code></p></td>
-<td><p>序列级 IS 权重与理想值 1.0 的最大偏差</p></td>
+<td><p>序列级IS权重与理想值1.0的最大偏差</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/rollout_is_seq_fraction_high</span></code></p></td>
-<td><p>序列级 IS 权重超过上限的比例</p></td>
+<td><p>序列级IS权重超过上限的比例</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/rollout_is_seq_fraction_low</span></code></p></td>
-<td><p>序列级 IS 权重低于下限的比例</p></td>
+<td><p>序列级IS权重低于下限的比例</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/rollout_is_batch_norm_factor</span></code></p></td>
-<td><p>IS 权重批量归一化因子（仅 <code class="docutils literal notranslate"><span class="pre">rollout_is_batch_normalize=True</span></code> 时打印）</p></td>
+<td><p>IS权重批量归一化因子（仅 <code class="docutils literal notranslate"><span class="pre">rollout_is_batch_normalize=True</span></code> 时打印）</p></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Rejection Sampling 指标</strong>（仅启用 RS 校正时）：</p>
+<p><strong>Rejection Sampling指标</strong>（仅启用RS校正时）：</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>指标</p></th>
@@ -2794,16 +2774,16 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/rollout_rs_{option}_mean</span></code></p></td>
-<td><p>RS 统计量均值</p></td>
+<td><p>RS统计量均值</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/rollout_rs_{option}_max</span></code></p></td>
-<td><p>RS 统计量最大值</p></td>
+<td><p>RS统计量最大值</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/rollout_rs_{option}_min</span></code></p></td>
-<td><p>RS 统计量最小值</p></td>
+<td><p>RS统计量最小值</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/rollout_rs_{option}_std</span></code></p></td>
-<td><p>RS 统计量标准差</p></td>
+<td><p>RS统计量标准差</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/rollout_rs_{option}_fraction_high</span></code></p></td>
 <td><p>超过上限阈值的比例</p></td>
@@ -2812,19 +2792,19 @@
 <td><p>低于下限阈值的比例</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/rollout_rs_{option}_seq_mean</span></code></p></td>
-<td><p>序列级 RS 统计量均值</p></td>
+<td><p>序列级RS统计量均值</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/rollout_rs_{option}_seq_std</span></code></p></td>
-<td><p>序列级 RS 统计量标准差</p></td>
+<td><p>序列级RS统计量标准差</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/rollout_rs_{option}_seq_max</span></code></p></td>
-<td><p>序列级 RS 统计量最大值</p></td>
+<td><p>序列级RS统计量最大值</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/rollout_rs_{option}_seq_min</span></code></p></td>
-<td><p>序列级 RS 统计量最小值</p></td>
+<td><p>序列级RS统计量最小值</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/rollout_rs_{option}_seq_max_deviation</span></code></p></td>
-<td><p>序列级 RS 统计量与 0 的最大偏差</p></td>
+<td><p>序列级RS统计量与0的最大偏差</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/rollout_rs_{option}_seq_fraction_high</span></code></p></td>
 <td><p>序列级超过上限的比例</p></td>
@@ -2833,20 +2813,20 @@
 <td><p>序列级低于下限的比例</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/rollout_rs_{option}_masked_fraction</span></code></p></td>
-<td><p>token 级被 mask 掉的比例</p></td>
+<td><p>token级被mask掉的比例</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/rollout_rs_{option}_seq_masked_fraction</span></code></p></td>
-<td><p>序列级被 mask 掉的比例</p></td>
+<td><p>序列级被mask掉的比例</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/rollout_rs_masked_fraction</span></code></p></td>
-<td><p>总体 token 级被 mask 掉的比例</p></td>
+<td><p>总体token级被mask掉的比例</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/rollout_rs_seq_masked_fraction</span></code></p></td>
-<td><p>总体序列级被 mask 掉的比例</p></td>
+<td><p>总体序列级被mask掉的比例</p></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Off-policy 诊断指标</strong>（仅启用 off-policy 诊断时）：</p>
+<p><strong>Off-policy诊断指标</strong>（仅启用off-policy诊断时）：</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>指标</p></th>
@@ -2858,37 +2838,37 @@
 <td><p>训练策略的困惑度</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/training_log_ppl</span></code></p></td>
-<td><p>训练策略的 log 困惑度</p></td>
+<td><p>训练策略的log困惑度</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/kl</span></code></p></td>
 <td><p>KL(π_rollout || π_training) 直接估计</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/k3_kl</span></code></p></td>
-<td><p>K3 KL 估计（更稳定）</p></td>
+<td><p>K3 KL估计（更稳定）</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/rollout_ppl</span></code></p></td>
-<td><p>Rollout 策略的困惑度</p></td>
+<td><p>Rollout策略的困惑度</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/rollout_log_ppl</span></code></p></td>
-<td><p>Rollout 策略的 log 困惑度</p></td>
+<td><p>Rollout策略的log困惑度</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/log_ppl_diff</span></code></p></td>
-<td><p>log PPL（对数困惑度）差值（rollout - training）</p></td>
+<td><p>log PPL差值（rollout - training）</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/log_ppl_abs_diff</span></code></p></td>
-<td><p>log PPL 绝对差值的均值</p></td>
+<td><p>log PPL绝对差值的均值</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/log_ppl_diff_max</span></code></p></td>
-<td><p>log PPL 差值最大值</p></td>
+<td><p>log PPL差值最大值</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/log_ppl_diff_min</span></code></p></td>
-<td><p>log PPL 差值最小值</p></td>
+<td><p>log PPL差值最小值</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/ppl_ratio</span></code></p></td>
-<td><p>PPL 比率（training_ppl / rollout_ppl）</p></td>
+<td><p>PPL比率（training_ppl / rollout_ppl）</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/chi2_token</span></code></p></td>
-<td><p>token 级卡方散度</p></td>
+<td><p>token级卡方散度</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rollout_corr/chi2_seq</span></code></p></td>
 <td><p>序列级卡方散度</p></td>
@@ -2907,19 +2887,19 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">global_seqlen/min</span></code></p></td>
-<td><p>平衡前各 DP 分区的最小序列长度和</p></td>
+<td><p>平衡前各DP分区的最小序列长度和</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">global_seqlen/max</span></code></p></td>
-<td><p>平衡前各 DP 分区的最大序列长度和</p></td>
+<td><p>平衡前各DP分区的最大序列长度和</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">global_seqlen/minmax_diff</span></code></p></td>
-<td><p>平衡前 max - min 差值</p></td>
+<td><p>平衡前max - min差值</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">global_seqlen/balanced_min</span></code></p></td>
-<td><p>平衡后各 DP 分区的最小序列长度和</p></td>
+<td><p>平衡后各DP分区的最小序列长度和</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">global_seqlen/balanced_max</span></code></p></td>
-<td><p>平衡后各 DP 分区的最大序列长度和</p></td>
+<td><p>平衡后各DP分区的最大序列长度和</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">global_seqlen/mean</span></code></p></td>
 <td><p>各分区的平均序列长度和</p></td>
@@ -2928,29 +2908,8 @@
 </table>
 </section>
 <section id="gdpo">
-<h4>2.8.3 GDPO 奖励指标<a class="headerlink" href="#gdpo" title="Link to this heading"></a></h4>
-<p>仅使用 GDPO 估计器时打印：</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>指标</p></th>
-<th class="head"><p>说明</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gdpo/{key}/mean</span></code></p></td>
-<td><p>GDPO 各奖励分量的均值</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gdpo/{key}/std</span></code></p></td>
-<td><p>GDPO 各奖励分量的标准差</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gdpo/{key}/max</span></code></p></td>
-<td><p>GDPO 各奖励分量的最大值</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gdpo/{key}/min</span></code></p></td>
-<td><p>GDPO 各奖励分量的最小值</p></td>
-</tr>
-</tbody>
-</table>
+<h4>2.8.3 GDPO奖励指标<a class="headerlink" href="#gdpo" title="Link to this heading"></a></h4>
+<p>当前基线 verl 0.10.0.dev 不输出 <code class="docutils literal notranslate"><span class="pre">gdpo/{key}/mean|std|max|min</span></code> 指标：<code class="docutils literal notranslate"><span class="pre">compute_gdpo_outcome_advantage</span></code> 只返回优势值，不返回指标字典，<code class="docutils literal notranslate"><span class="pre">verl/</span></code> 与 <code class="docutils literal notranslate"><span class="pre">recipe/</span></code> 中也没有写入 <code class="docutils literal notranslate"><span class="pre">gdpo/</span></code> 前缀的代码。若使用其他分支或版本，请以对应版本的实现为准。</p>
 </section>
 <section id="id28">
 <h4>2.8.4 训推一致性指标<a class="headerlink" href="#id28" title="Link to this heading"></a></h4>
@@ -2963,19 +2922,19 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">training/rollout_probs_diff_valid</span></code></p></td>
-<td><p>标记为 1（有效）</p></td>
+<td><p>标记为1（有效）</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">training/rollout_probs_diff_max</span></code></p></td>
-<td><p>rollout 与 actor 概率差异的最大值</p></td>
+<td><p>rollout与actor概率差异的最大值</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">training/rollout_probs_diff_mean</span></code></p></td>
-<td><p>rollout 与 actor 概率差异的均值</p></td>
+<td><p>rollout与actor概率差异的均值</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">training/rollout_probs_diff_std</span></code></p></td>
-<td><p>rollout 与 actor 概率差异的标准差</p></td>
+<td><p>rollout与actor概率差异的标准差</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">training/rollout_actor_probs_pearson_corr</span></code></p></td>
-<td><p>rollout 与 actor 概率的 Pearson 相关系数</p></td>
+<td><p>rollout与actor概率的Pearson相关系数</p></td>
 </tr>
 </tbody>
 </table>
@@ -2991,10 +2950,10 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">val-core/{data_source}/{var_name}/{metric_name}</span></code></p></td>
-<td><p>核心验证指标（mean@N, maj@N, best@N 等）</p></td>
+<td><p>核心验证指标（mean@N, maj@N, best@N等）</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">val-aux/{data_source}/{var_name}/{metric_name}</span></code></p></td>
-<td><p>辅助验证指标（std@N, worst@N 等）</p></td>
+<td><p>辅助验证指标（std@N, worst@N等）</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">val-aux/num_turns/mean</span></code></p></td>
 <td><p>验证集多轮对话轮数均值</p></td>
@@ -3017,7 +2976,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="evaluation.html" class="btn btn-neutral float-left" title="模型评测" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="transfer_to_npu_guide.html" class="btn btn-neutral float-right" title="模型迁移至 NPU 指南" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="transfer_to_npu_guide.html" class="btn btn-neutral float-right" title="模型迁移至NPU指南" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

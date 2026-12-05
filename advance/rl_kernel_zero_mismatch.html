@@ -1,0 +1,394 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致 &mdash; verl  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=27552b18" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/runllm-widget.js?v=53011e60"></script>
+      <script src="../_static/js/resizable-sidebar.js?v=5610fd81"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Experimental Megatron Agent Compose preview" href="megatron_lite_backend.html" />
+    <link rel="prev" title="Adding DeepSeek V4 support" href="deepseek_v4_integration.html" /> 
+<script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/advance/rl_kernel_zero_mismatch.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../chinese-font.css"><script defer src="../offline.js"></script></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            verl
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">快速开始</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../start/install.html">安装</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">快速入门：在 GSM8K（小学数学题数据集）上进行 PPO（近端策略优化）训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/multinode.html">多节点训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/ray_debug_tutorial.html">Ray（分布式计算框架）调试教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/more_resources.html">更多资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/agentic_rl.html">Agentic RL（智能体强化学习）训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">编程指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../extend_guide.html">如何扩展 verl（大模型强化学习训练框架）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hybrid_flow.html">HybridFlow（混合流）编程指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../single_controller.html">The Design of <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">数据准备</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/prepare_data.html">准备后训练数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../preparation/reward_function.html">为数据集实现奖励函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">配置</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/config.html">配置说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/skypilot_examples.html">SkyPilot（集群任务管理工具）示例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">算法</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../algo/ppo.html">Proximal Policy Optimization（近端策略优化，PPO（近端策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/grpo.html">Group Relative Policy Optimization（组相对策略优化，GRPO（组相对策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dapo.html">实践方案：Decoupled Clip and Dynamic Sampling Policy Optimization（解耦裁剪与动态采样策略优化，DAPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/spin.html">实践方案：Self-Play Fine-Tuning（自博弈微调，SPIN）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/sppo.html">实践方案：Self-Play Preference Optimization（自博弈偏好优化，SPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/entropy.html">实践方案：熵机制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opo.html">On-Policy RL（强化学习） with Optimal Reward Baseline（使用最优奖励基线的同策略强化学习，OPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/baseline.html">算法基线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/gpg.html">GPG：Group Policy Gradient（组策略梯度）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr.html">Rollout Correction（策略采样分布修正）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/rollout_corr_math.html">Mathematical Formulations of Rollout Correction Methods in <code class="docutils literal notranslate"><span class="pre">verl</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/otb.html">Optimal Token Baseline（最优词元基线，OTB）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dppo.html">Divergence Proximal Policy Optimization（散度近端策略优化，DPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/opd.html">On-Policy Distillation（同策略蒸馏，OPD）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/dro.html">Direct Reward Optimization（直接奖励优化）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/torchtitan_workers.html">TorchTitan（PyTorch（深度学习框架） 原生大模型训练框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/sglang_worker.html">SGLang（大模型推理与服务框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/trtllm_worker.html">TensorRT-LLM（大模型推理优化框架） 后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">性能调优指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../perf/dpsk.html">训练 DeepSeek 671b</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dynamic_context_parallel.html">Dynamic Context Parallelism（动态上下文并行）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/best_practices.html">Verl LLM（大语言模型）最佳实践（DAPO（解耦裁剪与动态采样策略优化）+ Qwen3-235B（通义千问模型））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/perf_tuning.html">性能调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/rollout_kv_offload.html">通过 Mooncake-Store 卸载 Rollout KV Cache</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../README_vllm0.8.html">升级到 vLLM（大模型推理引擎）&gt;= 0.8</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/device_tuning.html">RL（强化学习）所需硬件资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/verl_profiler_system.html">verl（大模型强化学习训练框架） Profiler System（性能剖析系统）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/nsight_profiling.html">verl（大模型强化学习训练框架） 中的 NVIDIA（英伟达） Nsight Systems（系统性能剖析工具）profiling（性能剖析）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../perf/torch_profiling.html">verl（大模型强化学习训练框架） 中的 PyTorch（深度学习框架） Profiling（性能剖析）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">添加新模型</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#pinned-versions">固定版本</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#turning-it-on">启用它</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#checking-it">检查它</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#results">结果</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="one_step_off.html">一步训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fully_async.html">完全异步训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dynamic_schedule.html">动态资源调度</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">低精度</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/qat.html">低精度采样与量化感知训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="checkpoint.html">使用 Checkpoint（检查点）支持容错训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rope.html">RoPE Scaling（旋转位置编码缩放）覆盖配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="attention_implementation.html">覆盖注意力实现</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ppo_lora.html">支持 LoRA（低秩适配）的 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/multiturn.html">多轮 Rollout（轨迹采样）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="placement.html">Ray（分布式计算框架）API（应用编程接口）设计教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dpo_extension.html">扩展到其他 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skip_manager.html">SkipManager：缓存和重放展开</a></li>
+<li class="toctree-l1"><a class="reference internal" href="agent_loop.html">Agent Loop（智能体运行循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reward_loop.html">Reward Loop（奖励计算循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="grafana_prometheus.html">使用 Prometheus（指标采集系统）和 Grafana（监控可视化平台）监控 Rollout（策略采样生成）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mtp.html">在 SFT（监督微调）/RL（强化学习）训练与推理中使用 MTP（多 token 预测）的指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="determinism.html">用于可复现 RL（强化学习）训练的完全确定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fsdp_turbo_backend.html">FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">硬件支持</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../hardware/multi_chip_support.html">多芯片支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ascend_tutorial/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/data.html">数据接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/single_controller.html">Single Controller（单控制器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/trainer.html">Trainer（训练器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/utils.html">工具函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">博客</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../blog/v0.7.html">verl（大模型强化学习训练框架） 0.7 发布博客</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">常见问题</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../faq/faq.html">常见问题</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">贡献</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/editing-agent-instructions.html">编辑 Agent Instructions（智能体指令）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发笔记</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../sglang_multiturn/sandbox_fusion.html">Sandbox Fusion（代码沙箱服务）工具集成</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动端导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">verl</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/advance/rl_kernel_zero_mismatch.md.txt" rel="nofollow"> 查看原文源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="zero-mismatch-rl-on-deepseek-v4-deepseek-v4-1-with-rl-kernel">
+<h1>使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致<a class="headerlink" href="#zero-mismatch-rl-on-deepseek-v4-deepseek-v4-1-with-rl-kernel" title="Link to this heading"></a></h1>
+<p>最后更新于 2026 年 12 月 4 日。</p>
+<p><a class="reference external" href="https://github.com/RL-Align/RL-Kernel">RL-Kernel</a> 让 GRPO（组相对策略优化） 的训练端和采样端使用同一套不随批次变化的计算内核。actor 以 verl（大模型强化学习训练框架） 引擎后端（<code class="docutils literal notranslate"><span class="pre">rlkernel</span></code>）运行，采样端的模型代码以 vLLM（大模型推理引擎） 插件运行。在 LoRA（低秩适配） 适配器训练期间，每一步中每个已采样 token 的对数概率都与 actor 重算的结果逐位一致。RL-Kernel 通过 <code class="docutils literal notranslate"><span class="pre">model.external_lib</span></code>（一个 <code class="docutils literal notranslate"><span class="pre">EngineRegistry</span></code> 后端）和 vLLM 的 worker 类接入，无需修改这两个框架。</p>
+<p>支持 DeepSeek-V4-Flash 和 DeepSeek-V4.1-Flash，使用 LoRA 在 Hopper（SM90）上训练。示例脚本为 <code class="docutils literal notranslate"><span class="pre">examples/tuning/lora/run_deepseek_v4_rlkernel.sh</span></code>。</p>
+<section id="pinned-versions">
+<h2>固定版本 <a class="headerlink" href="#pinned-versions" title="Link to this heading"></a></h2>
+<p>此集合经过测试；使用这些提交运行它。verl 的主分支尚未加载 DeepSeek-V4.1（transformers 不知道 <code class="docutils literal notranslate"><span class="pre">deepseek_v41</span></code>，其分词器不包含聊天模板）；verl-project/verl#7483 添加了这两项内容，因此 verl 被固定到该 PR 的一个提交版本。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>组件</p></th>
+<th class="head"><p>Commit（提交）</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>verl</p></td>
+<td><p> <code class="docutils literal notranslate"><span class="pre">8c047f4d24f333c9106feefa527f711679878ddc</span></code> (verl-project/verl#7483)</p></td>
+</tr>
+<tr class="row-odd"><td><p>RL-Kernel</p></td>
+<td><p> <code class="docutils literal notranslate"><span class="pre">81e7314698afb15fbc0a579fbab7db6df2e10796</span></code> (RL-Align/RL-Kernel 主分支)</p></td>
+</tr>
+<tr class="row-even"><td><p>vLLM、DeepSeek-V4</p></td>
+<td><p> <code class="docutils literal notranslate"><span class="pre">ISEEKYAN/vllm&#64;1a6542cdebbaabbf9972c358de8d6baa54e46b0c</span></code>，torch 2.13，CUDA（NVIDIA 的并行计算平台） 13.0</p></td>
+</tr>
+<tr class="row-odd"><td><p>vLLM、DeepSeek-V4.1</p></td>
+<td><p> <code class="docutils literal notranslate"><span class="pre">vllm-project/vllm&#64;3f86db3b2df84dc2e4d10b81da43afad132d66c6</span></code>，torch 2.14，CUDA 13.0</p></td>
+</tr>
+<tr class="row-even"><td><p>DeepGEMM</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">e21c821f39a2056d68067a466c64ddc942200106</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>FlashMLA</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">a8f794d1251cbfd88a5011445dd5582289c727e4</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/verl-project/verl.git<span class="w"> </span>verl-pinned
+git<span class="w"> </span>-C<span class="w"> </span>verl-pinned<span class="w"> </span>fetch<span class="w"> </span>origin<span class="w"> </span>8c047f4d24f333c9106feefa527f711679878ddc
+git<span class="w"> </span>-C<span class="w"> </span>verl-pinned<span class="w"> </span>checkout<span class="w"> </span>8c047f4d24f333c9106feefa527f711679878ddc
+<span class="nb">export</span><span class="w"> </span><span class="nv">VERL_ROOT</span><span class="o">=</span><span class="nv">$PWD</span>/verl-pinned
+</pre></div>
+</div>
+<p>环境：</p>
+<ul class="simple">
+<li><p>DeepSeek-V4: RL-Kernel 的 <code class="docutils literal notranslate"><span class="pre">scripts/verl_e2e_lora/setup.sh</span> <span class="pre">rlkernel</span></code> 从锁文件构建它（torch 2.13，vLLM 分支、DeepGEMM、FlashMLA、带有 CUDA 扩展的 RL-Kernel）。vLLM 的 <code class="docutils literal notranslate"><span class="pre">ds4_bi_topk</span></code> 库 (<code class="docutils literal notranslate"><span class="pre">DS4_BI_TOPK_LIB</span></code>) 是由同一个脚本构建的。</p></li>
+<li><p>DeepSeek-V4.1：与 torch 2.14.0、vLLM <code class="docutils literal notranslate"><span class="pre">3f86db3</span></code> 从源代码构建、DeepGEMM 和 FlashMLA 在 torch 2.14 上重新构建、flash-attn 被移除（为 torch 2.13 构建）、以及 RL-Kernel 的扩展一起的相同环境。</p></li>
+<li><p>安装 RL-Kernel 时使用 <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">.</span></code>：其 <code class="docutils literal notranslate"><span class="pre">vllm.general_plugins</span></code> 入口点在每个 vLLM 进程中加载了 rollout 插件。</p></li>
+<li><p>Hopper（SM90）GPU（图形处理器）。</p></li>
+</ul>
+</section>
+<section id="turning-it-on">
+<h2>启用它 <a class="headerlink" href="#turning-it-on" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">MODEL_PATH</span><span class="o">=</span>/models/DeepSeek-V4-Flash<span class="w"> </span><span class="nv">DATA</span><span class="o">=</span>/data/dapo<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>bash<span class="w"> </span>examples/tuning/lora/run_deepseek_v4_rlkernel.sh
+</pre></div>
+</div>
+<p>脚本从检查点的 <code class="docutils literal notranslate"><span class="pre">architectures</span></code> 中选择家族。RL-Kernel 部分是这些覆盖 (<code class="docutils literal notranslate"><span class="pre">&lt;family&gt;</span></code> 是 <code class="docutils literal notranslate"><span class="pre">dsv4</span></code> 或 <code class="docutils literal notranslate"><span class="pre">dsv41</span></code>)：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="s2">"hydra.searchpath=[pkg://rl_engine.integrations.dsv4.verl_config]"</span><span class="w"> </span><span class="se">\</span>
+<span class="nv">model_engine</span><span class="o">=</span>rlkernel<span class="w"> </span><span class="se">\</span>
+actor_rollout_ref.model.external_lib<span class="o">=</span>rl_engine.integrations.dsv4.verl_engine<span class="w"> </span><span class="se">\</span>
+actor_rollout_ref.actor.rlkernel.lora_rank<span class="o">=</span><span class="m">16</span><span class="w"> </span><span class="se">\</span>
+actor_rollout_ref.actor.rlkernel.lora_alpha<span class="o">=</span><span class="m">32</span><span class="w"> </span><span class="se">\</span>
+actor_rollout_ref.rollout.load_format<span class="o">=</span>auto<span class="w"> </span><span class="se">\</span>
+actor_rollout_ref.rollout.calculate_log_probs<span class="o">=</span>True<span class="w"> </span><span class="se">\</span>
++actor_rollout_ref.rollout.engine_kwargs.vllm.worker_cls<span class="o">=</span>rl_engine.integrations.&lt;family&gt;.vllm_worker.RlkWorker<span class="w"> </span><span class="se">\</span>
++actor_rollout_ref.rollout.engine_kwargs.vllm.worker_extension_cls<span class="o">=</span>rl_engine.integrations.&lt;family&gt;.vllm_worker.RlkWorkerExtension
+</pre></div>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>设置</p></th>
+<th class="head"><p>原因</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hydra.searchpath</span></code>, <code class="docutils literal notranslate"><span class="pre">model_engine=rlkernel</span></code></p></td>
+<td><p> <code class="docutils literal notranslate"><span class="pre">rlkernel</span></code> 引擎的配置组 (<code class="docutils literal notranslate"><span class="pre">actor.rlkernel.*</span></code>)。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">model.external_lib</span></code></p></td>
+<td><p>每个工人导入它，从而注册了 <code class="docutils literal notranslate"><span class="pre">rlkernel</span></code> 后端。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actor.rlkernel.lora_rank</span></code> / <code class="docutils literal notranslate"><span class="pre">lora_alpha</span></code></p></td>
+<td><p>适配器位于 RL-Kernel 中。保持 <code class="docutils literal notranslate"><span class="pre">model.lora_rank</span></code> 在 0：非零值会在展开过程中启用 vLLM 的 LoRA。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rollout.load_format=auto</span></code></p></td>
+<td><p>展开过程从检查点加载冻结的基础权重；只有 BF16 适配器会被同步。插件拒绝 <code class="docutils literal notranslate"><span class="pre">dummy</span></code>。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rollout.calculate_log_probs=True</span></code></p></td>
+<td><p>展开过程返回其用于比较的 log-probs。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">worker_cls</span></code> / <code class="docutils literal notranslate"><span class="pre">worker_extension_cls</span></code></p></td>
+<td><p>运行 RL-Kernel 模型并接收适配器的 vLLM 工作进程。它在级别 1 睡眠，因此基础权重会在训练阶段存活下来。</p></td>
+</tr>
+</tbody>
+</table>
+<p>由脚本设置的环境变量：</p>
+<ul class="simple">
+<li><p>DeepSeek-V4: <code class="docutils literal notranslate"><span class="pre">RL_KERNEL_DSV4_ROLLOUT=1</span></code>; <code class="docutils literal notranslate"><span class="pre">RL_KERNEL_DSV4_LORA=rank,alpha</span></code>（加载时保留适配器，用于展开的 CUDA 图）; <code class="docutils literal notranslate"><span class="pre">VLLM_BATCH_INVARIANT=1</span></code> 和 <code class="docutils literal notranslate"><span class="pre">VLLM_DS4_DECODE_KERNEL=sparse</span></code>。</p></li>
+<li><p>DeepSeek-V4.1: <code class="docutils literal notranslate"><span class="pre">RL_KERNEL_DSV41_ROLLOUT=1</span></code>，加上 <code class="docutils literal notranslate"><span class="pre">rollout.enable_prefix_caching=False</span></code> 和 <code class="docutils literal notranslate"><span class="pre">actor.rlkernel.max_model_len</span></code> 等于 <code class="docutils literal notranslate"><span class="pre">rollout.max_model_len</span></code>。</p></li>
+<li><p>专家并行 8 的完整模型：<code class="docutils literal notranslate"><span class="pre">RL_KERNEL_DSV4_PERSIST_W8=0</span></code>。</p></li>
+</ul>
+<p>DeepSeek 的分词器不包含聊天模板。脚本使用 verl 的 DeepSeek 编码器（<code class="docutils literal notranslate"><span class="pre">data.continuous_token</span></code>）来渲染提示，该编码器与 RL-Kernel 无关。</p>
+</section>
+<section id="checking-it">
+<h2>检查它 <a class="headerlink" href="#checking-it" title="Link to this heading"></a></h2>
+<p>响应令牌数 <code class="docutils literal notranslate"><span class="pre">training/rollout_logprobs_mismatch_count</span></code> 计算展开和重新计算的 FP32 log-probs 不匹配的数量。在这种设置下，每一步都为 0。如果在第 1 步不为零，则表明存在内核或配置差异；如果从后来的步骤开始不为零，则表明适配器同步存在问题。</p>
+</section>
+<section id="results">
+<h2>结果 <a class="headerlink" href="#results" title="Link to this heading"></a></h2>
+<p>8 x H200，每步 100 次，使用 DAPO-Math-17k 和 DAPO 奖励：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>运行</p></th>
+<th class="head"><p>每步不匹配的令牌数</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>RL-Kernel, DeepSeek-V4-Flash (43 层)</p></td>
+<td><p>每一步都为 0</p></td>
+</tr>
+<tr class="row-odd"><td><p>RL-Kernel, DeepSeek-V4.1-Flash (40 层)</p></td>
+<td><p>每一步都为 0</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="deepseek_v4_integration.html" class="btn btn-neutral float-left" title="Adding DeepSeek V4 support" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="megatron_lite_backend.html" class="btn btn-neutral float-right" title="Experimental Megatron Agent Compose preview" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024 ByteDance Seed Foundation MLSys Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

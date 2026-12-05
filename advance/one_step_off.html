@@ -7,7 +7,7 @@
   <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>实践方案：One Step Off Policy（滞后一步的异策略）异步训练器 &mdash; verl  documentation</title>
+  <title>一步训练 &mdash; verl  documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=27552b18" />
@@ -77,7 +77,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
@@ -103,7 +103,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
@@ -129,44 +129,27 @@
 <li class="toctree-l1"><a class="reference internal" href="fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
 <li class="toctree-l1"><a class="reference internal" href="megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
 <ul class="current">
-<li class="toctree-l1 current"><a class="current reference internal" href="#">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#introduction">简介</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#background">背景</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#solution">解决方案</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#experimental-results">实验结果</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#implementation">实现</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#one-step-off-policy-async-pipeline">One Step Off Policy 异步流水线</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#parameter-synchronization">参数同步</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#ppo-correctness">PPO 正确性</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#agentloop">AgentLoop（智能体运行循环）</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#usage">使用方法</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#fsdp2-configuration-example">FSDP2 配置示例</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#megatron-configuration-example">Megatron 配置示例</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#configuration-guidelines">配置指南</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#delta-weight-sync">Delta Weight Sync（增量权重同步）</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#functional-support">功能支持</a></li>
-</ul>
-</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">一步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fully_async.html">完全异步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
-<li class="toctree-l1"><a class="reference internal" href="dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dynamic_schedule.html">动态资源调度</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">低精度</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/qat.html">低精度采样与量化感知训练</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
 <ul>
@@ -180,7 +163,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
-<li class="toctree-l1"><a class="reference internal" href="skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skip_manager.html">SkipManager：缓存和重放展开</a></li>
 <li class="toctree-l1"><a class="reference internal" href="agent_loop.html">Agent Loop（智能体运行循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="reward_loop.html">Reward Loop（奖励计算循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
@@ -233,7 +217,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</li>
+      <li class="breadcrumb-item active">一步训练</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/advance/one_step_off.md.txt" rel="nofollow"> 查看原文源码</a>
       </li>
@@ -243,390 +227,12 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section class="tex2jax_ignore mathjax_ignore" id="recipe-one-step-off-policy-async-trainer">
-<h1>实践方案：One Step Off Policy（滞后一步的异策略）异步训练器<a class="headerlink" href="#recipe-one-step-off-policy-async-trainer" title="Link to this heading"></a></h1>
-<p><strong>作者：</strong> <code class="docutils literal notranslate"><span class="pre">https://github.com/meituan-search</span></code></p>
-<p>最后更新：07/17/2025。</p>
-<section id="introduction">
-<h2>简介<a class="headerlink" href="#introduction" title="Link to this heading"></a></h2>
-<section id="background">
-<h3>背景<a class="headerlink" href="#background" title="Link to this heading"></a></h3>
-<p>verl（大模型强化学习训练框架） 当前实现的强化学习训练过程是同步的，遵循 PPO（近端策略优化）、GRPO（组相对策略优化）和 DAPO（解耦裁剪与动态采样策略优化）等已有方法的算法流程。每步由最新模型生成训练样本，训练完成后更新模型。虽然这种方式符合 off-policy（异策略）强化学习，并稳定 RL（强化学习）训练，但效率问题严重。模型更新必须等待生成阶段最长的输出完成。生成长尾样本时，GPU（图形处理器）闲置，利用率显著不足。样本生成的长尾问题越严重，整体训练效率越低。例如 DAPO 32B 训练中，Rollout（策略采样生成）阶段约占总时间的 70%，增加资源也无法缩短该阶段。</p>
-<p><img alt="DAPO 32B Math Performance" src="https://raw.githubusercontent.com/eric-haibin-lin/verl-community/refs/heads/main/docs/dapo_32b_math.png" /></p>
-<blockquote>
-<div><p>源数据：https://wandb.ai/verl-org/DAPO%20Reproduction%20on%20verl/workspace?nw=nwusertongyuxuan361</p>
-</div></blockquote>
-</section>
-<section id="solution">
-<h3>解决方案<a class="headerlink" href="#solution" title="Link to this heading"></a></h3>
-<p>我们实现了 <strong>One Step Off Async Trainer</strong> 来缓解此问题。该方法将生成与训练并行，使用前一步生成的样本进行当前训练。同时合理划分资源，为生成分配专用资源，其余自动分配给训练。减少生成阶段的资源，可缓解长尾样本生成期间的 GPU 闲置。在整个过程中，生成与训练参数保持相差一步的 off-policy 关系。</p>
-<p><img alt="One Step Off Policy Diagram" src="https://raw.githubusercontent.com/eric-haibin-lin/verl-community/refs/heads/main/docs/one_step_off_policy.png" /></p>
-<blockquote>
-<div><p>参考：<a class="reference external" href="https://arxiv.org/abs/2505.24298">AReaL: A Large-Scale Asynchronous Reinforcement Learning System for Language Reasoning</a></p>
-</div></blockquote>
-<p>核心贡献包括：</p>
-<ol class="arabic simple">
-<li><p><strong>并行生成与训练</strong>：训练当前批次时，异步生成下一批样本。</p></li>
-<li><p><strong>资源隔离</strong>：不同于 <code class="docutils literal notranslate"><span class="pre">hybrid_engine</span></code>，此方法要求显式分配 rollout 资源，其余资源自动用于训练。</p></li>
-<li><p><strong>NCCL（GPU 集合通信库）参数同步</strong>：使用 NCCL 通信原语，在生成与训练模块之间顺畅传输参数。</p></li>
-</ol>
-</section>
-<section id="experimental-results">
-<h3>实验结果<a class="headerlink" href="#experimental-results" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p><strong>机器配置</strong>：2 个节点，每节点 16 个 H20 GPU</p>
-<ul>
-<li><p>生成：4 个 GPU</p></li>
-<li><p>训练：12 个 GPU</p></li>
-</ul>
-</li>
-<li><p><strong>模型</strong>：Qwen2.5-Math-7B（通义千问数学模型）</p></li>
-<li><p><strong>Rollout 配置</strong>：</p></li>
-<li><p><strong>最大回复长度</strong>：FSDP2（第二代完全分片数据并行）：20,480 个 token（文本词元）；Megatron（大规模模型训练框架）：8,192 个 token</p></li>
-<li><p><strong>算法</strong>：DAPO</p></li>
-<li><p><strong>Rollout 引擎</strong>：vLLM（大模型推理引擎）</p></li>
-</ul>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>训练模式</p></th>
-<th class="head"><p>引擎</p></th>
-<th class="head"><p>步骤</p></th>
-<th class="head"><p>生成</p></th>
-<th class="head"><p>wait_prev_gen</p></th>
-<th class="head"><p>generate_sequences</p></th>
-<th class="head"><p>old_log_prob</p></th>
-<th class="head"><p>update_actor</p></th>
-<th class="head"><p>总耗时</p></th>
-<th class="head"><p>acc/best@32/mean</p></th>
-<th class="head"><p>acc/maj@32/mean</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>同置同步</p></td>
-<td><p>VLLM+FSDP2</p></td>
-<td><p>749</p></td>
-<td><p>321</p></td>
-<td><p>-</p></td>
-<td><p>247</p></td>
-<td><p>88</p></td>
-<td><p>286</p></td>
-<td><p>19h18m</p></td>
-<td><p>0.5948</p></td>
-<td><p>0.417</p></td>
-</tr>
-<tr class="row-odd"><td><p>滞后一步、阶段重叠的异步模式</p></td>
-<td><p>VLLM+FSDP2</p></td>
-<td><p>520</p></td>
-<td><p>-</p></td>
-<td><p>45</p></td>
-<td><p>458</p></td>
-<td><p>108</p></td>
-<td><p>337</p></td>
-<td><p>15h34m（+23%）</p></td>
-<td><p>0.6165</p></td>
-<td><p>0.494</p></td>
-</tr>
-<tr class="row-even"><td><p>同置同步</p></td>
-<td><p>VLLM+Megatron</p></td>
-<td><p>699</p></td>
-<td><p>207</p></td>
-<td><p>-</p></td>
-<td><p>162</p></td>
-<td><p>119</p></td>
-<td><p>344</p></td>
-<td><p>18h21m</p></td>
-<td><p>0.605</p></td>
-<td><p>0.4217</p></td>
-</tr>
-<tr class="row-odd"><td><p>滞后一步、阶段重叠的异步模式</p></td>
-<td><p>VLLM+Megatron</p></td>
-<td><p>566</p></td>
-<td><p>-</p></td>
-<td><p>59</p></td>
-<td><p>501</p></td>
-<td><p>120</p></td>
-<td><p>347</p></td>
-<td><p>13h06m (+40%)</p></td>
-<td><p>0.6569</p></td>
-<td><p>0.4038</p></td>
-</tr>
-</tbody>
-</table>
-<ul class="simple">
-<li><p>同置同步：step ≈ gen + old_log_prob + update_actor</p></li>
-<li><p>滞后一步、阶段重叠的异步模式：step ≈ wait_prev_gen + old_log_prob + update_actor</p></li>
-</ul>
-<p><img alt="One Step Off Megatron Performance" src="https://raw.githubusercontent.com/eric-haibin-lin/verl-community/refs/heads/main/docs/one_step_off_megatron.png" /></p>
-<blockquote>
-<div><p>源数据：https://wandb.ai/hou-zg-meituan/one-step-off-policy?nw=nwuserhouzg</p>
-</div></blockquote>
-</section>
-</section>
-<section id="implementation">
-<h2>实现<a class="headerlink" href="#implementation" title="Link to this heading"></a></h2>
-<section id="one-step-off-policy-async-pipeline">
-<h3>One Step Off Policy 异步流水线<a class="headerlink" href="#one-step-off-policy-async-pipeline" title="Link to this heading"></a></h3>
-<p>我们实现的 <strong>One Step Off Policy 异步流水线</strong>能以很低成本集成到现有训练逻辑，无需额外管理样本存储。核心机制使用 <code class="docutils literal notranslate"><span class="pre">async_gen_next_batch</span></code> 异步执行 rollout 生成，并通过 <code class="docutils literal notranslate"><span class="pre">create_continuous_iterator</span></code> 在 epoch（数据集遍历轮次）切换时持续运行。</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># iterator generator, simplify one-step integration of the training process</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">_create_continuous_iterator</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-   <span class="k">for</span> <span class="n">epoch</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">trainer</span><span class="o">.</span><span class="n">total_epochs</span><span class="p">):</span>
-      <span class="n">iterator</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">train_dataloader</span><span class="p">)</span>
-      <span class="k">for</span> <span class="n">batch_dict</span> <span class="ow">in</span> <span class="n">iterator</span><span class="p">:</span>
-         <span class="k">yield</span> <span class="n">epoch</span><span class="p">,</span> <span class="n">batch_dict</span>
-
-
-<span class="c1"># read next batch samples, parameters sync and launch asyn gen_seq</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">_async_gen_next_batch</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">continuous_iterator</span><span class="p">):</span>
-   <span class="c1"># read train_data</span>
-   <span class="k">try</span><span class="p">:</span>
-      <span class="n">epoch</span><span class="p">,</span> <span class="n">batch_dict</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">continuous_iterator</span><span class="p">)</span>
-   <span class="k">except</span> <span class="ne">StopIteration</span><span class="p">:</span>
-      <span class="k">return</span> <span class="kc">None</span>
-   <span class="n">batch</span> <span class="o">=</span> <span class="n">DataProto</span><span class="o">.</span><span class="n">from_single_dict</span><span class="p">(</span><span class="n">batch_dict</span><span class="p">)</span>
-   <span class="n">gen_batch</span> <span class="o">=</span> <span class="n">batch_pocess</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span>
-   <span class="c1"># sync weights from actor to rollout</span>
-   <span class="bp">self</span><span class="o">.</span><span class="n">sync_rollout_weights</span><span class="p">()</span>
-   <span class="c1"># async generation</span>
-   <span class="n">gen_batch_output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rollout_wg</span><span class="o">.</span><span class="n">async_generate_sequences</span><span class="p">(</span><span class="n">gen_batch</span><span class="p">)</span>
-   <span class="c1"># future encapsulated</span>
-   <span class="k">return</span> <span class="n">GenerationBatchFuture</span><span class="p">(</span><span class="n">epoch</span><span class="p">,</span> <span class="n">batch</span><span class="p">,</span> <span class="n">gen_batch_output</span><span class="p">)</span>
-
-
-<span class="n">continuous_iterator</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_create_continuous_iterator</span><span class="p">()</span>
-<span class="c1"># run rollout first to achieve one-step-off</span>
-<span class="n">batch_data_future</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_async_gen_next_batch</span><span class="p">(</span><span class="n">continuous_iterator</span><span class="p">)</span>
-
-<span class="k">while</span> <span class="n">batch_data_future</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-   <span class="c1"># wait for the gen_seq result from the previous step</span>
-   <span class="n">batch</span> <span class="o">=</span> <span class="n">batch_data_future</span><span class="o">.</span><span class="n">get</span><span class="p">()</span>
-   <span class="c1"># launch the next async call to generate sequences</span>
-   <span class="n">batch_data_future</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_async_gen_next_batch</span><span class="p">(</span><span class="n">continuous_iterator</span><span class="p">)</span>
-
-   <span class="c1"># compute advantages</span>
-   <span class="n">batch</span> <span class="o">=</span> <span class="n">critic</span><span class="o">.</span><span class="n">compute_values</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span>
-   <span class="n">batch</span> <span class="o">=</span> <span class="n">reference</span><span class="o">.</span><span class="n">compute_log_prob</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span>
-   <span class="n">batch</span> <span class="o">=</span> <span class="n">reward</span><span class="o">.</span><span class="n">compute_reward</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span>
-   <span class="n">batch</span> <span class="o">=</span> <span class="n">compute_advantages</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span>
-
-   <span class="c1"># model update</span>
-   <span class="n">critic_metrics</span> <span class="o">=</span> <span class="n">critic</span><span class="o">.</span><span class="n">update_critic</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span>
-   <span class="n">actor_metrics</span> <span class="o">=</span> <span class="n">actor</span><span class="o">.</span><span class="n">update_actor</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span>
-</pre></div>
-</div>
-</section>
-<section id="parameter-synchronization">
-<h3>参数同步<a class="headerlink" href="#parameter-synchronization" title="Link to this heading"></a></h3>
-<p>基于 nccl 的 rollout 模型权重更新性能很好。多数情况下延迟低于 300ms，对 RLHF（基于人类反馈的强化学习）而言可忽略。</p>
-<blockquote>
-<div><p><strong>sync_rollout_weights</strong>：actor（策略模型）向 rollout 同步参数非常快，几乎可忽略，因为使用 nccl 实现。</p>
-</div></blockquote>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">ActorRolloutRefWorker</span><span class="p">:</span>
-   <span class="c1"># actor acquires the meta-info of model parameters for parameter sync</span>
-   <span class="nd">@register</span><span class="p">(</span><span class="n">dispatch_mode</span><span class="o">=</span><span class="n">Dispatch</span><span class="o">.</span><span class="n">ONE_TO_ALL</span><span class="p">)</span>
-   <span class="k">def</span><span class="w"> </span><span class="nf">get_actor_weights_info</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-      <span class="n">params</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_actor_params</span><span class="p">()</span>
-      <span class="n">ret</span> <span class="o">=</span> <span class="p">[]</span>
-      <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">tensor</span> <span class="ow">in</span> <span class="n">params</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-         <span class="n">ret</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">key</span><span class="p">,</span> <span class="n">tensor</span><span class="o">.</span><span class="n">size</span><span class="p">(),</span> <span class="n">tensor</span><span class="o">.</span><span class="n">dtype</span><span class="p">))</span>
-      <span class="bp">self</span><span class="o">.</span><span class="n">_weights_info</span> <span class="o">=</span> <span class="n">ret</span>
-      <span class="k">return</span> <span class="n">ret</span>
-
-   <span class="c1"># rollout sets the meta-info of model parameters for parameter sync</span>
-   <span class="nd">@register</span><span class="p">(</span><span class="n">dispatch_mode</span><span class="o">=</span><span class="n">Dispatch</span><span class="o">.</span><span class="n">ONE_TO_ALL</span><span class="p">)</span>
-   <span class="k">def</span><span class="w"> </span><span class="nf">set_actor_weights_info</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">weights_info</span><span class="p">):</span>
-      <span class="bp">self</span><span class="o">.</span><span class="n">_weights_info</span> <span class="o">=</span> <span class="n">weights_info</span>
-
-
-<span class="k">class</span><span class="w"> </span><span class="nc">AsyncRayPPOTrainer</span><span class="p">(</span><span class="n">RayPPOTrainer</span><span class="p">):</span>
-   <span class="k">def</span><span class="w"> </span><span class="nf">init_workers</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-      <span class="o">...</span>
-      <span class="c1"># rollout obtains the meta-info of model parameters from the actor for parameter sync</span>
-      <span class="n">weights_info</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">actor_wg</span><span class="o">.</span><span class="n">get_actor_weights_info</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
-      <span class="bp">self</span><span class="o">.</span><span class="n">rollout_wg</span><span class="o">.</span><span class="n">set_actor_weights_info</span><span class="p">(</span><span class="n">weights_info</span><span class="p">)</span>
-
-      <span class="c1"># Create an actor-rollout communication group for parameter sync</span>
-      <span class="bp">self</span><span class="o">.</span><span class="n">create_weight_sync_group</span>
-</pre></div>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># The driving process invokes the actor and rollout respectively to create a weight synchronization group based on nccl/hccl.</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">create_weight_sync_group</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-   <span class="n">master_address</span> <span class="o">=</span> <span class="n">ray</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">actor_wg</span><span class="o">.</span><span class="n">workers</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">_get_node_ip</span><span class="o">.</span><span class="n">remote</span><span class="p">())</span>
-   <span class="n">master_port</span> <span class="o">=</span> <span class="n">ray</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">actor_wg</span><span class="o">.</span><span class="n">workers</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">_get_free_port</span><span class="o">.</span><span class="n">remote</span><span class="p">())</span>
-   <span class="n">world_size</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">actor_wg</span><span class="o">.</span><span class="n">workers</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">rollout_wg</span><span class="o">.</span><span class="n">workers</span><span class="p">)</span>
-   <span class="bp">self</span><span class="o">.</span><span class="n">actor_wg</span><span class="o">.</span><span class="n">create_weight_sync_group</span><span class="p">(</span>
-      <span class="n">master_address</span><span class="p">,</span>
-      <span class="n">master_port</span><span class="p">,</span>
-      <span class="mi">0</span><span class="p">,</span>
-      <span class="n">world_size</span><span class="p">,</span>
-   <span class="p">)</span>
-   <span class="n">ray</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
-      <span class="bp">self</span><span class="o">.</span><span class="n">rollout_wg</span><span class="o">.</span><span class="n">create_weight_sync_group</span><span class="p">(</span>
-            <span class="n">master_address</span><span class="p">,</span>
-            <span class="n">master_port</span><span class="p">,</span>
-            <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">actor_wg</span><span class="o">.</span><span class="n">workers</span><span class="p">),</span>
-            <span class="n">world_size</span><span class="p">,</span>
-      <span class="p">)</span>
-   <span class="p">)</span>
-
-<span class="c1"># drive process call the actor and rollout respectively to sync parameters by nccl</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">sync_rollout_weights</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-   <span class="bp">self</span><span class="o">.</span><span class="n">actor_wg</span><span class="o">.</span><span class="n">sync_rollout_weights</span><span class="p">()</span>
-   <span class="n">ray</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rollout_wg</span><span class="o">.</span><span class="n">sync_rollout_weights</span><span class="p">())</span>
-
-
-<span class="c1"># fsdp model parameter sync</span>
-<span class="nd">@register</span><span class="p">(</span><span class="n">dispatch_mode</span><span class="o">=</span><span class="n">Dispatch</span><span class="o">.</span><span class="n">ONE_TO_ALL</span><span class="p">,</span> <span class="n">blocking</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">sync_rollout_weights</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-   <span class="n">params</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_actor_params</span><span class="p">()</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_is_actor</span> <span class="k">else</span> <span class="kc">None</span>
-   <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_is_rollout</span><span class="p">:</span>
-      <span class="n">inference_model</span> <span class="o">=</span> <span class="p">(</span>
-         <span class="bp">self</span><span class="o">.</span><span class="n">rollout</span><span class="o">.</span><span class="n">inference_engine</span><span class="o">.</span><span class="n">llm_engine</span><span class="o">.</span><span class="n">model_executor</span><span class="o">.</span><span class="n">driver_worker</span><span class="o">.</span><span class="n">worker</span><span class="o">.</span><span class="n">model_runner</span><span class="o">.</span><span class="n">model</span>
-      <span class="p">)</span>
-      <span class="kn">from</span><span class="w"> </span><span class="nn">verl.utils.vllm.patch</span><span class="w"> </span><span class="kn">import</span> <span class="n">patch_vllm_moe_model_weight_loader</span>
-      <span class="n">patch_vllm_moe_model_weight_loader</span><span class="p">(</span><span class="n">inference_model</span><span class="p">)</span>
-   <span class="c1"># Model parameters are broadcast tensor-by-tensor from actor to rollout</span>
-   <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_weights_info</span><span class="p">:</span>
-      <span class="n">tensor</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">get_torch_device</span><span class="p">()</span><span class="o">.</span><span class="n">current_device</span><span class="p">())</span>
-      <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_is_actor</span><span class="p">:</span>
-         <span class="k">assert</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">params</span>
-         <span class="n">origin_data</span> <span class="o">=</span> <span class="n">params</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
-         <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">origin_data</span><span class="p">,</span> <span class="s2">"full_tensor"</span><span class="p">):</span>
-            <span class="n">origin_data</span> <span class="o">=</span> <span class="n">origin_data</span><span class="o">.</span><span class="n">full_tensor</span><span class="p">()</span>
-         <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">distributed</span><span class="o">.</span><span class="n">get_rank</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="n">tensor</span><span class="o">.</span><span class="n">copy_</span><span class="p">(</span><span class="n">origin_data</span><span class="p">)</span>
-      <span class="kn">from</span><span class="w"> </span><span class="nn">ray.util.collective</span><span class="w"> </span><span class="kn">import</span> <span class="n">collective</span>
-
-      <span class="n">collective</span><span class="o">.</span><span class="n">broadcast</span><span class="p">(</span><span class="n">tensor</span><span class="p">,</span> <span class="n">src_rank</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">group_name</span><span class="o">=</span><span class="s2">"actor_rollout"</span><span class="p">)</span>
-      <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_is_rollout</span><span class="p">:</span>
-         <span class="n">inference_model</span><span class="o">.</span><span class="n">load_weights</span><span class="p">([(</span><span class="n">key</span><span class="p">,</span> <span class="n">tensor</span><span class="p">)])</span>
-</pre></div>
-</div>
-</section>
-<section id="ppo-correctness">
-<h3>PPO 正确性<a class="headerlink" href="#ppo-correctness" title="Link to this heading"></a></h3>
-<p>为保证 PPO 算法正确，我们使用 rollout 的 log_probs（对数概率）进行 PPO importance sampling（重要性采样，以概率比修正分布差异）。算法详情见：https://verl.readthedocs.io/en/latest/algo/rollout_corr_math.html 默认模式是 <code class="docutils literal notranslate"><span class="pre">bypass_ppo_clip</span></code>，也可探索其他修正策略。</p>
-</section>
-<section id="agentloop">
-<h3>AgentLoop（智能体运行循环）<a class="headerlink" href="#agentloop" title="Link to this heading"></a></h3>
-<p>当前实现不再提供 SPMD（单程序多数据）的模型 rollout 模式，而是改用 AgentLoop 模式，也支持多轮工具调用。</p>
-</section>
-</section>
-<section id="usage">
-<h2>使用方法<a class="headerlink" href="#usage" title="Link to this heading"></a></h2>
-<section id="fsdp2-configuration-example">
-<h3>FSDP2 配置示例<a class="headerlink" href="#fsdp2-configuration-example" title="Link to this heading"></a></h3>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>verl.experimental.one_step_off_policy.async_main_ppo<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--config-path<span class="o">=</span>config<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--config-name<span class="o">=</span><span class="s1">'one_step_off_ppo_trainer.yaml'</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>actor_rollout_ref.actor.strategy<span class="o">=</span>fsdp2<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span><span class="c1"># actor and rollout are placed separately</span>
-<span class="w">    </span>actor_rollout_ref.hybrid_engine<span class="o">=</span>False<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span><span class="c1"># actor and rollout resource</span>
-<span class="w">    </span>trainer.nnodes<span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>trainer.n_gpus_per_node<span class="o">=</span><span class="m">6</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>rollout.nnodes<span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>rollout.n_gpus_per_node<span class="o">=</span><span class="m">2</span>
-</pre></div>
-</div>
-</section>
-<section id="megatron-configuration-example">
-<h3>Megatron 配置示例<a class="headerlink" href="#megatron-configuration-example" title="Link to this heading"></a></h3>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>verl.experimental.one_step_off_policy.async_main_ppo<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--config-path<span class="o">=</span>config<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--config-name<span class="o">=</span><span class="s1">'one_step_off_ppo_megatron_trainer.yaml'</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>actor_rollout_ref.actor.strategy<span class="o">=</span>megatron<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span><span class="c1"># actor and rollout are placed separately</span>
-<span class="w">    </span>actor_rollout_ref.hybrid_engine<span class="o">=</span>False<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span><span class="c1"># actor and rollout resource</span>
-<span class="w">    </span>trainer.nnodes<span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>trainer.n_gpus_per_node<span class="o">=</span><span class="m">6</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>rollout.nnodes<span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>rollout.n_gpus_per_node<span class="o">=</span><span class="m">2</span>
-</pre></div>
-</div>
-</section>
-<section id="configuration-guidelines">
-<h3>配置指南<a class="headerlink" href="#configuration-guidelines" title="Link to this heading"></a></h3>
-<ol class="arabic">
-<li><p><strong>卡数量关系</strong>请保持以下任一关系，以获得最佳批次分发：</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.n</span></code> 应是以下数值的整数因子：<code class="docutils literal notranslate"><span class="pre">trainer.n_gpus_per_node</span> <span class="pre">*</span> <span class="pre">trainer.nnodes</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.n</span> <span class="pre">*</span> <span class="pre">data.train_batch_size</span></code> 应能被以下数值整除：<code class="docutils literal notranslate"><span class="pre">trainer.n_gpus_per_node</span> <span class="pre">*</span> <span class="pre">trainer.nnodes</span></code></p></li>
-</ul>
-<blockquote>
-<div><p>原因：使用部分资源生成时，确保训练样本能均匀分布到训练 GPU。</p>
-</div></blockquote>
-</li>
-<li><p><strong>动态资源调优</strong>根据各阶段耗时调整 <code class="docutils literal notranslate"><span class="pre">trainer.nnodes</span></code> <code class="docutils literal notranslate"><span class="pre">trainer.n_gpus_per_node</span></code> <code class="docutils literal notranslate"><span class="pre">rollout.nnodes</span></code> <code class="docutils literal notranslate"><span class="pre">rollout.n_gpus_per_node</span></code>：</p>
-<ul>
-<li><p><strong>理想状态</strong>：rollout 与训练阶段耗时相近</p></li>
-<li><p><strong>诊断指标</strong>：</p>
-<ul class="simple">
-<li><p>监控 <code class="docutils literal notranslate"><span class="pre">wait_prev_gen</span></code> 耗时</p></li>
-<li><p>分析 <code class="docutils literal notranslate"><span class="pre">sequence_length</span></code> 分布</p></li>
-</ul>
-</li>
-<li><p><strong>调整策略</strong>：</p>
-<ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">wait_prev_gen</span></code> 较高 + 序列长度均匀 → 增加 rollout 资源</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">wait_prev_gen</span></code> 较高 + 长尾序列 → 优化停止条件（增加资源无效）</p>
-<blockquote>
-<div><p><strong>wait_prev_gen</strong>：等待前一次 rollout 结束的耗时（未完全重叠的部分）。<strong>资源配置策略：</strong></p>
-</div></blockquote>
-</li>
-</ul>
-</li>
-<li><p><strong>资源受限场景</strong>：调整 GPU 分配比例以优化资源利用，保持节点数相等，让训练与 rollout 共享节点；</p>
-<ul class="simple">
-<li><p>将 <code class="docutils literal notranslate"><span class="pre">trainer.nnodes</span> <span class="pre">=</span> <span class="pre">rollout.nnodes</span></code> 配置为 <code class="docutils literal notranslate"><span class="pre">trainer.n_gpus_per_node</span> <span class="pre">+</span> <span class="pre">rollout.n_gpus_per_node</span> <span class="pre">=</span> <span class="pre">physical_gpus_per_node</span></code>。通过调整 <code class="docutils literal notranslate"><span class="pre">n_gpus_per_node</span></code> 控制 rollout 资源分配。</p></li>
-</ul>
-</li>
-<li><p><strong>资源充裕场景</strong>：调整节点数以优化性能，保持每节点 GPU 数量相等，让训练与 rollout 并行规模可独立扩展。</p>
-<ul>
-<li><p>配置 <code class="docutils literal notranslate"><span class="pre">trainer.n_gpus_per_node</span> <span class="pre">=</span> <span class="pre">rollout.n_gpus_per_node</span></code>，并通过调整 <code class="docutils literal notranslate"><span class="pre">trainer.nnodes</span></code> 和 <code class="docutils literal notranslate"><span class="pre">rollout.nnodes</span></code> 控制 rollout 资源分配，以获得最佳性能。</p>
-<blockquote>
-<div><p><strong>说明</strong>：系统所需的总节点数并非简单的 <code class="docutils literal notranslate"><span class="pre">trainer.nnodes</span> <span class="pre">+</span> <span class="pre">rollout.nnodes</span></code>。实际计算取决于 GPU 容量：</p>
-<ul class="simple">
-<li><p>当 <code class="docutils literal notranslate"><span class="pre">trainer.n_gpus_per_node</span> <span class="pre">+</span> <span class="pre">rollout.n_gpus_per_node</span> <span class="pre">&lt;=</span> <span class="pre">physical_gpus_per_node</span></code> 时，所需节点数为 <code class="docutils literal notranslate"><span class="pre">max(trainer.nnodes,</span> <span class="pre">rollout.nnodes)</span></code></p></li>
-<li><p>当 <code class="docutils literal notranslate"><span class="pre">trainer.n_gpus_per_node</span> <span class="pre">+</span> <span class="pre">rollout.n_gpus_per_node</span> <span class="pre">&gt;</span> <span class="pre">physical_gpus_per_node</span></code> 时，所需节点数为 <code class="docutils literal notranslate"><span class="pre">trainer.nnodes</span> <span class="pre">+</span> <span class="pre">rollout.nnodes</span></code></p></li>
-</ul>
-</div></blockquote>
-</li>
-</ul>
-</li>
-</ul>
-</li>
-</ol>
-</section>
-<section id="delta-weight-sync">
-<h3>Delta Weight Sync（增量权重同步）<a class="headerlink" href="#delta-weight-sync" title="Link to this heading"></a></h3>
-<p>解耦运行时，训练器到 rollout 的权重广播可以只发送变化的参数（<em>delta（增量）</em>），而非完整权重。专门的设计文档见 <a class="reference internal" href="delta_weight_sync.html"><span class="std std-doc">Delta Weight Sync（增量权重同步）</span></a>，其中介绍 <code class="docutils literal notranslate"><span class="pre">delta</span></code> 和 <code class="docutils literal notranslate"><span class="pre">delta_sharded</span></code> 检查点引擎后端、配置，以及路线图（Megatron、fp8）。</p>
-</section>
-</section>
-<section id="functional-support">
-<h2>功能支持<a class="headerlink" href="#functional-support" title="Link to this heading"></a></h2>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>类别</p></th>
-<th class="head"><p>支持情况</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>训练引擎</p></td>
-<td><p>FSDP2 <br/> Megatron</p></td>
-</tr>
-<tr class="row-odd"><td><p>rollout 引擎</p></td>
-<td><p>vLLM</p></td>
-</tr>
-<tr class="row-even"><td><p>AdvantageEstimator（优势估计器）</p></td>
-<td><p>GRPO <br/> GRPO_PASSK <br/> REINFORCE_PLUS_PLUS <br/> RLOO <br/> OPO <br/> REINFORCE_PLUS_PLUS_BASELINE<br/>GPG</p></td>
-</tr>
-<tr class="row-odd"><td><p>奖励</p></td>
-<td><p>全部</p></td>
-</tr>
-</tbody>
-</table>
-</section>
+  <section class="tex2jax_ignore mathjax_ignore" id="one-step-off-training">
+<h1>一步训练<a class="headerlink" href="#one-step-off-training" title="Link to this heading"></a></h1>
+<p>最后更新于 2026 年 11 月 10 日。</p>
+<p>此实现已迁移到 <a class="reference external" href="https://github.com/verl-project/verl-recipe/tree/main/one_step_off_policy">verl-recipe</a>。</p>
+<p>食谱固定在 verl（大模型强化学习训练框架） v0.9.1 并使用其 V0 训练器。</p>
+<p>对于主线程异步训练，请参见 <a class="reference internal" href="v1_async_trainer.html"><span class="std std-doc">V1 async trainer</span></a>。</p>
 </section>
 
 

@@ -1,0 +1,485 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ascend 快速入门指南 &mdash; verl  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=27552b18" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../_static/js/runllm-widget.js?v=53011e60"></script>
+      <script src="../../../_static/js/resizable-sidebar.js?v=5610fd81"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <script src="../../../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Ascend Installation Guide (Ascend 950PR&amp;950DT products)" href="install_guidance_950.html" />
+    <link rel="prev" title="Ascend Installation Guide" href="install_guidance.html" /> 
+<script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/ascend_tutorial/en/get_start/quick_start.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../../../chinese-font.css"><script defer src="../../../offline.js"></script></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            verl
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">快速开始</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../start/install.html">安装</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../start/quickstart.html">快速入门：在 GSM8K（小学数学题数据集）上进行 PPO（近端策略优化）训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../start/multinode.html">多节点训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../start/ray_debug_tutorial.html">Ray（分布式计算框架）调试教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../start/more_resources.html">更多资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../start/agentic_rl.html">Agentic RL（智能体强化学习）训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">编程指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../extend_guide.html">如何扩展 verl（大模型强化学习训练框架）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../hybrid_flow.html">HybridFlow（混合流）编程指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../single_controller.html">The Design of <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">数据准备</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../preparation/prepare_data.html">准备后训练数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../preparation/reward_function.html">为数据集实现奖励函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">配置</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/config.html">配置说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/gsm8k_example.html">GSM8K 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/multi_modal_example.html">多模态示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/skypilot_examples.html">SkyPilot（集群任务管理工具）示例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">算法</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/ppo.html">Proximal Policy Optimization（近端策略优化，PPO（近端策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/grpo.html">Group Relative Policy Optimization（组相对策略优化，GRPO（组相对策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/dapo.html">实践方案：Decoupled Clip and Dynamic Sampling Policy Optimization（解耦裁剪与动态采样策略优化，DAPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/spin.html">实践方案：Self-Play Fine-Tuning（自博弈微调，SPIN）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/sppo.html">实践方案：Self-Play Preference Optimization（自博弈偏好优化，SPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/entropy.html">实践方案：熵机制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/opo.html">On-Policy RL（强化学习） with Optimal Reward Baseline（使用最优奖励基线的同策略强化学习，OPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/baseline.html">算法基线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/gpg.html">GPG：Group Policy Gradient（组策略梯度）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/rollout_corr.html">Rollout Correction（策略采样分布修正）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/rollout_corr_math.html">Mathematical Formulations of Rollout Correction Methods in <code class="docutils literal notranslate"><span class="pre">verl</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/otb.html">Optimal Token Baseline（最优词元基线，OTB）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/dppo.html">Divergence Proximal Policy Optimization（散度近端策略优化，DPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/opd.html">On-Policy Distillation（同策略蒸馏，OPD）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/dro.html">Direct Reward Optimization（直接奖励优化）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../workers/model_engine.html">Model Engine（模型引擎）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../workers/torchtitan_workers.html">TorchTitan（PyTorch（深度学习框架） 原生大模型训练框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../workers/sglang_worker.html">SGLang（大模型推理与服务框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../workers/trtllm_worker.html">TensorRT-LLM（大模型推理优化框架） 后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">性能调优指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../perf/dpsk.html">训练 DeepSeek 671b</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/dynamic_context_parallel.html">Dynamic Context Parallelism（动态上下文并行）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../perf/best_practices.html">Verl LLM（大语言模型）最佳实践（DAPO（解耦裁剪与动态采样策略优化）+ Qwen3-235B（通义千问模型））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../perf/perf_tuning.html">性能调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../perf/rollout_kv_offload.html">通过 Mooncake-Store 卸载 Rollout KV Cache</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../README_vllm0.8.html">升级到 vLLM（大模型推理引擎）&gt;= 0.8</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../perf/device_tuning.html">RL（强化学习）所需硬件资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../perf/verl_profiler_system.html">verl（大模型强化学习训练框架） Profiler System（性能剖析系统）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../perf/nsight_profiling.html">verl（大模型强化学习训练框架） 中的 NVIDIA（英伟达） Nsight Systems（系统性能剖析工具）profiling（性能剖析）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../perf/torch_profiling.html">verl（大模型强化学习训练框架） 中的 PyTorch（深度学习框架） Profiling（性能剖析）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">添加新模型</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/one_step_off.html">一步训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/fully_async.html">完全异步训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/dynamic_schedule.html">动态资源调度</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">低精度</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../low_precision/mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../low_precision/mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../low_precision/mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../low_precision/nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../low_precision/qat.html">低精度采样与量化感知训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/checkpoint.html">使用 Checkpoint（检查点）支持容错训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/rope.html">RoPE Scaling（旋转位置编码缩放）覆盖配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/attention_implementation.html">覆盖注意力实现</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/ppo_lora.html">支持 LoRA（低秩适配）的 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../sglang_multiturn/multiturn.html">多轮 Rollout（轨迹采样）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/placement.html">Ray（分布式计算框架）API（应用编程接口）设计教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/dpo_extension.html">扩展到其他 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/skip_manager.html">SkipManager：缓存和重放展开</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/grafana_prometheus.html">使用 Prometheus（指标采集系统）和 Grafana（监控可视化平台）监控 Rollout（策略采样生成）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/mtp.html">在 SFT（监督微调）/RL（强化学习）训练与推理中使用 MTP（多 token 预测）的指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/determinism.html">用于可复现 RL（强化学习）训练的完全确定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/fsdp_turbo_backend.html">FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">硬件支持</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../hardware/multi_chip_support.html">多芯片支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../zh/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../README.html">Ascend 教程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dockerfile_build_guidance.html">Ascend 图像指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="install_guidance.html">Ascend 安装指南</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Ascend 快速入门指南</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#key-updates">Key Updates</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#hardware-support">硬件支持</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#quick-start">快速开始</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#more-training-examples">More Training Examples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#appendix">Appendix</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="install_guidance_950.html">Ascend 安装指南（适用于 Ascend 950PR&amp;950DT 产品）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../feature_support/ascend_backend_features.html">Ascend后端功能指南：</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../feature_support/npu_advance_features.html">Ascend NPU（神经网络处理器）高级特性指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_support/model_and_algorithm_support.html">NPU（神经网络处理器） 模型与算法支持</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_support/examples/ascend_retool_best_practice.html">Ascend ReTool 最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_support/examples/ascend_sglang_best_practices.html">Ascend SGLang（大模型推理与服务框架） 最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_support/examples/ascend_vllm_best_practices.html">Ascend vLLM（大模型推理引擎） 最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_support/examples/dapo_multi_model_optimization_practice.html">DAPO 模型优化实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_support/examples/gspo_optimization_practice.html">NPU（神经网络处理器） Qwen3-32B GSPO 优化实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_support/examples/multi-machine_task_startup_practice.html">多节点任务启动指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_support/examples/qwen3_5_megatron_npu.html">Qwen3.5 Megatron NPU（神经网络处理器） 使用指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dev_guide/model_dev/evaluation.html">模型评估</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dev_guide/model_dev/parameter_and_metrics.html">训练配置参数和指标</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dev_guide/model_dev/transfer_to_npu_guide.html">迁移模型至 NPU（神经网络处理器） 指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dev_guide/precision_analysis/precision_alignment.html">精度对齐指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dev_guide/precision_analysis/precision_debugger.html">verl（大模型强化学习训练框架） 中的 Precision Debugger（精度调试器，msprobe）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dev_guide/performance/ascend_performance_analysis_guide.html">昇腾性能分析指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dev_guide/performance/perf_tuning_on_ascend.html">昇腾性能调优指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dev_guide/performance/ascend_profiling.html">性能分析收集指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../faq/faq.html">NPU（神经网络处理器） 常见问题解答</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../contribution_guide/ascend_ci_guide.html">NPU（神经网络处理器）-CI 贡献指南</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/data.html">数据接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/single_controller.html">Single Controller（单控制器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/trainer.html">Trainer（训练器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/utils.html">工具函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">博客</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../blog/v0.7.html">verl（大模型强化学习训练框架） 0.7 发布博客</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">常见问题</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../faq/faq.html">常见问题</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">贡献</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing/editing-agent-instructions.html">编辑 Agent Instructions（智能体指令）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发笔记</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../sglang_multiturn/sandbox_fusion.html">Sandbox Fusion（代码沙箱服务）工具集成</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动端导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">verl</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+      <li class="breadcrumb-item active">Ascend 快速入门指南</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/ascend_tutorial/en/get_start/quick_start.rst.txt" rel="nofollow"> 查看原文源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ascend-quick-start-guide">
+<h1>Ascend 快速入门指南<a class="headerlink" href="#ascend-quick-start-guide" title="Link to this heading"></a></h1>
+<p> <strong> 最后更新： </strong> 2026/11/17。</p>
+<nav class="contents local" id="table-of-contents">
+<p class="topic-title">目录</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#key-updates" id="id1">Key Updates</a></p></li>
+<li><p><a class="reference internal" href="#hardware-support" id="id2">硬件支持</a></p></li>
+<li><p><a class="reference internal" href="#quick-start" id="id3">快速开始</a></p>
+<ul>
+<li><p><a class="reference internal" href="#environment-preparation" id="id4">Environment Preparation</a></p></li>
+<li><p><a class="reference internal" href="#weight-preparation" id="id5">Weight Preparation</a></p></li>
+<li><p><a class="reference internal" href="#data-preparation" id="id6">数据准备</a></p></li>
+<li><p><a class="reference internal" href="#how-to-run" id="id7">How to Run</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#more-training-examples" id="id8">More Training Examples</a></p></li>
+<li><p><a class="reference internal" href="#appendix" id="id9">Appendix</a></p>
+<ul>
+<li><p><a class="reference internal" href="#sglang-backend-enablement-guide" id="id10">SGLang Backend Enablement Guide</a></p></li>
+<li><p><a class="reference internal" href="#converting-vllm-backend-scripts-to-sglang" id="id11">Converting vLLM Backend Scripts to SGLang</a></p></li>
+</ul>
+</li>
+</ul>
+</nav>
+<section id="key-updates">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">Key Updates</a><a class="headerlink" href="#key-updates" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>2026/06/30: 添加了四个常见训练和推理后端组合的覆盖率，使用户在快速启动阶段更容易快速选择合适的启动脚本。</p></li>
+<li><p>2026/05/13: 分离了快速入门和安装指导文档。</p></li>
+<li><p>2025/12/11: verl（大模型强化学习训练框架） 现有的场景现在支持自动检测 NPU（神经网络处理器） 设备类型。原则上，运行在 Ascend 上的 GPU（图形处理器） 脚本不再需要显式设置 <code class="docutils literal notranslate"><span class="pre">trainer.device=npu</span></code> 参数。新功能仍然可以通过设置 <code class="docutils literal notranslate"><span class="pre">trainer.device</span></code> 来优先选择特定设备，并逐步适应自动检测。</p></li>
+</ul>
+</section>
+<section id="hardware-support">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">硬件支持</a><a class="headerlink" href="#hardware-support" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Atlas A2 训练产物</p></li>
+<li><p>Atlas A3 训练产物</p></li>
+</ul>
+</section>
+<section id="quick-start">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">快速开始</a><a class="headerlink" href="#quick-start" title="Link to this heading"></a></h2>
+<p>此文档针对 Ascend NPU 环境，并基于 GSM8K 和 Qwen3-0.6B 提供了一个最小化的 GRPO（组相对策略优化） 训练验证流程，涵盖了四个训练和推理后端组合，帮助用户快速入门。</p>
+<p>验证范围：</p>
+<ul class="simple">
+<li><p>环境入口：verl 入口点是否可用；</p></li>
+<li><p>数据读取：GSM8K 数据集是否解析正确；</p></li>
+<li><p>组件初始化：actor、rollout 和 reference worker 是否可以被初始化；</p></li>
+<li><p>模型推理：vLLM（大模型推理引擎）-Ascend/SGLang（大模型推理与服务框架） rollout 是否能生成输出；</p></li>
+<li><p>端到端流水线：训练流程是否能完成第一步。</p></li>
+</ul>
+<p>配置提示：</p>
+<ul class="simple">
+<li><p>默认配置：示例脚本均使用 Qwen3-0.6B 模型和 GSM8K 数据集。</p></li>
+<li><p>硬件适配：设置 <code class="docutils literal notranslate"><span class="pre">NDEVICES_PER_NODE</span></code> 为脚本实际暴露的逻辑 NPU 设备数量：两个 SGLang 脚本强制设置 <code class="docutils literal notranslate"><span class="pre">ASCEND_RT_VISIBLE_DEVICES=0,1,2,3,4,5,6,7</span></code>（8 个设备），因此需要 <code class="docutils literal notranslate"><span class="pre">NDEVICES_PER_NODE=8</span></code>，而两个 vLLM 脚本遵循可见设备计数并将其传递给共享 <code class="docutils literal notranslate"><span class="pre">trainer.n_gpus_per_node</span></code> 选项。请使用 <code class="docutils literal notranslate"><span class="pre">npu-smi</span> <span class="pre">info</span></code> 和 <code class="docutils literal notranslate"><span class="pre">ASCEND_RT_VISIBLE_DEVICES</span></code> 检查实际的设备数量。</p></li>
+</ul>
+<section id="environment-preparation">
+<h3><a class="toc-backref" href="#id4" role="doc-backlink">Environment Preparation</a><a class="headerlink" href="#environment-preparation" title="Link to this heading"></a></h3>
+<p>在运行此文档中的脚本之前，请确保已安装 verl Ascend 环境。有关安装详情，请参见 <a class="reference external" href="https://verl.readthedocs.io/en/latest/ascend_tutorial/en/get_start/install_guidance.html">Ascend Installation Guide</a>。</p>
+</section>
+<section id="weight-preparation">
+<h3><a class="toc-backref" href="#id5" role="doc-backlink">Weight Preparation</a><a class="headerlink" href="#weight-preparation" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>请自行从 Hugging Face 下载 Qwen3-0.6B 模型权重。</p></li>
+<li><p>脚本默认在 <code class="docutils literal notranslate"><span class="pre">~/models/Qwen/Qwen3-0.6B</span></code> 中查找权重。</p></li>
+</ol>
+<p>默认路径仅为示例，不是由图像提供的模型。请在那里下载权重，或者在不编辑脚本的情况下覆盖路径和逻辑设备数量（将模型路径替换为您的实际本地目录）：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">MODEL_PATH</span><span class="o">=</span>/path/to/Qwen3-0.6B<span class="w"> </span><span class="nv">NDEVICES_PER_NODE</span><span class="o">=</span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>bash<span class="w"> </span>tests/special_npu/quick_start/run_qwen3_0_6b_fsdp2_vllm_ascend.sh
+</pre></div>
+</div>
+<p>使用与文档匹配的检出根目录。如果旧容器缺少 <code class="docutils literal notranslate"><span class="pre">tests/special_npu/quick_start/</span></code>，请克隆或挂载匹配的检出而不是用较老的例子替换这些脚本。检查 <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rev-parse</span> <span class="pre">--short</span> <span class="pre">HEAD</span></code> 并使用 <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">submodule</span> <span class="pre">update</span> <span class="pre">--init</span> <span class="pre">--recursive</span></code> 初始化其配方子模块。</p>
+</section>
+<section id="data-preparation">
+<h3><a class="toc-backref" href="#id6" role="doc-backlink">数据准备</a><a class="headerlink" href="#data-preparation" title="Link to this heading"></a></h3>
+<ol class="arabic">
+<li><p>请自行从 Hugging Face 下载原始 GSM8K 数据集。</p></li>
+<li><p>运行以下命令（根据实际数据集路径进行调整）：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>examples/data_preprocess/gsm8k.py<span class="w"> </span>--local_dataset_path<span class="w"> </span>/download/path/hf_data/gsm8k/
+</pre></div>
+</div>
+<p>脚本调用了 <code class="docutils literal notranslate"><span class="pre">datasets.load_dataset(path,</span> <span class="pre">&quot;main&quot;)</span></code>，因此 <code class="docutils literal notranslate"><span class="pre">--local_dataset_path</span></code> 应指向数据集根目录（包含 <code class="docutils literal notranslate"><span class="pre">main/</span></code> 和 <code class="docutils literal notranslate"><span class="pre">socratic/</span></code> 配置子目录的目录），而不是 <code class="docutils literal notranslate"><span class="pre">main/</span></code> 子目录本身。</p>
+<p>以下文件被生成：</p>
+<blockquote>
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>~/data/gsm8k/train.parquet
+~/data/gsm8k/test.parquet
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+</ol>
+</section>
+<section id="how-to-run">
+<h3><a class="toc-backref" href="#id7" role="doc-backlink">How to Run</a><a class="headerlink" href="#how-to-run" title="Link to this heading"></a></h3>
+<ol class="arabic">
+<li><p>进入项目目录：<code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">/your/path/verl</span></code>。</p></li>
+<li><p>启用 CANN（昇腾异构计算架构） 环境：运行以下命令。如果您自定义了 CANN 路径，请根据实际路径调整这些命令。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>/usr/local/Ascend/ascend-toolkit/set_env.sh
+<span class="nb">source</span><span class="w"> </span>/usr/local/Ascend/nnal/atb/set_env.sh
+</pre></div>
+</div>
+</li>
+<li><p>运行脚本：目前提供了四种常见的训练和推理后端组合。参见下表以选择相应的脚本：</p>
+<div class="admonition note">
+<p class="admonition-title">说明</p>
+<p>SGLang + FSDP2（第二代完全分片数据并行） 和 SGLang + Megatron 组合需要在昇腾安装指南的 SGLang 路径上准备一个单独的环境（Python 3.11，torch 2.8.0，torch_npu 2.8.0.post2，SGLang v0.5.10，triton-ascend 3.5.0，transformers 5.10.4，CANN 8.5.0/HDK 25.5.0）。请勿重用 vLLM 路径环境；否则，部署工作者将失败并显示 <code class="docutils literal notranslate"><span class="pre">ModuleNotFoundError:</span> <span class="pre">No</span> <span class="pre">module</span> <span class="pre">named</span> <span class="pre">'sglang'</span></code>。</p>
+</div>
+</li>
+</ol>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>组合</p></th>
+<th class="head"><p>训练后端</p></th>
+<th class="head"><p>推理后端</p></th>
+<th class="head"><p>如何运行</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>vLLM + FSDP2</p></td>
+<td><p>FSDP2</p></td>
+<td><p>vLLM-Ascend</p></td>
+<td><p>bash tests/special_npu/quick_start/run_qwen3_0_6b_fsdp2_vllm_ascend.sh</p></td>
+</tr>
+<tr class="row-odd"><td><p>vLLM + Megatron</p></td>
+<td><p>Megatron</p></td>
+<td><p>vLLM-Ascend</p></td>
+<td><p>bash tests/special_npu/quick_start/run_qwen3_0_6b_megatron_vllm_ascend.sh</p></td>
+</tr>
+<tr class="row-even"><td><p>SGLang + FSDP2</p></td>
+<td><p>FSDP2</p></td>
+<td><p>SGLang</p></td>
+<td><p>bash tests/special_npu/quick_start/run_qwen3_0_6b_fsdp2_sglang_ascend.sh</p></td>
+</tr>
+<tr class="row-odd"><td><p>SGLang + Megatron</p></td>
+<td><p>Megatron</p></td>
+<td><p>SGLang</p></td>
+<td><p>bash tests/special_npu/quick_start/run_qwen3_0_6b_megatron_sglang_ascend.sh</p></td>
+</tr>
+</tbody>
+</table>
+<p>有关脚本内部参数的详细描述，请参见 <a class="reference external" href="https://verl.readthedocs.io/en/latest/ascend_tutorial/en/dev_guide/model_dev/parameter_and_metrics.html">Training Configuration Parameters and Metrics</a>。</p>
+<p>有关多节点任务启动，请参见 <a class="reference external" href="https://verl.readthedocs.io/en/latest/ascend_tutorial/en/model_support/examples/multi-machine_task_startup_practice.html">Multi-Machine Task Startup Practice Guide</a>。</p>
+</section>
+</section>
+<section id="more-training-examples">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">More Training Examples</a><a class="headerlink" href="#more-training-examples" title="Link to this heading"></a></h2>
+<p>有关支持的模型、算法、训练和推理后端以及启动脚本，请参见 <a class="reference external" href="https://verl.readthedocs.io/en/latest/ascend_tutorial/en/model_support/model_and_algorithm_support.html">NPU Model and Algorithm Support</a>。</p>
+<p>完成上述快速验证后，访问 <a class="reference external" href="https://github.com/verl-project/verl-ascend-recipe">verl-ascend-recipe repository</a> 以获取更多关于昇腾上的模型和算法训练示例。</p>
+<p>选择您的目标模型和算法的示例，并遵循其文档中的版本要求、环境配置和执行步骤。</p>
+</section>
+<section id="appendix">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">Appendix</a><a class="headerlink" href="#appendix" title="Link to this heading"></a></h2>
+<section id="sglang-backend-enablement-guide">
+<h3><a class="toc-backref" href="#id10" role="doc-backlink">SGLang Backend Enablement Guide</a><a class="headerlink" href="#sglang-backend-enablement-guide" title="Link to this heading"></a></h3>
+<p>verl 目前解析常见的推理参数。详情请参见<code class="docutils literal notranslate"><span class="pre">ServerArgs</span></code>初始化参数在<a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/workers/rollout/sglang/async_sglang_server.py">async_sglang_server.py</a>.</p>
+<p>其他 <a class="reference external" href="https://github.com/sgl-project/sglang/blob/v0.5.10/docs/advanced_features/server_arguments.md">SGLang parameters</a> 可以通过 <code class="docutils literal notranslate"><span class="pre">engine_kwargs</span></code> 传递。</p>
+</section>
+<section id="converting-vllm-backend-scripts-to-sglang">
+<h3><a class="toc-backref" href="#id11" role="doc-backlink">Converting vLLM Backend Scripts to SGLang</a><a class="headerlink" href="#converting-vllm-backend-scripts-to-sglang" title="Link to this heading"></a></h3>
+<p>如果您需要自行将 vLLM 后端推理脚本转换为 SGLang，请添加或修改以下参数。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># Required
+actor_rollout_ref.rollout.name=sglang \
++actor_rollout_ref.rollout.engine_kwargs.sglang.attention_backend="ascend" \
+
+# Optional
+# Enable inference EP; for detailed usage, see:
+# https://github.com/sgl-project/sgl-kernel-npu/blob/main/python/deep_ep/README.md
+++actor_rollout_ref.rollout.engine_kwargs.sglang.deepep_mode="auto" \
+++actor_rollout_ref.rollout.engine_kwargs.sglang.moe_a2a_backend="deepep" \
+
+# Must be set to True for multi-DP with MoE models (default is False)
++actor_rollout_ref.rollout.engine_kwargs.sglang.enable_dp_attention=True \
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="install_guidance.html" class="btn btn-neutral float-left" title="Ascend Installation Guide" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="install_guidance_950.html" class="btn btn-neutral float-right" title="Ascend Installation Guide (Ascend 950PR&amp;950DT products)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024 ByteDance Seed Foundation MLSys Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

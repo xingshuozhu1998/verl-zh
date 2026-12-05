@@ -77,7 +77,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
@@ -103,7 +103,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
@@ -129,21 +129,27 @@
 <li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">一步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">完全异步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">动态资源调度</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">低精度</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/qat.html">低精度采样与量化感知训练</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
 <ul class="current">
@@ -157,7 +163,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager：缓存和重放展开</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">TransferQueue（传输队列）数据系统</a><ul>
@@ -245,7 +252,7 @@
              
   <section class="tex2jax_ignore mathjax_ignore" id="transferqueue-data-system">
 <h1>TransferQueue（传输队列）数据系统<a class="headerlink" href="#transferqueue-data-system" title="Link to this heading"></a></h1>
-<p>最后更新：07/27/2026。</p>
+<p>最后更新于 2026 年 10 月 10 日。</p>
 <p>本文介绍 <a class="reference external" href="https://github.com/Ascend/TransferQueue">TransferQueue</a>，这是一个用于高效 post-training（后训练）的异步流式数据管理系统。</p>
 <p>🔥 <strong>TransferQueue 现已在 <a class="reference external" href="https://github.com/Ascend/TransferQueue">GitHub</a> 和 <a class="reference external" href="https://gitcode.com/Ascend/TransferQueue">GitCode</a> 开源。<span style="color: #FF0000;">欢迎在任一平台提交贡献或提出新想法！</strong></span></p>
 <blockquote>
@@ -262,6 +269,8 @@
 </p>
 <h2 id="updates"> 更新</h2>
 <ul class="simple">
+<li><p><strong>2026年9月8日</strong>: 🔥 TransferQueue 已在 <a class="reference external" href="https://github.com/OpenBMB/Meshy">Meshy</a> 中采用。Meshy 将每个角色视为专用服务，TransferQueue 作为数据流管理器，连接各个角色。</p></li>
+<li><p><strong>August 14, 2026</strong>: 🔥 TransferQueue 已被采用在 Dressage 中。<a class="reference external" href="https://github.com/Accio-Lab/Dressage">Dressage</a>. 在一个由32个节点组成的GLM-5.2配置中，通过集成TQ，主节点的数据平面的峰值内存使用量减少了91%。详情请参阅<a class="reference external" href="https://github.com/Accio-Lab/Dressage/blob/main/docs/trajectory-storage-refactor-en.md">report</a>以获取更多信息。</p></li>
 <li><p><strong>2026 年 6 月 18 日</strong>：🔥 TransferQueue 已被 <a class="reference external" href="https://github.com/alibaba/ROLL/pull/463">ROLL</a> 采用。此次集成引入了 <a class="reference external" href="https://github.com/alibaba/ROLL/blob/main/docs_roll/docs/User%20Guides/Advanced%20Features/remote_batch_transfer.md"><code class="docutils literal notranslate"><span class="pre">RemoteBatch</span></code></a> 抽象，可与现有的 <code class="docutils literal notranslate"><span class="pre">DataProto</span></code> 设计无缝兼容。</p></li>
 <li><p><strong>2026 年 6 月 9 日</strong>：🔥 TransferQueue 已被 <a class="reference external" href="https://github.com/Tencent-Hunyuan/UniRL">UniRL</a> 采用，这是腾讯混元开发的多模态模型统一 RL（强化学习）框架。</p></li>
 <li><p><strong>2026 年 4 月 15 日</strong>：🔥 TransferQueue 已被 <a class="reference external" href="https://github.com/redai-infra/Relax">Relax</a> 采用！借助 <code class="docutils literal notranslate"><span class="pre">StreamingDataLoader</span></code> 抽象，它以 micro-batch（微批次）粒度在集群中调度训练数据，减少单控制器设置中的同步屏障。</p></li>
@@ -307,7 +316,7 @@
 <li><p>SimpleStorage：基础 CPU（中央处理器） 内存存储，对数据格式约束很少，易于使用。</p></li>
 <li><p><a class="reference external" href="https://gitee.com/openeuler/yuanrong-datasystem">Yuanrong</a>（<a class="reference internal" href="#docs/storage_backends/openyuanrong_datasystem.md"><span class="xref myst">usage guide</span></a>，beta，<a class="reference external" href="https://github.com/TransferQueue/TransferQueue/pull/107">#PR107</a>，<a class="reference external" href="https://github.com/TransferQueue/TransferQueue/pull/96">#PR96</a>）：Ascend（昇腾）原生数据系统，提供 HBM/DRAM/SSD 等分层存储接口。</p></li>
 <li><p><a class="reference external" href="https://github.com/kvcache-ai/Mooncake">MooncakeStore</a>（beta，<a class="reference external" href="https://github.com/TransferQueue/TransferQueue/pull/162">#PR162</a>）：高性能、基于 KV 的分层存储，支持 GPU 和 DRAM 间的 RDMA（远程直接内存访问）传输。</p></li>
-<li><p><a class="reference external" href="https://docs.ray.io/en/latest/ray-core/direct-transport/direct-transport.html">RayRDT</a>（alpha，<a class="reference external" href="https://github.com/TransferQueue/TransferQueue/pull/167">#PR167</a>）：Ray（分布式计算框架）的新功能，允许直接在 Ray actor（执行单元）之间存储和传递对象。</p></li>
+<li><p><a class="reference external" href="https://docs.ray.io/en/master/ray-core/direct-transport.html">RayRDT</a>（alpha，<a class="reference external" href="https://github.com/TransferQueue/TransferQueue/pull/167">#PR167</a>）：Ray（分布式计算框架）的新功能，允许直接在 Ray actor（执行单元）之间存储和传递对象。</p></li>
 </ul>
 <p>其中，<code class="docutils literal notranslate"><span class="pre">SimpleStorageUnit</span></code> 为默认存储后端，由 <code class="docutils literal notranslate"><span class="pre">AsyncSimpleStorageManager</span></code> 类协调。每个存储单元可部署在独立节点上，实现分布式数据管理。</p>
 <p><code class="docutils literal notranslate"><span class="pre">SimpleStorageUnit</span></code> 采用如下二维数据结构：</p>
@@ -403,7 +412,7 @@
 <h2>同置示例<a class="headerlink" href="#collocated-example" title="Link to this heading"></a></h2>
 <section id="verl">
 <h3>verl<a class="headerlink" href="#verl" title="Link to this heading"></a></h3>
-<p>将 TransferQueue 集成到 verl 的主要动机是 <strong>缓解单控制器 <code class="docutils literal notranslate"><span class="pre">RayPPOTrainer</span></code> 的数据传输瓶颈</strong>。目前，所有 <code class="docutils literal notranslate"><span class="pre">DataProto</span></code> 对象都必须经过 <code class="docutils literal notranslate"><span class="pre">RayPPOTrainer</span></code>，使整个后训练系统出现单点瓶颈。</p>
+<p>V1 使用 TransferQueue 交换训练数据而不将每个 <code class="docutils literal notranslate"><span class="pre">DataProto</span></code> 路由到控制器。旧版 <code class="docutils literal notranslate"><span class="pre">RayPPOTrainer</span></code>（在 <a class="reference external" href="https://github.com/verl-project/verl/tree/v0.9.1">verl v0.9.1</a> 中可用）会将所有批次路由到单一控制器。</p>
 <p align="center">
   <img src="https://raw.githubusercontent.com/wuxibin89/verl/refs/heads/wuxibin/doc_images/docs/_static/transfer_queue.png" width="100%">
 </p>
@@ -535,7 +544,6 @@ pip<span class="w"> </span>install<span class="w"> </span>dist/*.whl
     <span class="n">batch_size</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
     <span class="n">partition_id</span><span class="o">=</span><span class="s2">"train_0"</span><span class="p">,</span>
     <span class="n">task_name</span><span class="o">=</span><span class="s2">"generate_sequences"</span><span class="p">,</span>
-    <span class="n">sampling_config</span><span class="o">=</span><span class="p">{</span><span class="s2">"n_samples_per_prompt"</span><span class="p">:</span> <span class="mi">4</span><span class="p">}</span>  <span class="c1"># Put the required sampling parameters here</span>
 <span class="p">)</span>
 </pre></div>
 </div>

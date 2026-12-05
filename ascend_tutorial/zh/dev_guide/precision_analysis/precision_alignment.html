@@ -25,7 +25,7 @@
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
     <link rel="next" title="昇腾性能分析指南" href="../performance/ascend_performance_analysis_guide.html" />
-    <link rel="prev" title="模型迁移至 NPU 指南" href="../model_dev/transfer_to_npu_guide.html" /> 
+    <link rel="prev" title="模型迁移至NPU指南" href="../model_dev/transfer_to_npu_guide.html" /> 
 <script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/ascend_tutorial/zh/dev_guide/precision_analysis/precision_alignment.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../../../../chinese-font.css"><script defer src="../../../../offline.js"></script></head>
 
 <body class="wy-body-for-nav"> 
@@ -77,7 +77,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../examples/gsm8k_example.html">GSM8K 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../examples/multi_modal_example.html">多模态示例架构</a></li>
@@ -103,7 +103,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../workers/model_engine.html">Model Engine（模型引擎）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
@@ -129,21 +129,27 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/one_step_off.html">一步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/fully_async.html">完全异步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/dynamic_schedule.html">动态资源调度</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">低精度</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/qat.html">低精度采样与量化感知训练</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
 <ul>
@@ -157,7 +163,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/skip_manager.html">SkipManager：缓存和重放展开</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
@@ -172,24 +179,24 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a><ul class="current">
 <li class="toctree-l2 current"><a class="reference internal" href="../../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="../../README.html">Ascend 使用教程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../README.html">Ascend使用教程</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../get_start/dockerfile_build_guidance.html">昇腾镜像说明</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../get_start/install_guidance.html">昇腾安装指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../get_start/quick_start.html">昇腾快速上手说明</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../get_start/install_guidance_950.html">昇腾安装指南(Ascend 950PR&amp;DT系列产品)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_start/install_guidance_950.html">昇腾安装指南(Ascend 950PR&amp;950DT系列产品)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../feature_support/ascend_backend_features.html">昇腾后端特性指南</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../feature_support/npu_advance_features.html">NPU 高级特性指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../feature_support/npu_advance_features.html">NPU高级特性指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../model_support/model_and_algorithm_support.html">NPU 模型与算法支持情况</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/ascend_retool_best_practice.html">昇腾 ReTool 最佳实践</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/ascend_sglang_best_practices.html">昇腾 SGLang 最佳实践</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/ascend_vllm_best_practices.html">昇腾 vLLM 最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/ascend_retool_best_practice.html">昇腾ReTool最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/ascend_sglang_best_practices.html">昇腾SGLang最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/ascend_vllm_best_practices.html">昇腾vLLM最佳实践</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/dapo_multi_model_optimization_practice.html">DAPO 模型优化实践</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/gspo_optimization_practice.html">NPU Qwen3-32B GSPO 优化实践</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/multi-machine_task_startup_practice.html">多机任务拉起操作指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/qwen3_5_megatron_npu.html">Qwen3.5 Megatron NPU 使用指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../model_dev/evaluation.html">模型评测</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../model_dev/parameter_and_metrics.html">训练配置参数与指标说明</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../model_dev/transfer_to_npu_guide.html">模型迁移至 NPU 指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_dev/transfer_to_npu_guide.html">模型迁移至NPU指南</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">精度对齐指南</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#id2">1. 环境与权重对齐</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#id5">2. 输入数据对齐</a></li>
@@ -204,7 +211,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../performance/perf_tuning_on_ascend.html">昇腾性能调优指南</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../performance/ascend_profiling.html">Profiling采集指导</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../faq/faq.html">NPU 常见问题解答</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../contribution_guide/ascend_ci_guide.html">NPU-CI 添加指导</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contribution_guide/ascend_ci_guide.html">NPU-CI添加指导</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../en/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
@@ -263,26 +270,26 @@
              
   <section class="tex2jax_ignore mathjax_ignore" id="id1">
 <h1>精度对齐指南<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
-<p>在 VeRL 框架中进行强化学习（RL）训练时，<strong>精度对齐</strong>是确保训练过程可复现、可调试的关键环节。</p>
-<p>本文档总结了在 VeRL 上对NPU和GPU进行精度对齐的方法以供参考。</p>
-<p>最后更新： 05/09/2026.</p>
+<p>在 verl 框架中进行强化学习（RL）训练时，<strong>精度对齐</strong>是确保训练过程可复现、可调试的关键环节。</p>
+<p>本文档总结了在 verl 上对NPU和GPU进行精度对齐的方法以供参考。</p>
+<p>最后更新于 2026 年 11 月 17 日。</p>
 <section id="id2">
 <h2>1. 环境与权重对齐<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <section id="id3">
 <h3>1.1 依赖版本对齐<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
-<p>VeRL、transformers版本需要进行强对齐，否则会直接影响精度结果。</p>
-<p>其他关键依赖（torch、megatron、vllm）如无法进行强对齐，需优先保持一致或相近。</p>
+<p>verl、transformers版本需要进行强对齐，否则会直接影响精度结果。</p>
+<p>其他关键依赖（torch、megatron、vLLM）如无法进行强对齐，需优先保持一致或相近。</p>
 </section>
 <section id="id4">
 <h3>1.2 模型权重对齐<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
-<p>检查模型的权重和config.json文件是否完全一致</p>
+<p>检查模型的权重和config.json文件是否完全一致。</p>
 </section>
 </section>
 <section id="id5">
 <h2>2. 输入数据对齐<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
-<p>在verl训练启动脚本中添加如下配置：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>data.shuffle<span class="o">=</span>False
-data.validation_shuffle<span class="o">=</span>False
+<p>以下为 Hydra 配置覆盖项，不是 shell 变量赋值。将其与其他训练选项一起追加到训练命令，例如 <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">verl.trainer.main_ppo</span> <span class="pre">data.shuffle=False</span> <span class="pre">data.validation_shuffle=False</span></code>。<code class="docutils literal notranslate"><span class="pre">data.shuffle</span></code> 控制训练数据采样，<code class="docutils literal notranslate"><span class="pre">data.validation_shuffle</span></code> 控制验证数据采样。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>data.shuffle=False
+data.validation_shuffle=False
 </pre></div>
 </div>
 </section>
@@ -298,10 +305,19 @@ data.validation_shuffle<span class="o">=</span>False
 <h2>4. 固定确定性<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
 <section id="id8">
 <h3>4.1 固定随机种子<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
-<p>在环境中安装 <code class="docutils literal notranslate"><span class="pre">msprobe</span></code> :</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>mindstudio-probe
+<p>在兼容的训练环境中安装，先将已安装版本保存为约束，防止安装 msprobe 时自动升级 NumPy 等框架依赖：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>freeze<span class="w"> </span>--exclude-editable<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-v<span class="w"> </span><span class="s2">" @ file://"</span><span class="w"> </span>&gt;<span class="w"> </span>/tmp/verl-precision-constraints.txt
+pip<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> </span>/tmp/verl-precision-constraints.txt<span class="w"> </span>mindstudio-probe
+pip<span class="w"> </span>check
 </pre></div>
 </div>
+<p>若依赖解析失败，应选择与训练栈兼容的 msprobe 版本；离线分析 dump 可使用独立环境，
+不要在训练环境中强行混装相互冲突的 NumPy 依赖。</p>
+<p>在 NPU 上导入 msprobe 前，按<a class="reference internal" href="../../get_start/install_guidance.html"><span class="std std-doc">安装指南</span></a>挂载驱动和 CANN 库，
+并 source 已安装 CANN 的 <code class="docutils literal notranslate"><span class="pre">set_env.sh</span></code>。确认
+<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-c</span> <span class="pre">&quot;import</span> <span class="pre">torch,</span> <span class="pre">torch_npu;</span> <span class="pre">print(torch.npu.is_available())&quot;</span></code> 返回 <code class="docutils literal notranslate"><span class="pre">True</span></code>。
+缺少 <code class="docutils literal notranslate"><span class="pre">libhccl.so</span></code> 说明 CANN 环境未配置完整。<code class="docutils literal notranslate"><span class="pre">TORCH_DEVICE_BACKEND_AUTOLOAD=0</span></code> 仅适用于
+纯 CPU 离线分析，不能用于修复 NPU 训练环境。</p>
 <p>在 worker 文件开头添加确定性函数：</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">msprobe.pytorch</span><span class="w"> </span><span class="kn">import</span> <span class="n">seed_all</span>
 <span class="n">seed_all</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -311,48 +327,54 @@ data.validation_shuffle<span class="o">=</span>False
 <section id="id9">
 <h3>4.2 固定通信环境变量<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
 <p>在多卡通信情况下：</p>
-<ul class="simple">
+<ul>
 <li><p>HCCL通信下（默认场景）：</p>
-<ul>
-<li><p>export CLOSE_MATMUL_K_SHIFT=1</p></li>
-<li><p>export ATB_MATMUL_SHUFFLE_K_ENABLE=0</p></li>
-<li><p>export HCCL_DETERMINISTIC=”true”</p></li>
-<li><p>export VLLM_ENABLE_V1_MULTIPROCESSING=0</p></li>
-</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">CLOSE_MATMUL_K_SHIFT</span><span class="o">=</span><span class="m">1</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">ATB_MATMUL_SHUFFLE_K_ENABLE</span><span class="o">=</span><span class="m">0</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">HCCL_DETERMINISTIC</span><span class="o">=</span><span class="s2">"true"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">VLLM_ENABLE_V1_MULTIPROCESSING</span><span class="o">=</span><span class="m">0</span>
+</pre></div>
+</div>
 </li>
-<li><p>LCCL通信下(通过export HCCL_OP_EXPANSION_MODE=”AIV”使能):</p>
-<ul>
-<li><p>export CLOSE_MATMUL_K_SHIFT=1</p></li>
-<li><p>export ATB_MATMUL_SHUFFLE_K_ENABLE=0</p></li>
-<li><p>export LCCL_DETERMINISTIC=1</p></li>
-<li><p>export ATB_LLM_LCOC_ENABLE=0</p></li>
-<li><p>export VLLM_ENABLE_V1_MULTIPROCESSING=0</p></li>
-</ul>
+<li><p>LCCL通信下（通过export HCCL_OP_EXPANSION_MODE=”AIV”使能）：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">CLOSE_MATMUL_K_SHIFT</span><span class="o">=</span><span class="m">1</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">ATB_MATMUL_SHUFFLE_K_ENABLE</span><span class="o">=</span><span class="m">0</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">HCCL_OP_EXPANSION_MODE</span><span class="o">=</span><span class="s2">"AIV"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">LCCL_DETERMINISTIC</span><span class="o">=</span><span class="m">1</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">ATB_LLM_LCOC_ENABLE</span><span class="o">=</span><span class="m">0</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">VLLM_ENABLE_V1_MULTIPROCESSING</span><span class="o">=</span><span class="m">0</span>
+</pre></div>
+</div>
 </li>
 </ul>
 <p>在单卡无通信情况下：</p>
-<ul class="simple">
-<li><p>export CLOSE_MATMUL_K_SHIFT=1</p></li>
-<li><p>export ATB_MATMUL_SHUFFLE_K_ENABLE=0</p></li>
-<li><p>export VLLM_ENABLE_V1_MULTIPROCESSING=0</p></li>
-</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">CLOSE_MATMUL_K_SHIFT</span><span class="o">=</span><span class="m">1</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">ATB_MATMUL_SHUFFLE_K_ENABLE</span><span class="o">=</span><span class="m">0</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">VLLM_ENABLE_V1_MULTIPROCESSING</span><span class="o">=</span><span class="m">0</span>
+</pre></div>
+</div>
 </section>
 </section>
 <section id="id10">
 <h2>5. 验证训练精度<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
 <section id="id11">
 <h3>5.1 训练打桩<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
-<p><strong>打桩</strong>即保留当前阶段的输入输出数据，便于从结果上对比分析。在进行精度问题排查时，需要进行打桩辅助问题定位。常见的打桩方式是直接将rollout阶段的数据直接dump下来。</p>
-<p><strong>第一步：在 GPU 环境生成基准数据</strong></p>
+<p><strong>打桩</strong>即保留当前阶段的输入输出数据，便于从结果上对比分析。在进行精度问题排查时，需要进行打桩辅助问题定位。常见的打桩方式是直接将rollout阶段的数据dump下来。</p>
+<p><strong>第一步：在GPU环境生成基准数据</strong></p>
 <p>先跑一次GPU脚本，开启如下配置：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>trainer.rollout_data_dir<span class="o">=</span><span class="s1">'/path/dump/data_json'</span>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>skip.rollout_tq.enable=True
+skip.rollout_tq.dump_dir=/path/to/rollout_dump
+skip.rollout_tq.steps=[1,2,3]
+skip.rollout_tq.action=cache
 </pre></div>
 </div>
-<p>可以保存每步推理结果为jsonl文件。</p>
-<p><strong>第二步：在 NPU 环境复现验证</strong></p>
+<p>这会保存第1–3步的TransferQueue轨迹缓存。将缓存目录复制到NPU环境的相同路径，并保持实验名、项目名和batch配置一致。JSONL rollout日志不能用作该缓存。</p>
+<p><strong>第二步：在NPU环境复现验证</strong></p>
 <p>NPU上开启如下参数，复用上一步生成的序列，端到端运行：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>skip.rollout.enable<span class="o">=</span>True<span class="w"> </span><span class="se">\</span>
-skip.rollout.dump_dir<span class="o">=</span>/path/to/rollout_dump<span class="w"> </span><span class="se">\</span>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>skip.rollout_tq.enable=True
+skip.rollout_tq.dump_dir=/path/to/rollout_dump
+skip.rollout_tq.steps=[1,2,3]
+skip.rollout_tq.action=cache
 </pre></div>
 </div>
 <p><strong>第三步：对比指标</strong></p>
@@ -363,22 +385,22 @@ skip.rollout.dump_dir<span class="o">=</span>/path/to/rollout_dump<span class="w
 <h2>6. 验证推理精度<a class="headerlink" href="#id12" title="Link to this heading"></a></h2>
 <section id="resharding">
 <h3>6.1 resharding（重新分片）<a class="headerlink" href="#resharding" title="Link to this heading"></a></h3>
-<p>在推理正式开始前，vllm会进行<strong>dummy run</strong>，通过推理一个 token 来评估推理时的显存占用，进而分配显存。可以在 vLLM 的 LLM 初始化时指定参数 load_format 来指定 dummy run 的权重是随机初始化的（dummy）还是真实权重（safetensors）。在 VeRL 中，通过参数 <strong>actor_rollout_ref.rollout.load_format</strong> 指定该参数。</p>
+<p>在推理正式开始前，vllm会进行<strong>dummy run</strong>，通过推理一个 token 来评估推理时的显存占用，进而分配显存。可以在 vLLM 的 LLM 初始化时指定参数 load_format 来指定 dummy run 的权重是随机初始化的（dummy）还是真实权重（safetensors）。在 verl 中，通过参数 <strong>actor_rollout_ref.rollout.load_format</strong> 指定该参数。</p>
 <p>当出现推理乱码现象时，如果引擎初始化方式为<strong>load_format=dummy</strong>，则sharding高概率存在问题，即使换成了safetensors后吐字正常，sharding也是存在问题的，需要对比前向。</p>
 </section>
 <section id="id13">
-<h3>6.2  推理结果对齐<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>trainer.rollout_data_dir<span class="o">=</span><span class="s1">'/path/dump/data_json'</span>
+<h3>6.2 推理结果对齐<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>trainer.rollout_data_dir=/path/to/rollout_dump
 </pre></div>
 </div>
 <p>保存每步推理结果为jsonl文件，可以直接打开jsonl文件快速确认整网推理结果是否乱码，用于推理精度问题定界。</p>
-<p>在dump推理数据之前，若复现推理精度问题占用的资源较多，可以先尝试缩小推理精度问题复现成本，减少复现的规模，减少需要dump和对比的数据。在多batch、长序列的场景下，可以通过发送单batch请求，减少序列长度尝试复现。</p>
+<p>在dump推理数据之前，若复现推理精度问题占用的资源较多，可以先尝试降低推理精度问题复现成本，减少复现的规模，减少需要dump和对比的数据。在多batch、长序列的场景下，可以通过发送单batch请求，减少序列长度尝试复现。</p>
 </section>
 </section>
 <section id="dump">
 <h2>7. dump对比<a class="headerlink" href="#dump" title="Link to this heading"></a></h2>
 <p><a class="reference internal" href="../../../en/dev_guide/precision_analysis/precision_debugger.html"><span class="std std-doc">精度调试工具</span></a>，定位到问题出现的阶段之后，可以通过msprobe工具进行数据dump来细致定位。</p>
-<p>在推理或训练过程中，模型可能出现输出偏离预期、生成异常、甚至产生 NaN/Inf 等数值不稳定问题。要定位根因，需要对模型执行路径进行精细化监控，采集中间特征、权重、激活值以及各关键层的输入输出，并记录提示词、张量 dtype、硬件配置等上下文信息。通过捕获这些核心张量及元数据，可以系统性地追踪精度退化或数值错误的来源。</p>
+<p>在推理或训练过程中，模型可能出现输出偏离预期、生成异常、甚至产生NaN/Inf等数值不稳定问题。要定位根因，需要对模型执行路径进行精细化监控，采集中间特征、权重、激活值以及各关键层的输入输出，并记录提示词、张量dtype、硬件配置等上下文信息。通过捕获这些核心张量及元数据，可以系统性地追踪精度退化或数值错误的来源。</p>
 </section>
 </section>
 
@@ -386,7 +408,7 @@ skip.rollout.dump_dir<span class="o">=</span>/path/to/rollout_dump<span class="w
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../model_dev/transfer_to_npu_guide.html" class="btn btn-neutral float-left" title="模型迁移至 NPU 指南" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../model_dev/transfer_to_npu_guide.html" class="btn btn-neutral float-left" title="模型迁移至NPU指南" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="../performance/ascend_performance_analysis_guide.html" class="btn btn-neutral float-right" title="昇腾性能分析指南" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

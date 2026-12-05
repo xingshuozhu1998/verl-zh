@@ -73,6 +73,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#rewardmanager">RewardManager（奖励管理器）</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#reward-functions">奖励函数</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#pre-implemented">预实现</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#selecting-a-fallback-preset-via-cli-without-modifying-parquet-files">通过命令行选择回退预设，无需修改Parquet文件</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#customized">自定义</a></li>
 </ul>
 </li>
@@ -85,7 +86,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
@@ -111,7 +112,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
@@ -137,21 +138,27 @@
 <li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">一步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">完全异步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">动态资源调度</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">低精度</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/qat.html">低精度采样与量化感知训练</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
 <ul>
@@ -165,7 +172,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager：缓存和重放展开</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
@@ -230,9 +238,9 @@
              
   <section id="implement-reward-function-for-dataset">
 <h1>为数据集实现奖励函数<a class="headerlink" href="#implement-reward-function-for-dataset" title="Link to this heading"></a></h1>
-<p>最后更新：06/02/2025。</p>
-<p>每个数据集需实现奖励函数或采用奖励模型，计算生成响应的奖励。我们已在 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/utils/reward_score">reward_score directory</a> 预实现部分函数，也可自定义。</p>
-<p>目前支持 GSM8k、MATH 奖励函数。RLHF（人类反馈强化学习）数据集（如 full_hh_rlhf）及代码生成（如 APPS）分别采用奖励模型和 SandBox（即将开源）评估。</p>
+<p>最后更新于 2026 年 11 月 12 日。</p>
+<p>每个数据集需实现奖励函数或采用奖励模型，计算生成响应的奖励。我们已在 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/experimental/reward_loop/reward_score">reward_score directory</a> 预实现部分函数，也可自定义。</p>
+<p>目前，我们支持GSM8k、MATH、DAPO-Math、Math-Verify、PRIME数学/代码、Geometry3K和Search-R1 QA数据集的奖励函数。对于RLHF（人类反馈强化学习）数据集（例如full_hh_rlhf）以及代码生成（例如APPS），我们将分别使用奖励模型和SandBox进行评估。</p>
 <section id="rewardmanager">
 <h2>RewardManager（奖励管理器）<a class="headerlink" href="#rewardmanager" title="Link to this heading"></a></h2>
 <p>PPO（近端策略优化）后训练脚本入口 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/trainer/main_ppo.py#L33">main_ppo.py</a> 实现 <code class="docutils literal notranslate"><span class="pre">RewardManager</span></code>，使用预实现奖励函数计算各响应分数。</p>
@@ -249,22 +257,35 @@
 <h2>奖励函数<a class="headerlink" href="#reward-functions" title="Link to this heading"></a></h2>
 <section id="pre-implemented">
 <h3>预实现<a class="headerlink" href="#pre-implemented" title="Link to this heading"></a></h3>
-<p>已在 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/utils/reward_score">reward_score directory</a> 预实现部分奖励函数。</p>
+<p>已在 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/experimental/reward_loop/reward_score">reward_score directory</a> 预实现部分奖励函数。</p>
 <ul class="simple">
-<li><p><a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/utils/reward_score/gsm8k.py">GSM8k example</a> 中，强制响应在四个 #### 后输出最终答案，用字符串匹配与标准答案比较。完全正确得 1 分；格式正确得 0.1 分；格式错误得 0 分。</p></li>
-<li><p><a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/utils/reward_score/math_reward.py">MATH example</a> 中遵循 <a class="reference external" href="https://github.com/EleutherAI/lm-evaluation-harness/blob/main/lm_eval/tasks/hendrycks_math/utils.py">lm-evaluation-harness repository</a> 的实现。</p></li>
+<li><p>在 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/experimental/reward_loop/reward_score/gsm8k.py">GSM8k example</a>（<code class="docutils literal notranslate"><span class="pre">gsm8k</span></code>）中，我们强制模型在四次 <code class="docutils literal notranslate"><span class="pre">####</span></code> 后输出最终答案，然后通过字符串匹配将其与标准答案比较。</p></li>
+<li><p>在第 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/experimental/reward_loop/reward_score/math_reward.py">MATH example</a> (第 <code class="docutils literal notranslate"><span class="pre">math_reward</span></code>)，我们遵循 <a class="reference external" href="https://github.com/EleutherAI/lm-evaluation-harness/blob/main/lm_eval/tasks/hendrycks_math/utils.py">lm-evaluation-harness repository</a> 的实现。</p></li>
+<li><p>内置预设还包括 <code class="docutils literal notranslate"><span class="pre">math_dapo</span></code>、 <code class="docutils literal notranslate"><span class="pre">math_verify</span></code> 和 <code class="docutils literal notranslate"><span class="pre">geo3k</span></code>。</p></li>
 </ul>
+</section>
+<section id="selecting-a-fallback-preset-via-cli-without-modifying-parquet-files">
+<h3>通过命令行选择回退预设，无需修改Parquet文件 <a class="headerlink" href="#selecting-a-fallback-preset-via-cli-without-modifying-parquet-files" title="Link to this heading"></a></h3>
+<p>默认情况下，<code class="docutils literal notranslate"><span class="pre">default_compute_score</span></code> 根据每行的 <code class="docutils literal notranslate"><span class="pre">data_source</span></code> 列调度一个内置预设。当使用公共 Parquet 文件且其 <code class="docutils literal notranslate"><span class="pre">data_source</span></code> 不在内置表中（例如 <code class="docutils literal notranslate"><span class="pre">&quot;dapo_filter&quot;</span></code> 或子源标签如 <code class="docutils literal notranslate"><span class="pre">&quot;MATH##Aops&quot;</span></code>）时，您可以在命令行直接设置 <code class="docutils literal notranslate"><span class="pre">reward.preset=&lt;preset_name&gt;</span></code> 而无需编辑 Parquet 文件：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">reward.preset=&lt;preset_name&gt;</span></code> 为任何未映射的 <code class="docutils literal notranslate"><span class="pre">data_source</span></code> 设置回退预设，同时保持内置 <code class="docutils literal notranslate"><span class="pre">data_source</span></code> 映射（如 <code class="docutils literal notranslate"><span class="pre">openai/gsm8k</span></code> 或 <code class="docutils literal notranslate"><span class="pre">aime*</span></code>）不变以进行多数据集验证。</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Use math_dapo as the fallback preset for unmapped data_source values (e.g. dapo_filter or MATH##Aops)</span>
+python3<span class="w"> </span>-m<span class="w"> </span>verl.trainer.main_ppo<span class="w"> </span>...<span class="w"> </span>reward.preset<span class="o">=</span>math_dapo
+</pre></div>
+</div>
 </section>
 <section id="customized">
 <h3>自定义<a class="headerlink" href="#customized" title="Link to this heading"></a></h3>
-<p>可在独立文件实现自定义奖励函数，用 <code class="docutils literal notranslate"><span class="pre">custom_reward_function.path</span></code> 和 <code class="docutils literal notranslate"><span class="pre">custom_reward_function.name</span></code> 指定。配置参见 <a class="reference internal" href="../examples/config.html#config-explain-page"><span class="std std-ref">配置说明</span></a>。</p>
+<p>您可以在一个单独的文件中实现自定义奖励函数，并使用 <code class="docutils literal notranslate"><span class="pre">reward.custom_reward_function.path</span></code> 和 <code class="docutils literal notranslate"><span class="pre">reward.custom_reward_function.name</span></code> 指定它们。有关这些设置，请参阅 <a class="reference internal" href="../examples/config.html#config-explain-page"><span class="std std-ref">配置说明</span></a>。</p>
 <p>奖励函数参数应为 <code class="docutils literal notranslate"><span class="pre">data_source</span></code>、<code class="docutils literal notranslate"><span class="pre">solution_str</span></code>、<code class="docutils literal notranslate"><span class="pre">ground_truth</span></code> 和 <code class="docutils literal notranslate"><span class="pre">extra_info</span></code>。例如：</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">my_reward_fn</span><span class="p">(</span><span class="n">data_source</span><span class="p">,</span> <span class="n">solution_str</span><span class="p">,</span> <span class="n">ground_truth</span><span class="p">,</span> <span class="n">extra_info</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
   <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">solution_str</span><span class="p">)</span><span class="o">/</span><span class="mi">100</span>
 </pre></div>
 </div>
-<p>仅测试一个自定义函数时，可命名 ‘compute_score’，不设置 <code class="docutils literal notranslate"><span class="pre">custom_reward_function.name</span></code>。</p>
-<p>测试多个不同函数时，每次试验修改 <code class="docutils literal notranslate"><span class="pre">custom_reward_function.path</span></code> 与 <code class="docutils literal notranslate"><span class="pre">custom_reward_function.name</span></code>。例如创建一个 <cite>my_reward.py</cite> 文件，内含多个奖励函数，每次只需调整 <code class="docutils literal notranslate"><span class="pre">custom_reward_function.name</span></code>，便于脚本中进行多次测试。</p>
+<p>如果您仅测试单个自定义奖励函数，可以简单地将其命名为 ‘compute_score’ 并将 <code class="docutils literal notranslate"><span class="pre">reward.custom_reward_function.name</span></code> 留空。</p>
+<p>为了使用不同的自定义奖励函数运行多个测试，请为每次试验修改 <code class="docutils literal notranslate"><span class="pre">reward.custom_reward_function.path</span></code> 和 <code class="docutils literal notranslate"><span class="pre">reward.custom_reward_function.name</span></code>。
+例如，您可以创建一个单一的 <cite>my_reward.py</cite> 文件并在其中实现多个奖励函数。这样，在不同试验中，您只需调整 <code class="docutils literal notranslate"><span class="pre">reward.custom_reward_function.name</span></code>，从而在脚本中进行多次测试更加方便。</p>
 </section>
 </section>
 </section>

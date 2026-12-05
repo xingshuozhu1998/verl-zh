@@ -77,7 +77,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
@@ -103,14 +103,14 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model_engine.html">Model Engine（模型引擎）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="engine_workers.html">Engine Workers（引擎工作进程）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="automodel_workers.html">Automodel（模型训练后端）</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">TorchTitan（PyTorch（深度学习框架） 原生大模型训练框架）后端</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#installation">安装</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#ppo-example">PPO（近端策略优化）示例</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#basic-qwen3-0-6b-with-fsdp2-spmd-types">基础：Qwen3-0.6B，FSDP2 + spmd_types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#basic-qwen3-0-6b-with-fsdp2">基础: Qwen3-0.6B 与 FSDP2</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#adding-tensor-parallelism">添加张量并行</a></li>
 </ul>
 </li>
@@ -137,21 +137,27 @@
 <li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">一步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">完全异步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">动态资源调度</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">低精度</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/qat.html">低精度采样与量化感知训练</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
 <ul>
@@ -165,7 +171,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager：缓存和重放展开</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
@@ -230,23 +237,16 @@
              
   <section id="torchtitan-backend">
 <h1>TorchTitan（PyTorch（深度学习框架） 原生大模型训练框架）后端<a class="headerlink" href="#torchtitan-backend" title="Link to this heading"></a></h1>
-<p>最后更新：07/08/2026。</p>
+<p>最后更新于 2026 年 10 月 8 日。</p>
 <p>我们支持 <a class="reference external" href="https://github.com/pytorch/torchtitan">TorchTitan</a> 后端，通过实现 <code class="docutils literal notranslate"><span class="pre">TorchTitanEngine</span></code> 和 <code class="docutils literal notranslate"><span class="pre">TorchTitanEngineWithLMHead</span></code> 引擎类。TorchTitan 后端将模型构建、并行化（FSDP2（第二代完全分片数据并行）/ TP（张量并行）/ CP（上下文并行）/ EP（专家并行））、优化器构建与分片、学习率调度、梯度裁剪以及检查点保存交给 TorchTitan 基础设施，同时使用 verl（大模型强化学习训练框架） 自己的训练循环（<code class="docutils literal notranslate"><span class="pre">forward_backward_batch</span></code>）、数据流水线和损失函数。引擎尚不支持流水线并行。</p>
 <p>通过 <code class="docutils literal notranslate"><span class="pre">model_engine=torchtitan</span></code> 启用。</p>
 <p><strong>环境要求</strong></p>
-<ul>
-<li><p>使用较新的 TorchTitan <strong>nightly（每日构建版）</strong>（引擎用 <code class="docutils literal notranslate"><span class="pre">Trainer</span></code>、<code class="docutils literal notranslate"><span class="pre">ParallelismConfig.spmd_backend</span></code>、<code class="docutils literal notranslate"><span class="pre">activation_checkpoint</span></code> API（应用编程接口））。TorchTitan 未声明 <code class="docutils literal notranslate"><span class="pre">torch</span></code> 依赖，构建日期可自由变化。</p></li>
-<li><p>使用匹配且足够新的 PyTorch <strong>nightly</strong>，支持 <code class="docutils literal notranslate"><span class="pre">spmd_types</span></code> SPMD 后端（已用 <code class="docutils literal notranslate"><span class="pre">torch&gt;=2.14.0.dev20260625</span></code> 验证；依赖的 DTensor / <code class="docutils literal notranslate"><span class="pre">fully_shard</span></code> 修复在该时期合入）。</p></li>
-<li><p><strong>使用 ABI（应用程序二进制接口）兼容的、针对 torch 编译的包的 nightly 构建。</strong><code class="docutils literal notranslate"><span class="pre">torchvision</span></code> 和（使用 vLLM（大模型推理引擎） rollout 后端时）<code class="docutils literal notranslate"><span class="pre">vllm</span></code> 提供的扩展与 <code class="docutils literal notranslate"><span class="pre">torch</span></code> 的 ABI 绑定，因此应从 PyTorch nightly 索引安装构建日期接近的版本。<code class="docutils literal notranslate"><span class="pre">vllm</span></code> 是关键约束：既要版本足够旧以兼容 verl 的 rollout API，又要针对 nightly <code class="docutils literal notranslate"><span class="pre">torch</span></code> 构建。端到端 CI 使用以下已知可用组合：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>vllm         1.0.0.dev20260620+cu130    # newest nightly-torch vLLM verl's rollout supports
-torch        2.14.0.dev20260625+cu130   # &gt;= spmd_types fix floor; ABI-compatible with vLLM
-torchvision  0.29.0.dev20260626+cu130   # pins torch dev0625 exactly (0-day ABI gap)
-torchtitan   0.1.0.dev20260701+cu130    # no torch dep; date can float
-</pre></div>
-</div>
-</li>
-<li><p>Attention（注意力）后端专属要求：</p>
 <ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">torchtitan==0.3.0</span></code> (额外的 <code class="docutils literal notranslate"><span class="pre">torchtitan</span></code> 在 <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> 中)，
+项目稳定的 <code class="docutils literal notranslate"><span class="pre">torch==2.13.0</span></code> 上。</p></li>
+<li><p>默认 <code class="docutils literal notranslate"><span class="pre">spmd_backend</span></code> 为 <code class="docutils literal notranslate"><span class="pre">partial_dtensor</span></code>。 <code class="docutils literal notranslate"><span class="pre">spmd_types</span></code> 后端需要 <code class="docutils literal notranslate"><span class="pre">torch&gt;=2.14</span></code>: 在 2.13 版本中，FSDP2 拒绝其纯张量参数。</p></li>
+<li><p>Attention（注意力）后端专属要求：</p>
+<ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">flex</span></code>：无额外依赖（torch 内置 FlexAttention）。</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">flex_flash</span></code>：FlexAttention FLASH 算子，仅 Hopper/Blackwell（CUDA（NVIDIA 的并行计算平台） capability &gt;= 9.0）。</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">varlen</span></code>：torch 内置变长 attention，Hopper（SM 9.0）用 FA3，旧 GPU（图形处理器） 用 FA2。</p></li>
@@ -268,32 +268,18 @@ torchtitan   0.1.0.dev20260701+cu130    # no torch dep; date can float
 </ul>
 <section id="installation">
 <h2>安装<a class="headerlink" href="#installation" title="Link to this heading"></a></h2>
-<p>TorchTitan 及匹配 PyTorch 构建 <strong>仅有 nightly 版本</strong>（<code class="docutils literal notranslate"><span class="pre">spmd_types</span></code> API 尚未进入稳定 PyPI 发布），均来自 PyTorch nightly 索引而非 PyPI。应一起安装，选择匹配 CUDA 版本的索引（此处 <code class="docutils literal notranslate"><span class="pre">cu130</span></code>；按需用 <code class="docutils literal notranslate"><span class="pre">cu126</span></code> 等）：</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># 1. Install matching nightly torch + torchtitan from the PyTorch nightly index</span>
-uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--pre<span class="w"> </span>torch<span class="w"> </span>torchtitan<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--index-url<span class="w"> </span>https://download.pytorch.org/whl/nightly/cu130
-
-<span class="c1"># 2. Install verl (its other deps resolve from PyPI as usual)</span>
-uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
-</pre></div>
-</div>
-<p>以下为 verl 端到端 CI 测试过的推荐设置。安装顺序重要：vLLM 固定较旧 <code class="docutils literal notranslate"><span class="pre">torch</span></code>，因此先安装它，再升级 <code class="docutils literal notranslate"><span class="pre">torch</span></code>/<code class="docutils literal notranslate"><span class="pre">torchvision</span></code>，使用 <code class="docutils literal notranslate"><span class="pre">--no-deps</span></code>：</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nv">INDEX</span><span class="o">=</span>https://download.pytorch.org/whl/nightly/cu130
-uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--pre<span class="w"> </span><span class="nv">vllm</span><span class="o">==</span><span class="m">1</span>.0.0.dev20260620+cu130<span class="w"> </span>--extra-index-url<span class="w"> </span><span class="nv">$INDEX</span>
-uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--pre<span class="w"> </span><span class="nv">torchtitan</span><span class="o">==</span><span class="m">0</span>.1.0.dev20260701+cu130<span class="w"> </span>--extra-index-url<span class="w"> </span><span class="nv">$INDEX</span>
-uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--pre<span class="w"> </span>--no-deps<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span><span class="nv">torch</span><span class="o">==</span><span class="m">2</span>.14.0.dev20260625+cu130<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span><span class="nv">torchvision</span><span class="o">==</span><span class="m">0</span>.29.0.dev20260626+cu130<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--extra-index-url<span class="w"> </span><span class="nv">$INDEX</span>
+<p>TorchTitan 是一个冲突免费的附加扩展，基于 cu130 训练后端:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>sync<span class="w"> </span>--extra<span class="w"> </span>vllm<span class="w"> </span>--extra<span class="w"> </span>fsdp<span class="w"> </span>--extra<span class="w"> </span>torchtitan
+<span class="c1"># or: python manage_envs.py sync vllm fsdp torchtitan</span>
 </pre></div>
 </div>
 </section>
 <section id="ppo-example">
 <h2>PPO（近端策略优化）示例<a class="headerlink" href="#ppo-example" title="Link to this heading"></a></h2>
 <p>GSM8K 上使用 TorchTitan 引擎的端到端 GRPO（组相对策略优化）示例位于 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/tests/special_e2e/run_ppo_trainer_torchtitan.sh">tests/special_e2e/run_ppo_trainer_torchtitan.sh</a>。</p>
-<section id="basic-qwen3-0-6b-with-fsdp2-spmd-types">
-<h3>基础：Qwen3-0.6B，FSDP2 + spmd_types<a class="headerlink" href="#basic-qwen3-0-6b-with-fsdp2-spmd-types" title="Link to this heading"></a></h3>
-<p>Qwen3-0.6B 在 4 张 GPU 使用纯 FSDP（完全分片数据并行）。脚本默认 <code class="docutils literal notranslate"><span class="pre">flex</span></code> attention、<code class="docutils literal notranslate"><span class="pre">spmd_types</span></code> 后端及选择性激活检查点：</p>
+<section id="basic-qwen3-0-6b-with-fsdp2">
+<h3>基础: Qwen3-0.6B 与 FSDP2 <a class="headerlink" href="#basic-qwen3-0-6b-with-fsdp2" title="Link to this heading"></a></h3>
+<p>Qwen3-0.6B，在 4 块 GPU 上纯 FSDP（完全分片数据并行）。<code class="docutils literal notranslate"><span class="pre">flex</span></code> 注意， <code class="docutils literal notranslate"><span class="pre">partial_dtensor</span></code> 后端、选择性激活检查点是脚本默认设置：</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nv">NUM_GPUS</span><span class="o">=</span><span class="m">4</span><span class="w"> </span><span class="nv">FSDP_SIZE</span><span class="o">=</span><span class="m">4</span><span class="w"> </span>bash<span class="w"> </span>tests/special_e2e/run_ppo_trainer_torchtitan.sh
 </pre></div>
 </div>

@@ -67,7 +67,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#how-do-i-extend-verl-to-support-my-own-reward-function">如何扩展 verl 以支持自己的奖励函数？</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#how-do-i-extend-verl-to-support-my-own-tool-calls">如何扩展 verl 以支持自己的工具调用？</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#toolagentloop-doesn-t-meet-my-requirements-how-do-i-extend-verl-to-support-my-own-agent-loop">ToolAgentLoop 不满足需求时，如何扩展 verl 支持自己的 agent Loop？</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#i-m-doing-async-training-how-do-i-customize-my-own-replay-buffer-sampling-strategy">异步训练时，如何自定义 replay buffer（经验回放缓冲区）的采样策略？</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#how-do-i-customize-my-own-replay-sampling-strategy">如何自定义自己的重播采样策略？</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#how-do-i-customize-sync-async-trainer-behavior">如何自定义同步/异步 trainer 的行为？</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#how-do-i-run-custom-code-when-the-trainer-checkpoints">如何在 trainer 保存检查点时运行自定义代码？</a></li>
 </ul>
@@ -99,7 +99,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/gsm8k_example.html">GSM8K 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/multi_modal_example.html">多模态示例架构</a></li>
@@ -125,7 +125,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
 <li class="toctree-l1"><a class="reference internal" href="workers/model_engine.html">Model Engine（模型引擎）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
@@ -151,21 +151,27 @@
 <li class="toctree-l1"><a class="reference internal" href="advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
 <li class="toctree-l1"><a class="reference internal" href="advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/one_step_off.html">一步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/fully_async.html">完全异步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
-<li class="toctree-l1"><a class="reference internal" href="advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/dynamic_schedule.html">动态资源调度</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">低精度</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="low_precision/mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="low_precision/mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="low_precision/mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="low_precision/nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="low_precision/qat.html">低精度采样与量化感知训练</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
 <ul>
@@ -179,7 +185,8 @@
 <li class="toctree-l1"><a class="reference internal" href="examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
 <li class="toctree-l1"><a class="reference internal" href="advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
-<li class="toctree-l1"><a class="reference internal" href="advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance/skip_manager.html">SkipManager：缓存和重放展开</a></li>
 <li class="toctree-l1"><a class="reference internal" href="advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
@@ -244,7 +251,7 @@
              
   <section id="how-to-extend-verl">
 <h1>如何扩展 verl（大模型强化学习训练框架）<a class="headerlink" href="#how-to-extend-verl" title="Link to this heading"></a></h1>
-<p>最后更新：08/24/2026。</p>
+<p>最后更新于 2026 年 8 月 24 日。</p>
 <p>作者：<a class="reference external" href="https://github.com/wuxibin89">Xibin Wu</a></p>
 <section id="rl-researcher">
 <h2>RL（强化学习）研究者<a class="headerlink" href="#rl-researcher" title="Link to this heading"></a></h2>
@@ -307,29 +314,31 @@ actor_rollout_ref.rollout.multi_turn.tool_config_path<span class="o">=</span>pat
 </div>
 <p>更多详情参见：<a class="reference internal" href="advance/agent_loop.html"><span class="doc">Agent Loop（智能体运行循环）</span></a>。</p>
 </section>
-<section id="i-m-doing-async-training-how-do-i-customize-my-own-replay-buffer-sampling-strategy">
-<h3>异步训练时，如何自定义 replay buffer（经验回放缓冲区）的采样策略？<a class="headerlink" href="#i-m-doing-async-training-how-do-i-customize-my-own-replay-buffer-sampling-strategy" title="Link to this heading"></a></h3>
-<p>异步训练中，智能体框架将生成轨迹流式写入 <code class="docutils literal notranslate"><span class="pre">TransferQueue</span></code>，trainer 使用 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/trainer/ppo/v1/replay_buffer.py">ReplayBuffer</a> 从 TransferQueue 采样一个批次用于训练。</p>
-<p>我们提供默认采样策略，但用户经常需按自身需求定制。可继承 <code class="docutils literal notranslate"><span class="pre">ReplayBuffer</span></code> 并实现 <code class="docutils literal notranslate"><span class="pre">sample</span></code> 方法。</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">UserCustomReplayBuffer</span><span class="p">(</span><span class="n">ReplayBuffer</span><span class="p">):</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">sample</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">global_steps</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">partition_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">batch_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">KVBatchMeta</span><span class="p">,</span> <span class="nb">dict</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Sample a batch of data from the replay buffer.</span>
+<section id="how-do-i-customize-my-own-replay-sampling-strategy">
+<h3>如何自定义自己的重播采样策略？ <a class="headerlink" href="#how-do-i-customize-my-own-replay-sampling-strategy" title="Link to this heading"></a></h3>
+<p>在 V1 训练中，智能体框架将生成的轨迹流式写入 <code class="docutils literal notranslate"><span class="pre">TransferQueue</span></code>，作为经验回放数据。<a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/trainer/ppo/v1/streaming_dataloader.py">StreamingDataloader</a> actor 负责分派提示词、维护 TransferQueue 状态以及采样训练批次。</p>
+<p>虽然我们提供了一个默认的采样策略，但用户通常会根据自己的需求自定义它。演员的协调器驱动轮询、补充和请求处理，请从内置的数据加载类继承你的训练模式，并仅覆盖采样钩子：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">sync</span></code>: 继承自 <code class="docutils literal notranslate"><span class="pre">StreamingDataloader</span></code>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">colocate_async</span></code> / <code class="docutils literal notranslate"><span class="pre">separate_async</span></code>: 继承自 <code class="docutils literal notranslate"><span class="pre">StreamingDataloaderAsync</span></code>。</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">UserCustomDataloader</span><span class="p">(</span><span class="n">StreamingDataloaderAsync</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_terminal_eviction_reasons</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">global_steps</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">partition_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Return ``(stale_uids, dapo_uids, failed_uids, dapo_counts)`` for terminal groups to evict."""</span>
+        <span class="o">...</span>
 
-<span class="sd">        Args:</span>
-<span class="sd">            global_steps (int): Global steps of the current training.</span>
-<span class="sd">            partition_id (str): Partition of TransferQueue, e.g. "train" or "val".</span>
-<span class="sd">            batch_size (int, optional): Batch size.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_select_prompt_uids</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">partition_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">sampleable_keys</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">batch_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Return ``(selected_uids, partition_snapshot, prompt_global_steps_snapshot)``.</span>
 
-<span class="sd">        Returns:</span>
-<span class="sd">            KVBatchMeta: A batch of data.</span>
-<span class="sd">            dict: Auxiliary metrics, e.g. off-policy staleness stats.</span>
+<span class="sd">        The default selects the groups with the smallest dispatch ``global_steps`` first.</span>
 <span class="sd">        """</span>
         <span class="o">...</span>
 </pre></div>
 </div>
-<p>定义 UserCustomReplayBuffer 后，可在配置中设置自定义 sampler（采样器）：</p>
+<p>异步数据加载器还公开了由协调器使用的非阻塞 <code class="docutils literal notranslate"><span class="pre">poll_once</span></code> 和 <code class="docutils literal notranslate"><span class="pre">materialize_sampleable</span></code> 原语，可以覆盖以进行较大更改。</p>
+<p>定义好你的自定义数据加载器后，可以在配置中设置它：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>trainer.v1.sampler.custom_sampler.path<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"path/to/your/sampler.py"</span>
-trainer.v1.sampler.custom_sampler.name<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"UserCustomReplayBuffer"</span>
+trainer.v1.sampler.custom_sampler.name<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"UserCustomDataloader"</span>
 </pre></div>
 </div>
 </section>

@@ -77,7 +77,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
@@ -103,7 +103,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
@@ -129,21 +129,27 @@
 <li class="toctree-l1"><a class="reference internal" href="fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
 <li class="toctree-l1"><a class="reference internal" href="megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="one_step_off.html">一步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fully_async.html">完全异步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
-<li class="toctree-l1"><a class="reference internal" href="dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dynamic_schedule.html">动态资源调度</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">低精度</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/qat.html">低精度采样与量化感知训练</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
 <ul class="current">
@@ -157,7 +163,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
-<li class="toctree-l1"><a class="reference internal" href="skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skip_manager.html">SkipManager：缓存和重放展开</a></li>
 <li class="toctree-l1"><a class="reference internal" href="agent_loop.html">Agent Loop（智能体运行循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="reward_loop.html">Reward Loop（奖励计算循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
@@ -237,13 +244,12 @@
   <section class="tex2jax_ignore mathjax_ignore" id="use-prometheus-and-grafana-to-monitor-rollout">
 <h1>使用 Prometheus（指标采集系统）和 Grafana（监控可视化平台）监控 Rollout（策略采样生成）<a class="headerlink" href="#use-prometheus-and-grafana-to-monitor-rollout" title="Link to this heading"></a></h1>
 <p><strong>作者：</strong> <code class="docutils literal notranslate"><span class="pre">https://github.com/meituan-search</span></code></p>
-<p>最后更新：12/05/2025。</p>
-<p>使用 verl（大模型强化学习训练框架） 时，通过 Prometheus 和 Grafana 监控 rollout 计算过程，提高系统可观测性，便于进一步优化性能。</p>
-<p>我们提供额外的训练监控能力，使用 Prometheus 和 Grafana 展示训练期间的 rollout 信息，提高系统可观测性，便于进一步优化性能。</p>
-<p>系统自动配置 Prometheus，抓取 rollout 服务器指标，无需手动配置。</p>
+<p>最后更新于 2026 年 11 月 10 日。</p>
+<p>在所有 V1 训练模式下，使用 Prometheus 和 Grafana 监控 vLLM（大模型推理引擎） 和 SGLang（大模型推理与服务框架） 滚动服务器：<code class="docutils literal notranslate"><span class="pre">sync</span></code>、<code class="docutils literal notranslate"><span class="pre">colocate_async</span></code> 和 <code class="docutils literal notranslate"><span class="pre">separate_async</span></code>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">LLMServerManager</span></code> 将滚动服务器地址注册到 Prometheus。在 <code class="docutils literal notranslate"><span class="pre">separate_async</span></code> 模式下，训练器会注册混合和独立滚动服务器的组合地址。</p>
 <section id="overview">
 <h2>概述<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
-<p>下图展示 Qwen235B（通义千问模型）在 AIME2024（数学竞赛题集）数据集上、回复长度为 20k 时的性能，可清楚观察到长尾问题。</p>
+<p>以下历史监控示例展示了 Qwen235B 在 AIME2024 数据集上的表现，响应长度为 20k，在此过程中可以清楚地观察到长尾问题的出现。</p>
 <p><img alt="fully_async_policy_structure" src="https://github.com/ArronHZG/verl-community/blob/main/docs/grafana_validate.png?raw=true" /></p>
 <p>下图展示 Qwen235B 模型的全异步训练。资源闲置十分明显，说明可减少 rollout 资源。</p>
 <p><img alt="fully_async_policy_structure" src="https://github.com/ArronHZG/verl-community/blob/main/docs/grafana_fully_async_train.png?raw=true" /></p>
@@ -256,8 +262,8 @@
 <li><p><strong>设置多节点 Ray（分布式计算框架）集群</strong>：在多个节点启动 Ray 集群，在主节点的环境变量中配置 Grafana 和 Prometheus 信息</p></li>
 <li><p><strong>启动 Grafana 服务</strong>：在主节点启动 Grafana，用于监控仪表盘可视化</p></li>
 <li><p><strong>启动 Prometheus 服务</strong>：在主节点启动 Prometheus，采集并存储指标</p></li>
-<li><p><strong>verl 异步 Rollout 模式</strong>：verl 使用异步 rollout 模式，获取 rollout 服务器端口与 IP 地址</p></li>
-<li><p><strong>自动配置 Prometheus</strong>：verl 自动重写 Prometheus 配置，添加 rollout 服务器监控，并通知 Prometheus 重新加载配置</p></li>
+<li><p><strong>V1 训练 </strong>: <code class="docutils literal notranslate"><span class="pre">verl.trainer.main_ppo</span></code> 启动选定的 V1 训练器及其滚动服务器</p></li>
+<li><p><strong>自动配置 Prometheus</strong>：verl（大模型强化学习训练框架） 自动重写 Prometheus 配置，添加 rollout 服务器监控，并通知 Prometheus 重新加载配置</p></li>
 <li><p><strong>采集指标</strong>：程序执行后，可在 Prometheus 查看指标</p></li>
 <li><p><strong>仪表盘可视化</strong>：在 Grafana 仪表盘上传并查看监控指标</p></li>
 </ol>
@@ -331,44 +337,32 @@ nohup<span class="w"> </span>prometheus<span class="w"> </span><span class="se">
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.prometheus.file=&quot;/tmp/ray/session_latest/metrics/prometheus/prometheus.yml&quot;</span></code></p></li>
 </ul>
-<p>served_model_name 默认使用 <code class="docutils literal notranslate"><span class="pre">model_path.split(&quot;/&quot;)[-1]</span></code> 进行数据统计。用户也可自定义其他别名：</p>
+<p><code class="docutils literal notranslate"><span class="pre">served_model_name</span></code> 默认为 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.path</span></code>。设置一个较短的别名以供仪表板标签使用：</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.prometheus.served_model_name=&quot;Qwen3-235B&quot;</span></code></p></li>
 </ul>
-<p><strong>Shell（命令行解释器）脚本示例：</strong></p>
+<p><strong>V1 启动示例: </strong></p>
+<p>在您的训练脚本中使用此共驻异步片段，并通过脚本参数传递常规模型、数据集和优化覆盖。训练和滚动共享相同的 GPU（图形处理器） 池。</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">WORKING_DIR</span><span class="o">=</span><span class="si">${</span><span class="nv">WORKING_DIR</span><span class="k">:-</span><span class="s2">"</span><span class="si">${</span><span class="nv">PWD</span><span class="si">}</span><span class="s2">"</span><span class="si">}</span>
 <span class="nv">RUNTIME_ENV</span><span class="o">=</span><span class="si">${</span><span class="nv">RUNTIME_ENV</span><span class="k">:-</span><span class="s2">"</span><span class="si">${</span><span class="nv">WORKING_DIR</span><span class="si">}</span><span class="s2">/verl/trainer/runtime_env.yaml"</span><span class="si">}</span>
+<span class="nv">ROLLOUT_NAME</span><span class="o">=</span><span class="si">${</span><span class="nv">ROLLOUT_NAME</span><span class="k">:-</span><span class="nv">vllm</span><span class="si">}</span><span class="w">  </span><span class="c1"># vllm or sglang</span>
 
-<span class="nv">rollout_mode</span><span class="o">=</span><span class="s2">"async"</span>
-<span class="nv">rollout_name</span><span class="o">=</span><span class="s2">"vllm"</span><span class="w">  </span><span class="c1"># Options: sglang or vllm</span>
-<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$rollout_mode</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"async"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-<span class="w">    </span><span class="nb">export</span><span class="w"> </span><span class="nv">VLLM_USE_V1</span><span class="o">=</span><span class="m">1</span>
-<span class="w">    </span><span class="nv">return_raw_chat</span><span class="o">=</span><span class="s2">"True"</span>
-<span class="k">fi</span>
-
-<span class="c1"># Synchronous training</span>
 ray<span class="w"> </span>job<span class="w"> </span>submit<span class="w"> </span>--no-wait<span class="w"> </span>--runtime-env<span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">RUNTIME_ENV</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--working-dir<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">WORKING_DIR</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>verl.trainer.main_ppo<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>data.return_raw_chat<span class="o">=</span><span class="si">${</span><span class="nv">return_raw_chat</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>actor_rollout_ref.rollout.name<span class="o">=</span><span class="si">${</span><span class="nv">rollout_name</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>actor_rollout_ref.rollout.mode<span class="o">=</span><span class="si">${</span><span class="nv">rollout_mode</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>trainer.v1.trainer_mode<span class="o">=</span>colocate_async<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>trainer.nnodes<span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>trainer.n_gpus_per_node<span class="o">=</span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>data.return_raw_chat<span class="o">=</span>True<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>actor_rollout_ref.rollout.name<span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">ROLLOUT_NAME</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>actor_rollout_ref.rollout.mode<span class="o">=</span>async<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>actor_rollout_ref.rollout.disable_log_stats<span class="o">=</span>False<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>actor_rollout_ref.rollout.prometheus.enable<span class="o">=</span>True
-<span class="w">    </span>...
-
-<span class="c1"># Asynchronous training</span>
-ray<span class="w"> </span>job<span class="w"> </span>submit<span class="w"> </span>--no-wait<span class="w"> </span>--runtime-env<span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">RUNTIME_ENV</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--working-dir<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">WORKING_DIR</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--<span class="w"> </span>python3<span class="w"> </span>verl.experimental.fully_async_policy.fully_async_main<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>data.return_raw_chat<span class="o">=</span><span class="si">${</span><span class="nv">return_raw_chat</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>actor_rollout_ref.rollout.name<span class="o">=</span><span class="si">${</span><span class="nv">rollout_name</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>actor_rollout_ref.rollout.mode<span class="o">=</span><span class="si">${</span><span class="nv">rollout_mode</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>actor_rollout_ref.rollout.disable_log_stats<span class="o">=</span>False<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>actor_rollout_ref.rollout.prometheus.enable<span class="o">=</span>True
-<span class="w">    </span>...
+<span class="w">    </span>actor_rollout_ref.rollout.prometheus.enable<span class="o">=</span>True<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="s2">"</span><span class="nv">$@</span><span class="s2">"</span>
 </pre></div>
 </div>
+<p>此示例在一个节点上使用四个 GPU，由训练和滚动共享。根据您的集群调整 <code class="docutils literal notranslate"><span class="pre">trainer.nnodes</span></code> 和 <code class="docutils literal notranslate"><span class="pre">trainer.n_gpus_per_node</span></code>。</p>
+<p>请参阅 <a class="reference internal" href="v1_async_trainer.html"><span class="std std-doc">V1 async trainer</span></a> 以获取调度和权重同步设置。</p>
 </section>
 <section id="step-6-view-metrics-in-prometheus">
 <h3>步骤 6：在 Prometheus 查看指标<a class="headerlink" href="#step-6-view-metrics-in-prometheus" title="Link to this heading"></a></h3>
@@ -377,7 +371,7 @@ ray<span class="w"> </span>job<span class="w"> </span>submit<span class="w"> </s
 <p><strong>故障排查：</strong></p>
 <p>如果没有出现指标：</p>
 <ol class="arabic simple">
-<li><p>检查日志中的 <code class="docutils literal notranslate"><span class="pre">AgentLoopManager</span></code>，找到服务器端口</p></li>
+<li><p>检查滚动服务器启动日志以获取服务器地址；在 <code class="docutils literal notranslate"><span class="pre">separate_async</span></code> 中，同时检查混合和独立服务器</p></li>
 <li><p>访问 <code class="docutils literal notranslate"><span class="pre">http://master_ip:server_port/metrics</span></code>，验证服务器指标可用</p></li>
 <li><p>确认已设置 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.disable_log_stats=False</span></code></p></li>
 </ol>

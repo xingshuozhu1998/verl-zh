@@ -7,7 +7,7 @@
   <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PPO（近端策略优化）示例架构 &mdash; verl  documentation</title>
+  <title>PPO（近端策略优化） 代码架构 &mdash; verl  documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=27552b18" />
@@ -77,19 +77,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
 <ul class="current">
-<li class="toctree-l1 current"><a class="current reference internal" href="#">PPO（近端策略优化）示例架构</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#define-the-data">定义数据</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#define-the-reward-functions-for-different-datasets">为不同数据集定义奖励函数</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#define-worker-classes">定义 Worker（工作进程）类</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#step-1-construct-the-mapping-between-roles-and-workers">步骤 1：构建角色与 Worker 的映射</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#step-2-define-the-worker-class-corresponding-to-this-role">步骤 2：定义角色对应的 Worker 类</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#step-3-define-resource-pool-id-and-resource-pool-spec">步骤 3：定义 resource pool（资源池）ID 和规格</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#defining-reward-model-function">定义奖励模型/函数</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#define-init-and-run-the-ppo-trainer">定义、初始化并运行 PPO Trainer</a></li>
-</ul>
-</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">PPO（近端策略优化） 代码架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gsm8k_example.html">GSM8K 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="multi_modal_example.html">多模态示例架构</a></li>
@@ -115,7 +103,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
@@ -141,21 +129,27 @@
 <li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">一步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">完全异步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">动态资源调度</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">低精度</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/qat.html">低精度采样与量化感知训练</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
 <ul>
@@ -169,7 +163,8 @@
 <li class="toctree-l1"><a class="reference internal" href="sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager：缓存和重放展开</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
@@ -222,7 +217,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">PPO（近端策略优化）示例架构</li>
+      <li class="breadcrumb-item active">PPO（近端策略优化） 代码架构</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/examples/ppo_code_architecture.rst.txt" rel="nofollow"> 查看原文源码</a>
       </li>
@@ -232,151 +227,18 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="ppo-example-architecture">
-<h1>PPO（近端策略优化）示例架构<a class="headerlink" href="#ppo-example-architecture" title="Link to this heading"></a></h1>
-<p>最后更新：02/17/2025。</p>
-<p>先从 Proximal Policy Optimization（近端策略优化）算法开始，这是 LLM（大语言模型）后训练中最常用的算法。</p>
-<p>PPO 算法示例的主入口是 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/trainer/main_ppo.py">main_ppo.py</a>。本教程介绍 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/trainer/main_ppo.py">main_ppo.py</a> 中的代码架构。</p>
-<section id="define-the-data">
-<h2>定义数据<a class="headerlink" href="#define-the-data" title="Link to this heading"></a></h2>
-<p>用户需预处理数据集并存储为 parquet 文件。我们实现了 <cite>RLHFDataset</cite>，用于加载 parquet 文件并进行 tokenization（分词）。</p>
-<p>对于 <code class="docutils literal notranslate"><span class="pre">RLHFDataset</span></code>（默认），至少需要 1 个字段：</p>
+  <section id="ppo-code-architecture">
+<h1>PPO（近端策略优化） 代码架构 <a class="headerlink" href="#ppo-code-architecture" title="Link to this heading"></a></h1>
+<p>最后更新于 2026 年 11 月 10 日。</p>
+<p><code class="docutils literal notranslate"><span class="pre">verl.trainer.main_ppo.TaskRunnerV1</span></code> 初始化 TransferQueue，选择使用 <code class="docutils literal notranslate"><span class="pre">trainer.v1.trainer_mode</span></code> 的训练器，并创建 <code class="docutils literal notranslate"><span class="pre">AgentLoopManagerTQ</span></code>。训练器初始化工作进程并运行训练循环。</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">prompt</span></code>：包含字符串 prompt（提示词）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verl/trainer/ppo/v1/trainer_base.py</span></code>: 共享训练器生命周期和 PPO 更新。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verl/trainer/ppo/v1/trainer_sync.py</span></code>: 同步训练。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verl/trainer/ppo/v1/trainer_colocate_async.py</span></code>: 共驻地异步训练。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verl/trainer/ppo/v1/trainer_separate_async.py</span></code>: 分离异步训练。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verl/trainer/ppo/trainer_utils.py</span></code>: KL（Kullback–Leibler 散度） 罚项、优势度、响应掩码和推测解码指标。</p></li>
 </ul>
-<p>我们已在 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/examples/data_preprocess">data_preprocess directory</a> 提供处理数据集为 parquet 文件的示例，目前支持 GSM8k、MATH、HellaSwag、Full_hh_rlhf 数据集预处理。更多信息参见 <a class="reference internal" href="../preparation/prepare_data.html"><span class="doc">准备后训练数据</span></a>。</p>
-</section>
-<section id="define-the-reward-functions-for-different-datasets">
-<h2>为不同数据集定义奖励函数<a class="headerlink" href="#define-the-reward-functions-for-different-datasets" title="Link to this heading"></a></h2>
-<p>在主入口中，用户只需基于 PPO 训练采用的数据集（或应用）定义自己的奖励函数。</p>
-<p>例如，我们已提供 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/utils/reward_score/gsm8k.py">GSM8k</a> 和 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/utils/reward_score/math_reward.py">MATH</a> 数据集的奖励函数，位于 <code class="docutils literal notranslate"><span class="pre">_select_rm_score_fn</span></code> 中。在 <code class="docutils literal notranslate"><span class="pre">RewardManager</span></code> 中，根据 data_source 选择相应函数计算奖励分数。某些 RLHF（人类反馈强化学习）数据集（如 full_hh_rlhf）使用奖励模型评估响应，无需奖励函数。此时 <code class="docutils literal notranslate"><span class="pre">RewardManager</span></code> 直接返回奖励模型计算的 <code class="docutils literal notranslate"><span class="pre">rm_score</span></code>。</p>
-<p>详细实现参见 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/utils/reward_score">reward functions</a>。</p>
-</section>
-<section id="define-worker-classes">
-<h2>定义 Worker（工作进程）类<a class="headerlink" href="#define-worker-classes" title="Link to this heading"></a></h2>
-<p>verl（大模型强化学习训练框架） 提供统一的 model-engine（模型引擎）Worker 实现。actor/rollout/ref 策略位于 <code class="xref py py-class docutils literal notranslate"><span class="pre">verl.workers.engine_workers.ActorRolloutRefWorker</span></code>，critic/奖励模型位于 <code class="xref py py-class docutils literal notranslate"><span class="pre">verl.workers.engine_workers.TrainingWorker</span></code>。底层后端（FSDP（完全分片数据并行）、FSDP2（第二代完全分片数据并行）、Megatron-LM（大规模语言模型训练框架）、torchtitan、veomni 等）在运行时由 <code class="docutils literal notranslate"><span class="pre">config.actor_rollout_ref.actor.strategy</span></code> / <code class="docutils literal notranslate"><span class="pre">config.critic.strategy</span></code> 选择。</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">verl.single_controller.ray</span><span class="w"> </span><span class="kn">import</span> <span class="n">RayWorkerGroup</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">verl.trainer.ppo.ray_trainer</span><span class="w"> </span><span class="kn">import</span> <span class="n">ResourcePoolManager</span><span class="p">,</span> <span class="n">Role</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">verl.workers.engine_workers</span><span class="w"> </span><span class="kn">import</span> <span class="n">ActorRolloutRefWorker</span><span class="p">,</span> <span class="n">TrainingWorker</span>
-
-<span class="n">ray_worker_group_cls</span> <span class="o">=</span> <span class="n">RayWorkerGroup</span>
-
-<span class="n">role_worker_mapping</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="n">Role</span><span class="o">.</span><span class="n">ActorRollout</span><span class="p">:</span> <span class="n">ActorRolloutRefWorker</span><span class="p">,</span>
-    <span class="n">Role</span><span class="o">.</span><span class="n">Critic</span><span class="p">:</span> <span class="n">TrainingWorker</span><span class="p">,</span>
-    <span class="n">Role</span><span class="o">.</span><span class="n">RefPolicy</span><span class="p">:</span> <span class="n">ActorRolloutRefWorker</span>
-<span class="p">}</span>
-
-<span class="n">global_pool_id</span> <span class="o">=</span> <span class="s1">'global_pool'</span>
-<span class="n">resource_pool_spec</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="n">global_pool_id</span><span class="p">:</span> <span class="p">[</span><span class="n">config</span><span class="o">.</span><span class="n">trainer</span><span class="o">.</span><span class="n">n_gpus_per_node</span><span class="p">]</span> <span class="o">*</span> <span class="n">config</span><span class="o">.</span><span class="n">trainer</span><span class="o">.</span><span class="n">nnodes</span><span class="p">,</span>
-<span class="p">}</span>
-<span class="n">mapping</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="n">Role</span><span class="o">.</span><span class="n">ActorRollout</span><span class="p">:</span> <span class="n">global_pool_id</span><span class="p">,</span>
-    <span class="n">Role</span><span class="o">.</span><span class="n">Critic</span><span class="p">:</span> <span class="n">global_pool_id</span><span class="p">,</span>
-    <span class="n">Role</span><span class="o">.</span><span class="n">RefPolicy</span><span class="p">:</span> <span class="n">global_pool_id</span><span class="p">,</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-<section id="step-1-construct-the-mapping-between-roles-and-workers">
-<h3>步骤 1：构建角色与 Worker 的映射<a class="headerlink" href="#step-1-construct-the-mapping-between-roles-and-workers" title="Link to this heading"></a></h3>
-<p>一个角色代表同一进程中的一组 Worker。我们在 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/trainer/ppo/ray_trainer.py#L38">ray_trainer.py</a> 预定义了多个角色。</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Role</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    To create more roles dynamically, you can subclass Role and add new members</span>
-<span class="sd">    """</span>
-    <span class="n">Actor</span> <span class="o">=</span> <span class="mi">0</span>  <span class="c1"># This worker only has Actor</span>
-    <span class="n">Rollout</span> <span class="o">=</span> <span class="mi">1</span> <span class="c1"># This worker only has Rollout</span>
-    <span class="n">ActorRollout</span> <span class="o">=</span> <span class="mi">2</span> <span class="c1"># This worker has both actor and rollout, it's a HybridEngine</span>
-    <span class="n">Critic</span> <span class="o">=</span> <span class="mi">3</span> <span class="c1"># This worker only has critic</span>
-    <span class="n">RefPolicy</span> <span class="o">=</span> <span class="mi">4</span> <span class="c1"># This worker only has reference policy</span>
-    <span class="n">RewardModel</span> <span class="o">=</span> <span class="mi">5</span> <span class="c1"># This worker only has reward model</span>
-    <span class="n">ActorRolloutRef</span> <span class="o">=</span> <span class="mi">6</span> <span class="c1"># This worker contains actor, rollout and reference policy simultaneously</span>
-</pre></div>
-</div>
-</section>
-<section id="step-2-define-the-worker-class-corresponding-to-this-role">
-<h3>步骤 2：定义角色对应的 Worker 类<a class="headerlink" href="#step-2-define-the-worker-class-corresponding-to-this-role" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p>我们已预实现 <code class="docutils literal notranslate"><span class="pre">ActorRolloutRefWorker</span></code>。通过不同配置，它可作为独立 actor、独立 rollout、ActorRollout HybridEngine（混合引擎），或 ActorRolloutRef HybridEngine。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">TrainingWorker</span></code> 是用于 <code class="docutils literal notranslate"><span class="pre">Critic</span></code> 和 <code class="docutils literal notranslate"><span class="pre">Reward</span> <span class="pre">Model</span></code> 角色的通用训练 Worker。</p></li>
-<li><p>后端选择（PyTorch（深度学习框架） FSDP/FSDP2、Megatron-LM、torchtitan、veomni 等）由 <code class="docutils literal notranslate"><span class="pre">config.actor_rollout_ref.actor.strategy</span></code> 和 <code class="docutils literal notranslate"><span class="pre">config.critic.strategy</span></code> 驱动，由模型引擎内部处理。更多信息参见 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/workers/engine_workers.py">engine workers</a> 和 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/workers/engine">model engine package</a>。</p></li>
-</ul>
-</section>
-<section id="step-3-define-resource-pool-id-and-resource-pool-spec">
-<h3>步骤 3：定义 resource pool（资源池）ID 和规格<a class="headerlink" href="#step-3-define-resource-pool-id-and-resource-pool-spec" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p>资源池是全局 GPU（图形处理器） 资源的划分，<code class="docutils literal notranslate"><span class="pre">resource_pool_spec</span></code> 是将 ID 映射到 GPU 数量的字典。</p>
-<ul>
-<li><p>上例定义了全局资源池 global_pool_id，并把所有角色放到这一个包含后训练任务全部 GPU 的资源池上。这是 <em>co-locate（同置）</em> 放置方式，所有模型共享同一组 GPU。</p></li>
-</ul>
-</li>
-<li><p>高级用法参见资源池与放置方式说明。</p></li>
-</ul>
-</section>
-</section>
-<section id="defining-reward-model-function">
-<h2>定义奖励模型/函数<a class="headerlink" href="#defining-reward-model-function" title="Link to this heading"></a></h2>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># we should adopt a multi-source reward function here</span>
-<span class="c1"># - for rule-based rm, we directly call a reward score</span>
-<span class="c1"># - for model-based rm, we call a model</span>
-<span class="c1"># - for code related prompt, we send to a sandbox if there are test cases</span>
-<span class="c1"># - finally, we combine all the rewards together</span>
-<span class="c1"># - The reward type depends on the tag of the data</span>
-<span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">reward_model</span><span class="o">.</span><span class="n">enable</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">verl.workers.engine_workers</span><span class="w"> </span><span class="kn">import</span> <span class="n">TrainingWorker</span>
-    <span class="n">role_worker_mapping</span><span class="p">[</span><span class="n">Role</span><span class="o">.</span><span class="n">RewardModel</span><span class="p">]</span> <span class="o">=</span> <span class="n">TrainingWorker</span>
-    <span class="n">mapping</span><span class="p">[</span><span class="n">Role</span><span class="o">.</span><span class="n">RewardModel</span><span class="p">]</span> <span class="o">=</span> <span class="n">global_pool_id</span>
-
-<span class="n">reward_fn</span> <span class="o">=</span> <span class="n">RewardManager</span><span class="p">(</span><span class="n">tokenizer</span><span class="o">=</span><span class="n">tokenizer</span><span class="p">,</span> <span class="n">num_examine</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-
-<span class="c1"># Note that we always use function-based RM for validation</span>
-<span class="n">val_reward_fn</span> <span class="o">=</span> <span class="n">RewardManager</span><span class="p">(</span><span class="n">tokenizer</span><span class="o">=</span><span class="n">tokenizer</span><span class="p">,</span> <span class="n">num_examine</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-
-<span class="n">resource_pool_manager</span> <span class="o">=</span> <span class="n">ResourcePoolManager</span><span class="p">(</span><span class="n">resource_pool_spec</span><span class="o">=</span><span class="n">resource_pool_spec</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span><span class="p">)</span>
-</pre></div>
-</div>
-<p>并非所有任务都采用基于模型的 RM（奖励模型），用户需在此定义使用基于模型还是基于函数的 RM。</p>
-<ul class="simple">
-<li><p>若基于模型，直接在资源映射中添加 <code class="docutils literal notranslate"><span class="pre">RewardModel</span></code> 角色，并将其加入资源池映射。</p>
-<ul>
-<li><p>默认 <code class="docutils literal notranslate"><span class="pre">TrainingWorker</span></code> 通过统一模型引擎处理奖励模型，支持典型 huggingface <code class="docutils literal notranslate"><span class="pre">AutoModelForSequenceClassification</span></code> 布局。自定义奖励模型可继承 <code class="xref py py-class docutils literal notranslate"><span class="pre">verl.workers.engine_workers.TrainingWorker</span></code> 或基于 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/workers/engine">model engine package</a> 构建专用 Worker。</p></li>
-</ul>
-</li>
-<li><p>若基于函数，用户需为各数据集指定对应奖励函数。</p></li>
-</ul>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">_select_rm_score_fn</span><span class="p">(</span><span class="n">data_source</span><span class="p">):</span>
-    <span class="k">if</span> <span class="n">data_source</span> <span class="o">==</span> <span class="s1">'openai/gsm8k'</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">gsm8k</span><span class="o">.</span><span class="n">compute_score</span>
-    <span class="k">elif</span> <span class="n">data_source</span> <span class="o">==</span> <span class="s1">'lighteval/MATH'</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">compute_score</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">NotImplementedError</span>
-</pre></div>
-</div>
-<p>更多信息参见 <a class="reference external" href="https://github.com/verl-project/verl/blob/main/verl/utils/reward_score/">directory</a> 中实现的奖励函数。</p>
-</section>
-<section id="define-init-and-run-the-ppo-trainer">
-<h2>定义、初始化并运行 PPO Trainer<a class="headerlink" href="#define-init-and-run-the-ppo-trainer" title="Link to this heading"></a></h2>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">trainer</span> <span class="o">=</span> <span class="n">RayPPOTrainer</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">,</span>
-                        <span class="n">tokenizer</span><span class="o">=</span><span class="n">tokenizer</span><span class="p">,</span>
-                        <span class="n">role_worker_mapping</span><span class="o">=</span><span class="n">role_worker_mapping</span><span class="p">,</span>
-                        <span class="n">resource_pool_manager</span><span class="o">=</span><span class="n">resource_pool_manager</span><span class="p">,</span>
-                        <span class="n">ray_worker_group_cls</span><span class="o">=</span><span class="n">ray_worker_group_cls</span><span class="p">,</span>
-                        <span class="n">reward_fn</span><span class="o">=</span><span class="n">reward_fn</span><span class="p">,</span>
-                        <span class="n">val_reward_fn</span><span class="o">=</span><span class="n">val_reward_fn</span><span class="p">)</span>
-<span class="n">trainer</span><span class="o">.</span><span class="n">init_workers</span><span class="p">()</span>
-<span class="n">trainer</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
-</pre></div>
-</div>
-<ul class="simple">
-<li><p>首先用用户配置、tokenizer（分词器），以及上述 Worker 映射、资源池、Worker group 和奖励函数初始化 <code class="docutils literal notranslate"><span class="pre">RayPPOTrainer</span></code>。</p></li>
-<li><p>先调用 <code class="docutils literal notranslate"><span class="pre">trainer.init_workers()</span></code>，在分配的 GPU（资源池内）上初始化模型。</p></li>
-<li><p>实际 PPO 训练在 <code class="docutils literal notranslate"><span class="pre">trainer.fit()</span></code> 中执行。</p></li>
-</ul>
-<p>通过复用 Ray（分布式计算框架）模型 Worker、资源池及奖励函数，verl 可轻松扩展到其他 RL（强化学习） 算法。更多信息参见 <a class="reference internal" href="../advance/dpo_extension.html"><span class="doc">extension</span></a>。</p>
-<p><code class="docutils literal notranslate"><span class="pre">RayPPOTrainer</span></code> 的细节见 <a class="reference internal" href="../workers/ray_trainer.html"><span class="doc">Ray Trainer</span></a>。</p>
-</section>
+<p>有关调度和配置，请参阅 <a class="reference internal" href="../advance/v1_async_trainer.html"><span class="doc">V1 异步训练器</span></a>，有关训练器 API（应用编程接口） 请参阅 <a class="reference internal" href="../api/trainer.html"><span class="doc">Trainer（训练器）接口</span></a>。</p>
 </section>
 
 

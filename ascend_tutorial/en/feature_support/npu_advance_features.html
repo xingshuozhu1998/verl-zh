@@ -1,0 +1,893 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ascend NPU（神经网络处理器）高级特性指南 &mdash; verl  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=27552b18" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../_static/js/runllm-widget.js?v=53011e60"></script>
+      <script src="../../../_static/js/resizable-sidebar.js?v=5610fd81"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <script src="../../../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="NPU Model and Algorithm Support" href="../model_support/model_and_algorithm_support.html" />
+    <link rel="prev" title="Ascend Backend Feature Guide" href="ascend_backend_features.html" /> 
+<script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/ascend_tutorial/en/feature_support/npu_advance_features.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../../../chinese-font.css"><script defer src="../../../offline.js"></script></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            verl
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">快速开始</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../start/install.html">安装</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../start/quickstart.html">快速入门：在 GSM8K（小学数学题数据集）上进行 PPO（近端策略优化）训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../start/multinode.html">多节点训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../start/ray_debug_tutorial.html">Ray（分布式计算框架）调试教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../start/more_resources.html">更多资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../start/agentic_rl.html">Agentic RL（智能体强化学习）训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">编程指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../extend_guide.html">如何扩展 verl（大模型强化学习训练框架）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../hybrid_flow.html">HybridFlow（混合流）编程指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../single_controller.html">The Design of <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">数据准备</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../preparation/prepare_data.html">准备后训练数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../preparation/reward_function.html">为数据集实现奖励函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">配置</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/config.html">配置说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/gsm8k_example.html">GSM8K 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/multi_modal_example.html">多模态示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/skypilot_examples.html">SkyPilot（集群任务管理工具）示例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">算法</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/ppo.html">Proximal Policy Optimization（近端策略优化，PPO（近端策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/grpo.html">Group Relative Policy Optimization（组相对策略优化，GRPO（组相对策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/dapo.html">实践方案：Decoupled Clip and Dynamic Sampling Policy Optimization（解耦裁剪与动态采样策略优化，DAPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/spin.html">实践方案：Self-Play Fine-Tuning（自博弈微调，SPIN）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/sppo.html">实践方案：Self-Play Preference Optimization（自博弈偏好优化，SPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/entropy.html">实践方案：熵机制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/opo.html">On-Policy RL（强化学习） with Optimal Reward Baseline（使用最优奖励基线的同策略强化学习，OPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/baseline.html">算法基线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/gpg.html">GPG：Group Policy Gradient（组策略梯度）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/rollout_corr.html">Rollout Correction（策略采样分布修正）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/rollout_corr_math.html">Mathematical Formulations of Rollout Correction Methods in <code class="docutils literal notranslate"><span class="pre">verl</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/otb.html">Optimal Token Baseline（最优词元基线，OTB）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/dppo.html">Divergence Proximal Policy Optimization（散度近端策略优化，DPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/opd.html">On-Policy Distillation（同策略蒸馏，OPD）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../algo/dro.html">Direct Reward Optimization（直接奖励优化）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../workers/model_engine.html">Model Engine（模型引擎）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../workers/torchtitan_workers.html">TorchTitan（PyTorch（深度学习框架） 原生大模型训练框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../workers/sglang_worker.html">SGLang（大模型推理与服务框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../workers/trtllm_worker.html">TensorRT-LLM（大模型推理优化框架） 后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">性能调优指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../perf/dpsk.html">训练 DeepSeek 671b</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/dynamic_context_parallel.html">Dynamic Context Parallelism（动态上下文并行）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../perf/best_practices.html">Verl LLM（大语言模型）最佳实践（DAPO（解耦裁剪与动态采样策略优化）+ Qwen3-235B（通义千问模型））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../perf/perf_tuning.html">性能调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../perf/rollout_kv_offload.html">通过 Mooncake-Store 卸载 Rollout KV Cache</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../README_vllm0.8.html">升级到 vLLM（大模型推理引擎）&gt;= 0.8</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../perf/device_tuning.html">RL（强化学习）所需硬件资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../perf/verl_profiler_system.html">verl（大模型强化学习训练框架） Profiler System（性能剖析系统）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../perf/nsight_profiling.html">verl（大模型强化学习训练框架） 中的 NVIDIA（英伟达） Nsight Systems（系统性能剖析工具）profiling（性能剖析）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../perf/torch_profiling.html">verl（大模型强化学习训练框架） 中的 PyTorch（深度学习框架） Profiling（性能剖析）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">添加新模型</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/one_step_off.html">一步训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/fully_async.html">完全异步训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/dynamic_schedule.html">动态资源调度</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">低精度</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../low_precision/mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../low_precision/mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../low_precision/mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../low_precision/nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../low_precision/qat.html">低精度采样与量化感知训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/checkpoint.html">使用 Checkpoint（检查点）支持容错训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/rope.html">RoPE Scaling（旋转位置编码缩放）覆盖配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/attention_implementation.html">覆盖注意力实现</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/ppo_lora.html">支持 LoRA（低秩适配）的 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../sglang_multiturn/multiturn.html">多轮 Rollout（轨迹采样）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/placement.html">Ray（分布式计算框架）API（应用编程接口）设计教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/dpo_extension.html">扩展到其他 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/skip_manager.html">SkipManager：缓存和重放展开</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/grafana_prometheus.html">使用 Prometheus（指标采集系统）和 Grafana（监控可视化平台）监控 Rollout（策略采样生成）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/mtp.html">在 SFT（监督微调）/RL（强化学习）训练与推理中使用 MTP（多 token 预测）的指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/determinism.html">用于可复现 RL（强化学习）训练的完全确定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advance/fsdp_turbo_backend.html">FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">硬件支持</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../hardware/multi_chip_support.html">多芯片支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../zh/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../README.html">Ascend 教程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../get_start/dockerfile_build_guidance.html">Ascend 图像指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../get_start/install_guidance.html">Ascend 安装指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../get_start/quick_start.html">Ascend 快速入门指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../get_start/install_guidance_950.html">Ascend 安装指南（适用于 Ascend 950PR&amp;950DT 产品）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ascend_backend_features.html">Ascend后端功能指南：</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Ascend NPU（神经网络处理器）高级特性指南</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#table-of-contents">目录</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#inference-backend-advanced-features">1. 推理后端高级特性</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#training-backend-advanced-features">2. 后端高级功能培训</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#performance-optimization-features">3. 性能优化特性</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mixture-of-experts-moe-features">4. 专家混合（MoE）特性</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#limitations-and-precautions">限制与注意事项</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#appendix-parameter-quick-reference">附录：参数快速参考</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../model_support/model_and_algorithm_support.html">NPU（神经网络处理器） 模型与算法支持</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_support/examples/ascend_retool_best_practice.html">Ascend ReTool 最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_support/examples/ascend_sglang_best_practices.html">Ascend SGLang（大模型推理与服务框架） 最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_support/examples/ascend_vllm_best_practices.html">Ascend vLLM（大模型推理引擎） 最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_support/examples/dapo_multi_model_optimization_practice.html">DAPO 模型优化实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_support/examples/gspo_optimization_practice.html">NPU（神经网络处理器） Qwen3-32B GSPO 优化实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_support/examples/multi-machine_task_startup_practice.html">多节点任务启动指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_support/examples/qwen3_5_megatron_npu.html">Qwen3.5 Megatron NPU（神经网络处理器） 使用指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dev_guide/model_dev/evaluation.html">模型评估</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dev_guide/model_dev/parameter_and_metrics.html">训练配置参数和指标</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dev_guide/model_dev/transfer_to_npu_guide.html">迁移模型至 NPU（神经网络处理器） 指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dev_guide/precision_analysis/precision_alignment.html">精度对齐指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dev_guide/precision_analysis/precision_debugger.html">verl（大模型强化学习训练框架） 中的 Precision Debugger（精度调试器，msprobe）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dev_guide/performance/ascend_performance_analysis_guide.html">昇腾性能分析指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dev_guide/performance/perf_tuning_on_ascend.html">昇腾性能调优指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dev_guide/performance/ascend_profiling.html">性能分析收集指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../faq/faq.html">NPU（神经网络处理器） 常见问题解答</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../contribution_guide/ascend_ci_guide.html">NPU（神经网络处理器）-CI 贡献指南</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/data.html">数据接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/single_controller.html">Single Controller（单控制器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/trainer.html">Trainer（训练器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/utils.html">工具函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">博客</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../blog/v0.7.html">verl（大模型强化学习训练框架） 0.7 发布博客</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">常见问题</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../faq/faq.html">常见问题</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">贡献</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing/editing-agent-instructions.html">编辑 Agent Instructions（智能体指令）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发笔记</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../sglang_multiturn/sandbox_fusion.html">Sandbox Fusion（代码沙箱服务）工具集成</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动端导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">verl</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+      <li class="breadcrumb-item active">Ascend NPU（神经网络处理器）高级特性指南</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/ascend_tutorial/en/feature_support/npu_advance_features.md.txt" rel="nofollow"> 查看原文源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="npu-advanced-feature-guide">
+<h1>Ascend NPU（神经网络处理器）高级特性指南<a class="headerlink" href="#npu-advanced-feature-guide" title="Link to this heading"></a></h1>
+<blockquote>
+<div><p>本文件介绍了verl（大模型强化学习训练框架）生态系统中Ascend NPU的高级特性和优化能力，供开发者参考。</p>
+</div></blockquote>
+<p>最后更新于 2026 年 11 月 17 日。</p>
+<p>包含点键的配置片段是Hydra覆盖，应附加到训练命令中，而不是shell赋值。 <code class="docutils literal notranslate"><span class="pre">+</span></code> 添加了一个新键，而 <code class="docutils literal notranslate"><span class="pre">++</span></code> 则添加或覆盖一个键。 <code class="docutils literal notranslate"><span class="pre">override_transformer_config</span></code> 传递给所选的Megatron/MindSpeed后端；这些字段不必声明在verl的配置数据类或MindSpeed的CLI参数中。后端默认值和由示例YAML文件显式设置的值不同；例如，设置 <code class="docutils literal notranslate"><span class="pre">use_fused_rotary_pos_emb=True</span></code> 或 <code class="docutils literal notranslate"><span class="pre">use_fused_swiglu=True</span></code> 并不会改变它们的 <code class="docutils literal notranslate"><span class="pre">store_true</span></code> CLI默认值（<code class="docutils literal notranslate"><span class="pre">False</span></code>）。请检查安装的后端版本以获取模型特定的覆盖。</p>
+<hr class="docutils" />
+<section id="table-of-contents">
+<h2>目录<a class="headerlink" href="#table-of-contents" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="#npu-advanced-feature-guide">Ascend NPU（神经网络处理器）高级特性指南</a></p>
+<ul>
+<li><p><a class="reference internal" href="#table-of-contents">目录</a></p></li>
+<li><p><a class="reference internal" href="#inference-backend-advanced-features">1. 推理后端高级特性</a></p>
+<ul>
+<li><p><a class="reference internal" href="#vllm-inference-backend">1.1 vLLM 推理后端</a></p></li>
+<li><p><a class="reference internal" href="#sglang-inference-backend">1.2 SGLang 推理后端</a></p>
+<ul>
+<li><p><a class="reference internal" href="#advanced-parameter-configuration">高级参数配置</a></p></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#training-backend-advanced-features">2. 后端高级功能培训</a></p>
+<ul>
+<li><p><a class="reference internal" href="#fsdp-training-backend">2.1 FSDP（完全分片数据并行） 训练后端</a></p></li>
+<li><p><a class="reference internal" href="#megatron-training-backend">2.2 Megatron 训练后端</a></p>
+<ul>
+<li><p><a class="reference internal" href="#mindspeed-monkey-patch-framework-principle">MindSpeed 猴子补丁框架原理</a></p></li>
+<li><p><a class="reference internal" href="#megatron-advanced-parameter-configuration">megatron 高级参数配置</a></p>
+<ul>
+<li><p><a class="reference internal" href="#memory-and-computation-optimization">内存与计算优化</a></p></li>
+<li><p><a class="reference internal" href="#fused-operator-acceleration">融合算子加速</a></p></li>
+<li><p><a class="reference internal" href="#pipeline-parallelism-optimization">流水线并行优化</a></p></li>
+<li><p><a class="reference internal" href="#weight-management">权重管理</a></p></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#performance-optimization-features">3. 性能优化特性</a></p>
+<ul>
+<li><p><a class="reference internal" href="#memory-optimization">3.1 内存优化</a></p></li>
+<li><p><a class="reference internal" href="#computation-acceleration">3.2 计算加速</a></p></li>
+<li><p><a class="reference internal" href="#parallelism-strategies">3.3 并行策略</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#mixture-of-experts-moe-features">4. 专家混合（MoE）特性</a></p>
+<ul>
+<li><p><a class="reference internal" href="#vllm-sglang-inference-moe-support">vLLM/SGLang 推理 MoE 支持</a></p></li>
+<li><p><a class="reference internal" href="#megatron-training-moe-support">Megatron 训练 MoE 支持</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#limitations-and-precautions">限制与注意事项</a></p></li>
+<li><p><a class="reference internal" href="#appendix-parameter-quick-reference">附录：参数快速参考</a></p>
+<ul>
+<li><p><a class="reference internal" href="#inference-backend-parameter-quick-reference">推理后端参数快速参考</a></p></li>
+<li><p><a class="reference internal" href="#training-backend-parameter-quick-reference">训练后端参数快速参考</a></p></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="inference-backend-advanced-features">
+<span id="1-inference-backend-advanced-features"></span><h2>1. 推理后端高级特性<a class="headerlink" href="#inference-backend-advanced-features" title="Link to this heading"></a></h2>
+<p>verl当前支持两种主流推理后端：vLLM（大模型推理引擎）和SGLang（大模型推理与服务框架），两者均可在Ascend NPU上运行。以下列出了每个后端所支持的高级参数。</p>
+<section id="vllm-inference-backend">
+<span id="11-vllm-inference-backend"></span><h3>1.1 vLLM 推理后端<a class="headerlink" href="#vllm-inference-backend" title="Link to this heading"></a></h3>
+<p>Ascend通过 <strong>vllm-ascend插件</strong> 支持vLLM推理后端。该插件遵循 <a class="reference external" href="https://github.com/vllm-project/vllm/issues/11162">RFC</a>，提供了一个可插拔的接口，将Ascend NPU与vLLM解耦。</p>
+</section>
+<hr class="docutils" />
+<section id="sglang-inference-backend">
+<span id="12-sglang-inference-backend"></span><h3>1.2 SGLang 推理后端<a class="headerlink" href="#sglang-inference-backend" title="Link to this heading"></a></h3>
+<p>Ascend通过向SGLang社区持续贡献和维护相关功能来支持此特性，涉及以下核心组件：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>组件</p></th>
+<th class="head text-left"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><a class="reference external" href="https://github.com/sgl-project/sgl-kernel-npu/blob/main/python/sgl_kernel_npu/README.md">sgl_kernel_npu</a></p></td>
+<td class="text-left"><p>Ascend NPU优化推理内核集合，含注意力机制、归一化、激活函数、LoRA（低秩适配）适配器等</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><a class="reference external" href="https://github.com/sgl-project/sgl-kernel-npu/blob/main/python/deep_ep/README.md">deepep</a></p></td>
+<td class="text-left"><p>DeepEP的Ascend实现，为MoE（混合专家模型）模型提供高度优化的专家并行 (EP（专家并行）) 通信内核</p></td>
+</tr>
+</tbody>
+</table>
+<section id="advanced-parameter-configuration">
+<h4>高级参数配置 <a class="headerlink" href="#advanced-parameter-configuration" title="Link to this heading"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>SGLang 参数</p></th>
+<th class="head text-left"><p>verl 对应的通用参数</p></th>
+<th class="head text-left"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">attention_backend</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.engine_kwargs.sglang.attention_backend</span></code></p></td>
+<td class="text-left"><p><strong> 注意：注意力后端选择 </strong> — 在NPU上应设置为 <code class="docutils literal notranslate"><span class="pre">ascend</span></code> 以调用Ascend优化内核</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">quantization</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.engine_kwargs.sglang.quantization</span></code></p></td>
+<td class="text-left"><p><strong>量化支持</strong> — 支持模型量化加载与推理</p></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<div><p>有关更多 SGLang NPU 特性参数，请参阅 <a class="reference external" href="https://docs.sglang.io/docs/hardware-platforms/ascend-npus/reference/support_features">sglang community NPU feature support documentation</a></p>
+</div></blockquote>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="training-backend-advanced-features">
+<span id="2-training-backend-advanced-features"></span><h2>2. 后端高级功能培训<a class="headerlink" href="#training-backend-advanced-features" title="Link to this heading"></a></h2>
+<section id="fsdp-training-backend">
+<span id="21-fsdp-training-backend"></span><h3>2.1 FSDP（完全分片数据并行） 训练后端<a class="headerlink" href="#fsdp-training-backend" title="Link to this heading"></a></h3>
+<p>Ascend 通过 <code class="docutils literal notranslate"><span class="pre">torch_npu</span></code> 提供了与 FSDP 相关的支持能力。</p>
+</section>
+<section id="megatron-training-backend">
+<span id="22-megatron-training-backend"></span><h3>2.2 Megatron 训练后端<a class="headerlink" href="#megatron-training-backend" title="Link to this heading"></a></h3>
+<p>Megatron 是 NVIDIA（英伟达） 推出的模型并行训练框架。在 NPU 上运行需要额外安装 <strong>MindSpeed</strong> 以提供底层支持。MindSpeed 使用 <strong>Monkey Patch</strong> 技术透明地替换关键 Megatron 组件，实现 NPU 调适。</p>
+<section id="mindspeed-monkey-patch-framework-principle">
+<h4>MindSpeed 猴子补丁框架原理<a class="headerlink" href="#mindspeed-monkey-patch-framework-principle" title="Link to this heading"></a></h4>
+<p><strong>触发入口：</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mindspeed.megatron_adaptor</span><span class="w"> </span><span class="kn">import</span> <span class="n">repatch</span>
+</pre></div>
+</div>
+<p><strong>调用链:</strong></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>repatch
+├── Execute megatron_adaptor.py module import
+├── Import features_manager module
+├── Execute mindspeed/features_manager/__init__.py
+├── @AutoExecuteFunction decorator triggers
+├── patch_features() auto-executes
+└── Perform apply_features_pre_patches and apply_features_patches operations
+</pre></div>
+</div>
+<p><strong>核心组件：</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>组件</p></th>
+<th class="head text-left"><p>职责</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Patch</span></code>类</p></td>
+<td class="text-left"><p>实现函数/类的动态替换，支持多层装饰器堆叠</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">parse_path()</span></code></p></td>
+<td class="text-left"><p>动态模块导入和创建</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">MindSpeedPatchesManager</span></code></p></td>
+<td class="text-left"><p>全局单例管理所有patch注册</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">MindSpeedFeature</span></code></p></td>
+<td class="text-left"><p>Feature基类，各特性通过继承集成patch系统</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="megatron-advanced-parameter-configuration">
+<h4>megatron 高级参数配置<a class="headerlink" href="#megatron-advanced-parameter-configuration" title="Link to this heading"></a></h4>
+<section id="memory-and-computation-optimization">
+<h5>内存与计算优化<a class="headerlink" href="#memory-and-computation-optimization" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>verl 参数</p></th>
+<th class="head text-left"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.override_transformer_config.deallocate_pipeline_outputs</span></code></p></td>
+<td class="text-left"><p><strong>Pipeline输出释放</strong> — 在张量发送到下一个PP（流水线并行）阶段后释放输出数据，减少峰值内存，默认<code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.override_transformer_config.recompute_granularity</span></code></p></td>
+<td class="text-left"><p><strong>Recomputation granularity control</strong> — Options: <code class="docutils literal notranslate"><span class="pre">full</span></code> / <code class="docutils literal notranslate"><span class="pre">selective</span></code>(未设置，即为<code class="docutils literal notranslate"><span class="pre">None</span></code>，禁用重计算)。<code class="docutils literal notranslate"><span class="pre">full</span></code>会重新计算整个Transformer层，<code class="docutils literal notranslate"><span class="pre">selective</span></code>仅重新计算核心注意力部分，默认<code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.override_transformer_config.recompute_method</span></code></p></td>
+<td class="text-left"><p><strong>重新计算方法</strong> — 需要 <code class="docutils literal notranslate"><span class="pre">recompute_granularity=full</span></code>, 选项: <code class="docutils literal notranslate"><span class="pre">uniform</span></code> / <code class="docutils literal notranslate"><span class="pre">block</span></code>, 默认值为<code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.override_transformer_config.recompute_num_layers</span></code></p></td>
+<td class="text-left"><p><strong>&lt;strong&gt;recompute_granularity=full&lt;/strong&gt;</strong>，需要设置&lt;em&gt;recompute_granularity&lt;/em&gt;参数。<code class="docutils literal notranslate"><span class="pre">recompute_granularity=full</span></code>，数值越大意味着内存占用越小但计算成本越高，必须能整除当前模型层数</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="fused-operator-acceleration">
+<h5>融合算子加速<a class="headerlink" href="#fused-operator-acceleration" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>verl 参数</p></th>
+<th class="head text-left"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.override_transformer_config.use_flash_attn</span></code></p></td>
+<td class="text-left"><p><strong>Flash Attention</strong> — 是否使用 Flash Attention 加速注意力计算，默认<code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.override_transformer_config.use_fused_rotary_pos_emb</span></code></p></td>
+<td class="text-left"><p><strong>融合旋转位置嵌入</strong> — 使用融合操作来加速RoPE计算，默认值为<code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.override_transformer_config.use_fused_swiglu</span></code></p></td>
+<td class="text-left"><p><strong>融合SwiGLU</strong> — 使用融合操作来加速SwiGLU激活函数， 默认值为 <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.override_transformer_config.persist_layer_norm</span></code></p></td>
+<td class="text-left"><p><strong>持久化LayerNorm</strong> — 采用持久化策略优化LayerNorm，默认值为 <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="pipeline-parallelism-optimization">
+<h5>流水线并行优化<a class="headerlink" href="#pipeline-parallelism-optimization" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>verl 参数</p></th>
+<th class="head text-left"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.override_transformer_config.account_for_loss_in_pipeline_split</span></code></p></td>
+<td class="text-left"><p><strong>损失层管道分区</strong> — 在分区时将损失层视为标准Transformer层， 默认值为 <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.override_transformer_config.account_for_embedding_in_pipeline_split</span></code></p></td>
+<td class="text-left"><p><strong>嵌入层管道分区</strong> — 在分区时将输入嵌入层视为标准Transformer层，默认值为 <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.override_transformer_config.num_layers_in_first_pipeline_stage</span></code></p></td>
+<td class="text-left"><p><strong>第一阶段层数</strong> — 指定第一个管道阶段的层数，默认值为 <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.override_transformer_config.num_layers_in_last_pipeline_stage</span></code></p></td>
+<td class="text-left"><p><strong>最后一阶段层数</strong> — 指定最后一个管道阶段的层数，默认值为 <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="weight-management">
+<h5>权重管理<a class="headerlink" href="#weight-management" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>verl 参数</p></th>
+<th class="head text-left"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.use_mbridge</span></code></p></td>
+<td class="text-left"><p><strong>Megatron-Bridge权重转换</strong> — 当前需要保持不变 <code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.use_dist_checkpointing</span></code></p></td>
+<td class="text-left"><p><strong>分布式检查点</strong> — 使用分布式格式保存/加载权重，默认值为 <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.dist_checkpointing_path</span></code></p></td>
+<td class="text-left"><p><strong>分布式权重路径</strong> — 分布式检查点加载路径，默认值为 <code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="performance-optimization-features">
+<span id="3-performance-optimization-features"></span><h2>3. 性能优化特性<a class="headerlink" href="#performance-optimization-features" title="Link to this heading"></a></h2>
+<section id="memory-optimization">
+<span id="31-memory-optimization"></span><h3>3.1 内存优化<a class="headerlink" href="#memory-optimization" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>功能</p></th>
+<th class="head text-left"><p>推理/训练</p></th>
+<th class="head text-left"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>KV缓存动态释放 (<code class="docutils literal notranslate"><span class="pre">free_cache_engine</span></code>)</p></td>
+<td class="text-left"><p>推理 (vLLM)</p></td>
+<td class="text-left"><p>生成阶段后自动卸载KV缓存，默认启用</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>内存节省模式 (<code class="docutils literal notranslate"><span class="pre">enable_memory_saver</span></code>)</p></td>
+<td class="text-left"><p>推理 (SGLang)</p></td>
+<td class="text-left"><p>支持动态内存释放/恢复，默认情况下<code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>参数 CPU（中央处理器） 卸载 (<code class="docutils literal notranslate"><span class="pre">param_offload</span></code>)</p></td>
+<td class="text-left"><p>训练 (FSDP/Megatron)</p></td>
+<td class="text-left"><p>将模型权重卸载到 CPU</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>优化器 CPU 卸载 (<code class="docutils literal notranslate"><span class="pre">optimizer_offload</span></code>)</p></td>
+<td class="text-left"><p>训练 (FSDP/Megatron)</p></td>
+<td class="text-left"><p>将优化器状态卸载到 CPU</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>分块熵计算 (<code class="docutils literal notranslate"><span class="pre">entropy_from_logits_with_chunking</span></code>)</p></td>
+<td class="text-left"><p>训练 (FSDP)</p></td>
+<td class="text-left"><p>分块计算熵以减少峰值内存使用</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>熵计算分块大小 (<code class="docutils literal notranslate"><span class="pre">entropy_from_logits_chunk_size</span></code>)</p></td>
+<td class="text-left"><p>训练 (FSDP)</p></td>
+<td class="text-left"><p>熵计算分块大小</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>熵计算重算 (<code class="docutils literal notranslate"><span class="pre">entropy_checkpointing</span></code>)</p></td>
+<td class="text-left"><p>训练 (FSDP)</p></td>
+<td class="text-left"><p>启用熵计算的重算功能</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>管道输出释放 (<code class="docutils literal notranslate"><span class="pre">deallocate_pipeline_outputs</span></code>)</p></td>
+<td class="text-left"><p>训练 (Megatron)</p></td>
+<td class="text-left"><p>在 PP 场景中释放传输张量</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>激活重算 (<code class="docutils literal notranslate"><span class="pre">recompute_granularity</span></code>)</p></td>
+<td class="text-left"><p>训练 (Megatron)</p></td>
+<td class="text-left"><p>支持两级粒度控制：全部/选择性（未设置，即 <code class="docutils literal notranslate"><span class="pre">None</span></code>，禁用重算）</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="computation-acceleration">
+<span id="32-computation-acceleration"></span><h3>3.2 计算加速 <a class="headerlink" href="#computation-acceleration" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>功能</p></th>
+<th class="head text-left"><p>推理/训练</p></th>
+<th class="head text-left"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>分块预填充 (<code class="docutils literal notranslate"><span class="pre">enable_chunked_prefill</span></code>)</p></td>
+<td class="text-left"><p>推理 (vLLM)</p></td>
+<td class="text-left"><p>将大预填充拆分为多个块并在解码时进行批处理</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>前缀缓存 (<code class="docutils literal notranslate"><span class="pre">enable_prefix_caching</span></code>)</p></td>
+<td class="text-left"><p>推理 (vLLM)</p></td>
+<td class="text-left"><p>自动缓存共享前缀，减少冗余计算</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Flash Attention（高效注意力计算）</p></td>
+<td class="text-left"><p>训练 (Megatron)</p></td>
+<td class="text-left"><p>使用 Flash Attention 加速注意力计算，默认启用</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>融合旋转位置嵌入（<code class="docutils literal notranslate"><span class="pre">use_fused_rotary_pos_emb</span></code>）</p></td>
+<td class="text-left"><p>训练 (Megatron)</p></td>
+<td class="text-left"><p>融合操作以加速RoPE</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>融合SwiGLU（<code class="docutils literal notranslate"><span class="pre">use_fused_swiglu</span></code>）</p></td>
+<td class="text-left"><p>训练 (Megatron)</p></td>
+<td class="text-left"><p>融合操作以加速SwiGLU激活函数</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>持久化LayerNorm（<code class="docutils literal notranslate"><span class="pre">persist_layer_norm</span></code>）</p></td>
+<td class="text-left"><p>训练 (Megatron)</p></td>
+<td class="text-left"><p>优化LayerNorm执行策略</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Group GEMM（分组通用矩阵乘法）（<code class="docutils literal notranslate"><span class="pre">moe_grouped_gemm</span></code>）</p></td>
+<td class="text-left"><p>训练 (Megatron)</p></td>
+<td class="text-left"><p>MoE场景下的Group GEMM优化</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parallelism-strategies">
+<span id="33-parallelism-strategies"></span><h3>3.3 并行策略<a class="headerlink" href="#parallelism-strategies" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>并行类型</p></th>
+<th class="head text-left"><p>vLLM</p></th>
+<th class="head text-left"><p>SGLang</p></th>
+<th class="head text-left"><p>FSDP</p></th>
+<th class="head text-left"><p>Megatron</p></th>
+<th class="head text-left"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>数据并行（DP（数据并行））</p></td>
+<td class="text-left"><p>✅</p></td>
+<td class="text-left"><p>✅</p></td>
+<td class="text-left"><p>✅</p></td>
+<td class="text-left"><p>✅</p></td>
+<td class="text-left"><p>数据维度并行</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>张量并行（TP（张量并行））</p></td>
+<td class="text-left"><p>✅</p></td>
+<td class="text-left"><p>✅</p></td>
+<td class="text-left"><p>—</p></td>
+<td class="text-left"><p>✅</p></td>
+<td class="text-left"><p>层内张量切片</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>流水线并行（PP）</p></td>
+<td class="text-left"><p>—</p></td>
+<td class="text-left"><p>—</p></td>
+<td class="text-left"><p>—</p></td>
+<td class="text-left"><p>✅</p></td>
+<td class="text-left"><p>层间流水线切片</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>专家并行（EP）</p></td>
+<td class="text-left"><p>✅</p></td>
+<td class="text-left"><p>✅</p></td>
+<td class="text-left"><p>—</p></td>
+<td class="text-left"><p>✅</p></td>
+<td class="text-left"><p>MoE专家维度并行</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>序列并行（SP（序列并行）/Ulysses）</p></td>
+<td class="text-left"><p>✅</p></td>
+<td class="text-left"><p>✅</p></td>
+<td class="text-left"><p>✅</p></td>
+<td class="text-left"><p>✅</p></td>
+<td class="text-left"><p>序列维度切片，支持长序列</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>上下文并行（CP（上下文并行））</p></td>
+<td class="text-left"><p>✅</p></td>
+<td class="text-left"><p>—</p></td>
+<td class="text-left"><p>—</p></td>
+<td class="text-left"><p>✅</p></td>
+<td class="text-left"><p>上下文并行处理</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<hr class="docutils" />
+<section id="mixture-of-experts-moe-features">
+<span id="4-mixture-of-experts-moe-features"></span><h2>4. 专家混合（MoE）特性<a class="headerlink" href="#mixture-of-experts-moe-features" title="Link to this heading"></a></h2>
+<section id="vllm-sglang-inference-moe-support">
+<span id="vllmsglang-inference-moe-support"></span><h3>vLLM/SGLang 推理 MoE 支持<a class="headerlink" href="#vllm-sglang-inference-moe-support" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>专家并行性 (EP)</strong> — 通过 <code class="docutils literal notranslate"><span class="pre">ep_size</span></code> 参数配置，将不同的专家分配到不同的 NPU 设备上</p></li>
+<li><p>SGLang 提供了高度优化的 EP 通信内核 <a class="reference external" href="https://github.com/sgl-project/sgl-kernel-npu/blob/main/python/deep_ep/README.md">deepep</a></p></li>
+</ul>
+</section>
+<section id="megatron-training-moe-support">
+<h3>Megatron 训练 MoE 支持<a class="headerlink" href="#megatron-training-moe-support" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>verl 参数</p></th>
+<th class="head text-left"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.expert_model_parallel_size</span></code></p></td>
+<td class="text-left"><p>专家并行性 (EP) 规模，默认值为 <code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.expert_tensor_parallel_size</span></code></p></td>
+<td class="text-left"><p>扩展的 TP-EP 规模，默认值为 <code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.override_transformer_config.moe_grouped_gemm</span></code></p></td>
+<td class="text-left"><p><strong>组 GEMM</strong> — 使用组 GEMM 优化 MoE 场景中的专家计算， 默认值为 <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.actor.megatron.override_transformer_config.moe_router_dtype</span></code></p></td>
+<td class="text-left"><p><strong>路由数据类型</strong> — 路由和专家输出加权平均的数据类型，选项： <code class="docutils literal notranslate"><span class="pre">fp32</span></code>/<code class="docutils literal notranslate"><span class="pre">fp64</span></code>，默认值为 <code class="docutils literal notranslate"><span class="pre">None</span></code>（当需要时显式设置为 <code class="docutils literal notranslate"><span class="pre">fp32</span></code>），在多专家场景中提高稳定性</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<hr class="docutils" />
+<section id="limitations-and-precautions">
+<span id="5-limitations-and-precautions"></span><h2><a class="headerlink" href="#limitations-and-precautions" title="Link to this heading"></a>限制与注意事项</h2>
+<ol class="arabic simple">
+<li><p><strong>FSDP1与FSDP2（第二代完全分片数据并行）的区别</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">use_orig_params</span></code>仅适用于 FSDP1； <code class="docutils literal notranslate"><span class="pre">forward_prefetch</span></code>同时适用于 FSDP1 和 FSDP2（通过 <code class="docutils literal notranslate"><span class="pre">set_modules_to_forward_prefetch</span></code> 实现，需要 PyTorch（深度学习框架） &gt;= 2.5）</p></li>
+<li><p>FSDP2 是默认推荐版本。有关 API（应用编程接口） 支持级别，请参阅 <a class="reference external" href="https://github.com/Ascend/pytorch/blob/v2.7.1-26.1.0/docs/en/native_apis/pytorch_2-7-1/torch-distributed-fsdp.md">Ascend PyTorch version notes</a></p></li>
+</ul>
+</li>
+<li><p><strong>重新计算参数依赖关系</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">recompute_method</span></code>需要 <code class="docutils literal notranslate"><span class="pre">recompute_granularity='full'</span></code>生效</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">recompute_num_layers</span></code>需要 <code class="docutils literal notranslate"><span class="pre">recompute_granularity='full'</span></code>生效</p></li>
+<li><p>当 <code class="docutils literal notranslate"><span class="pre">recompute_method='uniform'</span></code> 时， <code class="docutils literal notranslate"><span class="pre">recompute_num_layers</span></code> 表示每个重计算单元的 Transformer 层数，并且必须能整除当前进程中的模型层数</p></li>
+</ul>
+</li>
+<li><p><strong>SGLang NPU特定配置</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">attention_backend</span></code>必须设置为 <code class="docutils literal notranslate"><span class="pre">ascend</span></code>以调用 Ascend 优化内核</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">enable_memory_saver</span></code>在 verl 中默认启用，无需额外配置</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="appendix-parameter-quick-reference">
+<h2>附录：参数快速参考<a class="headerlink" href="#appendix-parameter-quick-reference" title="Link to this heading"></a></h2>
+<section id="inference-backend-parameter-quick-reference">
+<h3>推理后端参数快速参考<a class="headerlink" href="#inference-backend-parameter-quick-reference" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>参数类别</p></th>
+<th class="head text-left"><p>vLLM 参数</p></th>
+<th class="head text-left"><p>SGLang 参数</p></th>
+<th class="head text-left"><p>verl 常用参数</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>模型路径</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">model_path</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">model_path</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.path</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>内存控制</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">gpu_memory_utilization</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">mem_fraction_static</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.gpu_memory_utilization</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>图形模式</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">enforce_eager</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">disable_cuda_graph</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.enforce_eager</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>量化</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">quantization</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">quantization</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.engine_kwargs.{vllm,sglang}.quantization</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>最大序列长度</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">max_model_len</span></code></p></td>
+<td class="text-left"><p>—</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.max_model_len</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>最大并发数</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">max_num_seqs</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">max_running_requests</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.max_num_seqs</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>分词器</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">skip_tokenizer_init</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">skip_tokenizer_init</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.skip_tokenizer_init</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>远程代码</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">trust_remote_code</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">trust_remote_code</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.model.trust_remote_code</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>TP 并行度</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">tp_size</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">tp_size</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.tensor_model_parallel_size</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>DP 并行度</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">dp_size</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">dp_size</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.data_parallel_size</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>EP 并行度</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ep_size</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ep_size</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout.expert_parallel_size</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="training-backend-parameter-quick-reference">
+<h3>训练后端参数快速参考<a class="headerlink" href="#training-backend-parameter-quick-reference" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>参数类别</p></th>
+<th class="head text-left"><p>FSDP 参数</p></th>
+<th class="head text-left"><p>Megatron 参数</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>参数卸载</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">fsdp_config.param_offload</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">megatron.param_offload</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>优化器卸载</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">fsdp_config.optimizer_offload</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">megatron.optimizer_offload</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>序列并行度</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ulysses_sequence_parallel_size</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">context_parallel_size</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Flash Attention（高效注意力计算）</p></td>
+<td class="text-left"><p>—</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">override_transformer_config.use_flash_attn</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>重计算粒度</p></td>
+<td class="text-left"><p>—</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">override_transformer_config.recompute_granularity</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>分布式检查点</p></td>
+<td class="text-left"><p>—</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">use_dist_checkpointing</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ascend_backend_features.html" class="btn btn-neutral float-left" title="Ascend Backend Feature Guide" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../model_support/model_and_algorithm_support.html" class="btn btn-neutral float-right" title="NPU Model and Algorithm Support" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024 ByteDance Seed Foundation MLSys Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

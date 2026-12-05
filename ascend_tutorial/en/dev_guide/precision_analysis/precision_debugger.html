@@ -24,8 +24,8 @@
     <script src="../../../../_static/js/versions.js"></script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="Data interface" href="../../../../api/data.html" />
-    <link rel="prev" title="Profiling Data Collection Guide" href="../performance/ascend_profiling.html" /> 
+    <link rel="next" title="Ascend Performance Analysis Guide" href="../performance/ascend_performance_analysis_guide.html" />
+    <link rel="prev" title="Precision Alignment Guide" href="precision_alignment.html" /> 
 <script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/ascend_tutorial/en/dev_guide/precision_analysis/precision_debugger.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../../../../chinese-font.css"><script defer src="../../../../offline.js"></script></head>
 
 <body class="wy-body-for-nav"> 
@@ -77,7 +77,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../examples/gsm8k_example.html">GSM8K 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../examples/multi_modal_example.html">多模态示例架构</a></li>
@@ -103,7 +103,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../workers/model_engine.html">Model Engine（模型引擎）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
@@ -129,21 +129,27 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/one_step_off.html">一步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/fully_async.html">完全异步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/dynamic_schedule.html">动态资源调度</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">低精度</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/qat.html">低精度采样与量化感知训练</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
 <ul>
@@ -157,7 +163,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/skip_manager.html">SkipManager：缓存和重放展开</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
@@ -173,7 +180,25 @@
 <li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../../../zh/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="../performance/ascend_profiling.html">Profiling（性能分析）数据采集指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../README.html">Ascend 教程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_start/dockerfile_build_guidance.html">Ascend 图像指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_start/install_guidance.html">Ascend 安装指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_start/quick_start.html">Ascend 快速入门指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_start/install_guidance_950.html">Ascend 安装指南（适用于 Ascend 950PR&amp;950DT 产品）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../feature_support/ascend_backend_features.html">Ascend后端功能指南：</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../feature_support/npu_advance_features.html">Ascend NPU（神经网络处理器）高级特性指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model_support/model_and_algorithm_support.html">NPU（神经网络处理器） 模型与算法支持</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/ascend_retool_best_practice.html">Ascend ReTool 最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/ascend_sglang_best_practices.html">Ascend SGLang（大模型推理与服务框架） 最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/ascend_vllm_best_practices.html">Ascend vLLM（大模型推理引擎） 最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/dapo_multi_model_optimization_practice.html">DAPO 模型优化实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/gspo_optimization_practice.html">NPU（神经网络处理器） Qwen3-32B GSPO 优化实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/multi-machine_task_startup_practice.html">多节点任务启动指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/qwen3_5_megatron_npu.html">Qwen3.5 Megatron NPU（神经网络处理器） 使用指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_dev/evaluation.html">模型评估</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_dev/parameter_and_metrics.html">训练配置参数和指标</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_dev/transfer_to_npu_guide.html">迁移模型至 NPU（神经网络处理器） 指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="precision_alignment.html">精度对齐指南</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">verl（大模型强化学习训练框架） 中的 Precision Debugger（精度调试器，msprobe）</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#prerequisites">前置条件</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#configuration">配置</a></li>
@@ -190,6 +215,11 @@
 <li class="toctree-l4"><a class="reference internal" href="#troubleshooting">故障排查</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="../performance/ascend_performance_analysis_guide.html">昇腾性能分析指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../performance/perf_tuning_on_ascend.html">昇腾性能调优指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../performance/ascend_profiling.html">性能分析收集指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../faq/faq.html">NPU（神经网络处理器） 常见问题解答</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contribution_guide/ascend_ci_guide.html">NPU（神经网络处理器）-CI 贡献指南</a></li>
 </ul>
 </li>
 </ul>
@@ -247,14 +277,17 @@
              
   <section class="tex2jax_ignore mathjax_ignore" id="precision-debugger-msprobe-in-verl">
 <h1>verl（大模型强化学习训练框架） 中的 Precision Debugger（精度调试器，msprobe）<a class="headerlink" href="#precision-debugger-msprobe-in-verl" title="Link to this heading"></a></h1>
-<p>最后更新：04/13/2026。</p>
+<p>最后更新于 2026 年 11 月 17 日。</p>
 <p>本指南介绍如何在 verl 中使用 <code class="docutils literal notranslate"><span class="pre">msprobe</span></code> PrecisionDebugger 采集精度数据。</p>
 <section id="prerequisites">
 <h2>前置条件<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
 <ul class="simple">
+<li><p>在 NPU（神经网络处理器） 上导入 msprobe 之前，请按安装指南挂载驱动和 CANN（昇腾异构计算架构） 库，并用 source 加载已安装的 CANN 环境脚本 <code class="docutils literal notranslate"><span class="pre">set_env.sh</span></code>。确认 <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-c</span> <span class="pre">&quot;import</span> <span class="pre">torch,</span> <span class="pre">torch_npu;</span> <span class="pre">print(torch.npu.is_available())&quot;</span></code> 返回 <code class="docutils literal notranslate"><span class="pre">True</span></code>。如果缺少 <code class="docutils literal notranslate"><span class="pre">libhccl.so</span></code>，说明 CANN 环境尚未配置完整。</p></li>
 <li><p>在训练环境中安装 <code class="docutils literal notranslate"><span class="pre">msprobe</span></code>：</p></li>
 </ul>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>mindstudio-probe
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>freeze<span class="w"> </span>--exclude-editable<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-v<span class="w"> </span><span class="s2">" @ file://"</span><span class="w"> </span>&gt;<span class="w"> </span>/tmp/verl-precision-constraints.txt
+pip<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> </span>/tmp/verl-precision-constraints.txt<span class="w"> </span>mindstudio-probe
+pip<span class="w"> </span>check
 </pre></div>
 </div>
 <ul class="simple">
@@ -263,7 +296,7 @@
 </ul>
 <p>参考：</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">https://gitcode.com/Ascend/msprobe.git</span></code></p></li>
+<li><p><a class="reference external" href="https://gitcode.com/Ascend/MindStudio-Probe">MindStudio-Probe</a></p></li>
 </ul>
 </section>
 <section id="configuration">
@@ -296,7 +329,7 @@
 </div>
 <p>说明：</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">global_profiler.steps</span></code> 是 PrecisionDebugger 唯一的步骤过滤器。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">global_profiler.steps</span></code> 是 verl 侧唯一的训练步筛选条件。<code class="docutils literal notranslate"><span class="pre">step</span></code> 字段位于 msprobe 的 <code class="docutils literal notranslate"><span class="pre">config.json</span></code> 中，也参与筛选，应将其留空（<code class="docutils literal notranslate"><span class="pre">[]</span></code>），否则两个筛选条件会同时生效。</p></li>
 <li><p>Dump（数据转储）写入 <code class="docutils literal notranslate"><span class="pre">global_profiler.save_path</span></code> 下。</p></li>
 <li><p>实际 dump 路径为 <code class="docutils literal notranslate"><span class="pre">{global_profiler.save_path}/step_{global_step}/{stage}</span></code>。</p></li>
 <li><p>不要设置 <code class="docutils literal notranslate"><span class="pre">dump_path</span></code>（位于 <code class="docutils literal notranslate"><span class="pre">config.json</span></code> 中）；输出路径由 verl 控制。</p></li>
@@ -326,15 +359,12 @@
 <li><p><code class="docutils literal notranslate"><span class="pre">actor_update</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">actor_compute_log_prob</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ref_compute_log_prob</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">compute_values</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">critic_update</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">compute_rm_score</span></code></p></li>
 </ul>
+<p>Critic（价值模型）和 RM（奖励模型）的阶段（<code class="docutils literal notranslate"><span class="pre">compute_values</span></code>、<code class="docutils literal notranslate"><span class="pre">critic_update</span></code>、<code class="docutils literal notranslate"><span class="pre">compute_rm_score</span></code>）目前没有使用 <code class="docutils literal notranslate"><span class="pre">DistProfiler.annotate</span></code> 包装。Critic/RM 侧使用 <code class="docutils literal notranslate"><span class="pre">train_batch</span></code>，PrecisionDebugger 暂不支持这个阶段。启用 <code class="docutils literal notranslate"><span class="pre">strict=True</span></code> 时会报错。</p>
 <p>刻意跳过 Rollout（采样生成）阶段（忽略 <code class="docutils literal notranslate"><span class="pre">rollout_generate</span></code>）。</p>
 <p>当前集成面向训练端阶段。在典型 PPO（近端策略优化）运行中，最常用的有效组合为：</p>
 <ul class="simple">
-<li><p>仅 actor（策略模型）/ref（参考模型）：<code class="docutils literal notranslate"><span class="pre">actor_compute_log_prob</span></code>、<code class="docutils literal notranslate"><span class="pre">ref_compute_log_prob</span></code>、<code class="docutils literal notranslate"><span class="pre">actor_update</span></code></p></li>
-<li><p>actor/ref/critic（价值评估模型）：<code class="docutils literal notranslate"><span class="pre">actor_compute_log_prob</span></code>、<code class="docutils literal notranslate"><span class="pre">ref_compute_log_prob</span></code>、<code class="docutils literal notranslate"><span class="pre">compute_values</span></code>、<code class="docutils literal notranslate"><span class="pre">critic_update</span></code>、<code class="docutils literal notranslate"><span class="pre">actor_update</span></code></p></li>
+<li><p>仅支持 actor（策略模型）和 ref（参考模型）的阶段，目前不支持 critic/RM 阶段。支持的阶段为 <code class="docutils literal notranslate"><span class="pre">actor_compute_log_prob</span></code>、<code class="docutils literal notranslate"><span class="pre">ref_compute_log_prob</span></code> 和 <code class="docutils literal notranslate"><span class="pre">actor_update</span></code>。</p></li>
 </ul>
 </section>
 <section id="msprobe-config-json-common-examples">
@@ -379,7 +409,7 @@
 </section>
 <section id="minimal-example">
 <h2>最小示例<a class="headerlink" href="#minimal-example" title="Link to this heading"></a></h2>
-<p>以下示例在步骤 <code class="docutils literal notranslate"><span class="pre">1</span></code> 和 <code class="docutils literal notranslate"><span class="pre">2</span></code> 启用 PrecisionDebugger。如果需要 rank（进程编号）过滤，请仅在 msprobe <code class="docutils literal notranslate"><span class="pre">config.json</span></code> 中配置。</p>
+<p>下面的示例在第 <code class="docutils literal notranslate"><span class="pre">1</span></code> 和第 <code class="docutils literal notranslate"><span class="pre">2</span></code> 个训练步启用 PrecisionDebugger。由 msprobe 筛选参与采集的 rank（分布式进程编号）。<code class="docutils literal notranslate"><span class="pre">rank</span></code> 字段位于 msprobe 的 <code class="docutils literal notranslate"><span class="pre">config.json</span></code> 中，决定哪些 rank 输出数据。启用性能分析时，verl 对此工具放行所有 rank，角色级的 <code class="docutils literal notranslate"><span class="pre">profiler.ranks</span></code> 和 <code class="docutils literal notranslate"><span class="pre">profiler.all_ranks</span></code> 不会限制采集。</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">global_profiler</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">tool</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">precision_debugger</span>
 <span class="w">  </span><span class="nt">steps</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">2</span><span class="p p-Indicator">]</span>
@@ -416,7 +446,7 @@
 </pre></div>
 </div>
 <p>可选阶段过滤器：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>+global_profiler.global_tool_config.precision_debugger.stages<span class="o">=</span><span class="s1">'[actor_compute_log_prob,ref_compute_log_prob,actor_update]'</span>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>+global_profiler.global_tool_config.precision_debugger.stages='[actor_compute_log_prob,ref_compute_log_prob,actor_update]'
 </pre></div>
 </div>
 </section>
@@ -452,7 +482,8 @@
 <li><p><code class="docutils literal notranslate"><span class="pre">service.reset_status()</span></code>，如果 msprobe 运行时提供该接口</p></li>
 </ul>
 <p>Verl 在当前集成中<strong>不会</strong>手动调用 <code class="docutils literal notranslate"><span class="pre">debugger.step()</span></code>。各阶段写入自己的 dump 目录，并在 <code class="docutils literal notranslate"><span class="pre">stop()</span></code> 后重置 msprobe 运行时状态，避免陈旧的 <code class="docutils literal notranslate"><span class="pre">dump.json</span></code> 缓存跨阶段增长。</p>
-<p>采集 L0 时，PrecisionDebugger 必须绑定阶段实际使用的模型。profiler 在 <code class="docutils literal notranslate"><span class="pre">verl/utils/profiler/precision_debugger_profile.py</span></code> 中解析模型，同时支持旧版 worker（工作进程）与新版 model-engine worker 路径。</p>
+<p>L0 采集要求 PrecisionDebugger 绑定到当前阶段实际使用的模型。请将该模型传给 <code class="docutils literal notranslate"><span class="pre">debugger.start(model=...)</span></code>，否则 verl 会记录 <code class="docutils literal notranslate"><span class="pre">PrecisionDebugger</span> <span class="pre">model</span> <span class="pre">not</span> <span class="pre">resolved</span> <span class="pre">for</span> <span class="pre">stage</span> <span class="pre">'&lt;stage&gt;'</span></code> 并跳过数据转储。下例使用 <code class="docutils literal notranslate"><span class="pre">L1</span></code>。若要进行 L0 采集，请将 <code class="docutils literal notranslate"><span class="pre">level</span></code> 改为 <code class="docutils literal notranslate"><span class="pre">L0</span></code>。</p>
+<p>性能分析器在 <code class="docutils literal notranslate"><span class="pre">verl/utils/profiler/precision_debugger_profile.py</span></code> 内部解析模型，同时支持旧版 worker（工作进程）和新版模型引擎 worker 的执行路径。</p>
 </section>
 <section id="overhead-and-disk-usage">
 <h2>开销与磁盘用量<a class="headerlink" href="#overhead-and-disk-usage" title="Link to this heading"></a></h2>
@@ -464,8 +495,7 @@
 <li><p>阶段：</p>
 <ul>
 <li><p>L1: <code class="docutils literal notranslate"><span class="pre">actor_compute_log_prob</span></code>, <code class="docutils literal notranslate"><span class="pre">ref_compute_log_prob</span></code>, <code class="docutils literal notranslate"><span class="pre">actor_update</span></code></p></li>
-<li><p>L0: <code class="docutils literal notranslate"><span class="pre">actor_compute_log_prob</span></code>, <code class="docutils literal notranslate"><span class="pre">ref_compute_log_prob</span></code>, <code class="docutils literal notranslate"><span class="pre">compute_values</span></code>,
-<code class="docutils literal notranslate"><span class="pre">critic_update</span></code>, <code class="docutils literal notranslate"><span class="pre">actor_update</span></code></p></li>
+<li><p>L0: <code class="docutils literal notranslate"><span class="pre">actor_compute_log_prob</span></code>, <code class="docutils literal notranslate"><span class="pre">ref_compute_log_prob</span></code>, <code class="docutils literal notranslate"><span class="pre">actor_update</span></code></p></li>
 </ul>
 </li>
 </ul>
@@ -565,7 +595,7 @@
 <tr class="row-odd"><td><p>L0</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Qwen2-0.5B</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">actor_compute_log_prob</span></code>, <code class="docutils literal notranslate"><span class="pre">ref_compute_log_prob</span></code>, <code class="docutils literal notranslate"><span class="pre">actor_update</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">step_1</span></code> 与 <code class="docutils literal notranslate"><span class="pre">step_2</span></code> 的总计</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">step_1</span></code> 和 <code class="docutils literal notranslate"><span class="pre">step_2</span></code> 的总计（只统计 actor/ref 阶段，不包括 <code class="docutils literal notranslate"><span class="pre">compute_values</span></code> 和 <code class="docutils literal notranslate"><span class="pre">critic_update</span></code>）</p></td>
 <td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">8.8</span> <span class="pre">MB</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>L0</p></td>
@@ -615,12 +645,12 @@
 <p>后续分析可使用标准 msprobe 工具，例如：</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">msprobe</span> <span class="pre">compare</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">msprobe</span> <span class="pre">visualization</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">msprobe</span> <span class="pre">graph_visualize</span></code></p></li>
 </ul>
 <p>compare 用法示例：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>msprobe<span class="w"> </span>compare<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--target-path<span class="w"> </span>/path/to/target_dump/dump.json<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--golden-path<span class="w"> </span>/path/to/golden_dump/dump.json
+<span class="w">  </span>--target_path<span class="w"> </span>/path/to/target_dump/dump.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--golden_path<span class="w"> </span>/path/to/golden_dump/dump.json
 </pre></div>
 </div>
 <p>可以比较：</p>
@@ -685,8 +715,8 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../performance/ascend_profiling.html" class="btn btn-neutral float-left" title="Profiling Data Collection Guide" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../../../../api/data.html" class="btn btn-neutral float-right" title="Data interface" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="precision_alignment.html" class="btn btn-neutral float-left" title="Precision Alignment Guide" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../performance/ascend_performance_analysis_guide.html" class="btn btn-neutral float-right" title="Ascend Performance Analysis Guide" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

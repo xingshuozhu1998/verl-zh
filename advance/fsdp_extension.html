@@ -77,7 +77,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
@@ -103,7 +103,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
@@ -136,21 +136,27 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
 <li class="toctree-l1"><a class="reference internal" href="megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="one_step_off.html">一步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fully_async.html">完全异步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
-<li class="toctree-l1"><a class="reference internal" href="dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dynamic_schedule.html">动态资源调度</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">低精度</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/qat.html">低精度采样与量化感知训练</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
 <ul>
@@ -164,7 +170,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
-<li class="toctree-l1"><a class="reference internal" href="skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skip_manager.html">SkipManager：缓存和重放展开</a></li>
 <li class="toctree-l1"><a class="reference internal" href="agent_loop.html">Agent Loop（智能体运行循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="reward_loop.html">Reward Loop（奖励计算循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
@@ -229,7 +236,7 @@
              
   <section id="add-models-with-the-fsdp-backend">
 <h1>使用 FSDP（完全分片数据并行）后端添加模型<a class="headerlink" href="#add-models-with-the-fsdp-backend" title="Link to this heading"></a></h1>
-<p>最后更新：07/29/2026。</p>
+<p>最后更新于 2026 年 7 月 29 日。</p>
 <p>FSDP 和 FSDP2（第二代 FSDP）引擎直接使用 Hugging Face（模型与工具平台）的模型实现。如果已安装的 <code class="docutils literal notranslate"><span class="pre">transformers</span></code> 版本能够加载检查点，且所选 rollout（策略采样生成）后端支持相同架构，通常无需将模型代码复制到 verl（大模型强化学习训练框架） 即可添加该模型。</p>
 <p>本页介绍应检查的兼容性边界，以及确实需要扩展时，模型专属修改应放在哪里。</p>
 <section id="model-loading">
@@ -257,7 +264,9 @@ actor_rollout_ref.actor.strategy<span class="o">=</span>fsdp2
 <p>同步训练期间，<code class="docutils literal notranslate"><span class="pre">ActorRolloutRefWorker.update_weights</span></code> 向 FSDP 引擎请求具名张量流。<code class="docutils literal notranslate"><span class="pre">FSDPEngine.get_per_tensor_param</span></code> 按需构造各个 DTensor（分布式张量），并输出 Hugging Face 检查点名称。rollout 适配器分桶接收该流。对于 vLLM，适配器将张量传给 rollout 模型的 <code class="docutils literal notranslate"><span class="pre">load_weights</span></code> 实现，并在所有桶到达后执行模型后处理。</p>
 <p>原先逐模型的 DTensor 权重加载器注册表已不再属于 FSDP 同步路径。若权重同步失败，首先判断哪一端负责不匹配：</p>
 <ul class="simple">
-<li><p>训练状态名称或打包张量：检查 <code class="docutils literal notranslate"><span class="pre">verl/workers/engine/fsdp/transformer_impl.py</span></code> 和 <code class="docutils literal notranslate"><span class="pre">verl/workers/engine/fsdp/utils.py</span></code>。</p></li>
+<li><p>训练状态名称或打包张量：检查
+<code class="docutils literal notranslate"><span class="pre">verl/workers/engine/fsdp/transformer_impl.py</span></code> 和
+<code class="docutils literal notranslate"><span class="pre">verl/workers/engine/fsdp/utils/fsdp_utils.py</span></code>。</p></li>
 <li><p>通用训练器到 rollout 传输：检查 <code class="docutils literal notranslate"><span class="pre">verl/workers/engine_workers.py</span></code>。</p></li>
 <li><p>rollout 专属加载或后处理：检查 <code class="docutils literal notranslate"><span class="pre">verl/workers/rollout/</span></code> 下的所选适配器和相应推理引擎。</p></li>
 </ul>
@@ -267,12 +276,12 @@ actor_rollout_ref.actor.strategy<span class="o">=</span>fsdp2
 <h2>扩展 Transformers（模型工具库）的行为<a class="headerlink" href="#extending-transformers-behavior" title="Link to this heading"></a></h2>
 <p>某些 Hugging Face 模型能成功加载，但在 remove-padding（移除填充）执行、Ulysses（序列并行方案）、多模态输入或融合内核方面需要 verl 专属行为。此时：</p>
 <ol class="arabic simple">
-<li><p>在 <code class="docutils literal notranslate"><span class="pre">verl/models/transformers/</span></code> 下添加最小且可复用的实现或补丁。</p></li>
-<li><p>从 <code class="docutils literal notranslate"><span class="pre">verl.models.transformers.monkey_patch.apply_monkey_patch</span></code> 根据模型配置分派它，而不是复制上游模型。</p></li>
+<li><p>在 <code class="docutils literal notranslate"><span class="pre">verl/workers/engine/fsdp/models/</span></code> 添加最小的可重用实现或补丁。</p></li>
+<li><p>通过模型配置从 <code class="docutils literal notranslate"><span class="pre">verl.workers.engine.fsdp.models.monkey_patch.apply_monkey_patch</span></code> 分派，而不是重复上游模型。</p></li>
 <li><p>功能禁用时，保留 Hugging Face 正常的填充路径。</p></li>
 <li><p>在 <code class="docutils literal notranslate"><span class="pre">tests/models/</span></code> 下添加针对性测试，将修改后的行为与上游实现比较。</p></li>
 </ol>
-<p>Megatron（大规模模型训练框架）的模型定义和检查点转换独立于 FSDP 路径。训练后端为 Megatron 时，见 <code class="docutils literal notranslate"><span class="pre">verl/models/mcore/</span></code> 和 <a class="reference internal" href="../workers/model_engine.html"><span class="doc">Model Engine（模型引擎）</span></a>。</p>
+<p>Megatron 模型定义和检查点转换与 FSDP 路径分开。当训练后端为 Megatron 时，请参阅 <code class="docutils literal notranslate"><span class="pre">verl/workers/engine/megatron/models/</span></code> 和 <a class="reference internal" href="../workers/model_engine.html"><span class="doc">Model Engine（模型引擎）</span></a>。</p>
 </section>
 <section id="validation-checklist">
 <h2>验证清单<a class="headerlink" href="#validation-checklist" title="Link to this heading"></a></h2>
@@ -299,7 +308,7 @@ actor_rollout_ref.actor.strategy<span class="o">=</span>fsdp2
 <li><p><code class="docutils literal notranslate"><span class="pre">verl/workers/engine/fsdp/transformer_impl.py</span></code>：模型构建、FSDP/FSDP2 封装和具名张量导出。</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">verl/workers/engine_workers.py</span></code>：训练器到 rollout 的同步。</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">verl/workers/rollout/</span></code>：推理后端专属权重加载。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">verl/models/transformers/</span></code>：范围有限的 verl 专属 Transformers 修改。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verl/workers/engine/fsdp/models/</span></code>: 窄化特定于 verl 的 Transformer 补丁。</p></li>
 </ul>
 </section>
 </section>

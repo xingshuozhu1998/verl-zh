@@ -7,7 +7,7 @@
   <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>全异步训练的动态资源调度 &mdash; verl  documentation</title>
+  <title>动态资源调度 &mdash; verl  documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=27552b18" />
@@ -18,8 +18,6 @@
       <script src="../_static/documentation_options.js?v=5929fcd5"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
-      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
-      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
       <script src="../_static/js/runllm-widget.js?v=53011e60"></script>
       <script src="../_static/js/resizable-sidebar.js?v=5610fd81"></script>
     <script src="../_static/js/theme.js"></script>
@@ -79,7 +77,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
@@ -105,7 +103,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
@@ -131,68 +129,27 @@
 <li class="toctree-l1"><a class="reference internal" href="fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
 <li class="toctree-l1"><a class="reference internal" href="megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="one_step_off.html">一步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fully_async.html">完全异步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">全异步训练的动态资源调度</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#overview">1. 概述</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#problem">问题</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#solution">解决方案</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#policy-call-order-per-training-step">每个训练步骤中的策略调用顺序</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#configuration-parameters">2. 配置参数</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#core-parameters">核心参数</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#existing-async-training-parameters-used-by-dynamic-scheduling">现有异步训练参数（供动态调度使用）</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#rollout-resource-config-under-actor-rollout-ref-rollout">Rollout Resource Config (under <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout</span></code>)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#standalone-node-config-under-rollout">Standalone Node Config (under <code class="docutils literal notranslate"><span class="pre">rollout</span></code>)</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#built-in-policies">3. 内置策略</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#default-defaultdynamicschedulepolicy">3.1 <code class="docutils literal notranslate"><span class="pre">default</span></code> — DefaultDynamicSchedulePolicy</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#static-fully-async-staticfullyasyncpolicy">3.2 <code class="docutils literal notranslate"><span class="pre">static_fully_async</span></code> — StaticFullyAsyncPolicy</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#fixed-ratio-fixedratiodynamicschedulepolicy">3.3 <code class="docutils literal notranslate"><span class="pre">fixed_ratio</span></code> — FixedRatioDynamicSchedulePolicy</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#monitoring-metrics">4. 监控指标</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#notation">符号说明</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#dynamic-resource-train-resource-utilization">4.1 <code class="docutils literal notranslate"><span class="pre">dynamic_resource/train_resource_utilization</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#dynamic-resource-rollout-resource-utilization">4.2 <code class="docutils literal notranslate"><span class="pre">dynamic_resource/rollout_resource_utilization</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#dynamic-resource-resource-utilization">4.3 <code class="docutils literal notranslate"><span class="pre">dynamic_resource/resource_utilization</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#dynamic-resource-mq-size">4.4 <code class="docutils literal notranslate"><span class="pre">dynamic_resource/mq_size</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#related-rollouter-side-metric-fully-async-rollouter-step-generated-samples">4.5 Related rollouter-side metric: <code class="docutils literal notranslate"><span class="pre">fully_async/rollouter/step_generated_samples</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#caveats">注意事项</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#experimental-results">5. 实验结果</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#benchmark-qwen3-5-35b-a3b-on-dapo-math-17k">基准测试：Qwen3.5-35B-A3B，在 DAPO-Math-17K 上</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#result-15-3-faster-end-to-end-training-time">结果：端到端训练耗时改善 15.3%</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#resource-utilization-breakdown">资源利用率分解</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#adding-a-custom-policy">6. 添加自定义策略</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#step-1-subclass-the-base-class">步骤 1：继承基类</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#step-2-register-the-import">步骤 2：注册导入</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#step-3-reference-in-config">步骤 3：在配置中引用</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#step-4-use-dynamicschedulecontext-fields">Step 4: Use <code class="docutils literal notranslate"><span class="pre">DynamicScheduleContext</span></code> fields</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#file-structure">7. 文件结构</a></li>
-</ul>
-</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">动态资源调度</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">低精度</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/qat.html">低精度采样与量化感知训练</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
 <ul>
@@ -206,7 +163,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
-<li class="toctree-l1"><a class="reference internal" href="skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skip_manager.html">SkipManager：缓存和重放展开</a></li>
 <li class="toctree-l1"><a class="reference internal" href="agent_loop.html">Agent Loop（智能体运行循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="reward_loop.html">Reward Loop（奖励计算循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
@@ -259,7 +217,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">全异步训练的动态资源调度</li>
+      <li class="breadcrumb-item active">动态资源调度</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/advance/dynamic_schedule.md.txt" rel="nofollow"> 查看原文源码</a>
       </li>
@@ -269,612 +227,12 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section class="tex2jax_ignore mathjax_ignore" id="dynamic-resource-scheduling-for-fully-async-training">
-<h1>全异步训练的动态资源调度<a class="headerlink" href="#dynamic-resource-scheduling-for-fully-async-training" title="Link to this heading"></a></h1>
-<p><strong>作者：</strong> <code class="docutils literal notranslate"><span class="pre">https://github.com/meituan-search</span></code></p>
-<p>最后更新：07/10/2026。</p>
-<p>本模块为全异步训练框架提供<strong>混合推理资源动态调度</strong>，让 Trainer（训练器）节点的 GPU（图形处理器）在空闲时参与 rollout（策略采样生成），提高整体 GPU 利用率。</p>
-<blockquote>
-<div><p><strong>概览</strong></p>
-<ul class="simple">
-<li><p>两类推理副本：<strong>Standalone（独立）</strong>（专用 rollout 节点，始终开启）与 <strong>Hybrid（混合）</strong>（共享 Trainer 节点的 GPU；在训练空闲时启用，每次训练步骤前卸载权重并归还内存）。</p></li>
-<li><p>可插拔的<strong>策略</strong>决定何时启用/停用 Hybrid 副本；<code class="docutils literal notranslate"><span class="pre">DynamicResourceController</span></code> 管理其生命周期（状态机 <code class="docutils literal notranslate"><span class="pre">STANDALONE_ONLY</span> <span class="pre">&lt;-&gt;</span> <span class="pre">HYBRID_ACTIVE</span></code>）。</p></li>
-<li><p>Standalone 容量充足时，Hybrid 会完全跳过 rollout，专注于训练，避免无必要的模式切换；也可以跳过向 Hybrid 副本同步权重，节省通信。</p></li>
-<li><p>实测（Qwen3.5-35B-A3B（通义千问模型）/ DAPO-Math-17K（数学训练数据集））：端到端训练耗时改善约 <strong>15.3%</strong>，奖励曲线与基线一致。</p></li>
-</ul>
-</div></blockquote>
-<hr class="docutils" />
-<section id="overview">
-<h2>1. 概述<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
-<section id="problem">
-<h3>问题<a class="headerlink" href="#problem" title="Link to this heading"></a></h3>
-<p>在全异步分离架构中，Trainer 节点 GPU 等待 rollout 数据时闲置，Standalone Rollout 节点在训练期间等待，导致两端 GPU 利用率都不理想。</p>
-</section>
-<section id="solution">
-<h3>解决方案<a class="headerlink" href="#solution" title="Link to this heading"></a></h3>
-<p>采用<strong>Hybrid + Standalone 双模式推理资源</strong>设计：</p>
-<ul class="simple">
-<li><p><strong>Standalone 副本</strong>：位于专用 rollout 节点、始终开启的推理副本。</p></li>
-<li><p><strong>Hybrid 副本</strong>：与 Trainer 节点共享 GPU 的推理副本。它们在训练空闲时启用；每次训练步骤前卸载权重，将显存归还给训练引擎。</p></li>
-</ul>
-<p><img alt="Dynamic Resource Architecture" src="https://github.com/zpltys/Blob/blob/main/dynamic_resource.png?raw=true" /></p>
-<p>上图展示动态调度系统在连续三个训练步骤中的<strong>资源与时间布局</strong>。纵轴表示分为两池的 GPU 资源：</p>
-<ul class="simple">
-<li><p><strong>Standalone Resource（独立资源）</strong>（上方，GPU 0–n）：专用 rollout GPU，在所有步骤间<strong>持续执行 rollout</strong>；在<em>Rollout</em>阶段（蓝色）始终活跃，在<em>Trainer</em> / <em>Weight Sync（权重同步）</em>阶段空闲。</p></li>
-<li><p><strong>Hybrid Resource（混合资源）</strong>（下方，GPU n+1–n+m）：Trainer 节点 GPU，<strong>在 rollout 与训练之间切换</strong>。在<em>Rollout</em>模式下，它们加入 Rollout LoadBalancer（生成负载均衡器），生成样本（蓝色）；在<em>Trainer</em>模式下，执行 PPO（近端策略优化）小批次更新（黄色）；在每个<em>Weight Sync</em>边界，最新权重广播到所有副本。</p></li>
-</ul>
-<p>横轴展示三个步骤中不同的 Hybrid 行为：</p>
-<ul class="simple">
-<li><p><strong>步骤 1 与 2</strong>：各步骤开始时，MessageQueue（消息队列）中的样本尚不足。Hybrid 资源启用为<em>Rollout</em>模式，与 Standalone 资源一起生成样本；待缓存样本充足后切回<em>Trainer</em>。</p></li>
-<li><p><strong>步骤 3</strong>：该步骤开始前，MessageQueue <strong>已经包含足够样本</strong>（由前面步骤缓存）。Hybrid 资源完全跳过 Rollout，直接进入<em>Trainer</em>模式。这是关键优化：Standalone 容量充足时，Trainer GPU 专注训练，不承担不必要的上下文切换开销。</p></li>
-</ul>
-<p>切换阈值由 <code class="docutils literal notranslate"><span class="pre">dynamic_schedule_deactivate_ratio</span></code> 控制：收集到 <code class="docutils literal notranslate"><span class="pre">deactivate_ratio</span> <span class="pre">×</span> <span class="pre">required_samples</span> <span class="pre">×</span> <span class="pre">trigger_parameter_sync_step</span></code> 个样本后，控制器停用 Hybrid 副本。中央<em>Rollout LoadBalancer</em> 将<em>MessageQueue</em> 中的生成请求分派到所有活跃副本。</p>
-<p>两种请求处理机制确保模式间顺畅切换：</p>
-<ul class="simple">
-<li><p><strong>Hybrid → Trainer（停用）</strong>：Hybrid 资源从 Rollout 切回 Trainer 时，其上所有<strong>正在处理的请求</strong>都会中止，并自动由<strong>LoadBalancer 重新分配到 Standalone 资源</strong>，继续 rollout。由于 <code class="docutils literal notranslate"><span class="pre">FullyAsyncLLMServerClient</span></code> 中的重试机制，此过程对上层透明。</p></li>
-<li><p><strong>Trainer → Hybrid（启用）</strong>：训练步骤结束后，若 Hybrid 资源切回 Rollout 模式，<code class="docutils literal notranslate"><span class="pre">dynamic_schedule_enable_rebalance</span></code> 参数控制是否<strong>重新分配请求</strong>：启用后，控制器清除 LoadBalancer 的会话粘滞缓存，中止所有活跃副本上正在处理的请求，再恢复这些请求，使其通过最低负载路由重新分配，自然地向刚启用的 Hybrid 副本均衡负载（这些副本起初有 0 个正在处理的请求）。</p></li>
-<li><p><strong>Weight Sync（参数同步）</strong>：在<em>Weight Sync</em>阶段，首先将权重从 Trainer 广播到所有<strong>Standalone</strong> rollout 副本（始终需要）。随后评估策略的 <code class="docutils literal notranslate"><span class="pre">should_activate_after_step()</span></code>，判断 Hybrid 资源在下一步是否应进入 Rollout 模式。若需要启用，则<strong>额外向 Hybrid 副本同步权重</strong>；否则<strong>完全跳过</strong>第二次同步，节省大量通信开销；上图步骤 3 正是这种情况。</p></li>
-</ul>
-<p><code class="docutils literal notranslate"><span class="pre">DynamicResourceController</span></code> 管理混合副本的生命周期。可插拔的<strong>策略</strong>决定何时启用和停用：</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>State machine:  STANDALONE_ONLY  &lt;-&gt;  HYBRID_ACTIVE
-
-Activate (after weight sync):
-  1. add_replicas               — register hybrid replicas in the load balancer
-  2. resume_generation_replicas — allow hybrid replicas to accept requests
-
-Deactivate (order is critical):
-  1. remove_replicas  — cut routing first; prevents retry loop re-routing to dying replicas
-  2. abort_replicas   — abort in-flight requests; partial-rollout retries go to standalone
-  3. sleep_replicas   — release KV cache + offload weights, return GPU to training engine
-</pre></div>
-</div>
-</section>
-<section id="policy-call-order-per-training-step">
-<h3>每个训练步骤中的策略调用顺序<a class="headerlink" href="#policy-call-order-per-training-step" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>1. should_deactivate()          — before training; decide whether to deactivate hybrid replicas
-2. deactivate_wait_samples()    — if (1) is True; return the minimum buffered-sample threshold
-3. should_activate_after_step() — after weight sync; decide whether to (re-)activate hybrid replicas
-4. request_rebalance()          — after activation; redistribute requests across replicas (if enabled)
-5. update_after_step()          — after weight sync; update policy internal state
-</pre></div>
-</div>
-</section>
-</section>
-<hr class="docutils" />
-<section id="configuration-parameters">
-<h2>2. 配置参数<a class="headerlink" href="#configuration-parameters" title="Link to this heading"></a></h2>
-<p>所有动态调度参数都位于训练配置的 <code class="docutils literal notranslate"><span class="pre">async_training</span></code> 部分（<code class="docutils literal notranslate"><span class="pre">fully_async_ppo_trainer.yaml</span></code> 或 <code class="docutils literal notranslate"><span class="pre">fully_async_ppo_megatron_trainer.yaml</span></code>）：</p>
-<section id="core-parameters">
-<h3>核心参数<a class="headerlink" href="#core-parameters" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>参数</p></th>
-<th class="head"><p>类型</p></th>
-<th class="head"><p>默认值</p></th>
-<th class="head"><p>说明</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">use_dynamic_resource_scheduling</span></code></p></td>
-<td><p>bool</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
-<td><p>总开关。当为 <code class="docutils literal notranslate"><span class="pre">True</span></code> 时，在启动时于 Trainer 节点 GPU 上初始化混合 rollout 副本（休眠状态，内存归还给训练引擎）。</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dynamic_schedule_policy</span></code></p></td>
-<td><p>str</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">&quot;default&quot;</span></code></p></td>
-<td><p>调度策略名称（<code class="docutils literal notranslate"><span class="pre">&quot;default&quot;</span></code>、<code class="docutils literal notranslate"><span class="pre">&quot;static_fully_async&quot;</span></code>、<code class="docutils literal notranslate"><span class="pre">&quot;fixed_ratio&quot;</span></code>，或自定义注册名称）。</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dynamic_schedule_deactivate_ratio</span></code></p></td>
-<td><p>float</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">0.3</span></code></p></td>
-<td><p>样本收集比例阈值。控制器等待缓存达到 <code class="docutils literal notranslate"><span class="pre">deactivate_ratio</span> <span class="pre">×</span> <span class="pre">required_samples</span> <span class="pre">×</span> <span class="pre">trigger_parameter_sync_step</span></code> 个样本后才停用。更低 → 更早停用；<code class="docutils literal notranslate"><span class="pre">1.0</span></code> → 等待完整批次。</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dynamic_schedule_enable_rebalance</span></code></p></td>
-<td><p>bool</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
-<td><p>是否在启用 hybrid 后，通过最低负载路由对所有活跃副本上正在处理的请求重新均衡（中止、清除粘滞缓存、恢复）。</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="existing-async-training-parameters-used-by-dynamic-scheduling">
-<h3>现有异步训练参数（供动态调度使用）<a class="headerlink" href="#existing-async-training-parameters-used-by-dynamic-scheduling" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>参数</p></th>
-<th class="head"><p>类型</p></th>
-<th class="head"><p>默认值</p></th>
-<th class="head"><p>说明</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">staleness_threshold</span></code></p></td>
-<td><p>float</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">0.1</span></code></p></td>
-<td><p>允许的样本陈旧比例；影响 <code class="docutils literal notranslate"><span class="pre">buffer_samples</span> <span class="pre">=</span> <span class="pre">expected</span> <span class="pre">×</span> <span class="pre">staleness_threshold</span></code>。</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">trigger_parameter_sync_step</span></code></p></td>
-<td><p>int</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">4</span></code></p></td>
-<td><p>每次权重同步步骤的收集次数；用于上文停用等待公式。</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">require_batches</span></code></p></td>
-<td><p>int</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
-<td><p>每次收集中的 ppo_mini_batches 数量；决定 <code class="docutils literal notranslate"><span class="pre">required_samples</span></code>。</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="rollout-resource-config-under-actor-rollout-ref-rollout">
-<h3>Rollout 资源配置（位于 <code class="docutils literal notranslate"><span class="pre">actor_rollout_ref.rollout</span></code> 下）<a class="headerlink" href="#rollout-resource-config-under-actor-rollout-ref-rollout" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>参数</p></th>
-<th class="head"><p>说明</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gpu_memory_utilization</span></code></p></td>
-<td><p>与训练共享 GPU 的<strong>hybrid</strong> 副本的内存利用率。保持较低值（例如 0.3–0.5）。</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">standalone_gpu_memory_utilization</span></code></p></td>
-<td><p>专用 rollout 节点上<strong>standalone</strong> 副本的内存利用率（例如 0.6–0.8）。回退为 <code class="docutils literal notranslate"><span class="pre">gpu_memory_utilization</span></code>，若 <code class="docutils literal notranslate"><span class="pre">null</span></code>。</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="standalone-node-config-under-rollout">
-<h3>Standalone 节点配置（位于 <code class="docutils literal notranslate"><span class="pre">rollout</span></code> 下）<a class="headerlink" href="#standalone-node-config-under-rollout" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>参数</p></th>
-<th class="head"><p>说明</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rollout.nnodes</span></code></p></td>
-<td><p>独立 rollout 节点数量。设为 <code class="docutils literal notranslate"><span class="pre">0</span></code> 可使用纯同置模式（仅 hybrid，无专用 rollout 节点）。</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-</section>
-<hr class="docutils" />
-<section id="built-in-policies">
-<h2>3. 内置策略<a class="headerlink" href="#built-in-policies" title="Link to this heading"></a></h2>
-<section id="default-defaultdynamicschedulepolicy">
-<h3>3.1 <code class="docutils literal notranslate"><span class="pre">default</span></code> — DefaultDynamicSchedulePolicy（默认动态调度策略）<a class="headerlink" href="#default-defaultdynamicschedulepolicy" title="Link to this heading"></a></h3>
-<p><strong>文件：</strong> <code class="docutils literal notranslate"><span class="pre">verl/experimental/fully_async_policy/dynamic_schedule/default_policy.py</span></code></p>
-<p>推荐策略，具有<strong>自适应 deactivate_ratio</strong> 和<strong>成本/收益启用门控</strong>：</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>方法</p></th>
-<th class="head"><p>行为</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">should_deactivate()</span></code></p></td>
-<td><p>返回 <code class="docutils literal notranslate"><span class="pre">is_hybrid_active</span></code>（只要处于活跃状态就停用）</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">deactivate_wait_samples()</span></code></p></td>
-<td><p>返回 <code class="docutils literal notranslate"><span class="pre">deactivate_ratio</span> <span class="pre">×</span> <span class="pre">required_samples</span> <span class="pre">×</span> <span class="pre">trigger_parameter_sync_step</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">should_activate_after_step()</span></code></p></td>
-<td><p>生成样本落后于预期（存在正缺口）<strong>且</strong>预计节省的实际时间超过切换（启用加停用）成本时启用</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">update_after_step()</span></code></p></td>
-<td><p>根据相应信号自适应调整 <code class="docutils literal notranslate"><span class="pre">deactivate_ratio</span></code>，信号为 <code class="docutils literal notranslate"><span class="pre">step_wait_samples</span></code>（见下文）；当 <code class="docutils literal notranslate"><span class="pre">only_hybrid=True</span></code> 时禁用。</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">request_rebalance()</span></code></p></td>
-<td><p>清除粘滞缓存、中止正在处理的请求，再恢复请求，通过最低负载路由重新分配</p></td>
-</tr>
-</tbody>
-</table>
-<p><strong><code class="docutils literal notranslate"><span class="pre">update_after_step()</span></code> 自适应逻辑</strong> — 依据 <code class="docutils literal notranslate"><span class="pre">step_wait_samples</span></code>（确实需要等待生成的样本数量，不含从队列积压中立即取得的样本）：</p>
-<ul class="simple">
-<li><p>本轮存在实际等待（<code class="docutils literal notranslate"><span class="pre">total_wait_samples</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>，rollout 是瓶颈）：<code class="docutils literal notranslate"><span class="pre">ratio</span> <span class="pre">+=</span> <span class="pre">clip(total_wait_samples</span> <span class="pre">/</span> <span class="pre">step_required_samples,</span> <span class="pre">0.02,</span> <span class="pre">0.1)</span></code>；缺口比例越大，调整步长越大（有上限），倾向于<strong>更晚</strong>停用。</p></li>
-<li><p>本轮无实际等待（训练是瓶颈）：<code class="docutils literal notranslate"><span class="pre">ratio</span> <span class="pre">-=</span> <span class="pre">0.02</span></code>，倾向于<strong>更早</strong>停用。</p></li>
-</ul>
-<p><strong>成本/收益门控</strong>（<code class="docutils literal notranslate"><span class="pre">should_activate_after_step</span></code>）：重新启用 hybrid 副本需要承担一次启用和一次未来停用的周期成本，即 <code class="docutils literal notranslate"><span class="pre">switch_cost</span></code>，取最近 3 次实测启用加停用耗时的滚动平均值（无历史数据时回退为 10 秒）。仅当仅使用 standalone 时的样本生成缺口，通过逐样本耗时估计（<code class="docutils literal notranslate"><span class="pre">total_wait</span> <span class="pre">/</span> <span class="pre">total_wait_samples</span></code>）换算成实际时间后超过 <code class="docutils literal notranslate"><span class="pre">switch_cost</span></code>，才会启用。在尚未观察到真实生成速率信号前，逐样本耗时故意使用悲观默认值 1000 秒，使策略倾向于启用，直到真实计时数据缩小这一估计。</p>
-<p><strong>适用场景：</strong>以最大 GPU 利用率为目标的 Hybrid + Standalone 混合部署。</p>
-</section>
-<section id="static-fully-async-staticfullyasyncpolicy">
-<h3>3.2 <code class="docutils literal notranslate"><span class="pre">static_fully_async</span></code> — StaticFullyAsyncPolicy（静态全异步策略）<a class="headerlink" href="#static-fully-async-staticfullyasyncpolicy" title="Link to this heading"></a></h3>
-<p><strong>文件：</strong> <code class="docutils literal notranslate"><span class="pre">verl/experimental/fully_async_policy/dynamic_schedule/static_fully_async_policy.py</span></code></p>
-<p>等价于原有全异步策略，用于基线比较或同置回退：</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>方法</p></th>
-<th class="head"><p>行为</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">should_deactivate()</span></code></p></td>
-<td><p>返回 <code class="docutils literal notranslate"><span class="pre">is_hybrid_active</span></code>（只要处于活跃状态就停用）</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">deactivate_wait_samples()</span></code></p></td>
-<td><p><strong>始终返回 <code class="docutils literal notranslate"><span class="pre">0</span></code></strong>（立即停用，不等待）</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">should_activate_after_step()</span></code></p></td>
-<td><p><strong>始终返回 <code class="docutils literal notranslate"><span class="pre">False</span></code></strong>（权重同步后从不重新启用）</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">update_after_step()</span></code></p></td>
-<td><p>不执行操作</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">request_rebalance()</span></code></p></td>
-<td><p>不执行操作（继承基类默认行为）</p></td>
-</tr>
-</tbody>
-</table>
-<p><strong>关键性质：</strong></p>
-<ol class="arabic simple">
-<li><p><strong>等价于标准全异步模式</strong>：每个训练步骤开始时立即停用 Hybrid 副本，且不再启用。Trainer GPU 始终全部归还给训练，与不使用 <code class="docutils literal notranslate"><span class="pre">use_dynamic_resource_scheduling</span></code> 时的行为相同。</p></li>
-<li><p><strong>同置回退</strong>：当 <code class="docutils literal notranslate"><span class="pre">rollout.nnodes=0</span></code> 时，<code class="docutils literal notranslate"><span class="pre">only_hybrid=True</span></code>，系统采用经典同置模式（训练与推理共享同一批 GPU，无独立 rollout 节点）。</p></li>
-</ol>
-</section>
-<section id="fixed-ratio-fixedratiodynamicschedulepolicy">
-<h3>3.3 <code class="docutils literal notranslate"><span class="pre">fixed_ratio</span></code> — FixedRatioDynamicSchedulePolicy（固定比例动态调度策略）<a class="headerlink" href="#fixed-ratio-fixedratiodynamicschedulepolicy" title="Link to this heading"></a></h3>
-<p><strong>文件：</strong> <code class="docutils literal notranslate"><span class="pre">verl/experimental/fully_async_policy/dynamic_schedule/fixed_ratio_policy.py</span></code></p>
-<p>与 <code class="docutils literal notranslate"><span class="pre">default</span></code> 相同，但 <code class="docutils literal notranslate"><span class="pre">update_after_step()</span></code> 不执行操作，<code class="docutils literal notranslate"><span class="pre">deactivate_ratio</span></code> 在整个训练期间保持初始值，不自适应调整。<code class="docutils literal notranslate"><span class="pre">should_activate_after_step()</span></code> 也简化为纯缺口检查，不使用成本/收益门控。适合固定比例消融实验。</p>
-<blockquote>
-<div><p><strong>注册说明：</strong><code class="docutils literal notranslate"><span class="pre">fixed_ratio</span></code> <strong>未</strong>在 <code class="docutils literal notranslate"><span class="pre">__init__.py</span></code> 中导入，因此默认导入不会触发 <code class="docutils literal notranslate"><span class="pre">&#64;register_policy</span></code>。在配置中引用前，请将 <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">.fixed_ratio_policy</span> <span class="pre">import</span> <span class="pre">FixedRatioDynamicSchedulePolicy</span></code> 加入 <code class="docutils literal notranslate"><span class="pre">verl/experimental/fully_async_policy/dynamic_schedule/__init__.py</span></code>，或在入口脚本中手动导入。</p>
-</div></blockquote>
-</section>
-</section>
-<hr class="docutils" />
-<section id="monitoring-metrics">
-<h2>4. 监控指标<a class="headerlink" href="#monitoring-metrics" title="Link to this heading"></a></h2>
-<p>动态资源调度输出一组 <code class="docutils literal notranslate"><span class="pre">dynamic_resource/*</span></code> 指标，此外还有通用的 <code class="docutils literal notranslate"><span class="pre">fully_async/*</span></code> 指标（文档见 <a class="reference internal" href="fully_async.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fully_async.md</span></code></span></a>），以帮助量化 Hybrid 和 Standalone GPU 的使用效率。本节给出各指标的正式定义。</p>
-<section id="notation">
-<h3>符号说明<a class="headerlink" href="#notation" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>符号</p></th>
-<th class="head"><p>含义</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(a\)</span></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">hybrid_gpus</span></code> = <code class="docutils literal notranslate"><span class="pre">trainer.nnodes</span> <span class="pre">×</span> <span class="pre">trainer.n_gpus_per_node</span></code>（可在 rollout/训练间切换的 Trainer 节点 GPU）</p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(b\)</span></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">standalone_gpus</span></code> = <code class="docutils literal notranslate"><span class="pre">rollout.nnodes</span> <span class="pre">×</span> <span class="pre">rollout.n_gpus_per_node</span></code>（专用 rollout 节点 GPU）</p></td>
-</tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\text{compute}_i\)</span></p></td>
-<td><p>微型 fit 步骤 <span class="math notranslate nohighlight">\(i\)</span> 的训练 GPU 计算耗时（<code class="docutils literal notranslate"><span class="pre">timing_raw</span></code> 键之和：<code class="docutils literal notranslate"><span class="pre">reward</span></code>、<code class="docutils literal notranslate"><span class="pre">old_log_prob</span></code>、<code class="docutils literal notranslate"><span class="pre">ref</span></code>、<code class="docutils literal notranslate"><span class="pre">values</span></code>、<code class="docutils literal notranslate"><span class="pre">adv</span></code>、<code class="docutils literal notranslate"><span class="pre">update_critic</span></code>、<code class="docutils literal notranslate"><span class="pre">update_actor</span></code>）</p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\text{alloc}_i\)</span></p></td>
-<td><p>微型 fit 步骤 <span class="math notranslate nohighlight">\(i\)</span> 的分配实际时间（从 <code class="docutils literal notranslate"><span class="pre">_fit_generate()</span></code> 到 <code class="docutils literal notranslate"><span class="pre">_fit_dump_data()</span></code>，包含 <code class="docutils literal notranslate"><span class="pre">param_sync</span></code> 及启用开销）</p></td>
-</tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\text{cap}_k\)</span></p></td>
-<td><p>rollout 时间区间 <span class="math notranslate nohighlight">\(k\)</span> 的并发容量 = <span class="math notranslate nohighlight">\(\min(\text{servers}_k \times s,\ \text{maxReq})\)</span></p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\text{active}_k\)</span></p></td>
-<td><p>rollout 时间区间 <span class="math notranslate nohighlight">\(k\)</span> 内的活跃任务数量</p></td>
-</tr>
-<tr class="row-even"><td><p>同步周期</p></td>
-<td><p>连续两次参数同步事件之间的窗口（即两次 <code class="docutils literal notranslate"><span class="pre">reset_staleness()</span></code> 调用之间/每 <code class="docutils literal notranslate"><span class="pre">trigger_parameter_sync_step</span></code> 次收集），可能跨越多个 Trainer 微型 fit 步骤（包含部分 rollout 恢复）</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="dynamic-resource-train-resource-utilization">
-<h3>4.1 <code class="docutils literal notranslate"><span class="pre">dynamic_resource/train_resource_utilization</span></code><a class="headerlink" href="#dynamic-resource-train-resource-utilization" title="Link to this heading"></a></h3>
-<p>Trainer 的“训练时段”实际时间中，用于真正训练 GPU 计算的比例，在整个同步周期上聚合。</p>
-<p>对于周期中的每个微型 fit 步骤 <span class="math notranslate nohighlight">\(i = 1, \dots, n\)</span>：</p>
-<ul class="simple">
-<li><p><strong>分子</strong>（<span class="math notranslate nohighlight">\(\text{compute}_i\)</span>）：<code class="docutils literal notranslate"><span class="pre">timing_raw</span></code> 训练计算键之和（<code class="docutils literal notranslate"><span class="pre">reward</span></code>、<code class="docutils literal notranslate"><span class="pre">old_log_prob</span></code>、<code class="docutils literal notranslate"><span class="pre">ref</span></code>、<code class="docutils literal notranslate"><span class="pre">values</span></code>、<code class="docutils literal notranslate"><span class="pre">adv</span></code>、<code class="docutils literal notranslate"><span class="pre">update_critic</span></code>、<code class="docutils literal notranslate"><span class="pre">update_actor</span></code>）。其中 <code class="docutils literal notranslate"><span class="pre">ref</span></code> 是通过 <code class="docutils literal notranslate"><span class="pre">marked_timer(str(Role.RefPolicy),</span> <span class="pre">…)</span></code> 记录的计时键（枚举的字符串值为 <code class="docutils literal notranslate"><span class="pre">&quot;ref&quot;</span></code>，而不是 <code class="docutils literal notranslate"><span class="pre">&quot;RefPolicy&quot;</span></code>）。缺失键默认取 0，例如 <code class="docutils literal notranslate"><span class="pre">values</span></code>/<code class="docutils literal notranslate"><span class="pre">update_critic</span></code> 在 <code class="docutils literal notranslate"><span class="pre">use_critic=False</span></code> 时的情况。</p></li>
-<li><p><strong>分母</strong>（<span class="math notranslate nohighlight">\(\text{alloc}_i\)</span>）：从 <code class="docutils literal notranslate"><span class="pre">_fit_generate()</span></code> 到 <code class="docutils literal notranslate"><span class="pre">_fit_update_weights()</span></code> 及 <code class="docutils literal notranslate"><span class="pre">_fit_dump_data()</span></code> 的实际时间（包含 <code class="docutils literal notranslate"><span class="pre">timing_s/param_sync</span></code> 和所有 hybrid 启用时间；这些时间有意<strong>不</strong>扣除）</p></li>
-</ul>
-<p>先在周期内所有微步骤上分别对两项求和，再由总和计算一次比值，而不是对各微步骤比值求平均：</p>
-<div class="math notranslate nohighlight">
-\[
-U_{\text{train}} = \frac{\sum_{i=1}^{n} \text{compute}_i}{\sum_{i=1}^{n} \text{alloc}_i}
-\]</div>
-<p>未取比值的分子和分母也直接作为原始指标 <code class="docutils literal notranslate"><span class="pre">dynamic_resource/train_compute_time_s</span></code> 和 <code class="docutils literal notranslate"><span class="pre">dynamic_resource/train_allocated_time_s</span></code> 输出（在周期内各微步骤间<strong>求和</strong>聚合）。因此，<code class="docutils literal notranslate"><span class="pre">MetricsAggregator</span></code> 根据总和计算一次比值，而非对各微步骤比值求平均。</p>
-</section>
-<section id="dynamic-resource-rollout-resource-utilization">
-<h3>4.2 <code class="docutils literal notranslate"><span class="pre">dynamic_resource/rollout_resource_utilization</span></code><a class="headerlink" href="#dynamic-resource-rollout-resource-utilization" title="Link to this heading"></a></h3>
-<p>Rollouter（生成执行器）步骤期间实际使用的 rollout 并发容量比例（前一次与当前 <code class="docutils literal notranslate"><span class="pre">reset_staleness()</span></code> 调用之间的窗口）。</p>
-<p>Rollouter 记录由事件驱动的 <code class="docutils literal notranslate"><span class="pre">(len(active_tasks),</span> <span class="pre">max_concurrent_samples)</span></code> 元组历史：每当样本提交、完成或在暂停期间排空时追加，<strong>以及</strong>当 <code class="docutils literal notranslate"><span class="pre">max_concurrent_samples</span></code> 本身变化时追加（即动态资源调度启用/停用副本时）。由此得到时间戳 <span class="math notranslate nohighlight">\(t_0 &lt; t_1 &lt; \dots &lt; t_m\)</span>，每个区间 <span class="math notranslate nohighlight">\([t_k, t_{k+1})\)</span> 内两项量保持恒定：活跃任务数 <span class="math notranslate nohighlight">\(\text{active}_k\)</span> 和并发容量 <span class="math notranslate nohighlight">\(\text{cap}_k\)</span>（<span class="math notranslate nohighlight">\(t_0\)</span> 是前一步结束/本步开始；<span class="math notranslate nohighlight">\(t_m\)</span> 是“现在”，在调用 <code class="docutils literal notranslate"><span class="pre">reset_staleness()</span></code> 时追加，关闭该窗口并计入末尾的排空/空闲时间）。</p>
-<p>必须为每个区间同时记录容量和活跃数量，因为动态资源调度下，<span class="math notranslate nohighlight">\(\text{cap}_k\)</span> 在一个步骤窗口内<strong>并非</strong>恒定，副本可在窗口中途启用/停用。若整个窗口只使用窗口末尾的容量，会错误计算容量不同区间的利用率，因此各区间使用自己的 <span class="math notranslate nohighlight">\(\text{cap}_k\)</span>。</p>
-<p>每个区间的容量为 <span class="math notranslate nohighlight">\(\text{cap}_k = \min(\text{servers}_k \times s,\ \text{maxReq})\)</span>，其中 <span class="math notranslate nohighlight">\(\text{servers}_k\)</span> 是 <code class="docutils literal notranslate"><span class="pre">get_active_server_count()</span></code> 在区间 <span class="math notranslate nohighlight">\(k\)</span> 的取值，<span class="math notranslate nohighlight">\(s\)</span> 是 <code class="docutils literal notranslate"><span class="pre">concurrent_samples_per_replica</span></code>，<span class="math notranslate nohighlight">\(\text{maxReq}\)</span> 是 <code class="docutils literal notranslate"><span class="pre">max_required_samples</span></code>：</p>
-<div class="math notranslate nohighlight">
-\[
-\text{cap}_k = \min(\text{servers}_k \times s,\ \text{maxReq})
-\]</div>
-<p>各区间的有效负载为 <span class="math notranslate nohighlight">\(\min(\text{cap}_k, \text{active}_k)\)</span>（容量 <span class="math notranslate nohighlight">\(\text{cap}_k\)</span> 已限制在有效范围内，因此实际服务并发取容量与活跃任务数的较小值）。按各区间的容量乘时间加权（使高容量区间按比例占更大权重）：</p>
-<div class="math notranslate nohighlight">
-\[
-U_{\text{rollout}} = \frac{\sum_k (t_{k+1} - t_k) \cdot \min(\text{cap}_k, \text{active}_k)}{\sum_k (t_{k+1} - t_k) \cdot \text{cap}_k}
-\]</div>
-<p>无可积分的时间范围时返回 <code class="docutils literal notranslate"><span class="pre">0.0</span></code>（例如总容量时间权重为 0；<span class="math notranslate nohighlight">\(\text{cap}_k = 0\)</span> 的区间贡献权重为零，会被跳过）。</p>
-</section>
-<section id="dynamic-resource-resource-utilization">
-<h3>4.3 <code class="docutils literal notranslate"><span class="pre">dynamic_resource/resource_utilization</span></code><a class="headerlink" href="#dynamic-resource-resource-utilization" title="Link to this heading"></a></h3>
-<p>同步周期内的全集群 GPU 利用率，结合 Hybrid GPU 在 rollout 与训练之间的时间分配，以及始终用于 rollout 的 Standalone GPU。</p>
-<p>令 <span class="math notranslate nohighlight">\(x \in [0, 1]\)</span> 为该周期实际时间中 Hybrid GPU 执行 rollout 的比例（其余 <span class="math notranslate nohighlight">\(1-x\)</span> 用于训练）。用“等待足够样本”的累计时间（Hybrid rollout 实际时间，仅在动态资源调度于本周期停用 Hybrid 副本时记录）除以累计步骤耗时，估计该比例：</p>
-<div class="math notranslate nohighlight">
-\[
-x = \mathrm{clip}\left(\frac{\text{wait}}{\text{step}},\ 0,\ 1\right)
-\]</div>
-<p>其中 <span class="math notranslate nohighlight">\(\text{wait}\)</span> 是 <code class="docutils literal notranslate"><span class="pre">timing_s/wait_for_enough_samples</span></code> 之和，<span class="math notranslate nohighlight">\(\text{step}\)</span> 是 <code class="docutils literal notranslate"><span class="pre">timing_s/step</span></code> 之和。如果动态资源调度在本周期从未将 Hybrid GPU 切入 rollout 模式（例如功能禁用，或跳过了 <code class="docutils literal notranslate"><span class="pre">wait_for_enough_samples</span></code>），则 <span class="math notranslate nohighlight">\(x = 0\)</span>（Hybrid 全部时间用于训练）。</p>
-<p>按各利用率测量覆盖的 GPU 秒数加权：Hybrid GPU 使用 <span class="math notranslate nohighlight">\((1-x) \cdot a\)</span> 的 GPU 时间，以 <span class="math notranslate nohighlight">\(U_{\text{train}}\)</span> 利用率训练，并使用 <span class="math notranslate nohighlight">\(x \cdot a\)</span> 的 GPU 时间，以 <span class="math notranslate nohighlight">\(U_{\text{rollout}}\)</span> 利用率执行 rollout；Standalone GPU（共 <span class="math notranslate nohighlight">\(b\)</span> 个）全部时间用于 rollout，利用率为 <span class="math notranslate nohighlight">\(U_{\text{rollout}}\)</span>：</p>
-<div class="math notranslate nohighlight">
-\[
-U_{\text{cluster}} = \frac{(1-x) \cdot a \cdot U_{\text{train}} + (x \cdot a + b) \cdot U_{\text{rollout}}}{a + b}
-\]</div>
-</section>
-<section id="dynamic-resource-mq-size">
-<h3>4.4 <code class="docutils literal notranslate"><span class="pre">dynamic_resource/mq_size</span></code><a class="headerlink" href="#dynamic-resource-mq-size" title="Link to this heading"></a></h3>
-<p>MessageQueue 中留待后续步骤使用的样本数量快照（非平均值），在 Trainer <code class="docutils literal notranslate"><span class="pre">fit_step()</span></code> 完成后立即取得（包含任何部分 rollout 恢复）。若将该快照记为 <span class="math notranslate nohighlight">\(Q\)</span>，则 <span class="math notranslate nohighlight">\(Q\)</span> 等于 <code class="docutils literal notranslate"><span class="pre">message_queue_client.get_queue_size_sync()</span></code> 的返回值。报告周期中最后观测到的值，而非周期内各微步骤的平均值。</p>
-</section>
-<section id="related-rollouter-side-metric-fully-async-rollouter-step-generated-samples">
-<h3>4.5 相关的 rollouter 侧指标：<code class="docutils literal notranslate"><span class="pre">fully_async/rollouter/step_generated_samples</span></code><a class="headerlink" href="#related-rollouter-side-metric-fully-async-rollouter-step-generated-samples" title="Link to this heading"></a></h3>
-<p>Rollouter 在当前参数版本期间完整生成的样本数量（每次调用 <code class="docutils literal notranslate"><span class="pre">reset_staleness()</span></code> 时重置为 0）。它包含在 rollouter 的 <code class="docutils literal notranslate"><span class="pre">timing_raw</span></code> 返回值中，与 <code class="docutils literal notranslate"><span class="pre">dynamic_resource/rollout_resource_utilization</span></code> 并列，是 Rollouter 跟踪逐步吞吐量的底层信号。此处介绍它，是因为它与上述 <code class="docutils literal notranslate"><span class="pre">dynamic_resource/*</span></code> 指标在同一代码路径中计算。</p>
-</section>
-<section id="caveats">
-<h3>注意事项<a class="headerlink" href="#caveats" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p><strong><code class="docutils literal notranslate"><span class="pre">rollout_resource_utilization</span></code> 的逐区间容量</strong>：动态资源调度下，容量 <span class="math notranslate nohighlight">\(S_k\)</span> 可因副本启用/停用而在窗口中途变化；每个区间使用自己的 <span class="math notranslate nohighlight">\(S_k\)</span>，而非统一的窗口末尾值，从而准确反映容量变化。在首次得知 <code class="docutils literal notranslate"><span class="pre">max_concurrent_samples</span></code> 前记录的区间（初始化时容量占位为 0 的单个起始点），会在获得真实容量后修正。</p></li>
-<li><p><strong><code class="docutils literal notranslate"><span class="pre">resource_utilization</span></code> 假定 <code class="docutils literal notranslate"><span class="pre">should_deactivate()</span> <span class="pre">==</span> <span class="pre">is_hybrid_active</span></code></strong>：<span class="math notranslate nohighlight">\(x\)</span> 的估计依赖 <code class="docutils literal notranslate"><span class="pre">timing_s/wait_for_enough_samples</span></code> 准确代表“Hybrid GPU 本周期处于 rollout 模式”。对内置 <code class="docutils literal notranslate"><span class="pre">default</span></code>/<code class="docutils literal notranslate"><span class="pre">static_fully_async</span></code> 策略成立，但对启用语义不同的自定义策略可能不成立。</p></li>
-<li><p><strong><code class="docutils literal notranslate"><span class="pre">train_resource_utilization</span></code> 和 <code class="docutils literal notranslate"><span class="pre">rollout_resource_utilization</span></code> 并非完全可比</strong>：前者分母包含 <code class="docutils literal notranslate"><span class="pre">param_sync</span></code>/启用开销（不扣除），后者分母仅为 rollout 窗口时间；解读组合指标 <code class="docutils literal notranslate"><span class="pre">resource_utilization</span></code> 时需注意。</p></li>
-</ul>
-</section>
-</section>
-<hr class="docutils" />
-<section id="experimental-results">
-<h2>5. 实验结果<a class="headerlink" href="#experimental-results" title="Link to this heading"></a></h2>
-<section id="benchmark-qwen3-5-35b-a3b-on-dapo-math-17k">
-<h3>基准测试：Qwen3.5-35B-A3B，在 DAPO-Math-17K 上<a class="headerlink" href="#benchmark-qwen3-5-35b-a3b-on-dapo-math-17k" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>项目</p></th>
-<th class="head"><p>配置</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>模型</p></td>
-<td><p>Qwen3.5-35B-A3B</p></td>
-</tr>
-<tr class="row-odd"><td><p>数据集</p></td>
-<td><p>DAPO-Math-17k（训练）/ AIME-2024（美国数学邀请赛题集，验证）</p></td>
-</tr>
-<tr class="row-even"><td><p>后端</p></td>
-<td><p>Megatron（大规模模型训练框架）（TP（张量并行）=4，PP（流水线并行）=2，EP（专家并行）=8）</p></td>
-</tr>
-<tr class="row-odd"><td><p>硬件</p></td>
-<td><p>H20（NVIDIA（英伟达） GPU，每节点 8 个 GPU）</p></td>
-</tr>
-<tr class="row-even"><td><p>脚本</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">verl/experimental/fully_async_policy/shell/run_qwen35_35b_a3b_math_dynamic_megatron.sh</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>关键超参数</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">dynamic_schedule_policy=&quot;default&quot;</span></code>、<code class="docutils literal notranslate"><span class="pre">dynamic_schedule_deactivate_ratio=0.6</span></code>、<code class="docutils literal notranslate"><span class="pre">dynamic_schedule_enable_rebalance=True</span></code>、<code class="docutils literal notranslate"><span class="pre">staleness_threshold=0.5</span></code>、<code class="docutils literal notranslate"><span class="pre">trigger_parameter_sync_step=4</span></code>；hybrid <code class="docutils literal notranslate"><span class="pre">gpu_memory_utilization=0.45</span></code>，standalone <code class="docutils literal notranslate"><span class="pre">standalone_gpu_memory_utilization=0.7</span></code></p></td>
-</tr>
-</tbody>
-</table>
-<p><strong>基线 1</strong>：16 个 GPU 训练 + 16 个 GPU rollout（2 个专用训练器节点 + 2 个 rollout 节点）。<br /><strong>基线 2</strong>：8 个 GPU 训练 + 24 个 GPU rollout（1 个专用训练器节点 + 3 个 rollout 节点）。<br /><strong>动态调度</strong>：16 个 GPU 训练（2 节点）+ 16 个 GPU rollout（2 节点），并在 Trainer GPU 上使用 Hybrid 副本。</p>
-<section id="result-15-3-faster-end-to-end-training-time">
-<h4>结果：端到端训练耗时改善 15.3%<a class="headerlink" href="#result-15-3-faster-end-to-end-training-time" title="Link to this heading"></a></h4>
-<p>相较 8+24 基线，动态资源调度将训练实际总耗时减少<strong>约 15.3%</strong>；相较 16+16 基线，减少<strong>约 17.5%</strong>，同时产生<strong>相同的奖励曲线</strong>，证实 GPU 按时间共享并未损害训练质量。</p>
-<p><strong>奖励曲线</strong>（动态调度对比基线）：</p>
-<div align="center">
-<img src="https://github.com/zpltys/Blob/blob/main/dynamic_resource_exp_reward.png?raw=true" width="600" />
-</div>
-<p>整个训练过程中，两条曲线紧密重合，说明动态调度没有导致模型质量下降。</p>
-<p><strong>逐步运行耗时比较</strong>：</p>
-<div align="center">
-<img src="https://github.com/zpltys/Blob/blob/main/dynamic_resource_exp_time.png?raw=true" width="600" />
-</div>
-<p>逐步耗时图表明，动态调度利用 rollout 空闲窗口中的 Trainer GPU，减少步骤延迟；随着训练推进和策略调整 <code class="docutils literal notranslate"><span class="pre">deactivate_ratio</span></code>，差距逐渐扩大。</p>
-</section>
-<section id="resource-utilization-breakdown">
-<h4>资源利用率分解<a class="headerlink" href="#resource-utilization-breakdown" title="Link to this heading"></a></h4>
-<p>三种静态配置的<strong>训练/推理负载均衡</strong>不同，下列指标明确展示了这一点。关键直觉是：<code class="docutils literal notranslate"><span class="pre">dynamic_resource/mq_size</span></code>（每次 <code class="docutils literal notranslate"><span class="pre">fit_step()</span></code> 后 MessageQueue 中缓存的样本数）直接揭示瓶颈位于生产端（rollout）还是消费端（训练器）。</p>
-<ul class="simple">
-<li><p><strong>16-16-static</strong>（16 个 GPU 训练 + 16 个 GPU rollout）：训练器消费样本快于 16-GPU rollout 的生产速度，因此<strong>瓶颈在生产端</strong>；队列不断耗尽到接近零，训练器等待新样本。</p></li>
-<li><p><strong>24-8-static</strong>（8 个 GPU 训练 + 24 个 GPU rollout）：24-GPU rollout 的样本生产速度快于 8-GPU 训练器的消费速度，因此<strong>瓶颈在消费（训练）端</strong>；样本积压，队列保持在容量上限。</p></li>
-<li><p><strong>dynamic</strong>：控制器根据实时队列深度，在 rollout 与训练间重新分配 Trainer 节点 GPU，使生产与消费匹配；队列保持适中，既避免 16-16 的训练器缺样本，也避免 24-8 的样本积压。</p></li>
-</ul>
-<p><strong>MessageQueue 大小</strong>（<code class="docutils literal notranslate"><span class="pre">dynamic_resource/mq_size</span></code>）：</p>
-<div align="center">
-<img src="https://github.com/zpltys/Blob/blob/main/dynamic_resource_exp_mq_size.png?raw=true" width="600" />
-</div>
-<p>16-16-static 曲线接近零（受限于生产，训练器缺样本）；24-8-static 曲线处于容量上限（受限于消费，样本积压）；dynamic 曲线位于二者之间，保持生成/消费平衡。</p>
-<p><strong>全集群 GPU 利用率</strong>（<code class="docutils literal notranslate"><span class="pre">dynamic_resource/resource_utilization</span></code>）：</p>
-<div align="center">
-<img src="https://github.com/zpltys/Blob/blob/main/dynamic_resource_resource_utilization.png?raw=true" width="600" />
-</div>
-<p>16-16-static 在训练端浪费 GPU 时间等待样本；24-8-static 在 rollout 端浪费 GPU 时间，过量生产尚未消费的样本。动态调度使两端 GPU 时间都用于有效工作，获得最高的全集群利用率。</p>
-<p><strong>Rollout 端利用率</strong>（<code class="docutils literal notranslate"><span class="pre">dynamic_resource/rollout_resource_utilization</span></code>）：</p>
-<div align="center">
-<img src="https://github.com/zpltys/Blob/blob/main/dynamic_resource_rollout_resource_utilization.png?raw=true" width="600" />
-</div>
-<p>16-16-static（受限于生产）使 16 个 rollout GPU 几乎满负荷；24-8-static（生产充裕）因训练器跟不上，使 24-GPU rollout 容量大量闲置。动态调度保持较高且稳定的 rollout 利用率，既不会像 16-16 那样成为瓶颈，也不会像 24-8 那样闲置。</p>
-<p><strong>训练端利用率</strong>（<code class="docutils literal notranslate"><span class="pre">dynamic_resource/train_resource_utilization</span></code>）：</p>
-<div align="center">
-<img src="https://github.com/zpltys/Blob/blob/main/dynamic_resource_train_resource_utilization.png?raw=true" width="600" />
-</div>
-<p>24-8-static 样本充足，训练器从不等待，训练端利用率最高。16-16-static 的训练器有大量时间等待样本（等待计入指标分母，使比例降低）。动态调度在样本充足时接近 24-8 水平，同时避免 16-16 的等待浪费。</p>
-<p><strong>负载均衡取舍汇总</strong>：</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>配置</p></th>
-<th class="head"><p>瓶颈</p></th>
-<th class="head"><p>MQ（消息队列）积压</p></th>
-<th class="head"><p>Rollout 利用率</p></th>
-<th class="head"><p>训练利用率</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>16-16-static</p></td>
-<td><p>生产（rollout）</p></td>
-<td><p>接近零（训练器缺样本）</p></td>
-<td><p>维持满容量</p></td>
-<td><p>低（等待样本）</p></td>
-</tr>
-<tr class="row-odd"><td><p>24-8-static</p></td>
-<td><p>消费（训练器）</p></td>
-<td><p>处于容量上限</p></td>
-<td><p>容量闲置</p></td>
-<td><p>高（从不等待）</p></td>
-</tr>
-<tr class="row-even"><td><p>dynamic</p></td>
-<td><p>动态匹配</p></td>
-<td><p>适中</p></td>
-<td><p>高且稳定</p></td>
-<td><p>接近 24-8</p></td>
-</tr>
-</tbody>
-</table>
-<p>动态调度的价值在于：在训练与 rollout 之间调配 GPU，使其匹配实际负载，同时避免 16-16 的训练器缺样本和 24-8 的样本积压，无需增加 GPU 总数即可提高端到端吞吐量。</p>
-</section>
-</section>
-</section>
-<hr class="docutils" />
-<section id="adding-a-custom-policy">
-<h2>6. 添加自定义策略<a class="headerlink" href="#adding-a-custom-policy" title="Link to this heading"></a></h2>
-<p>通过四步支持新策略：</p>
-<section id="step-1-subclass-the-base-class">
-<h3>步骤 1：继承基类<a class="headerlink" href="#step-1-subclass-the-base-class" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">verl.experimental.fully_async_policy.dynamic_schedule</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">DynamicSchedulePolicyBase</span><span class="p">,</span>
-    <span class="n">DynamicScheduleContext</span><span class="p">,</span>
-    <span class="n">register_policy</span><span class="p">,</span>
-<span class="p">)</span>
-
-<span class="nd">@register_policy</span><span class="p">(</span><span class="s2">"my_policy"</span><span class="p">)</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">MyDynamicSchedulePolicy</span><span class="p">(</span><span class="n">DynamicSchedulePolicyBase</span><span class="p">):</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">deactivate_ratio</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">only_hybrid</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">deactivate_ratio</span> <span class="o">=</span> <span class="n">deactivate_ratio</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">only_hybrid</span> <span class="o">=</span> <span class="n">only_hybrid</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">should_deactivate</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span>
-        <span class="n">global_steps</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-        <span class="n">is_hybrid_active</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
-        <span class="n">ctx</span><span class="p">:</span> <span class="n">DynamicScheduleContext</span><span class="p">,</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Return True to deactivate hybrid replicas this step."""</span>
-        <span class="k">return</span> <span class="n">is_hybrid_active</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">deactivate_wait_samples</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ctx</span><span class="p">:</span> <span class="n">DynamicScheduleContext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Return minimum buffered-sample count before deactivation proceeds."""</span>
-        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">required_samples</span> <span class="o">*</span> <span class="n">ctx</span><span class="o">.</span><span class="n">trigger_parameter_sync_step</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">deactivate_ratio</span><span class="p">)</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">should_activate_after_step</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span>
-        <span class="n">global_steps</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-        <span class="n">is_hybrid_active</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
-        <span class="n">ctx</span><span class="p">:</span> <span class="n">DynamicScheduleContext</span><span class="p">,</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Return True to re-activate after weight sync."""</span>
-        <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">total_generated_samples</span> <span class="o">&lt;</span> <span class="n">ctx</span><span class="o">.</span><span class="n">expected_samples</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">buffer_samples</span>
-
-    <span class="c1"># Optional: override to update internal state after each step</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">update_after_step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">global_steps</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">ctx</span><span class="p">:</span> <span class="n">DynamicScheduleContext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">pass</span>
-
-    <span class="c1"># Optional: override to customise request redistribution after activation</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">request_rebalance</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">global_steps</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">ctx</span><span class="p">:</span> <span class="n">DynamicScheduleContext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">pass</span>
-</pre></div>
-</div>
-</section>
-<section id="step-2-register-the-import">
-<h3>步骤 2：注册导入<a class="headerlink" href="#step-2-register-the-import" title="Link to this heading"></a></h3>
-<p>将文件放入 <code class="docutils literal notranslate"><span class="pre">verl/experimental/fully_async_policy/dynamic_schedule/</span></code>，并在 <code class="docutils literal notranslate"><span class="pre">__init__.py</span></code> 中添加导入：</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># verl/experimental/fully_async_policy/dynamic_schedule/__init__.py</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">.my_policy</span><span class="w"> </span><span class="kn">import</span> <span class="n">MyDynamicSchedulePolicy</span>
-</pre></div>
-</div>
-<p>或在入口脚本中手动导入，触发 <code class="docutils literal notranslate"><span class="pre">&#64;register_policy</span></code>。</p>
-</section>
-<section id="step-3-reference-in-config">
-<h3>步骤 3：在配置中引用<a class="headerlink" href="#step-3-reference-in-config" title="Link to this heading"></a></h3>
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">async_training</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">use_dynamic_resource_scheduling</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
-<span class="w">  </span><span class="nt">dynamic_schedule_policy</span><span class="p">:</span><span class="w"> </span><span class="s">"my_policy"</span>
-<span class="w">  </span><span class="nt">dynamic_schedule_deactivate_ratio</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.5</span>
-<span class="w">  </span><span class="nt">dynamic_schedule_enable_rebalance</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
-</pre></div>
-</div>
-</section>
-<section id="step-4-use-dynamicschedulecontext-fields">
-<h3>步骤 4：使用 <code class="docutils literal notranslate"><span class="pre">DynamicScheduleContext</span></code> 字段<a class="headerlink" href="#step-4-use-dynamicschedulecontext-fields" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>字段</p></th>
-<th class="head"><p>类型</p></th>
-<th class="head"><p>说明</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">required_samples</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">int</span></code></p></td>
-<td><p>每次收集的最少样本数（<code class="docutils literal notranslate"><span class="pre">ppo_mini_batch_size</span> <span class="pre">×</span> <span class="pre">require_batches</span></code>）</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">trigger_parameter_sync_step</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">int</span></code></p></td>
-<td><p>每次权重同步步骤的收集次数</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">step_required_samples</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">int</span></code></p></td>
-<td><p>推导值：<code class="docutils literal notranslate"><span class="pre">required_samples</span> <span class="pre">×</span> <span class="pre">trigger_parameter_sync_step</span></code>，一个权重同步周期预期的总样本数</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">total_generated_samples</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">int</span></code></p></td>
-<td><p>自训练开始以来累计的 rollout 样本数</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">expected_samples</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">int</span></code></p></td>
-<td><p>截至当前同步步骤理论上需要的样本数</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">buffer_samples</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">int</span></code></p></td>
-<td><p>允许的缓冲余量（<code class="docutils literal notranslate"><span class="pre">expected</span> <span class="pre">×</span> <span class="pre">staleness_threshold</span></code>）</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">step_wait_times</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">list[float]</span></code></p></td>
-<td><p>最近步骤中各次收集的等待时间（秒）</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">step_wait_samples</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">list[int]</span></code></p></td>
-<td><p>各次收集中确实需要等待的样本数（<code class="docutils literal notranslate"><span class="pre">max(0,</span> <span class="pre">required_samples</span> <span class="pre">-</span> <span class="pre">queue_size_at_collection_start)</span></code>），与 <code class="docutils literal notranslate"><span class="pre">step_wait_times</span></code> 对应；二者结合计算生成速率信号，避免被队列积压中立即提供的样本干扰</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">only_hybrid</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
-<td><p>无 standalone 副本时为 <code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">last_activate_duration_s</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
-<td><p>上次启用周期耗时（权重同步 + 加载），秒</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">last_deactivate_duration_s</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
-<td><p>上次停用周期耗时（卸载），秒</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-</section>
-<hr class="docutils" />
-<section id="file-structure">
-<h2>7. 文件结构<a class="headerlink" href="#file-structure" title="Link to this heading"></a></h2>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>verl/experimental/fully_async_policy/dynamic_schedule/
-├── __init__.py                        # Public exports + policy registry
-├── base.py                            # DynamicSchedulePolicyBase ABC, DynamicScheduleContext, registry
-├── default_policy.py                  # DefaultDynamicSchedulePolicy (adaptive dynamic scheduling)
-├── static_fully_async_policy.py       # StaticFullyAsyncPolicy (original fully-async / colocated fallback)
-├── fixed_ratio_policy.py              # FixedRatioDynamicSchedulePolicy (fixed ratio, no adaptation)
-└── dynamic_resource_controller.py     # DynamicResourceController (state machine + lifecycle)
-</pre></div>
-</div>
-</section>
+  <section class="tex2jax_ignore mathjax_ignore" id="dynamic-resource-scheduling">
+<h1>动态资源调度 <a class="headerlink" href="#dynamic-resource-scheduling" title="Link to this heading"></a></h1>
+<p>最后更新于 2026 年 11 月 10 日。</p>
+<p>此实现已移至 <a class="reference external" href="https://github.com/verl-project/verl-recipe/tree/main/fully_async_policy/dynamic_schedule">verl-recipe</a>。</p>
+<p>食谱固定在 verl（大模型强化学习训练框架） v0.9.1 并使用 V0 训练器。</p>
+<p>对于主线程异步训练，请参见 <a class="reference internal" href="v1_async_trainer.html"><span class="std std-doc">V1 async trainer</span></a>。</p>
 </section>
 
 

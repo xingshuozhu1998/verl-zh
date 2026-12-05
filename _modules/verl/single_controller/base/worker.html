@@ -74,7 +74,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../examples/gsm8k_example.html">GSM8K 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../examples/multi_modal_example.html">多模态示例架构</a></li>
@@ -100,7 +100,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../workers/model_engine.html">Model Engine（模型引擎）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
@@ -126,21 +126,27 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/one_step_off.html">一步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/fully_async.html">完全异步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/dynamic_schedule.html">动态资源调度</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">低精度</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/qat.html">低精度采样与量化感知训练</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
 <ul>
@@ -154,7 +160,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/skip_manager.html">SkipManager：缓存和重放展开</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
@@ -242,7 +249,7 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">ray</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">verl.utils.device</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">verl.utils.distributed.device</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">get_resource_name</span><span class="p">,</span>
     <span class="n">get_torch_device</span><span class="p">,</span>
     <span class="n">get_visible_devices_keyword</span><span class="p">,</span>
@@ -251,20 +258,15 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">.decorator</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dispatch</span><span class="p">,</span> <span class="n">Execute</span><span class="p">,</span> <span class="n">register</span>
 
 
-<span class="nd">@dataclass</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">DistRankInfo</span><span class="p">:</span>
-    <span class="n">tp_rank</span><span class="p">:</span> <span class="nb">int</span>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">DispatchInfo</span><span class="p">:</span>
     <span class="n">dp_rank</span><span class="p">:</span> <span class="nb">int</span>
-    <span class="n">pp_rank</span><span class="p">:</span> <span class="nb">int</span>
-    <span class="n">cp_rank</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">is_mp_src</span><span class="p">:</span> <span class="nb">bool</span>
 
 
-<span class="nd">@dataclass</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">DistGlobalInfo</span><span class="p">:</span>
-    <span class="n">tp_size</span><span class="p">:</span> <span class="nb">int</span>
-    <span class="n">dp_size</span><span class="p">:</span> <span class="nb">int</span>
-    <span class="n">pp_size</span><span class="p">:</span> <span class="nb">int</span>
-    <span class="n">cp_size</span><span class="p">:</span> <span class="nb">int</span>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">CollectInfo</span><span class="p">:</span>
+    <span class="n">is_collect</span><span class="p">:</span> <span class="nb">bool</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">WorkerHelper</span><span class="p">:</span>
@@ -305,7 +307,7 @@
 
     <span class="n">fused_worker_attr_name</span> <span class="o">=</span> <span class="s2">"fused_worker_dict"</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">_register_dispatch_collect_info</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mesh_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">dp_rank</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">is_collect</span><span class="p">:</span> <span class="nb">bool</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_register_dispatch_collect_info</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mesh_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">dp_rank</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">is_collect</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">is_mp_src</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Register the dp_rank for a given mesh name. This function is meant to be called by the worker</span>
 
 <span class="sd">        Args:</span>
@@ -315,11 +317,13 @@
 <span class="sd">                dp_rank to register for the given mesh name.</span>
 <span class="sd">            is_collect (bool):</span>
 <span class="sd">                Whether the dp_rank is used for collect.</span>
+<span class="sd">            is_mp_src (bool):</span>
+<span class="sd">                Whether this rank is the source rank for worker-side model-parallel dispatch.</span>
 <span class="sd">        """</span>
-        <span class="k">if</span> <span class="n">mesh_name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">__dispatch_dp_rank</span> <span class="ow">or</span> <span class="n">mesh_name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">__collect_dp_rank</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">mesh_name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">__dispatch_info</span> <span class="ow">or</span> <span class="n">mesh_name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">__collect_info</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"mesh_name </span><span class="si">{</span><span class="n">mesh_name</span><span class="si">}</span><span class="s2"> has been registered"</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">__dispatch_dp_rank</span><span class="p">[</span><span class="n">mesh_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">dp_rank</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">__collect_dp_rank</span><span class="p">[</span><span class="n">mesh_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">is_collect</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__dispatch_info</span><span class="p">[</span><span class="n">mesh_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">DispatchInfo</span><span class="p">(</span><span class="n">dp_rank</span><span class="o">=</span><span class="n">dp_rank</span><span class="p">,</span> <span class="n">is_mp_src</span><span class="o">=</span><span class="n">is_mp_src</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__collect_info</span><span class="p">[</span><span class="n">mesh_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">CollectInfo</span><span class="p">(</span><span class="n">is_collect</span><span class="o">=</span><span class="n">is_collect</span><span class="p">)</span>
 
     <span class="nd">@register</span><span class="p">(</span><span class="n">dispatch_mode</span><span class="o">=</span><span class="n">Dispatch</span><span class="o">.</span><span class="n">ONE_TO_ALL</span><span class="p">)</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_query_dispatch_info</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mesh_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
@@ -330,12 +334,12 @@
 <span class="sd">                Name of the mesh to query dispatch info for.</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            int:</span>
-<span class="sd">                The dp_rank for the given mesh name.</span>
+<span class="sd">            DispatchInfo:</span>
+<span class="sd">                The data-parallel rank and whether this rank is the model-parallel source.</span>
 <span class="sd">        """</span>
-        <span class="k">assert</span> <span class="n">mesh_name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">__dispatch_dp_rank</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">mesh_name</span><span class="si">}</span><span class="s2"> is not registered in </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span>
-        <span class="c1"># note that each rank store its own dp_rank</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__dispatch_dp_rank</span><span class="p">[</span><span class="n">mesh_name</span><span class="p">]</span>
+        <span class="k">assert</span> <span class="n">mesh_name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">__dispatch_info</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">mesh_name</span><span class="si">}</span><span class="s2"> is not registered in </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span>
+        <span class="c1"># note that each rank stores its own dispatch info</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__dispatch_info</span><span class="p">[</span><span class="n">mesh_name</span><span class="p">]</span>
 
     <span class="nd">@register</span><span class="p">(</span><span class="n">dispatch_mode</span><span class="o">=</span><span class="n">Dispatch</span><span class="o">.</span><span class="n">ONE_TO_ALL</span><span class="p">)</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_query_collect_info</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mesh_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
@@ -349,43 +353,46 @@
 <span class="sd">                Name of the mesh to query collect info for.</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            bool:</span>
-<span class="sd">                Whether the dp_rank is used for collect.</span>
+<span class="sd">            CollectInfo:</span>
+<span class="sd">                Whether this rank contributes an output for collection.</span>
 <span class="sd">        """</span>
-        <span class="k">assert</span> <span class="n">mesh_name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">__collect_dp_rank</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">mesh_name</span><span class="si">}</span><span class="s2"> is not registered in </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__collect_dp_rank</span><span class="p">[</span><span class="n">mesh_name</span><span class="p">]</span>
+        <span class="k">assert</span> <span class="n">mesh_name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">__collect_info</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">mesh_name</span><span class="si">}</span><span class="s2"> is not registered in </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__collect_info</span><span class="p">[</span><span class="n">mesh_name</span><span class="p">]</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">get_dispatch_collect</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Get all registered dispatch and collect dp_ranks.</span>
+<span class="w">        </span><span class="sd">"""Get all registered dispatch and collect information.</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            dict[str, int]:</span>
-<span class="sd">                A dictionary mapping mesh names to their dispatch dp_ranks.</span>
-<span class="sd">            dict[str, bool]:</span>
-<span class="sd">                A dictionary mapping mesh names to whether they are used for collect.</span>
+<span class="sd">            dict[str, DispatchInfo]:</span>
+<span class="sd">                A dictionary mapping mesh names to their dispatch information.</span>
+<span class="sd">            dict[str, CollectInfo]:</span>
+<span class="sd">                A dictionary mapping mesh names to their collect information.</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="p">{</span><span class="s2">"dispatch_dp_rank"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">__dispatch_dp_rank</span><span class="p">,</span> <span class="s2">"collect_dp_rank"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">__collect_dp_rank</span><span class="p">}</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"dispatch_info"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">__dispatch_info</span><span class="p">,</span> <span class="s2">"collect_info"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">__collect_info</span><span class="p">}</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">set_dispatch_collect</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mesh_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">dispatch_dp_rank</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">collect_dp_rank</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]):</span>
-<span class="w">        </span><span class="sd">"""Set the dispatch and collect dp_ranks for all registered meshes.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_dispatch_collect</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">mesh_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">dispatch_info</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">DispatchInfo</span><span class="p">],</span>
+        <span class="n">collect_info</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">CollectInfo</span><span class="p">],</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Set the dispatch and collect information for a mesh.</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">            mesh_name (str): Mesh name to set dispatch and collect dp_ranks for.</span>
-<span class="sd">            dispatch_dp_rank (dict[str, int]):</span>
-<span class="sd">                A dictionary mapping mesh names to their dispatch dp_ranks.</span>
-<span class="sd">            collect_dp_rank (dict[str, bool]):</span>
-<span class="sd">                A dictionary mapping mesh names to whether they are used for collect.</span>
+<span class="sd">            mesh_name (str): Mesh name to set dispatch and collect information for.</span>
+<span class="sd">            dispatch_info (dict[str, DispatchInfo]):</span>
+<span class="sd">                A dictionary mapping source mesh names to their dispatch information.</span>
+<span class="sd">            collect_info (dict[str, CollectInfo]):</span>
+<span class="sd">                A dictionary mapping source mesh names to their collect information.</span>
 <span class="sd">        """</span>
-        <span class="k">assert</span> <span class="n">mesh_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">__dispatch_dp_rank</span><span class="p">,</span> <span class="p">(</span>
-            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">mesh_name</span><span class="si">}</span><span class="s2"> is already registered, </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">__dispatch_dp_rank</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">assert</span> <span class="n">mesh_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">__dispatch_info</span><span class="p">,</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">mesh_name</span><span class="si">}</span><span class="s2"> is already registered, </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">__dispatch_info</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
         <span class="p">)</span>
-        <span class="k">assert</span> <span class="n">mesh_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">__collect_dp_rank</span><span class="p">,</span> <span class="p">(</span>
-            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">mesh_name</span><span class="si">}</span><span class="s2"> is already registered, </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">__collect_dp_rank</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
-        <span class="p">)</span>
-        <span class="k">for</span> <span class="n">dp_rank</span> <span class="ow">in</span> <span class="n">dispatch_dp_rank</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">__dispatch_dp_rank</span><span class="p">[</span><span class="n">mesh_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">dp_rank</span>
-        <span class="k">for</span> <span class="n">is_collect</span> <span class="ow">in</span> <span class="n">collect_dp_rank</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">__collect_dp_rank</span><span class="p">[</span><span class="n">mesh_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">is_collect</span>
+        <span class="k">assert</span> <span class="n">mesh_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">__collect_info</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">mesh_name</span><span class="si">}</span><span class="s2"> is already registered, </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">__collect_info</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">for</span> <span class="n">info</span> <span class="ow">in</span> <span class="n">dispatch_info</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">__dispatch_info</span><span class="p">[</span><span class="n">mesh_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">info</span>
+        <span class="k">for</span> <span class="n">info</span> <span class="ow">in</span> <span class="n">collect_info</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">__collect_info</span><span class="p">[</span><span class="n">mesh_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">info</span>
 
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">env_keys</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
@@ -440,8 +447,8 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_configure_with_store</span><span class="p">(</span><span class="n">store</span><span class="o">=</span><span class="n">store</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">fused_worker_dict</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">__dispatch_dp_rank</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">__collect_dp_rank</span> <span class="o">=</span> <span class="p">{}</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__dispatch_info</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__collect_info</span> <span class="o">=</span> <span class="p">{}</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">get_fused_worker_by_name</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">worker_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
@@ -454,7 +461,7 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">fused_worker_dict</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">worker_name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_setup_env_cuda_visible_devices</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">verl.utils.ray_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">ray_noset_visible_devices</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">verl.utils.distributed.ray_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">ray_noset_visible_devices</span>
 
         <span class="n">is_ray_noset_visible_devices</span> <span class="o">=</span> <span class="n">ray_noset_visible_devices</span><span class="p">()</span>
 
@@ -500,8 +507,7 @@
             <span class="c1"># environment variable for each actor, unless</span>
             <span class="c1"># RAY_EXPERIMENTAL_NOSET_*_VISIBLE_DEVICES is set,</span>
             <span class="c1"># so we need to set local rank when the flag is set.</span>
-            <span class="n">device_name</span> <span class="o">=</span> <span class="n">get_resource_name</span><span class="p">()</span>
-            <span class="n">local_rank</span> <span class="o">=</span> <span class="n">ray</span><span class="o">.</span><span class="n">get_runtime_context</span><span class="p">()</span><span class="o">.</span><span class="n">get_accelerator_ids</span><span class="p">()[</span><span class="n">device_name</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">local_rank</span> <span class="o">=</span> <span class="n">ray</span><span class="o">.</span><span class="n">get_runtime_context</span><span class="p">()</span><span class="o">.</span><span class="n">get_accelerator_ids</span><span class="p">()[</span><span class="n">get_resource_name</span><span class="p">()][</span><span class="mi">0</span><span class="p">]</span>
             <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"LOCAL_RANK"</span><span class="p">]</span> <span class="o">=</span> <span class="n">local_rank</span>
             <span class="n">get_torch_device</span><span class="p">()</span><span class="o">.</span><span class="n">set_device</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">local_rank</span><span class="p">))</span>
 

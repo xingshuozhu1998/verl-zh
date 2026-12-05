@@ -77,7 +77,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化）示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/gsm8k_example.html">GSM8K 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/multi_modal_example.html">多模态示例架构</a></li>
@@ -103,7 +103,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化）Ray（分布式计算框架）Trainer（训练器）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/model_engine.html">Model Engine（模型引擎）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
@@ -121,6 +121,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#setup-mooncake-vllm">搭建 Mooncake + vLLM</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#enable-in-verl">在 verl 中启用</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#rl-correctness-hard-reset-on-every-weight-update">RL（强化学习） 正确性：每次权重更新都硬重置</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#salting-weight-versions-instead-of-a-reset">通过加盐版本而不是重置</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../README_vllm0.8.html">升级到 vLLM（大模型推理引擎）&gt;= 0.8</a></li>
@@ -134,21 +135,27 @@
 <li class="toctree-l1"><a class="reference internal" href="../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">实践方案：One Step Off Policy（滞后一步的异策略）异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/one_step_off.html">一步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 Async Trainer（异步训练器）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">实践方案：全异步策略训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/fully_async.html">完全异步训练</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">全异步训练的动态资源调度</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/dynamic_schedule.html">动态资源调度</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">低精度</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4_qat.html">verl（大模型强化学习训练框架） 中的 NVFP4（NVIDIA（英伟达） 4 位浮点量化格式）QAT（Quantization-Aware Training，量化感知训练）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../low_precision/qat.html">低精度采样与量化感知训练</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
 <ul>
@@ -162,7 +169,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager（跳过管理器）：跳过 RL（强化学习）流水线中的任何环节。</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advance/skip_manager.html">SkipManager：缓存和重放展开</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
@@ -227,7 +235,7 @@
              
   <section class="tex2jax_ignore mathjax_ignore" id="rollout-kv-cache-offload-via-mooncake-store">
 <h1>通过 Mooncake-Store 卸载 Rollout KV Cache<a class="headerlink" href="#rollout-kv-cache-offload-via-mooncake-store" title="Link to this heading"></a></h1>
-<p>最后更新：05/27/2026。</p>
+<p>最后更新于 2026 年 10 月 21 日。</p>
 <p>将 vLLM（大模型推理引擎） rollout 引擎的前缀 KV 块卸载至共享 <a class="reference external" href="https://github.com/kvcache-ai/Mooncake">Mooncake</a> 存储，使长共享前缀（system prompt（系统提示词）、智能体工具历史、每 prompt 的 <code class="docutils literal notranslate"><span class="pre">rollout.n</span></code> 个样本）在请求和副本间去重。也有助于长尾负载均衡：任务迁到空闲副本时，共享前缀 KV 降低重新 prefill（预填充）成本。</p>
 <section id="setup-mooncake-vllm">
 <h2>搭建 Mooncake + vLLM<a class="headerlink" href="#setup-mooncake-vllm" title="Link to this heading"></a></h2>
@@ -262,6 +270,25 @@
 <h2>RL（强化学习） 正确性：每次权重更新都硬重置<a class="headerlink" href="#rl-correctness-hard-reset-on-every-weight-update" title="Link to this heading"></a></h2>
 <p>每次权重更新边界，verl 清空本地和 Mooncake KV 缓存，避免复用旧策略 KV。</p>
 <p><strong>所需 vLLM 版本</strong>：使用 0.22 及以上。旧版本权重更新后可能在 Mooncake master 留下陈旧 KV。</p>
+</section>
+<section id="salting-weight-versions-instead-of-a-reset">
+<h2>通过加盐版本而不是重置 <a class="headerlink" href="#salting-weight-versions-instead-of-a-reset" title="Link to this heading"></a></h2>
+<p>部署引擎越来越多地保留前缀 KV 超出 GPU（图形处理器） 内存（KV 连接器，HiCache 存储），其中硬重置要么缺失或过于粗糙。在 vLLM 0.29（以及仍在 0.31 中）， <code class="docutils literal notranslate"><span class="pre">LMCacheMPConnector</span></code> 和 <code class="docutils literal notranslate"><span class="pre">HF3FSKVConnector</span></code> 没有 <code class="docutils literal notranslate"><span class="pre">reset_cache()</span></code> ，因此重置是一个静默的空操作，并且它们继续从之前的策略中提供 KV。在 SGLang（大模型推理与服务框架） 上，verl 的重置保留 HiCache 存储。当重置确实起作用时，每个副本的暂停，包括完全异步重新平衡（该过程不会改变任何权重）会抹去其他副本可能仍在读取或写入的存储。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">actor_rollout_ref</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">rollout</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">external_kv_cache_invalidation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">salt</span><span class="w">  </span><span class="c1"># default: reset</span>
+</pre></div>
+</div>
+<p>替代重置外部存储，而是对权重版本进行加盐处理。每次请求都会携带引擎的本地 <code class="docutils literal notranslate"><span class="pre">cache_salt</span></code>，设置为 <code class="docutils literal notranslate"><span class="pre">&lt;run</span> <span class="pre">id&gt;:&lt;global_steps&gt;</span></code>。引擎会将它混入每个前缀块哈希中，因此以这些哈希作为键的存储永远不会匹配在较早权重下（或由较早运行）写入的内容，无论是否可以重置。这些条目不会再被读取，所以 LRU 样式的驱逐机制会在仍在使用的条目之前回收它们。每次权重更新时，GPU 本地缓存仍然会被清空，就像 <code class="docutils literal notranslate"><span class="pre">reset</span></code> 中那样；只有外部存储保持不变。vLLM 的自身睡眠（<code class="docutils literal notranslate"><span class="pre">free_cache_engine</span></code>）默认会重置连接器；在 <code class="docutils literal notranslate"><span class="pre">salt</span></code> verl 过程中传递 <code class="docutils literal notranslate"><span class="pre">reset_connector=False</span></code>，因此存储也会在睡眠期间存活，包括 <code class="docutils literal notranslate"><span class="pre">separate_async</span></code> 切换，在这种情况下，混合副本会在睡眠的同时，独立副本仍然使用相同的存储和权重版本。这需要 vLLM 的 <a class="reference external" href="https://github.com/vllm-project/vllm/pull/57810">vllm#57810</a> 版本（0.33.0 之后）。对于较旧的 vLLM，睡眠会重置存储，并且 verl 记录警告；结果保持正确，只是缓存条目丢失。</p>
+<p>启用之前需要注意的事情：</p>
+<ul class="simple">
+<li><p><strong> 权重版本来源于 <code class="docutils literal notranslate"><span class="pre">global_steps</span></code>。</strong> 每次权重更新必须通过一个新的 <code class="docutils literal notranslate"><span class="pre">global_steps</span></code>，所有 verl 训练器都会这样做；如果缺少此路径，则会触发检查点引擎的更新。</p></li>
+<li><p><strong> 不会在不同运行之间重复使用任何内容。</strong> 运行 ID 每个驱动进程随机生成，因此恢复的任务将从冷存储开始。</p></li>
+<li><p><strong> 仅支持加盐键的存储。</strong> 在 vLLM 中，KV 连接器必须通过 vLLM 的块哈希来键入其存储： <code class="docutils literal notranslate"><span class="pre">MooncakeStoreConnector</span></code>、 <code class="docutils literal notranslate"><span class="pre">OffloadingConnector</span></code>（这是 vLLM 的 <code class="docutils literal notranslate"><span class="pre">kv_offloading_size</span></code> 设置的内容）、 <code class="docutils literal notranslate"><span class="pre">LMCacheMPConnector</span></code> 或 <code class="docutils literal notranslate"><span class="pre">HF3FSKVConnector</span></code>。其他存储，如 <code class="docutils literal notranslate"><span class="pre">LMCacheConnectorV1</span></code>，按令牌 ID 分组的存储，在启动时被拒绝。PD 分解尚未支持。</p></li>
+<li><p><strong> 旧条目会被驱逐而不是删除。</strong> 存储需要一个驱逐策略（例如 vLLM 的 CPU（中央处理器） 卸载会驱逐 LRU），并且至少需要容纳一步所需块的空间。</p></li>
+<li><p><strong>后端</strong>：vLLM、SGLang 和 TRT-LLM（大型语言模型） 都支持此盐值。在 SGLang 中，它还会作用于 HiCache 存储（已在 <code class="docutils literal notranslate"><span class="pre">file</span></code> 存储后端验证），而 <code class="docutils literal notranslate"><span class="pre">reset</span></code> 不会清除该存储。在 TRT-LLM 中，此模式只添加盐值，verl 不为其配置外部存储。</p></li>
+<li><p>加盐是在请求通过服务器的暂停门时计算的，因此跨越权重更新的请求会被赋予运行其上的权重版本。</p></li>
+</ul>
 </section>
 </section>
 

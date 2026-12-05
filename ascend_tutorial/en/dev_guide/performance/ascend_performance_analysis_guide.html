@@ -1,0 +1,449 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>昇腾性能分析指南 &mdash; verl  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=27552b18" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../../_static/js/runllm-widget.js?v=53011e60"></script>
+      <script src="../../../../_static/js/resizable-sidebar.js?v=5610fd81"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <script src="../../../../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Ascend Performance Tuning Guide" href="perf_tuning_on_ascend.html" />
+    <link rel="prev" title="Precision Debugger (msprobe) in verl" href="../precision_analysis/precision_debugger.html" /> 
+<script async type="text/javascript" src="/verl-zh/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="verl" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/ascend_tutorial/en/dev_guide/performance/ascend_performance_analysis_guide.html" /><meta name="readthedocs-http-status" content="200" /><link rel="stylesheet" href="../../../../chinese-font.css"><script defer src="../../../../offline.js"></script></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            verl
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">快速开始</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../start/install.html">安装</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../start/quickstart.html">快速入门：在 GSM8K（小学数学题数据集）上进行 PPO（近端策略优化）训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../start/multinode.html">多节点训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../start/ray_debug_tutorial.html">Ray（分布式计算框架）调试教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../start/more_resources.html">更多资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../start/agentic_rl.html">Agentic RL（智能体强化学习）训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">编程指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../extend_guide.html">如何扩展 verl（大模型强化学习训练框架）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../hybrid_flow.html">HybridFlow（混合流）编程指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../single_controller.html">The Design of <code class="docutils literal notranslate"><span class="pre">verl.single_controller</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">数据准备</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../preparation/prepare_data.html">准备后训练数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../preparation/reward_function.html">为数据集实现奖励函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">配置</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/config.html">配置说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO（近端策略优化）示例</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/ppo_code_architecture.html">PPO（近端策略优化） 代码架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/gsm8k_example.html">GSM8K 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/megatron_fsdp_example.html">Megatron-FSDP（完全分片数据并行） 示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/multi_modal_example.html">多模态示例架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/skypilot_examples.html">SkyPilot（集群任务管理工具）示例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">算法</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/ppo.html">Proximal Policy Optimization（近端策略优化，PPO（近端策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/grpo.html">Group Relative Policy Optimization（组相对策略优化，GRPO（组相对策略优化））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/dapo.html">实践方案：Decoupled Clip and Dynamic Sampling Policy Optimization（解耦裁剪与动态采样策略优化，DAPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/spin.html">实践方案：Self-Play Fine-Tuning（自博弈微调，SPIN）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/sppo.html">实践方案：Self-Play Preference Optimization（自博弈偏好优化，SPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/entropy.html">实践方案：熵机制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/opo.html">On-Policy RL（强化学习） with Optimal Reward Baseline（使用最优奖励基线的同策略强化学习，OPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/baseline.html">算法基线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/gpg.html">GPG：Group Policy Gradient（组策略梯度）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/rollout_corr.html">Rollout Correction（策略采样分布修正）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/rollout_corr_math.html">Mathematical Formulations of Rollout Correction Methods in <code class="docutils literal notranslate"><span class="pre">verl</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/otb.html">Optimal Token Baseline（最优词元基线，OTB）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/dppo.html">Divergence Proximal Policy Optimization（散度近端策略优化，DPPO）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/opd.html">On-Policy Distillation（同策略蒸馏，OPD）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../algo/dro.html">Direct Reward Optimization（直接奖励优化）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">PPO Trainer 与 Worker</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/ray_trainer.html">PPO（近端策略优化） 训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/model_engine.html">Model Engine（模型引擎）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/engine_workers.html">Engine Workers（引擎工作进程）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/automodel_workers.html">Automodel（模型训练后端）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/torchtitan_workers.html">TorchTitan（PyTorch（深度学习框架） 原生大模型训练框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/sglang_worker.html">SGLang（大模型推理与服务框架）后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../workers/trtllm_worker.html">TensorRT-LLM（大模型推理优化框架） 后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">性能调优指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/dpsk.html">训练 DeepSeek 671b</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/dynamic_context_parallel.html">Dynamic Context Parallelism（动态上下文并行）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/best_practices.html">Verl LLM（大语言模型）最佳实践（DAPO（解耦裁剪与动态采样策略优化）+ Qwen3-235B（通义千问模型））</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/perf_tuning.html">性能调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/rollout_kv_offload.html">通过 Mooncake-Store 卸载 Rollout KV Cache</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../README_vllm0.8.html">升级到 vLLM（大模型推理引擎）&gt;= 0.8</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/device_tuning.html">RL（强化学习）所需硬件资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/verl_profiler_system.html">verl（大模型强化学习训练框架） Profiler System（性能剖析系统）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/nsight_profiling.html">verl（大模型强化学习训练框架） 中的 NVIDIA（英伟达） Nsight Systems（系统性能剖析工具）profiling（性能剖析）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../perf/torch_profiling.html">verl（大模型强化学习训练框架） 中的 PyTorch（深度学习框架） Profiling（性能剖析）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">添加新模型</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/fsdp_extension.html">使用 FSDP（完全分片数据并行）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/megatron_extension.html">使用 Megatron-LM（大规模语言模型训练框架）后端添加模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/deepseek_v4_integration.html">添加 DeepSeek V4（大语言模型）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/rl_kernel_zero_mismatch.html">使用 RL（强化学习）-Kernel 在 DeepSeek-V4 和 DeepSeek-V4.1 上实现采样与重算对数概率逐位一致</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/megatron_lite_backend.html">实验性 Megatron Agent Compose（组合式训练接口）预览</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">异步训练</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/one_step_off.html">一步训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/delta_weight_sync.html">Delta Weight Sync（增量权重同步）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/sharded_nixl_weight_sync.html">使用 NIXL 同步分片权重</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/v1_async_trainer.html">V1 异步训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/fully_async.html">完全异步训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/async-on-policy-distill.html">实践方案：异步 On-Policy（同策略）知识蒸馏训练器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/dynamic_schedule.html">动态资源调度</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">低精度</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/fp8.html">verl（大模型强化学习训练框架） 中的 FP8（8 位浮点数）RL（强化学习）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/mxfp8.html">在 Blackwell 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/mxfp8_rocm.html">在 AMD ROCm（AMD GPU 计算软件平台） 上使用 MXFP8 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/mxfp4_qat.html">在 Blackwell 上以 MXFP4 对 MoE（混合专家模型） 模型进行量化感知训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/nvfp4.html">在 Blackwell 上使用 NVFP4 进行强化学习训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../low_precision/qat.html">低精度采样与量化感知训练</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">高级功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/checkpoint.html">使用 Checkpoint（检查点）支持容错训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/rope.html">RoPE Scaling（旋转位置编码缩放）覆盖配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/attention_implementation.html">覆盖注意力实现</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/ppo_lora.html">支持 LoRA（低秩适配）的 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../sglang_multiturn/multiturn.html">多轮 Rollout（轨迹采样）支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/placement.html">Ray（分布式计算框架）API（应用编程接口）设计教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/dpo_extension.html">扩展到其他 RL（强化学习）(HF)（基于人类反馈的强化学习）算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/sandbox_fusion_example.html">Sandbox Fusion（代码沙箱服务）示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/rollout_trace.html">Trace（函数调用追踪）功能使用说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/rl_insight.html">使用 RL（强化学习）-Insight（强化学习训练监控工具）监控训练</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/vllm_multi_pd.html">单机 vLLM（大模型推理引擎） 多预填充、多解码实例采样</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/skip_manager.html">SkipManager：缓存和重放展开</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/agent_loop.html">Agent Loop（智能体运行循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/reward_loop.html">Reward Loop（奖励计算循环）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../data/transfer_queue.html">TransferQueue（传输队列）数据系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/grafana_prometheus.html">使用 Prometheus（指标采集系统）和 Grafana（监控可视化平台）监控 Rollout（策略采样生成）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/mtp.html">在 SFT（监督微调）/RL（强化学习）训练与推理中使用 MTP（多 token 预测）的指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/determinism.html">用于可复现 RL（强化学习）训练的完全确定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../advance/fsdp_turbo_backend.html">FSDP（完全分片数据并行）-Turbo（高性能 FSDP 训练）后端</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">硬件支持</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../hardware/multi_chip_support.html">多芯片支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../amd_tutorial/index.html">AMD（处理器与 GPU（图形处理器） 厂商）（ROCm（AMD GPU 计算软件平台））教程</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../zh/index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../README.html">Ascend 教程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_start/dockerfile_build_guidance.html">Ascend 图像指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_start/install_guidance.html">Ascend 安装指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_start/quick_start.html">Ascend 快速入门指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_start/install_guidance_950.html">Ascend 安装指南（适用于 Ascend 950PR&amp;950DT 产品）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../feature_support/ascend_backend_features.html">Ascend后端功能指南：</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../feature_support/npu_advance_features.html">Ascend NPU（神经网络处理器）高级特性指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model_support/model_and_algorithm_support.html">NPU（神经网络处理器） 模型与算法支持</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/ascend_retool_best_practice.html">Ascend ReTool 最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/ascend_sglang_best_practices.html">Ascend SGLang（大模型推理与服务框架） 最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/ascend_vllm_best_practices.html">Ascend vLLM（大模型推理引擎） 最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/dapo_multi_model_optimization_practice.html">DAPO 模型优化实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/gspo_optimization_practice.html">NPU（神经网络处理器） Qwen3-32B GSPO 优化实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/multi-machine_task_startup_practice.html">多节点任务启动指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model_support/examples/qwen3_5_megatron_npu.html">Qwen3.5 Megatron NPU（神经网络处理器） 使用指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_dev/evaluation.html">模型评估</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_dev/parameter_and_metrics.html">训练配置参数和指标</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model_dev/transfer_to_npu_guide.html">迁移模型至 NPU（神经网络处理器） 指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../precision_analysis/precision_alignment.html">精度对齐指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../precision_analysis/precision_debugger.html">verl（大模型强化学习训练框架） 中的 Precision Debugger（精度调试器，msprobe）</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">昇腾性能分析指南</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#background">背景</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#enabling-the-profiling-tool">启用性能分析工具</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#performance-analysis-methodology">性能分析方法论</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#performance-analysis-cases">性能分析案例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="perf_tuning_on_ascend.html">昇腾性能调优指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ascend_profiling.html">性能分析收集指南</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../faq/faq.html">NPU（神经网络处理器） 常见问题解答</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contribution_guide/ascend_ci_guide.html">NPU（神经网络处理器）-CI 贡献指南</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/data.html">数据接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/single_controller.html">Single Controller（单控制器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/trainer.html">Trainer（训练器）接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/utils.html">工具函数</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">博客</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../blog/v0.7.html">verl（大模型强化学习训练框架） 0.7 发布博客</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">常见问题</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../faq/faq.html">常见问题</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">贡献</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../contributing/editing-agent-instructions.html">编辑 Agent Instructions（智能体指令）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发笔记</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../sglang_multiturn/sandbox_fusion.html">Sandbox Fusion（代码沙箱服务）工具集成</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动端导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">verl</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Ascend（昇腾）（NPU（神经网络处理器））教程</a></li>
+      <li class="breadcrumb-item active">昇腾性能分析指南</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/ascend_tutorial/en/dev_guide/performance/ascend_performance_analysis_guide.md.txt" rel="nofollow"> 查看原文源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="ascend-performance-analysis-guide">
+<h1>昇腾性能分析指南<a class="headerlink" href="#ascend-performance-analysis-guide" title="Link to this heading"></a></h1>
+<p>最后更新于 2026 年 11 月 17 日。</p>
+<p>截图使用直接图像URL。如果文档托管被您的网络阻止，请在连接的机器上下载链接的资产仓库和工具手册以离线使用。选择与安装的CANN（昇腾异构计算架构）版本匹配的手册；链接中的msLeaks介绍是8.5版本。</p>
+<section id="background">
+<h2>背景<a class="headerlink" href="#background" title="Link to this heading"></a></h2>
+<p>随着DeepSeek-R1的发布，大型模型强化学习（RL（强化学习））训练引起了广泛关注。在Ascend NPU（神经网络处理器）环境中，verl（大模型强化学习训练框架）框架积累了丰富的性能调优经验。本文件系统地总结了性能数据收集和分析的方法，旨在帮助开发者更高效地使用MindStudio工具链，并在强化学习场景中实现性能优化。</p>
+<section id="overview-of-the-reinforcement-learning-computation-flow">
+<h3>强化学习计算流程概述<a class="headerlink" href="#overview-of-the-reinforcement-learning-computation-flow" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p> <strong>展开（Rollout）：策略（actor）模型根据输入的提示序列进行推理以生成响应（响应序列）。 </strong></p></li>
+<li><p> <strong>参考logprob（ref logprob）：基于提示和生成的响应，参考模型计算用于KL（Kullback–Leibler 散度）散度计算的参考logprob。 </strong></p></li>
+<li><p> <strong>logprob：基于提示和生成的响应，actor模型计算用于重要性采样的logprob。 </strong></p></li>
+<li><p> <strong>奖励（reward）：基于提示和生成的响应，奖励模型评估奖励值R_N。 </strong></p></li>
+<li><p> <strong>更新（update）：根据计算出的R_N、参考logprob和logprob，计算优化函数和策略梯度，并更新actor模型。 </strong></p></li>
+</ol>
+<p><img alt="rl_data_stream" src="https://raw.githubusercontent.com/wucong25/verl-data/main/en/figures/rl_data_stream.png" /></p>
+</section>
+</section>
+<section id="enabling-the-profiling-tool">
+<h2>启用性能分析工具<a class="headerlink" href="#enabling-the-profiling-tool" title="Link to this heading"></a></h2>
+<section id="how-to-enable">
+<h3>如何启用 <a class="headerlink" href="#how-to-enable" title="Link to this heading"></a></h3>
+<p>有关启用和配置教程，请参阅： <a class="reference internal" href="ascend_profiling.html"><span class="std std-doc">性能分析收集指南</span></a></p>
+</section>
+</section>
+<section id="performance-analysis-methodology">
+<h2>性能分析方法论 <a class="headerlink" href="#performance-analysis-methodology" title="Link to this heading"></a></h2>
+<section id="overall-performance-overview-analysis">
+<h3>整体性能概览分析 <a class="headerlink" href="#overall-performance-overview-analysis" title="Link to this heading"></a></h3>
+<section id="long-duration-task-and-resource-idle-analysis">
+<h4>1. 长时间任务和资源空闲分析 <a class="headerlink" href="#long-duration-task-and-resource-idle-analysis" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p> <strong>操作：使用MindStudio Insight加载剖析数据，自动识别不同的计算阶段，并通过RL标签管道图定位长时间任务和NPU资源空闲（气泡）。 </strong></p></li>
+<li><p> <strong>价值：快速掌握不同阶段的时间比例。 </strong></p></li>
+<li><p><strong>示例</strong>:</p></li>
+</ul>
+<p><img alt="Bubble_analysis" src="https://raw.githubusercontent.com/wucong25/verl-data/main/en/figures/Bubble_analysis.png" /></p>
+</section>
+<section id="load-balancing-analysis">
+<h4>2. 负载均衡分析 <a class="headerlink" href="#load-balancing-analysis" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p> <strong>操作：直接通过MindStudio Insight查看MSTX注解数据，观察Rollout阶段不同DP（数据并行） Rank的负载均衡情况。 </strong></p></li>
+<li><p> <strong>价值：快速识别负载不均衡问题。 </strong></p></li>
+<li><p><strong>示例:</strong></p></li>
+</ul>
+<p><img alt="Load_Balancing_Analysis" src="https://raw.githubusercontent.com/chengminhua/verl_data/main/MindStudio_Insight_use/Load_Balancing_Analysis.gif" /></p>
+</section>
+<section id="cluster-overall-performance-analysis">
+<h4>3. 集群整体性能分析<a class="headerlink" href="#cluster-overall-performance-analysis" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>操作</strong>: 将 MSTT 的 rl_analysis 功能结合使用，生成聚类时间线缩略图并观察每个阶段的整体时间。</p></li>
+<li><p><strong>Value</strong>: 宏观上把握集群性能瓶颈。</p></li>
+<li><p><strong>指南</strong>: 请遵循<a class="reference internal" href="ascend_profiling.html"><span class="std std-doc">profiling collection guide</span></a>来在所需的节点上收集相同的步骤，然后将这些节点目录一起加载到MindStudio Insight中并比较RL阶段的时间线。<code class="docutils literal notranslate"><span class="pre">rl_analysis</span></code>rl_analysis<code class="docutils literal notranslate"><span class="pre">profiler/msprof_analyze/docs/features/rl_analysis.md</span></code>profiler/msprof_analyze/docs/features/rl_analysis.md</p></li>
+<li><p><strong>示例</strong>:</p></li>
+</ul>
+<p><img alt="Cluster%20Performance%20Analysis" src="https://raw.githubusercontent.com/chengminhua/verl_data/main/MindStudio_Insight_use/Cluster%20Performance%20Analysis.png" /></p>
+</section>
+</section>
+<section id="fine-grained-analysis">
+<h3>细粒度分析<a class="headerlink" href="#fine-grained-analysis" title="Link to this heading"></a></h3>
+<section id="performance-analysis">
+<h4>性能分析<a class="headerlink" href="#performance-analysis" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>操作</strong>: 可以使用MindStudio洞察Windows或Linux版本加载性能数据。</p></li>
+<li><p><strong>Value</strong>: MindStudio Insight 支持分析任务调度效率、操作执行性能、计算资源利用率、集体通信性能等。其时间轴视图提供了任务分解和重叠分析能力（<strong>这是 MindStudio 的一个独特核心功能，NVIDIA（英伟达） 和其他竞争对手均无法提供，并且是 AI 调优的重要工具</strong>)，并支持鼠标交互式分析。</p></li>
+<li><p><strong>示例</strong>:</p></li>
+</ul>
+<p><img alt="performance%20analysis" src="https://raw.githubusercontent.com/chengminhua/verl_data/main/MindStudio_Insight_use/performance%20analysis.png" /></p>
+</section>
+<section id="memory-analysis">
+<h4>内存分析<a class="headerlink" href="#memory-analysis" title="Link to this heading"></a></h4>
+<section id="analyzing-system-memory-changes-with-profiling-combined-with-the-call-stack">
+<h5><strong>结合调用栈剖析系统内存变化分析 </strong><a class="headerlink" href="#analyzing-system-memory-changes-with-profiling-combined-with-the-call-stack" title="Link to this heading"></a></h5>
+<ul class="simple">
+<li><p><strong>Operation</strong>: 在收集数据时启用调用堆栈和内存视图功能。</p></li>
+<li><p><strong>Value</strong>: 观察框架和CANN内存分配/释放，并通过调用堆栈追溯到前端Python代码。</p></li>
+<li><p><strong>Demo</strong>: 在调用堆栈的配合下分析内存变化。效果如下所示：</p></li>
+</ul>
+<p><img alt="in-memory%20analytics" src="https://raw.githubusercontent.com/chengminhua/verl_data/main/MindStudio_Insight_use/in-memory%20analytics.gif" /></p>
+</section>
+<section id="deep-memory-analysis-with-the-msleaks-tool">
+<h5><strong>使用 msLeaks 工具进行深度内存分析 </strong><a class="headerlink" href="#deep-memory-analysis-with-the-msleaks-tool" title="Link to this heading"></a></h5>
+<ul class="simple">
+<li><p><strong>步骤</strong>: 请参阅<a class="reference external" href="https://www.hiascend.com/document/detail/en/canncommercial/850/devaids/msleaks/atlas_msleaks_0001.html">msleaks tool usage guide</a>.</p></li>
+<li><p><strong>Value</strong>: 您可以查看框架内存分配的总线状图/内存块图，并直接映射到调用堆栈，从而深入分析框架内存使用情况。</p></li>
+<li><p><strong>示例</strong>:</p></li>
+</ul>
+<p><img alt="msleaks" src="https://raw.githubusercontent.com/chengminhua/verl_data/main/MindStudio_Insight_use/msleaks.gif" /></p>
+</section>
+</section>
+</section>
+</section>
+<section id="performance-analysis-cases">
+<h2>性能分析案例 <a class="headerlink" href="#performance-analysis-cases" title="Link to this heading"></a></h2>
+<p>为了进行详细的性能分析，剖析必须启用 <strong>level1</strong>；否则关键算子信息将缺失。</p>
+<section id="host-bound-diagnosis">
+<h3>1. 主机绑定诊断 <a class="headerlink" href="#host-bound-diagnosis" title="Link to this heading"></a></h3>
+<p>主机绑定是指总 CPU（中央处理器） 任务量超过 NPU 的情况，在 NPU 执行期间导致空闲（气泡）。可以通过查看 Host2Device 同步线来确定这一点：如果所有线都偏斜，证明设置信号比等待信号早到达，NPU 在准备好时立即执行，实际上这是设备绑定。</p>
+<p><img alt="host_bound_1" src="https://raw.githubusercontent.com/chengminhua/verl_data/main/MindStudio_Insight_use/host_bound_1.png" /></p>
+<p>若诊断为主机绑定，则可以打开 CPU 侧并找到每个算子的调度时间。请注意，您需要找到所有 CPU 时间的累积值，而不仅仅是单层的时间，因为第一次调用花费了很长时间。例如，在下图中，GmmSwigluQuant 在 CPU 上的第一次调用耗时 1ms，每次后续调用仅耗时 200μs。</p>
+<p><img alt="host_bound_2" src="https://raw.githubusercontent.com/chengminhua/verl_data/main/MindStudio_Insight_use/host_bound_2.png" /></p>
+<p>此时，一些操作员负担过重而另一些则进展缓慢，后者多于前者。我们优先 <strong> 寻找主机时间超过设备时间的顶级操作员；这些是拖后腿的操作员</strong>，可以交给操作员团队进行重点分析。</p>
+</section>
+<section id="network-architecture-rationality-analysis">
+<h3>2. 网络架构合理性分析 <a class="headerlink" href="#network-architecture-rationality-analysis" title="Link to this heading"></a></h3>
+<p>有时模型网络并不是最高效的组织方式，这在性能剖析中很容易识别。下面将介绍分析方法并给出示例。</p>
+<p>通常来说，在LLM（大型语言模型）中的大型热点操作主要是注意力机制和前馈网络中的矩阵乘法计算。它们可以分别占填充阶段70%以上的时间以及解码阶段50%以上的时间。如果整体时间比例不符合预期，或者在性能剖析中出现了新的面孔，或者存在过多的拼接类型的操作员，则值得分析模型网络以查看操作员是否被错误使用。特别是拼接类型的操作员，每个都值得单独进行分析。</p>
+<p>对于像slice/split/concat这样的拼接类型操作员以及像transpose/cast这样的转换类型操作员，它们的存在通常是由前一个和后一个操作员不直接兼容引起的。如果前一个操作员可以直接对输出执行尾部处理，则可以节省一个操作员的启动开销并减少一次冗余读写。然而，这种改变可能不符合操作员的基本设计原则。</p>
+<p>作为积极的例子，假设一个Matmul的操作结果形状为[m, n0 + n1]，然后我们附加了两个切片操作，这两个切片操作都以这个[m, m+n1]张量为输入并分别产生输出[m, n0]和[m, n1]。第一个优化想法是将这两个切片合并成一个split操作，这大约可以减半时间，并允许提前释放[m, n0 + n1]内存。进一步的优化想法是将矩阵乘法权重从[k, n0 + n1]拆分为[k, n0]和[k, n1]，将原始的矩阵乘法任务拆分成两个（前提是这两个操作的总时间不会比之前差太多，并且核心拆分策略没有问题），从而完全消除切片/split操作。</p>
+<p><img alt="network_1" src="https://raw.githubusercontent.com/chengminhua/verl_data/main/MindStudio_Insight_use/network_1.png" /></p>
+<p>作为消极的例子，考虑Rmsnorm(fp16)+Cast(fp16-&gt;fp32)+Matmul(fp32)。虽然Rmsnorm有fp16输入和输出，但内部计算在fp32中以保持累积精度。如果将Cast融合到Rmsnorm中，则已经使用了fp32的Rmsnorm可以节省尾部的fp32-&gt;fp16转换，并结合消除的Cast，我们可以节省两个转换并避免一次精度损失。虽然这似乎同时提高了精度和性能，但具有fp16输入和fp32输出的Rmsnorm违反了基本原则（核心输入和输出应为相同的数据类型）。除非我们可以在广泛使用的开源模型中频繁找到这样的结构，并证明其普适性，否则操作员团队不会允许这种操作。</p>
+<p><img alt="network_2" src="https://raw.githubusercontent.com/chengminhua/verl_data/main/MindStudio_Insight_use/network_2.png" /></p>
+</section>
+<section id="operator-performance-initial-diagnosis">
+<h3>3. 操作员性能初步诊断<a class="headerlink" href="#operator-performance-initial-diagnosis" title="Link to this heading"></a></h3>
+<p>使用CANN侧操作总结数据（<code class="docutils literal notranslate"><span class="pre">op_summary</span></code>; 在CANN 9.2.1中导出为<code class="docutils literal notranslate"><span class="pre">ai_core_op_summary</span></code>) 进行分析，以确定一个操作是否存在问题。这些数据包含<code class="docutils literal notranslate"><span class="pre">task_duration</span></code>和的<code class="docutils literal notranslate"><span class="pre">*_time</span></code>/<code class="docutils literal notranslate"><span class="pre">*_ratio</span></code>/<em>_op_summary</em>; <code class="docutils literal notranslate"><span class="pre">./ASCEND_PROFILER_OUTPUT/operator_details.csv</span></code>仅包含主机/设备持续时间列，并不提供这些分析维度。</p>
+<p>性能分析工具计算这些管道在不同核心上的平均忙碌时间（xxx_time），将其除以最慢核心的完整内核时间（task_duration），从而获得管道利用率（xxx_ratio）。尽管这些管道相互依赖，且传输类型的管道竞争带宽，只要操作符设计得当，它们可以互相掩盖。因此，我们可以初步认为<strong>当一个操作符的执行时间足够长时，它应该限制在一个管道上</strong>，也就是说，利用率应该足够高。实际上，当单个操作符占用50μs时，可以认为该操作符应位于边界管道上，实现80%以上的利用率。</p>
+<p>以图为例，第一行是一个FA操作员，第二行是Matmul操作员。FA在vec管道上的利用率达到了88.1%，而Matmul操作员在mac管道上的利用率达到了89.8%，其性能可以被认为是可接受的。</p>
+<p><img alt="Operator%20performance" src="https://raw.githubusercontent.com/chengminhua/verl_data/main/MindStudio_Insight_use/Operator%20performance.png" /></p>
+</section>
+<section id="affinity-shape-adjustment">
+<h3>4. 亲和性形状调整 <a class="headerlink" href="#affinity-shape-adjustment" title="Link to this heading"></a></h3>
+<p>对于一个模型，我们无法控制超参数，但可以通过控制并发、权重格式和分割策略等因素来适应操作员并使其发挥最佳性能。本节主要关注两个方面——操作员传输效率和负载均衡，并讨论在模型侧值得尝试的方向。</p>
+<section id="transfer-efficiency-affinity-shape">
+<h4>4.1 传输效率亲和性形状 <a class="headerlink" href="#transfer-efficiency-affinity-shape" title="Link to this heading"></a></h4>
+<p>mte2是一个自身效率严重受形状影响的管道。为了确保mte2的最大传输效率，必须满足以下两个条件中的至少一个：</p>
+<p><strong>(1) 转移矩阵使用nz作为格式（最优）
+(2) 转移矩阵的尾轴512B对齐且不是16KB的整数倍（近似最优） </strong></p>
+<p>对于权重矩阵，在推理阶段——尤其是解码阶段，我们通常满足(1)，而在训练阶段我们通常满足(2)。<strong>如果无法实现(1)，我们应该适应(2)</strong>. 常见的方法包括：</p>
+<ol class="arabic simple">
+<li><p>(1) 未实现时，如果矩阵的前导轴是亲和性的而尾轴不是，则进行转置。</p></li>
+<li><p>调整TP（张量并行）分割策略以避免不友好的尾轴。</p></li>
+</ol>
+</section>
+<section id="load-balancing-affinity-shape">
+<h4>4.2 负载均衡亲和性形状 <a class="headerlink" href="#load-balancing-affinity-shape" title="Link to this heading"></a></h4>
+<p>当操作员的形状较小时，由于操作员语义的原因，我们可能无法充分利用所有核心，甚至即使启用了所有核心，负载均衡效果也不好。本小节主要分析解码阶段的小形状。</p>
+<p>首先，我们明确当前NPU卡有多少核。如果不确定，性能分析输出中的数字如20和40表示有20个核；否则是24个核。这里，24个核实际上代表一个立方体和两个向量组成的组。我们可以将其视为一个立方体作为主核心，两个向量作为从属核心。如果是纯向量操作，则不再适用组的概念；40或48个向量核作为主核心直接独立承担逻辑任务。</p>
+<p>对于LLM中的向量操作，一种常见的核心拆分策略是沿着最高维度进行拆分，即批量维度，在规范类型和动态量化类型的执行器中，这些操作会在低维度（也称为尾轴）上进行归约。另一种策略是将所有内容展平，允许操作被非常精细地拆分，例如逐元素操作。对于第一种情况，我们可以关注模型侧的负载均衡问题。例如，如果设置批量大小为48但硬件只有40个向量核，这40个核心会循环两次，在第二次循环中大多数核心将无事可做。这种批量大小可以被认为是不友好的。如果批量大小设为80，则性能预期不会损失。在相同情况下，如果是48个核心的卡，我们可以考虑这个批量大小非常友好。</p>
+<p>对于立方体类型的操作，常见的核心拆分策略是通过基数（K轴是累积轴，在其上进行拆分会引入确定性问题）来拆分M和N。最常见的阻塞方式是baseM=128, baseN=256。在解码阶段，时间基本上可以认为全部用于权重传输，因为激活的M非常小，且M方向最有可能只有一个块，因此正确的矩阵只需要传输一次。因此，在M≤128的范围内，我们可以自由增加M基本不会损失性能。如果M超过128，则（128, 256]可以被认为是下一个性能层级。
+除了M之外，N轴上拆分的任务也会影响操作器亲和性。以deepseekR1中的MLA预处理为例，它使用相同的激活（形状[batch_size, 7168]）与两个权重进行矩阵乘法（形状分别为[7168, 1536]和[7168, 576]）。当批量大小无法增大时，即使将baseN减少到128，N轴仍然不能充分利用所有核心。因此，这两个矩阵乘法的时间大致等于两个权重合并后的N轴（形状为[7168, 2112]）相乘的时间。如果我们仅考虑模型竞争力，则更倾向于合并这两个权重；否则，两个小矩阵乘法的带宽利用率将非常低。</p>
+<p>对于Attention操作符，常见的核心拆分策略是q_seqlen、batch_size和kv_headnum。在增量阶段，q_seqlen通过MTP和GQA倍数合并，但通常不会超过128，因此无法拆分出第二个任务，所以并行度基本上为batch_size * kv_headnum。</p>
+<p>总体而言，基于形状信息和操作符类别，我们可以识别一个操作符是否存在负载均衡问题，并据此预测我们的拆分策略选择以及用于最大吞吐量的批处理策略。</p>
+</section>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../precision_analysis/precision_debugger.html" class="btn btn-neutral float-left" title="Precision Debugger (msprobe) in verl" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="perf_tuning_on_ascend.html" class="btn btn-neutral float-right" title="Ascend Performance Tuning Guide" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024 ByteDance Seed Foundation MLSys Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
